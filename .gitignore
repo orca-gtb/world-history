@@ -16,3 +16,6 @@ assets-src/sfx/
 
 # Deliverable video R&D WW2 v2 (sengaja dilacak agar bisa ditinjau lewat GitHub)
 !assets/ww2/v2/**/*.mp4
+
+# Voice library: audio referensi game (berhak cipta) dan transkrip verbatim JANGAN ikut git; hanya metadata analisis
+voice-library/reference/
