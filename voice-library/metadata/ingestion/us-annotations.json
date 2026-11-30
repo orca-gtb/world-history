@@ -1,0 +1,2127 @@
+{
+ "summary": {
+  "src": "us",
+  "title": "All U.S. Unit Voiceovers",
+  "audio_dur_s": 377.18,
+  "scribe_segments": 25,
+  "n_words": 161,
+  "n_event_tokens": 31,
+  "last_word_end": 377.12,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 3,
+  "speaker_segment_counts": {
+   "speaker_0": 22,
+   "speaker_1": 2,
+   "speaker_2": 1
+  },
+  "struct_issues": [],
+  "n_units": 79,
+  "by_cls": {
+   "MUSIC": 4,
+   "DIALOG": 45,
+   "EVENT_OTHER": 5,
+   "SFX": 22,
+   "LYRICS_LIKELY": 2,
+   "PROMO": 1
+  },
+  "by_status": {
+   "UNKNOWN": 34,
+   "NEEDS REVIEW": 45
+  },
+  "by_priority": {
+   "-": 34,
+   "P2": 35,
+   "P3": 2,
+   "P1": 8
+  },
+  "flag_counts": {
+   "POST_MUSIC_CONTEXT": 4,
+   "EVENT_LONG": 21,
+   "EVENT_OVER_SILENCE": 9,
+   "MANUAL_TERM_CHECK": 10,
+   "UNVERIFIED_ONLY": 28,
+   "RANDOM_SAMPLE": 2,
+   "SEMANTIC_ODD": 3,
+   "LYRICS_LIKELY": 2,
+   "ZERO_DUR": 3,
+   "LANG_MINORITY": 2,
+   "GRAMMAR_SUSPECT": 1,
+   "RATE_TOO_FAST": 1,
+   "MIXED_LANG_IN_UNIT": 1,
+   "PROMO": 1
+  },
+  "lang_dialog": {
+   "EN": 32,
+   "UNK": 11,
+   "DE": 2,
+   "MIXED": 1
+  },
+  "n_acoustic_segments": 48,
+  "untranscribed_acoustic": [
+   {
+    "id": "us-022",
+    "t_start": 161.92,
+    "t_end": 162.47,
+    "dur": 0.55,
+    "kind_guess": "non-ucapan?"
+   },
+   {
+    "id": "us-023",
+    "t_start": 162.78,
+    "t_end": 163.23,
+    "dur": 0.45,
+    "kind_guess": "non-ucapan?"
+   }
+  ],
+  "dialog_time_s": 45.8,
+  "term_cat_counts": {
+   "UNIT_TYPE": 3,
+   "WEAPON": 7
+  }
+ },
+ "thresholds": {
+  "gap_split": 1.5,
+  "long_word": 3.0,
+  "long_unit": 12.0,
+  "ev_long_sfx": 4.0,
+  "ev_long_music": 20.0,
+  "sil_db": -55.0,
+  "word_sil_frac": 0.5,
+  "ev_sil_frac": 0.3,
+  "acoustic_tol": 0.25,
+  "nomatch_frac": 0.2,
+  "partial_frac": 0.5,
+  "collapse_n": 3,
+  "cps_hi": 25.0,
+  "cps_lo": 3.0,
+  "sample_pct": 0.15,
+  "tol_struct": 0.05
+ },
+ "units": [
+  {
+   "id": "us-u001",
+   "src": "us",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 0,
+   "spk": "speaker_0",
+   "t_start": 0.0,
+   "t_end": 18.18,
+   "dur": 18.18,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.793,
+   "ac_overlap": 0.832,
+   "ref_ids": [
+    "us-001",
+    "us-002"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u002",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 0,
+   "spk": "speaker_0",
+   "t_start": 18.24,
+   "t_end": 18.96,
+   "dur": 0.72,
+   "n_words": 3,
+   "lang": "EN",
+   "act_frac": 0.918,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-002"
+   ],
+   "flags": [
+    "POST_MUSIC_CONTEXT"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u003",
+   "src": "us",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 0,
+   "spk": "speaker_0",
+   "t_start": 18.96,
+   "t_end": 31.84,
+   "dur": 12.88,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.15,
+   "ac_overlap": 0.231,
+   "ref_ids": [
+    "us-002",
+    "us-003",
+    "us-004"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u004",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 0,
+   "spk": "speaker_0",
+   "t_start": 31.9,
+   "t_end": 32.56,
+   "dur": 0.66,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 0.939,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-004"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "UNIT_TYPE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u005",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 1,
+   "spk": "speaker_0",
+   "t_start": 39.2,
+   "t_end": 39.96,
+   "dur": 0.76,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-005"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u006",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 1,
+   "spk": "speaker_0",
+   "t_start": 39.96,
+   "t_end": 45.8,
+   "dur": 5.84,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.565,
+   "ac_overlap": 0.651,
+   "ref_ids": [
+    "us-005",
+    "us-006"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u007",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 1,
+   "spk": "speaker_0",
+   "t_start": 45.84,
+   "t_end": 46.2,
+   "dur": 0.36,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-006"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u008",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 2,
+   "spk": "speaker_0",
+   "t_start": 52.22,
+   "t_end": 53.24,
+   "dur": 1.02,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 0.931,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-007"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u009",
+   "src": "us",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 2,
+   "spk": "speaker_0",
+   "t_start": 53.24,
+   "t_end": 58.8,
+   "dur": 5.56,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.0,
+   "ac_overlap": 0.07,
+   "ref_ids": [
+    "us-007",
+    "us-008"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u010",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 2,
+   "spk": "speaker_0",
+   "t_start": 58.9,
+   "t_end": 59.88,
+   "dur": 0.98,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-008"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u011",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 65.22,
+   "t_end": 66.48,
+   "dur": 1.26,
+   "n_words": 6,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-009"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u012",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 66.5,
+   "t_end": 71.98,
+   "dur": 5.48,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.493,
+   "ac_overlap": 0.584,
+   "ref_ids": [
+    "us-009",
+    "us-010"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u013",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 72.06,
+   "t_end": 73.1,
+   "dur": 1.04,
+   "n_words": 3,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-010"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u014",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 73.1,
+   "t_end": 79.02,
+   "dur": 5.92,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.551,
+   "ac_overlap": 0.635,
+   "ref_ids": [
+    "us-010",
+    "us-011"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u015",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 79.04,
+   "t_end": 79.9,
+   "dur": 0.86,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-011"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u016",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 79.9,
+   "t_end": 86.2,
+   "dur": 6.3,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-011"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u017",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 86.24,
+   "t_end": 86.7,
+   "dur": 0.46,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-011"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u018",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 86.7,
+   "t_end": 92.86,
+   "dur": 6.16,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.274,
+   "ac_overlap": 0.356,
+   "ref_ids": [
+    "us-011",
+    "us-012"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u019",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 92.92,
+   "t_end": 93.46,
+   "dur": 0.54,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-012"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u020",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 4,
+   "spk": "speaker_0",
+   "t_start": 99.74,
+   "t_end": 100.42,
+   "dur": 0.68,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-013"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u021",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_0",
+   "t_start": 106.78,
+   "t_end": 107.64,
+   "dur": 0.86,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-014"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u022",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 5,
+   "spk": "speaker_0",
+   "t_start": 107.64,
+   "t_end": 114.56,
+   "dur": 6.92,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.568,
+   "ac_overlap": 0.603,
+   "ref_ids": [
+    "us-014",
+    "us-015"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u023",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_0",
+   "t_start": 114.66,
+   "t_end": 115.54,
+   "dur": 0.88,
+   "n_words": 3,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-015"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u024",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 5,
+   "spk": "speaker_0",
+   "t_start": 115.56,
+   "t_end": 117.96,
+   "dur": 2.4,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-015"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u025",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_0",
+   "t_start": 118.06,
+   "t_end": 119.44,
+   "dur": 1.38,
+   "n_words": 5,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-015"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u026",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 5,
+   "spk": "speaker_0",
+   "t_start": 119.44,
+   "t_end": 121.92,
+   "dur": 2.48,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-015"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u027",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_0",
+   "t_start": 122.02,
+   "t_end": 122.7,
+   "dur": 0.68,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-015"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u028",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 126.04,
+   "t_end": 126.94,
+   "dur": 0.9,
+   "n_words": 3,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-016"
+   ],
+   "flags": [
+    "SEMANTIC_ODD"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Frasa janggal sebagai voice line; kemungkinan salah dengar."
+  },
+  {
+   "id": "us-u029",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 126.94,
+   "t_end": 136.38,
+   "dur": 9.44,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.216,
+   "ac_overlap": 0.269,
+   "ref_ids": [
+    "us-016",
+    "us-017"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u030",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 136.44,
+   "t_end": 137.14,
+   "dur": 0.7,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-017"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u031",
+   "src": "us",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 137.14,
+   "t_end": 160.04,
+   "dur": 22.9,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.66,
+   "ac_overlap": 0.623,
+   "ref_ids": [
+    "us-017",
+    "us-018",
+    "us-019",
+    "us-020",
+    "us-021"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u032",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 160.06,
+   "t_end": 160.08,
+   "dur": 0.02,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-021"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u033",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 160.14,
+   "t_end": 161.0,
+   "dur": 0.86,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-021"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u034",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 7,
+   "spk": "speaker_0",
+   "t_start": 166.58,
+   "t_end": 168.44,
+   "dur": 1.86,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-024"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u035",
+   "src": "us",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 7,
+   "spk": "speaker_0",
+   "t_start": 168.44,
+   "t_end": 178.46,
+   "dur": 10.02,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.67,
+   "ac_overlap": 0.72,
+   "ref_ids": [
+    "us-024",
+    "us-025"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u036",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 7,
+   "spk": "speaker_0",
+   "t_start": 178.58,
+   "t_end": 179.84,
+   "dur": 1.26,
+   "n_words": 3,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-025"
+   ],
+   "flags": [
+    "SEMANTIC_ODD"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Frasa janggal sebagai voice line; kemungkinan salah dengar."
+  },
+  {
+   "id": "us-u037",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 185.38,
+   "t_end": 186.64,
+   "dur": 1.26,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 0.96,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-026"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u038",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 186.64,
+   "t_end": 194.9,
+   "dur": 8.26,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.335,
+   "ac_overlap": 0.39,
+   "ref_ids": [
+    "us-026",
+    "us-027"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u039",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 194.98,
+   "t_end": 196.12,
+   "dur": 1.14,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-027"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u040",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 196.14,
+   "t_end": 202.62,
+   "dur": 6.48,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.293,
+   "ac_overlap": 0.367,
+   "ref_ids": [
+    "us-027",
+    "us-028"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u041",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 202.7,
+   "t_end": 203.7,
+   "dur": 1.0,
+   "n_words": 3,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-028"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u042",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 203.7,
+   "t_end": 210.34,
+   "dur": 6.64,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.148,
+   "ac_overlap": 0.223,
+   "ref_ids": [
+    "us-028",
+    "us-029"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u043",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 210.46,
+   "t_end": 211.6,
+   "dur": 1.14,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-029"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u044",
+   "src": "us",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 211.6,
+   "t_end": 220.02,
+   "dur": 8.42,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.311,
+   "ac_overlap": 0.391,
+   "ref_ids": [
+    "us-029",
+    "us-030"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u045",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 9,
+   "spk": "speaker_1",
+   "t_start": 220.08,
+   "t_end": 220.92,
+   "dur": 0.84,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 0.976,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-030"
+   ],
+   "flags": [
+    "SEMANTIC_ODD"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Satu kata berbahasa Jerman di file berbahasa Inggris; sama dengan satu kata di file lain."
+  },
+  {
+   "id": "us-u046",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 9,
+   "spk": "speaker_1",
+   "t_start": 220.92,
+   "t_end": 229.26,
+   "dur": 8.34,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.312,
+   "ac_overlap": 0.432,
+   "ref_ids": [
+    "us-030",
+    "us-031",
+    "us-032"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u047",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 10,
+   "spk": "speaker_0",
+   "t_start": 229.26,
+   "t_end": 229.98,
+   "dur": 0.72,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-032"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u048",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 10,
+   "spk": "speaker_0",
+   "t_start": 229.98,
+   "t_end": 236.56,
+   "dur": 6.58,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.318,
+   "ac_overlap": 0.389,
+   "ref_ids": [
+    "us-032",
+    "us-033"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u049",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 10,
+   "spk": "speaker_0",
+   "t_start": 236.66,
+   "t_end": 237.22,
+   "dur": 0.56,
+   "n_words": 3,
+   "lang": "EN",
+   "act_frac": 0.982,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-033",
+    "us-034"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u050",
+   "src": "us",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 10,
+   "spk": "speaker_0",
+   "t_start": 237.22,
+   "t_end": 237.92,
+   "dur": 0.7,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.814,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-033",
+    "us-034"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u051",
+   "src": "us",
+   "cls": "LYRICS_LIKELY",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 10,
+   "spk": "speaker_0",
+   "t_start": 238.04,
+   "t_end": 239.66,
+   "dur": 1.62,
+   "n_words": 5,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-034"
+   ],
+   "flags": [
+    "POST_MUSIC_CONTEXT",
+    "MANUAL_TERM_CHECK",
+    "LYRICS_LIKELY"
+   ],
+   "term_cats": [
+    "UNIT_TYPE"
+   ],
+   "n_terms": 1,
+   "manual_note": "Kandidat lirik lagu populer setelah event musik; bukan voice line (isi tidak dikutip)."
+  },
+  {
+   "id": "us-u052",
+   "src": "us",
+   "cls": "LYRICS_LIKELY",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 11,
+   "spk": "speaker_0",
+   "t_start": 241.98,
+   "t_end": 244.82,
+   "dur": 2.84,
+   "n_words": 8,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-034"
+   ],
+   "flags": [
+    "POST_MUSIC_CONTEXT",
+    "LYRICS_LIKELY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Lanjutan kandidat lirik lagu populer (tidak dikutip)."
+  },
+  {
+   "id": "us-u053",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 12,
+   "spk": "speaker_0",
+   "t_start": 248.24,
+   "t_end": 250.3,
+   "dur": 2.06,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-035"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u054",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 13,
+   "spk": "speaker_0",
+   "t_start": 256.279,
+   "t_end": 257.36,
+   "dur": 1.081,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-036"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u055",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 13,
+   "spk": "speaker_0",
+   "t_start": 257.38,
+   "t_end": 264.8,
+   "dur": 7.42,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-036"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u056",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 13,
+   "spk": "speaker_0",
+   "t_start": 264.82,
+   "t_end": 265.42,
+   "dur": 0.6,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-036"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u057",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 13,
+   "spk": "speaker_0",
+   "t_start": 265.42,
+   "t_end": 265.42,
+   "dur": 0.0,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-036"
+   ],
+   "flags": [
+    "ZERO_DUR"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u058",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 14,
+   "spk": "speaker_1",
+   "t_start": 265.5,
+   "t_end": 266.52,
+   "dur": 1.02,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-036"
+   ],
+   "flags": [
+    "LANG_MINORITY",
+    "GRAMMAR_SUSPECT"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Kalimat Jerman dengan tata bahasa janggal di file mayoritas Inggris."
+  },
+  {
+   "id": "us-u059",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 15,
+   "spk": "speaker_0",
+   "t_start": 271.94,
+   "t_end": 272.28,
+   "dur": 0.34,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-037"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u060",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 15,
+   "spk": "speaker_0",
+   "t_start": 272.6,
+   "t_end": 283.62,
+   "dur": 11.02,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.185,
+   "ac_overlap": 0.226,
+   "ref_ids": [
+    "us-037",
+    "us-038"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u061",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 15,
+   "spk": "speaker_0",
+   "t_start": 283.74,
+   "t_end": 285.18,
+   "dur": 1.44,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 0.875,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-038",
+    "us-039"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "UNIT_TYPE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u062",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 15,
+   "spk": "speaker_0",
+   "t_start": 285.18,
+   "t_end": 289.76,
+   "dur": 4.58,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.129,
+   "ac_overlap": 0.238,
+   "ref_ids": [
+    "us-039",
+    "us-040"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u063",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 15,
+   "spk": "speaker_0",
+   "t_start": 289.82,
+   "t_end": 291.2,
+   "dur": 1.38,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-040"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u064",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 15,
+   "spk": "speaker_0",
+   "t_start": 291.2,
+   "t_end": 297.04,
+   "dur": 5.84,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.275,
+   "ac_overlap": 0.36,
+   "ref_ids": [
+    "us-040",
+    "us-041"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u065",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 15,
+   "spk": "speaker_0",
+   "t_start": 297.06,
+   "t_end": 298.84,
+   "dur": 1.78,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-041"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u066",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 16,
+   "spk": "speaker_0",
+   "t_start": 303.86,
+   "t_end": 305.04,
+   "dur": 1.18,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 0.866,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-042"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u067",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 17,
+   "spk": "speaker_0",
+   "t_start": 310.16,
+   "t_end": 311.46,
+   "dur": 1.3,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-043"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u068",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 18,
+   "spk": "speaker_0",
+   "t_start": 313.74,
+   "t_end": 314.86,
+   "dur": 1.12,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-044"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK",
+    "LANG_MINORITY"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u069",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 19,
+   "spk": "speaker_0",
+   "t_start": 317.72,
+   "t_end": 317.96,
+   "dur": 0.24,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-044"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u070",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 19,
+   "spk": "speaker_0",
+   "t_start": 318.08,
+   "t_end": 319.08,
+   "dur": 1.0,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-044"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u071",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 20,
+   "spk": "speaker_0",
+   "t_start": 324.3,
+   "t_end": 325.3,
+   "dur": 1.0,
+   "n_words": 5,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-045"
+   ],
+   "flags": [
+    "ZERO_DUR",
+    "RATE_TOO_FAST",
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u072",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 21,
+   "spk": "speaker_0",
+   "t_start": 327.62,
+   "t_end": 328.9,
+   "dur": 1.28,
+   "n_words": 2,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-045"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u073",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 22,
+   "spk": "speaker_0",
+   "t_start": 330.16,
+   "t_end": 332.4,
+   "dur": 2.24,
+   "n_words": 10,
+   "lang": "MIXED",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-045"
+   ],
+   "flags": [
+    "ZERO_DUR",
+    "MIXED_LANG_IN_UNIT",
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "us-u074",
+   "src": "us",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 22,
+   "spk": "speaker_0",
+   "t_start": 332.46,
+   "t_end": 336.28,
+   "dur": 3.82,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.385,
+   "ac_overlap": 0.516,
+   "ref_ids": [
+    "us-045",
+    "us-046"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u075",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 22,
+   "spk": "speaker_0",
+   "t_start": 336.4,
+   "t_end": 337.84,
+   "dur": 1.44,
+   "n_words": 4,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-046"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u076",
+   "src": "us",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 23,
+   "spk": "speaker_0",
+   "t_start": 341.96,
+   "t_end": 343.52,
+   "dur": 1.56,
+   "n_words": 6,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-047"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u077",
+   "src": "us",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 23,
+   "spk": "speaker_0",
+   "t_start": 343.56,
+   "t_end": 361.3,
+   "dur": 17.74,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.798,
+   "ac_overlap": 0.816,
+   "ref_ids": [
+    "us-047",
+    "us-048"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u078",
+   "src": "us",
+   "cls": "PROMO",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 24,
+   "spk": "speaker_2",
+   "t_start": 361.36,
+   "t_end": 365.48,
+   "dur": 4.12,
+   "n_words": 14,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "us-048"
+   ],
+   "flags": [
+    "PROMO",
+    "POST_MUSIC_CONTEXT"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "us-u079",
+   "src": "us",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 24,
+   "spk": "speaker_2",
+   "t_start": 365.48,
+   "t_end": 377.12,
+   "dur": 11.64,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.886,
+   "ac_overlap": 0.911,
+   "ref_ids": [
+    "us-048"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  }
+ ]
+}

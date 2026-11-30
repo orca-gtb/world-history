@@ -1,0 +1,38 @@
+{
+ "us-u051": {
+  "flags": [
+   "LYRICS_LIKELY"
+  ],
+  "note": "Kandidat lirik lagu populer setelah event musik; bukan voice line (isi tidak dikutip)."
+ },
+ "us-u052": {
+  "flags": [
+   "LYRICS_LIKELY"
+  ],
+  "note": "Lanjutan kandidat lirik lagu populer (tidak dikutip)."
+ },
+ "us-u036": {
+  "flags": [
+   "SEMANTIC_ODD"
+  ],
+  "note": "Frasa janggal sebagai voice line; kemungkinan salah dengar."
+ },
+ "us-u028": {
+  "flags": [
+   "SEMANTIC_ODD"
+  ],
+  "note": "Frasa janggal sebagai voice line; kemungkinan salah dengar."
+ },
+ "us-u045": {
+  "flags": [
+   "SEMANTIC_ODD"
+  ],
+  "note": "Satu kata berbahasa Jerman di file berbahasa Inggris; sama dengan satu kata di file lain."
+ },
+ "us-u058": {
+  "flags": [
+   "GRAMMAR_SUSPECT"
+  ],
+  "note": "Kalimat Jerman dengan tata bahasa janggal di file mayoritas Inggris."
+ }
+}

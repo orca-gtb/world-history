@@ -1,0 +1,26 @@
+{
+ "wehrmacht-u018": {
+  "flags": [
+   "SEMANTIC_ODD"
+  ],
+  "note": "Frasa terdengar seperti terjemahan literal; makna 'perintah' vs kata yang tertulis perlu dicek ke audio."
+ },
+ "wehrmacht-u011": {
+  "flags": [
+   "SEMANTIC_ODD"
+  ],
+  "note": "Satu kata bernuansa istilah media/laporan; fungsi sebagai voice line belum jelas."
+ },
+ "wehrmacht-u047": {
+  "flags": [
+   "GRAMMAR_SUSPECT"
+  ],
+  "note": "Struktur kalimat Jerman tampak janggal; cek audio."
+ },
+ "wehrmacht-u030": {
+  "flags": [
+   "SPLIT_PAIR"
+  ],
+  "note": "Kalimat terpecah antara u030 dan u031; cek apakah satu ucapan."
+ }
+}

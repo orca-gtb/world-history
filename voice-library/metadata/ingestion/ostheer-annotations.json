@@ -1,0 +1,1529 @@
+{
+ "summary": {
+  "src": "ostheer",
+  "title": "All Ostheer Unit Voiceovers",
+  "audio_dur_s": 331.88,
+  "scribe_segments": 28,
+  "n_words": 135,
+  "n_event_tokens": 17,
+  "last_word_end": 331.82,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 2,
+  "speaker_segment_counts": {
+   "speaker_0": 2,
+   "speaker_1": 26
+  },
+  "struct_issues": [],
+  "n_units": 56,
+  "by_cls": {
+   "MUSIC": 2,
+   "DIALOG": 39,
+   "SFX": 15
+  },
+  "by_status": {
+   "UNKNOWN": 17,
+   "NEEDS REVIEW": 39
+  },
+  "by_priority": {
+   "-": 17,
+   "P2": 31,
+   "P3": 5,
+   "P1": 3
+  },
+  "flag_counts": {
+   "ZERO_DUR": 2,
+   "POST_MUSIC_CONTEXT": 2,
+   "MANUAL_TERM_CHECK": 10,
+   "RANDOM_SAMPLE": 5,
+   "EVENT_LONG": 12,
+   "UNVERIFIED_ONLY": 22,
+   "EVENT_OVER_SILENCE": 2,
+   "COLLAPSED": 1,
+   "RATE_TOO_FAST": 1,
+   "GRAMMAR_SUSPECT": 1,
+   "SEMANTIC_ODD": 1
+  },
+  "lang_dialog": {
+   "DE": 33,
+   "UNK": 6
+  },
+  "n_acoustic_segments": 49,
+  "untranscribed_acoustic": [
+   {
+    "id": "ostheer-001",
+    "t_start": 1.17,
+    "t_end": 11.63,
+    "dur": 10.46,
+    "kind_guess": "non-ucapan?"
+   }
+  ],
+  "dialog_time_s": 47.1,
+  "term_cat_counts": {
+   "UNIT_TYPE": 1,
+   "WEAPON": 4,
+   "VEHICLE": 5
+  }
+ },
+ "thresholds": {
+  "gap_split": 1.5,
+  "long_word": 3.0,
+  "long_unit": 12.0,
+  "ev_long_sfx": 4.0,
+  "ev_long_music": 20.0,
+  "sil_db": -55.0,
+  "word_sil_frac": 0.5,
+  "ev_sil_frac": 0.3,
+  "acoustic_tol": 0.25,
+  "nomatch_frac": 0.2,
+  "partial_frac": 0.5,
+  "collapse_n": 3,
+  "cps_hi": 25.0,
+  "cps_lo": 3.0,
+  "sample_pct": 0.15,
+  "tol_struct": 0.05
+ },
+ "units": [
+  {
+   "id": "ostheer-u001",
+   "src": "ostheer",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 0,
+   "spk": "speaker_0",
+   "t_start": 14.86,
+   "t_end": 14.86,
+   "dur": 0.0,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-002"
+   ],
+   "flags": [
+    "ZERO_DUR"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u002",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 1,
+   "spk": "speaker_1",
+   "t_start": 14.9,
+   "t_end": 15.34,
+   "dur": 0.44,
+   "n_words": 1,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-002"
+   ],
+   "flags": [
+    "POST_MUSIC_CONTEXT"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u003",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 2,
+   "spk": "speaker_1",
+   "t_start": 21.94,
+   "t_end": 23.4,
+   "dur": 1.46,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 0.877,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-003",
+    "ostheer-004"
+   ],
+   "flags": [
+    "POST_MUSIC_CONTEXT",
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "UNIT_TYPE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u004",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 3,
+   "spk": "speaker_1",
+   "t_start": 29.14,
+   "t_end": 29.94,
+   "dur": 0.8,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-005"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u005",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 3,
+   "spk": "speaker_1",
+   "t_start": 29.94,
+   "t_end": 35.64,
+   "dur": 5.7,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.504,
+   "ac_overlap": 0.591,
+   "ref_ids": [
+    "ostheer-005",
+    "ostheer-006"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u006",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 3,
+   "spk": "speaker_1",
+   "t_start": 35.68,
+   "t_end": 36.02,
+   "dur": 0.34,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-006"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u007",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 4,
+   "spk": "speaker_1",
+   "t_start": 42.68,
+   "t_end": 43.72,
+   "dur": 1.04,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-007"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u008",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_1",
+   "t_start": 50.12,
+   "t_end": 50.76,
+   "dur": 0.64,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-008"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u009",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 5,
+   "spk": "speaker_1",
+   "t_start": 50.76,
+   "t_end": 53.04,
+   "dur": 2.28,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-008"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u010",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_1",
+   "t_start": 53.16,
+   "t_end": 53.62,
+   "dur": 0.46,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-008"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u011",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 6,
+   "spk": "speaker_1",
+   "t_start": 57.42,
+   "t_end": 58.4,
+   "dur": 0.98,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-009"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u012",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 7,
+   "spk": "speaker_1",
+   "t_start": 64.459,
+   "t_end": 65.62,
+   "dur": 1.161,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 0.94,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-010"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u013",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 7,
+   "spk": "speaker_1",
+   "t_start": 65.62,
+   "t_end": 77.62,
+   "dur": 12.0,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.188,
+   "ac_overlap": 0.265,
+   "ref_ids": [
+    "ostheer-010",
+    "ostheer-011",
+    "ostheer-012"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u014",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 7,
+   "spk": "speaker_1",
+   "t_start": 77.66,
+   "t_end": 78.66,
+   "dur": 1.0,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-012"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u015",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 7,
+   "spk": "speaker_1",
+   "t_start": 78.68,
+   "t_end": 84.84,
+   "dur": 6.16,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.513,
+   "ac_overlap": 0.583,
+   "ref_ids": [
+    "ostheer-012",
+    "ostheer-013"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u016",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 7,
+   "spk": "speaker_1",
+   "t_start": 84.92,
+   "t_end": 86.04,
+   "dur": 1.12,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 0.991,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-013"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u017",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 91.34,
+   "t_end": 92.16,
+   "dur": 0.82,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 0.939,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-014"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u018",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 92.16,
+   "t_end": 104.74,
+   "dur": 12.58,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.266,
+   "ac_overlap": 0.343,
+   "ref_ids": [
+    "ostheer-014",
+    "ostheer-015",
+    "ostheer-016"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u019",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 104.84,
+   "t_end": 106.12,
+   "dur": 1.28,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 0.961,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-016"
+   ],
+   "flags": [
+    "ZERO_DUR",
+    "COLLAPSED",
+    "RATE_TOO_FAST",
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u020",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 106.12,
+   "t_end": 112.72,
+   "dur": 6.6,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.312,
+   "ac_overlap": 0.386,
+   "ref_ids": [
+    "ostheer-016",
+    "ostheer-017"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u021",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 112.8,
+   "t_end": 114.0,
+   "dur": 1.2,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-017"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u022",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 114.0,
+   "t_end": 116.32,
+   "dur": 2.32,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.552,
+   "ac_overlap": 0.789,
+   "ref_ids": [
+    "ostheer-017",
+    "ostheer-018"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u023",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 116.4,
+   "t_end": 117.32,
+   "dur": 0.92,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-018"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u024",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 9,
+   "spk": "speaker_1",
+   "t_start": 124.08,
+   "t_end": 125.28,
+   "dur": 1.2,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-019"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u025",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 9,
+   "spk": "speaker_1",
+   "t_start": 125.28,
+   "t_end": 131.02,
+   "dur": 5.74,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.416,
+   "ac_overlap": 0.502,
+   "ref_ids": [
+    "ostheer-019",
+    "ostheer-020"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u026",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 9,
+   "spk": "speaker_1",
+   "t_start": 131.1,
+   "t_end": 132.18,
+   "dur": 1.08,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-020"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u027",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 10,
+   "spk": "speaker_1",
+   "t_start": 138.38,
+   "t_end": 140.2,
+   "dur": 1.82,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 0.791,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-021",
+    "ostheer-022"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u028",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 11,
+   "spk": "speaker_1",
+   "t_start": 145.9,
+   "t_end": 147.7,
+   "dur": 1.8,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 0.761,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-023",
+    "ostheer-024"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK",
+    "GRAMMAR_SUSPECT"
+   ],
+   "term_cats": [
+    "VEHICLE"
+   ],
+   "n_terms": 1,
+   "manual_note": "Ada token bunyi non-kata di awal; cek apakah ucapan atau noise."
+  },
+  {
+   "id": "ostheer-u029",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 152.86,
+   "t_end": 154.02,
+   "dur": 1.16,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-025"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u030",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 154.02,
+   "t_end": 163.52,
+   "dur": 9.5,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.591,
+   "ac_overlap": 0.696,
+   "ref_ids": [
+    "ostheer-025",
+    "ostheer-026",
+    "ostheer-027"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u031",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 163.52,
+   "t_end": 163.56,
+   "dur": 0.04,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-027"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u032",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 163.62,
+   "t_end": 164.82,
+   "dur": 1.2,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-027"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u033",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 164.82,
+   "t_end": 173.06,
+   "dur": 8.24,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.709,
+   "ac_overlap": 0.83,
+   "ref_ids": [
+    "ostheer-027",
+    "ostheer-028",
+    "ostheer-029"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u034",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 173.06,
+   "t_end": 173.08,
+   "dur": 0.02,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-029"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u035",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 173.12,
+   "t_end": 174.78,
+   "dur": 1.66,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-029"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u036",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 13,
+   "spk": "speaker_1",
+   "t_start": 181.5,
+   "t_end": 183.76,
+   "dur": 2.26,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-030"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "VEHICLE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u037",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 14,
+   "spk": "speaker_1",
+   "t_start": 188.5,
+   "t_end": 189.4,
+   "dur": 0.9,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-031"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u038",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 14,
+   "spk": "speaker_1",
+   "t_start": 189.4,
+   "t_end": 195.1,
+   "dur": 5.7,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.314,
+   "ac_overlap": 0.391,
+   "ref_ids": [
+    "ostheer-031",
+    "ostheer-032"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u039",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 14,
+   "spk": "speaker_1",
+   "t_start": 195.18,
+   "t_end": 196.12,
+   "dur": 0.94,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-032"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u040",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 15,
+   "spk": "speaker_1",
+   "t_start": 201.7,
+   "t_end": 203.34,
+   "dur": 1.64,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-033"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u041",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 16,
+   "spk": "speaker_1",
+   "t_start": 208.38,
+   "t_end": 209.36,
+   "dur": 0.98,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 0.99,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-034"
+   ],
+   "flags": [
+    "SEMANTIC_ODD"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Frasa konstruksi/bangunan dalam konteks pasukan; cek audio."
+  },
+  {
+   "id": "ostheer-u042",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 16,
+   "spk": "speaker_1",
+   "t_start": 209.36,
+   "t_end": 218.52,
+   "dur": 9.16,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.588,
+   "ac_overlap": 0.676,
+   "ref_ids": [
+    "ostheer-034",
+    "ostheer-035",
+    "ostheer-036"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u043",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 16,
+   "spk": "speaker_1",
+   "t_start": 218.56,
+   "t_end": 219.82,
+   "dur": 1.26,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-036"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u044",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 17,
+   "spk": "speaker_1",
+   "t_start": 225.96,
+   "t_end": 227.0,
+   "dur": 1.04,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-037"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u045",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 18,
+   "spk": "speaker_1",
+   "t_start": 232.5,
+   "t_end": 233.88,
+   "dur": 1.38,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-038"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u046",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 19,
+   "spk": "speaker_1",
+   "t_start": 239.74,
+   "t_end": 240.7,
+   "dur": 0.96,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-039"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u047",
+   "src": "ostheer",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 19,
+   "spk": "speaker_1",
+   "t_start": 240.7,
+   "t_end": 247.98,
+   "dur": 7.28,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.326,
+   "ac_overlap": 0.394,
+   "ref_ids": [
+    "ostheer-039",
+    "ostheer-040"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u048",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 19,
+   "spk": "speaker_1",
+   "t_start": 247.98,
+   "t_end": 248.84,
+   "dur": 0.86,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-040"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "VEHICLE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u049",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 20,
+   "spk": "speaker_1",
+   "t_start": 253.42,
+   "t_end": 254.18,
+   "dur": 0.76,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-041"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u050",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 21,
+   "spk": "speaker_1",
+   "t_start": 261.38,
+   "t_end": 262.64,
+   "dur": 1.26,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-042"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u051",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 22,
+   "spk": "speaker_1",
+   "t_start": 268.2,
+   "t_end": 270.1,
+   "dur": 1.9,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-043"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "VEHICLE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u052",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 23,
+   "spk": "speaker_1",
+   "t_start": 274.66,
+   "t_end": 276.08,
+   "dur": 1.42,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-044"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u053",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 24,
+   "spk": "speaker_1",
+   "t_start": 281.4,
+   "t_end": 283.28,
+   "dur": 1.88,
+   "n_words": 8,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-045"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u054",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 25,
+   "spk": "speaker_1",
+   "t_start": 287.9,
+   "t_end": 290.34,
+   "dur": 2.44,
+   "n_words": 6,
+   "lang": "DE",
+   "act_frac": 0.853,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-046",
+    "ostheer-047"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u055",
+   "src": "ostheer",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 26,
+   "spk": "speaker_1",
+   "t_start": 294.26,
+   "t_end": 295.94,
+   "dur": 1.68,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "ostheer-048"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "VEHICLE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "ostheer-u056",
+   "src": "ostheer",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 27,
+   "spk": "speaker_0",
+   "t_start": 295.94,
+   "t_end": 331.82,
+   "dur": 35.88,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.946,
+   "ac_overlap": 0.938,
+   "ref_ids": [
+    "ostheer-048",
+    "ostheer-049"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  }
+ ]
+}

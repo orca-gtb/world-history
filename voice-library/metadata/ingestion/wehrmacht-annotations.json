@@ -1,0 +1,1384 @@
+{
+ "summary": {
+  "src": "wehrmacht",
+  "title": "All Wehrmacht Unit Voiceovers",
+  "audio_dur_s": 342.08,
+  "scribe_segments": 30,
+  "n_words": 128,
+  "n_event_tokens": 13,
+  "last_word_end": 342.0,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 3,
+  "speaker_segment_counts": {
+   "speaker_0": 3,
+   "speaker_1": 26,
+   "speaker_2": 1
+  },
+  "struct_issues": [],
+  "n_units": 50,
+  "by_cls": {
+   "MUSIC": 3,
+   "DIALOG": 36,
+   "SFX": 9,
+   "VOCAL_NONSPEECH": 1,
+   "PROMO": 1
+  },
+  "by_status": {
+   "UNKNOWN": 14,
+   "NEEDS REVIEW": 36
+  },
+  "by_priority": {
+   "-": 14,
+   "P2": 26,
+   "P1": 3,
+   "P3": 7
+  },
+  "flag_counts": {
+   "EVENT_LONG": 10,
+   "POST_MUSIC_CONTEXT": 2,
+   "MANUAL_TERM_CHECK": 8,
+   "EVENT_OVER_SILENCE": 5,
+   "UNVERIFIED_ONLY": 18,
+   "SEMANTIC_ODD": 2,
+   "RANDOM_SAMPLE": 7,
+   "SPLIT_END": 1,
+   "SPLIT_PAIR": 1,
+   "SPLIT_START": 1,
+   "ZERO_DUR": 1,
+   "GRAMMAR_SUSPECT": 1,
+   "PROMO": 1,
+   "LANG_MINORITY": 1
+  },
+  "lang_dialog": {
+   "UNK": 10,
+   "DE": 26,
+   "EN": 1
+  },
+  "n_acoustic_segments": 49,
+  "untranscribed_acoustic": [],
+  "dialog_time_s": 50.4,
+  "term_cat_counts": {
+   "UNIT_TYPE": 3,
+   "VEHICLE": 3,
+   "WEAPON": 2
+  }
+ },
+ "thresholds": {
+  "gap_split": 1.5,
+  "long_word": 3.0,
+  "long_unit": 12.0,
+  "ev_long_sfx": 4.0,
+  "ev_long_music": 20.0,
+  "sil_db": -55.0,
+  "word_sil_frac": 0.5,
+  "ev_sil_frac": 0.3,
+  "acoustic_tol": 0.25,
+  "nomatch_frac": 0.2,
+  "partial_frac": 0.5,
+  "collapse_n": 3,
+  "cps_hi": 25.0,
+  "cps_lo": 3.0,
+  "sample_pct": 0.15,
+  "tol_struct": 0.05
+ },
+ "units": [
+  {
+   "id": "wehrmacht-u001",
+   "src": "wehrmacht",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 0,
+   "spk": "speaker_0",
+   "t_start": 2.24,
+   "t_end": 35.08,
+   "dur": 32.84,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.808,
+   "ac_overlap": 0.837,
+   "ref_ids": [
+    "wehrmacht-001",
+    "wehrmacht-002",
+    "wehrmacht-003"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u002",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 1,
+   "spk": "speaker_1",
+   "t_start": 35.14,
+   "t_end": 36.44,
+   "dur": 1.3,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 0.908,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-003",
+    "wehrmacht-004"
+   ],
+   "flags": [
+    "POST_MUSIC_CONTEXT",
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "UNIT_TYPE"
+   ],
+   "n_terms": 2,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u003",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 1,
+   "spk": "speaker_1",
+   "t_start": 36.44,
+   "t_end": 45.7,
+   "dur": 9.26,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.225,
+   "ac_overlap": 0.333,
+   "ref_ids": [
+    "wehrmacht-004",
+    "wehrmacht-005",
+    "wehrmacht-006"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u004",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 1,
+   "spk": "speaker_1",
+   "t_start": 45.74,
+   "t_end": 46.34,
+   "dur": 0.6,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-006"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u005",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 2,
+   "spk": "speaker_1",
+   "t_start": 49.68,
+   "t_end": 50.94,
+   "dur": 1.26,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 0.817,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-007"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u006",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 3,
+   "spk": "speaker_1",
+   "t_start": 54.86,
+   "t_end": 55.72,
+   "dur": 0.86,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-008"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u007",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 4,
+   "spk": "speaker_1",
+   "t_start": 60.48,
+   "t_end": 62.08,
+   "dur": 1.6,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-009"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u008",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_1",
+   "t_start": 66.56,
+   "t_end": 67.38,
+   "dur": 0.82,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-010"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u009",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 5,
+   "spk": "speaker_1",
+   "t_start": 67.38,
+   "t_end": 93.7,
+   "dur": 26.32,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.361,
+   "ac_overlap": 0.437,
+   "ref_ids": [
+    "wehrmacht-010",
+    "wehrmacht-011",
+    "wehrmacht-012",
+    "wehrmacht-013",
+    "wehrmacht-014"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u010",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_1",
+   "t_start": 93.78,
+   "t_end": 94.86,
+   "dur": 1.08,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 0.806,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-014",
+    "wehrmacht-015"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u011",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 6,
+   "spk": "speaker_1",
+   "t_start": 100.4,
+   "t_end": 101.26,
+   "dur": 0.86,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 0.977,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-016"
+   ],
+   "flags": [
+    "SEMANTIC_ODD"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Satu kata bernuansa istilah media/laporan; fungsi sebagai voice line belum jelas."
+  },
+  {
+   "id": "wehrmacht-u012",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 7,
+   "spk": "speaker_1",
+   "t_start": 106.82,
+   "t_end": 108.0,
+   "dur": 1.18,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 0.949,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-017"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u013",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 114.6,
+   "t_end": 116.34,
+   "dur": 1.74,
+   "n_words": 3,
+   "lang": "UNK",
+   "act_frac": 0.948,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-018"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u014",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 116.34,
+   "t_end": 121.5,
+   "dur": 5.16,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.289,
+   "ac_overlap": 0.386,
+   "ref_ids": [
+    "wehrmacht-018",
+    "wehrmacht-019"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u015",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 8,
+   "spk": "speaker_1",
+   "t_start": 121.58,
+   "t_end": 122.32,
+   "dur": 0.74,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-019"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u016",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 9,
+   "spk": "speaker_1",
+   "t_start": 127.26,
+   "t_end": 128.419,
+   "dur": 1.159,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-020"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u017",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 10,
+   "spk": "speaker_1",
+   "t_start": 133.4,
+   "t_end": 134.74,
+   "dur": 1.34,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-021"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u018",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 11,
+   "spk": "speaker_1",
+   "t_start": 139.62,
+   "t_end": 141.04,
+   "dur": 1.42,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-022"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK",
+    "SEMANTIC_ODD"
+   ],
+   "term_cats": [
+    "VEHICLE"
+   ],
+   "n_terms": 1,
+   "manual_note": "Frasa terdengar seperti terjemahan literal; makna 'perintah' vs kata yang tertulis perlu dicek ke audio."
+  },
+  {
+   "id": "wehrmacht-u019",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 147.44,
+   "t_end": 149.76,
+   "dur": 2.32,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 0.966,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-023"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u020",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 149.76,
+   "t_end": 160.36,
+   "dur": 10.6,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.146,
+   "ac_overlap": 0.24,
+   "ref_ids": [
+    "wehrmacht-023",
+    "wehrmacht-024",
+    "wehrmacht-025"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u021",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 12,
+   "spk": "speaker_1",
+   "t_start": 160.38,
+   "t_end": 161.76,
+   "dur": 1.38,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-025"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "VEHICLE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u022",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 13,
+   "spk": "speaker_1",
+   "t_start": 168.82,
+   "t_end": 170.34,
+   "dur": 1.52,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-026"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u023",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 13,
+   "spk": "speaker_1",
+   "t_start": 170.34,
+   "t_end": 179.88,
+   "dur": 9.54,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.543,
+   "ac_overlap": 0.634,
+   "ref_ids": [
+    "wehrmacht-026",
+    "wehrmacht-027",
+    "wehrmacht-028"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u024",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 13,
+   "spk": "speaker_1",
+   "t_start": 179.98,
+   "t_end": 180.86,
+   "dur": 0.88,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-027",
+    "wehrmacht-028"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u025",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 14,
+   "spk": "speaker_1",
+   "t_start": 187.04,
+   "t_end": 188.72,
+   "dur": 1.68,
+   "n_words": 3,
+   "lang": "UNK",
+   "act_frac": 0.994,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-029"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u026",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 15,
+   "spk": "speaker_1",
+   "t_start": 193.26,
+   "t_end": 194.2,
+   "dur": 0.94,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 0.883,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-030"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u027",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 16,
+   "spk": "speaker_1",
+   "t_start": 199.94,
+   "t_end": 201.08,
+   "dur": 1.14,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 0.965,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-031"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u028",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 17,
+   "spk": "speaker_1",
+   "t_start": 205.6,
+   "t_end": 207.14,
+   "dur": 1.54,
+   "n_words": 5,
+   "lang": "UNK",
+   "act_frac": 0.994,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-032"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "UNIT_TYPE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u029",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 17,
+   "spk": "speaker_1",
+   "t_start": 207.14,
+   "t_end": 210.7,
+   "dur": 3.56,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.351,
+   "ac_overlap": 0.492,
+   "ref_ids": [
+    "wehrmacht-032",
+    "wehrmacht-033"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u030",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 17,
+   "spk": "speaker_1",
+   "t_start": 210.76,
+   "t_end": 210.98,
+   "dur": 0.22,
+   "n_words": 1,
+   "lang": "UNK",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-033"
+   ],
+   "flags": [
+    "SPLIT_END",
+    "SPLIT_PAIR"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Kalimat terpecah antara u030 dan u031; cek apakah satu ucapan."
+  },
+  {
+   "id": "wehrmacht-u031",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 18,
+   "spk": "speaker_1",
+   "t_start": 212.34,
+   "t_end": 212.72,
+   "dur": 0.38,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-033"
+   ],
+   "flags": [
+    "SPLIT_START",
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "WEAPON"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u032",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 19,
+   "spk": "speaker_1",
+   "t_start": 219.7,
+   "t_end": 220.76,
+   "dur": 1.06,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 0.981,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-034"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u033",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 19,
+   "spk": "speaker_1",
+   "t_start": 220.76,
+   "t_end": 231.4,
+   "dur": 10.64,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.215,
+   "ac_overlap": 0.309,
+   "ref_ids": [
+    "wehrmacht-034",
+    "wehrmacht-035",
+    "wehrmacht-036"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u034",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 19,
+   "spk": "speaker_1",
+   "t_start": 231.4,
+   "t_end": 232.56,
+   "dur": 1.16,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-036"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u035",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 20,
+   "spk": "speaker_1",
+   "t_start": 238.08,
+   "t_end": 239.24,
+   "dur": 1.16,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-037"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u036",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 21,
+   "spk": "speaker_1",
+   "t_start": 247.8,
+   "t_end": 249.7,
+   "dur": 1.9,
+   "n_words": 6,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-038"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u037",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 22,
+   "spk": "speaker_1",
+   "t_start": 256.74,
+   "t_end": 258.22,
+   "dur": 1.48,
+   "n_words": 2,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-039"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u038",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 22,
+   "spk": "speaker_1",
+   "t_start": 258.22,
+   "t_end": 269.86,
+   "dur": 11.64,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.227,
+   "ac_overlap": 0.313,
+   "ref_ids": [
+    "wehrmacht-039",
+    "wehrmacht-040",
+    "wehrmacht-041"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u039",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 22,
+   "spk": "speaker_1",
+   "t_start": 269.92,
+   "t_end": 271.64,
+   "dur": 1.72,
+   "n_words": 3,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-041"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u040",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 23,
+   "spk": "speaker_1",
+   "t_start": 277.48,
+   "t_end": 279.6,
+   "dur": 2.12,
+   "n_words": 5,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-042"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "VEHICLE"
+   ],
+   "n_terms": 1,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u041",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 24,
+   "spk": "speaker_1",
+   "t_start": 285.66,
+   "t_end": 287.4,
+   "dur": 1.74,
+   "n_words": 2,
+   "lang": "UNK",
+   "act_frac": 0.989,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-043"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "UNIT_TYPE"
+   ],
+   "n_terms": 2,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u042",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 25,
+   "spk": "speaker_1",
+   "t_start": 290.1,
+   "t_end": 291.98,
+   "dur": 1.88,
+   "n_words": 6,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-044"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u043",
+   "src": "wehrmacht",
+   "cls": "SFX",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 25,
+   "spk": "speaker_1",
+   "t_start": 291.98,
+   "t_end": 299.52,
+   "dur": 7.54,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.416,
+   "ac_overlap": 0.55,
+   "ref_ids": [
+    "wehrmacht-044",
+    "wehrmacht-045",
+    "wehrmacht-046"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u044",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 25,
+   "spk": "speaker_1",
+   "t_start": 299.52,
+   "t_end": 301.84,
+   "dur": 2.32,
+   "n_words": 6,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-046"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u045",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 26,
+   "spk": "speaker_1",
+   "t_start": 306.48,
+   "t_end": 307.42,
+   "dur": 0.94,
+   "n_words": 4,
+   "lang": "DE",
+   "act_frac": 0.979,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-047"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u046",
+   "src": "wehrmacht",
+   "cls": "VOCAL_NONSPEECH",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 26,
+   "spk": "speaker_1",
+   "t_start": 307.44,
+   "t_end": 317.3,
+   "dur": 9.86,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.552,
+   "ac_overlap": 0.602,
+   "ref_ids": [
+    "wehrmacht-047",
+    "wehrmacht-048"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u047",
+   "src": "wehrmacht",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 26,
+   "spk": "speaker_1",
+   "t_start": 317.32,
+   "t_end": 322.32,
+   "dur": 5.0,
+   "n_words": 12,
+   "lang": "DE",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-048"
+   ],
+   "flags": [
+    "ZERO_DUR",
+    "GRAMMAR_SUSPECT"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": "Struktur kalimat Jerman tampak janggal; cek audio."
+  },
+  {
+   "id": "wehrmacht-u048",
+   "src": "wehrmacht",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 27,
+   "spk": "speaker_0",
+   "t_start": 322.32,
+   "t_end": 326.42,
+   "dur": 4.1,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.732,
+   "ac_overlap": 0.766,
+   "ref_ids": [
+    "wehrmacht-048",
+    "wehrmacht-049"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u049",
+   "src": "wehrmacht",
+   "cls": "PROMO",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 28,
+   "spk": "speaker_2",
+   "t_start": 326.48,
+   "t_end": 329.3,
+   "dur": 2.82,
+   "n_words": 7,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "wehrmacht-049"
+   ],
+   "flags": [
+    "PROMO",
+    "POST_MUSIC_CONTEXT",
+    "LANG_MINORITY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "wehrmacht-u050",
+   "src": "wehrmacht",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 29,
+   "spk": "speaker_0",
+   "t_start": 329.3,
+   "t_end": 342.0,
+   "dur": 12.7,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.942,
+   "ac_overlap": 0.902,
+   "ref_ids": [
+    "wehrmacht-049"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  }
+ ]
+}

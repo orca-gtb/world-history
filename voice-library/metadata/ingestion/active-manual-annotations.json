@@ -1,0 +1,20 @@
+{
+ "active-u006": {
+  "flags": [
+   "GRAMMAR_SUSPECT"
+  ],
+  "note": "Tata bahasa/kata kerja janggal; kemungkinan salah transkripsi."
+ },
+ "active-u007": {
+  "flags": [
+   "SEMANTIC_ODD"
+  ],
+  "note": "Makna tidak jelas; kemungkinan salah transkripsi."
+ },
+ "active-u011": {
+  "flags": [
+   "SEMANTIC_ODD"
+  ],
+  "note": "Makna tidak jelas; kemungkinan salah transkripsi."
+ }
+}

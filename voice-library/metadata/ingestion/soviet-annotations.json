@@ -1,0 +1,1393 @@
+{
+ "summary": {
+  "src": "soviet",
+  "title": "All Soviet Unit Voiceovers",
+  "audio_dur_s": 371.82,
+  "scribe_segments": 33,
+  "n_words": 116,
+  "n_event_tokens": 12,
+  "last_word_end": 371.76,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 3,
+  "speaker_segment_counts": {
+   "speaker_0": 31,
+   "speaker_1": 1,
+   "speaker_2": 1
+  },
+  "struct_issues": [],
+  "n_units": 51,
+  "by_cls": {
+   "MUSIC": 3,
+   "DIALOG": 38,
+   "EVENT_OTHER": 9,
+   "PROMO": 1
+  },
+  "by_status": {
+   "UNKNOWN": 13,
+   "NEEDS REVIEW": 38
+  },
+  "by_priority": {
+   "-": 13,
+   "P2": 32,
+   "P1": 2,
+   "P3": 4
+  },
+  "flag_counts": {
+   "EVENT_LONG": 8,
+   "POST_MUSIC_CONTEXT": 3,
+   "UNVERIFIED_ONLY": 26,
+   "EVENT_OVER_SILENCE": 5,
+   "ZERO_DUR": 3,
+   "MANUAL_TERM_CHECK": 4,
+   "RANDOM_SAMPLE": 4,
+   "PROMO": 1,
+   "LANG_MINORITY": 1
+  },
+  "lang_dialog": {
+   "RU": 38,
+   "EN": 1
+  },
+  "n_acoustic_segments": 50,
+  "untranscribed_acoustic": [
+   {
+    "id": "soviet-009",
+    "t_start": 71.23,
+    "t_end": 72.33,
+    "dur": 1.1,
+    "kind_guess": "tidak pasti"
+   },
+   {
+    "id": "soviet-042",
+    "t_start": 283.67,
+    "t_end": 286.83,
+    "dur": 3.16,
+    "kind_guess": "tidak pasti"
+   }
+  ],
+  "dialog_time_s": 44.7,
+  "term_cat_counts": {
+   "RANK": 4
+  }
+ },
+ "thresholds": {
+  "gap_split": 1.5,
+  "long_word": 3.0,
+  "long_unit": 12.0,
+  "ev_long_sfx": 4.0,
+  "ev_long_music": 20.0,
+  "sil_db": -55.0,
+  "word_sil_frac": 0.5,
+  "ev_sil_frac": 0.3,
+  "acoustic_tol": 0.25,
+  "nomatch_frac": 0.2,
+  "partial_frac": 0.5,
+  "collapse_n": 3,
+  "cps_hi": 25.0,
+  "cps_lo": 3.0,
+  "sample_pct": 0.15,
+  "tol_struct": 0.05
+ },
+ "units": [
+  {
+   "id": "soviet-u001",
+   "src": "soviet",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 0,
+   "spk": "speaker_0",
+   "t_start": 2.76,
+   "t_end": 29.9,
+   "dur": 27.14,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.846,
+   "ac_overlap": 0.882,
+   "ref_ids": [
+    "soviet-001",
+    "soviet-002",
+    "soviet-003"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u002",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 0,
+   "spk": "speaker_0",
+   "t_start": 29.96,
+   "t_end": 31.22,
+   "dur": 1.26,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 0.929,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-003"
+   ],
+   "flags": [
+    "POST_MUSIC_CONTEXT"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u003",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 1,
+   "spk": "speaker_0",
+   "t_start": 37.46,
+   "t_end": 38.12,
+   "dur": 0.66,
+   "n_words": 1,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-004"
+   ],
+   "flags": [
+    "POST_MUSIC_CONTEXT"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u004",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 2,
+   "spk": "speaker_0",
+   "t_start": 43.82,
+   "t_end": 44.9,
+   "dur": 1.08,
+   "n_words": 2,
+   "lang": "RU",
+   "act_frac": 0.954,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-005"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u005",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 2,
+   "spk": "speaker_0",
+   "t_start": 44.9,
+   "t_end": 58.66,
+   "dur": 13.76,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.249,
+   "ac_overlap": 0.322,
+   "ref_ids": [
+    "soviet-005",
+    "soviet-006",
+    "soviet-007"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u006",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 2,
+   "spk": "speaker_0",
+   "t_start": 58.66,
+   "t_end": 59.4,
+   "dur": 0.74,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-007"
+   ],
+   "flags": [
+    "ZERO_DUR"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u007",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 3,
+   "spk": "speaker_0",
+   "t_start": 65.42,
+   "t_end": 66.48,
+   "dur": 1.06,
+   "n_words": 1,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-008"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u008",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 4,
+   "spk": "speaker_0",
+   "t_start": 73.72,
+   "t_end": 74.98,
+   "dur": 1.26,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 0.921,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-010"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u009",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 4,
+   "spk": "speaker_0",
+   "t_start": 74.98,
+   "t_end": 85.12,
+   "dur": 10.14,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.165,
+   "ac_overlap": 0.255,
+   "ref_ids": [
+    "soviet-010",
+    "soviet-011",
+    "soviet-012"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u010",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 4,
+   "spk": "speaker_0",
+   "t_start": 85.32,
+   "t_end": 86.26,
+   "dur": 0.94,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 0.947,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-012"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "RANK"
+   ],
+   "n_terms": 2,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u011",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 5,
+   "spk": "speaker_0",
+   "t_start": 91.98,
+   "t_end": 92.9,
+   "dur": 0.92,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 0.978,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-013"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u012",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 98.68,
+   "t_end": 100.06,
+   "dur": 1.38,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 0.986,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-014"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u013",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 100.06,
+   "t_end": 104.14,
+   "dur": 4.08,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.27,
+   "ac_overlap": 0.392,
+   "ref_ids": [
+    "soviet-014",
+    "soviet-015"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u014",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 104.16,
+   "t_end": 104.76,
+   "dur": 0.6,
+   "n_words": 1,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-015"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u015",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 104.78,
+   "t_end": 109.9,
+   "dur": 5.12,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.449,
+   "ac_overlap": 0.547,
+   "ref_ids": [
+    "soviet-015",
+    "soviet-016"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u016",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P1",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 109.9,
+   "t_end": 109.9,
+   "dur": 0.0,
+   "n_words": 1,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-016"
+   ],
+   "flags": [
+    "ZERO_DUR"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u017",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 109.9,
+   "t_end": 127.16,
+   "dur": 17.26,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.216,
+   "ac_overlap": 0.308,
+   "ref_ids": [
+    "soviet-016",
+    "soviet-017",
+    "soviet-018",
+    "soviet-019"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u018",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 6,
+   "spk": "speaker_0",
+   "t_start": 127.22,
+   "t_end": 128.16,
+   "dur": 0.94,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 0.862,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-019"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u019",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 7,
+   "spk": "speaker_0",
+   "t_start": 135.66,
+   "t_end": 136.26,
+   "dur": 0.6,
+   "n_words": 2,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-020"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u020",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 8,
+   "spk": "speaker_0",
+   "t_start": 144.72,
+   "t_end": 145.44,
+   "dur": 0.72,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-021"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u021",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 9,
+   "spk": "speaker_0",
+   "t_start": 153.08,
+   "t_end": 153.92,
+   "dur": 0.84,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-022"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u022",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 10,
+   "spk": "speaker_0",
+   "t_start": 162.18,
+   "t_end": 163.76,
+   "dur": 1.58,
+   "n_words": 4,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-023"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u023",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 11,
+   "spk": "speaker_0",
+   "t_start": 171.2,
+   "t_end": 172.2,
+   "dur": 1.0,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-024"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u024",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 12,
+   "spk": "speaker_0",
+   "t_start": 180.44,
+   "t_end": 182.34,
+   "dur": 1.9,
+   "n_words": 4,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-025"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u025",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 13,
+   "spk": "speaker_0",
+   "t_start": 189.1,
+   "t_end": 190.68,
+   "dur": 1.58,
+   "n_words": 4,
+   "lang": "RU",
+   "act_frac": 0.848,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-026",
+    "soviet-027"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u026",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 14,
+   "spk": "speaker_0",
+   "t_start": 197.68,
+   "t_end": 198.7,
+   "dur": 1.02,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-028"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u027",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 15,
+   "spk": "speaker_0",
+   "t_start": 205.4,
+   "t_end": 206.2,
+   "dur": 0.8,
+   "n_words": 2,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-029"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u028",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 16,
+   "spk": "speaker_0",
+   "t_start": 213.06,
+   "t_end": 214.32,
+   "dur": 1.26,
+   "n_words": 2,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-030"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u029",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 17,
+   "spk": "speaker_0",
+   "t_start": 219.04,
+   "t_end": 220.28,
+   "dur": 1.24,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 0.992,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-031"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u030",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 18,
+   "spk": "speaker_0",
+   "t_start": 224.86,
+   "t_end": 226.1,
+   "dur": 1.24,
+   "n_words": 4,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-032"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u031",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 19,
+   "spk": "speaker_0",
+   "t_start": 231.34,
+   "t_end": 232.68,
+   "dur": 1.34,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-033"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u032",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 20,
+   "spk": "speaker_0",
+   "t_start": 239.2,
+   "t_end": 241.3,
+   "dur": 2.1,
+   "n_words": 5,
+   "lang": "RU",
+   "act_frac": 0.781,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-034",
+    "soviet-035"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "RANK"
+   ],
+   "n_terms": 2,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u033",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 20,
+   "spk": "speaker_0",
+   "t_start": 241.32,
+   "t_end": 246.36,
+   "dur": 5.04,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.21,
+   "ac_overlap": 0.28,
+   "ref_ids": [
+    "soviet-035",
+    "soviet-036"
+   ],
+   "flags": [
+    "EVENT_LONG",
+    "EVENT_OVER_SILENCE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u034",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 21,
+   "spk": "speaker_0",
+   "t_start": 253.74,
+   "t_end": 255.18,
+   "dur": 1.44,
+   "n_words": 5,
+   "lang": "RU",
+   "act_frac": 0.986,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-037",
+    "soviet-038"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u035",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 22,
+   "spk": "speaker_0",
+   "t_start": 261.82,
+   "t_end": 263.06,
+   "dur": 1.24,
+   "n_words": 4,
+   "lang": "RU",
+   "act_frac": 0.968,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-039"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u036",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 23,
+   "spk": "speaker_0",
+   "t_start": 270.28,
+   "t_end": 271.46,
+   "dur": 1.18,
+   "n_words": 2,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-040"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u037",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 24,
+   "spk": "speaker_0",
+   "t_start": 277.72,
+   "t_end": 279.18,
+   "dur": 1.46,
+   "n_words": 4,
+   "lang": "RU",
+   "act_frac": 0.932,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-041"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "RANK"
+   ],
+   "n_terms": 2,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u038",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 24,
+   "spk": "speaker_0",
+   "t_start": 279.2,
+   "t_end": 279.22,
+   "dur": 0.02,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-041"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u039",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P3",
+   "seg": 24,
+   "spk": "speaker_0",
+   "t_start": 279.22,
+   "t_end": 279.66,
+   "dur": 0.44,
+   "n_words": 2,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-041"
+   ],
+   "flags": [
+    "RANDOM_SAMPLE"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u040",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 25,
+   "spk": "speaker_0",
+   "t_start": 292.0,
+   "t_end": 292.2,
+   "dur": 0.2,
+   "n_words": 1,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-043"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u041",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 26,
+   "spk": "speaker_0",
+   "t_start": 298.38,
+   "t_end": 299.1,
+   "dur": 0.72,
+   "n_words": 2,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-044"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u042",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 27,
+   "spk": "speaker_1",
+   "t_start": 306.06,
+   "t_end": 306.4,
+   "dur": 0.34,
+   "n_words": 1,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-045"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u043",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 28,
+   "spk": "speaker_0",
+   "t_start": 312.26,
+   "t_end": 316.06,
+   "dur": 3.8,
+   "n_words": 6,
+   "lang": "RU",
+   "act_frac": 0.989,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-046"
+   ],
+   "flags": [
+    "MANUAL_TERM_CHECK"
+   ],
+   "term_cats": [
+    "RANK"
+   ],
+   "n_terms": 2,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u044",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 28,
+   "spk": "speaker_0",
+   "t_start": 316.08,
+   "t_end": 321.06,
+   "dur": 4.98,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.47,
+   "ac_overlap": 0.57,
+   "ref_ids": [
+    "soviet-046",
+    "soviet-047"
+   ],
+   "flags": [
+    "EVENT_LONG"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u045",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 28,
+   "spk": "speaker_0",
+   "t_start": 321.14,
+   "t_end": 323.44,
+   "dur": 2.3,
+   "n_words": 3,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-047"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u046",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 29,
+   "spk": "speaker_0",
+   "t_start": 328.62,
+   "t_end": 330.9,
+   "dur": 2.28,
+   "n_words": 5,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-048"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u047",
+   "src": "soviet",
+   "cls": "DIALOG",
+   "status": "NEEDS REVIEW",
+   "priority": "P2",
+   "seg": 30,
+   "spk": "speaker_0",
+   "t_start": 334.96,
+   "t_end": 336.16,
+   "dur": 1.2,
+   "n_words": 2,
+   "lang": "RU",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-049"
+   ],
+   "flags": [
+    "UNVERIFIED_ONLY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u048",
+   "src": "soviet",
+   "cls": "EVENT_OTHER",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 30,
+   "spk": "speaker_0",
+   "t_start": 336.18,
+   "t_end": 339.92,
+   "dur": 3.74,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-049"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u049",
+   "src": "soviet",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 31,
+   "spk": "speaker_0",
+   "t_start": 356.22,
+   "t_end": 356.22,
+   "dur": 0.0,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-050"
+   ],
+   "flags": [
+    "ZERO_DUR"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u050",
+   "src": "soviet",
+   "cls": "PROMO",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 32,
+   "spk": "speaker_2",
+   "t_start": 356.26,
+   "t_end": 359.1,
+   "dur": 2.84,
+   "n_words": 7,
+   "lang": "EN",
+   "act_frac": 1.0,
+   "ac_overlap": 1.0,
+   "ref_ids": [
+    "soviet-050"
+   ],
+   "flags": [
+    "PROMO",
+    "POST_MUSIC_CONTEXT",
+    "LANG_MINORITY"
+   ],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  },
+  {
+   "id": "soviet-u051",
+   "src": "soviet",
+   "cls": "MUSIC",
+   "status": "UNKNOWN",
+   "priority": "-",
+   "seg": 32,
+   "spk": "speaker_2",
+   "t_start": 359.1,
+   "t_end": 371.76,
+   "dur": 12.66,
+   "n_words": 0,
+   "lang": null,
+   "act_frac": 0.943,
+   "ac_overlap": 0.904,
+   "ref_ids": [
+    "soviet-050"
+   ],
+   "flags": [],
+   "term_cats": [],
+   "n_terms": 0,
+   "manual_note": null
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "ostheer-u041": {
+  "flags": [
+   "SEMANTIC_ODD"
+  ],
+  "note": "Frasa konstruksi/bangunan dalam konteks pasukan; cek audio."
+ },
+ "ostheer-u028": {
+  "flags": [
+   "GRAMMAR_SUSPECT"
+  ],
+  "note": "Ada token bunyi non-kata di awal; cek apakah ucapan atau noise."
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "wehrmacht": {
+  "md5_asli": "438bd4e4f741b498f0c28ffa779cfcc1",
+  "md5_salinan": "438bd4e4f741b498f0c28ffa779cfcc1",
+  "identik": true,
+  "bytes": 37113,
+  "top_keys": [
+   "language_code",
+   "segments"
+  ],
+  "language_code": null,
+  "segmen_scribe": 30,
+  "seg_keys": [
+   "end_time",
+   "speaker",
+   "start_time",
+   "text",
+   "words"
+  ],
+  "word_keys": [
+   "end_time",
+   "start_time",
+   "text"
+  ]
+ },
+ "ostheer": {
+  "md5_asli": "9a8a3909371fa930bcc58ebd63024fac",
+  "md5_salinan": "9a8a3909371fa930bcc58ebd63024fac",
+  "identik": true,
+  "bytes": 39173,
+  "top_keys": [
+   "language_code",
+   "segments"
+  ],
+  "language_code": null,
+  "segmen_scribe": 28,
+  "seg_keys": [
+   "end_time",
+   "speaker",
+   "start_time",
+   "text",
+   "words"
+  ],
+  "word_keys": [
+   "end_time",
+   "start_time",
+   "text"
+  ]
+ },
+ "us": {
+  "md5_asli": "1361c75e50a125f109c2eee3f03a986e",
+  "md5_salinan": "1361c75e50a125f109c2eee3f03a986e",
+  "identik": true,
+  "bytes": 47171,
+  "top_keys": [
+   "language_code",
+   "segments"
+  ],
+  "language_code": null,
+  "segmen_scribe": 25,
+  "seg_keys": [
+   "end_time",
+   "speaker",
+   "start_time",
+   "text",
+   "words"
+  ],
+  "word_keys": [
+   "end_time",
+   "start_time",
+   "text"
+  ]
+ },
+ "active": {
+  "md5_asli": "e0d8010d02ba6d42bbe7c91aee3e325b",
+  "md5_salinan": "e0d8010d02ba6d42bbe7c91aee3e325b",
+  "identik": true,
+  "bytes": 24800,
+  "top_keys": [
+   "language_code",
+   "segments"
+  ],
+  "language_code": null,
+  "segmen_scribe": 24,
+  "seg_keys": [
+   "end_time",
+   "speaker",
+   "start_time",
+   "text",
+   "words"
+  ],
+  "word_keys": [
+   "end_time",
+   "start_time",
+   "text"
+  ]
+ },
+ "soviet": {
+  "md5_asli": "c31b2b2fec805cdb307330d3a30ed13c",
+  "md5_salinan": "c31b2b2fec805cdb307330d3a30ed13c",
+  "identik": true,
+  "bytes": 41198,
+  "top_keys": [
+   "language_code",
+   "segments"
+  ],
+  "language_code": null,
+  "segmen_scribe": 33,
+  "seg_keys": [
+   "end_time",
+   "speaker",
+   "start_time",
+   "text",
+   "words"
+  ],
+  "word_keys": [
+   "end_time",
+   "start_time",
+   "text"
+  ]
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "wehrmacht": {
+  "src": "wehrmacht",
+  "title": "All Wehrmacht Unit Voiceovers",
+  "audio_dur_s": 342.08,
+  "scribe_segments": 30,
+  "n_words": 128,
+  "n_event_tokens": 13,
+  "last_word_end": 342.0,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 3,
+  "speaker_segment_counts": {
+   "speaker_0": 3,
+   "speaker_1": 26,
+   "speaker_2": 1
+  },
+  "struct_issues": [],
+  "n_units": 50,
+  "by_cls": {
+   "MUSIC": 3,
+   "DIALOG": 36,
+   "SFX": 9,
+   "VOCAL_NONSPEECH": 1,
+   "PROMO": 1
+  },
+  "by_status": {
+   "UNKNOWN": 14,
+   "NEEDS REVIEW": 36
+  },
+  "by_priority": {
+   "-": 14,
+   "P2": 26,
+   "P1": 3,
+   "P3": 7
+  },
+  "flag_counts": {
+   "EVENT_LONG": 10,
+   "POST_MUSIC_CONTEXT": 2,
+   "MANUAL_TERM_CHECK": 8,
+   "EVENT_OVER_SILENCE": 5,
+   "UNVERIFIED_ONLY": 18,
+   "SEMANTIC_ODD": 2,
+   "RANDOM_SAMPLE": 7,
+   "SPLIT_END": 1,
+   "SPLIT_PAIR": 1,
+   "SPLIT_START": 1,
+   "ZERO_DUR": 1,
+   "GRAMMAR_SUSPECT": 1,
+   "PROMO": 1,
+   "LANG_MINORITY": 1
+  },
+  "lang_dialog": {
+   "UNK": 10,
+   "DE": 26,
+   "EN": 1
+  },
+  "n_acoustic_segments": 49,
+  "untranscribed_acoustic": [],
+  "dialog_time_s": 50.4,
+  "term_cat_counts": {
+   "UNIT_TYPE": 3,
+   "VEHICLE": 3,
+   "WEAPON": 2
+  }
+ },
+ "ostheer": {
+  "src": "ostheer",
+  "title": "All Ostheer Unit Voiceovers",
+  "audio_dur_s": 331.88,
+  "scribe_segments": 28,
+  "n_words": 135,
+  "n_event_tokens": 17,
+  "last_word_end": 331.82,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 2,
+  "speaker_segment_counts": {
+   "speaker_0": 2,
+   "speaker_1": 26
+  },
+  "struct_issues": [],
+  "n_units": 56,
+  "by_cls": {
+   "MUSIC": 2,
+   "DIALOG": 39,
+   "SFX": 15
+  },
+  "by_status": {
+   "UNKNOWN": 17,
+   "NEEDS REVIEW": 39
+  },
+  "by_priority": {
+   "-": 17,
+   "P2": 31,
+   "P3": 5,
+   "P1": 3
+  },
+  "flag_counts": {
+   "ZERO_DUR": 2,
+   "POST_MUSIC_CONTEXT": 2,
+   "MANUAL_TERM_CHECK": 10,
+   "RANDOM_SAMPLE": 5,
+   "EVENT_LONG": 12,
+   "UNVERIFIED_ONLY": 22,
+   "EVENT_OVER_SILENCE": 2,
+   "COLLAPSED": 1,
+   "RATE_TOO_FAST": 1,
+   "GRAMMAR_SUSPECT": 1,
+   "SEMANTIC_ODD": 1
+  },
+  "lang_dialog": {
+   "DE": 33,
+   "UNK": 6
+  },
+  "n_acoustic_segments": 49,
+  "untranscribed_acoustic": [
+   {
+    "id": "ostheer-001",
+    "t_start": 1.17,
+    "t_end": 11.63,
+    "dur": 10.46,
+    "kind_guess": "non-ucapan?"
+   }
+  ],
+  "dialog_time_s": 47.1,
+  "term_cat_counts": {
+   "UNIT_TYPE": 1,
+   "WEAPON": 4,
+   "VEHICLE": 5
+  }
+ },
+ "us": {
+  "src": "us",
+  "title": "All U.S. Unit Voiceovers",
+  "audio_dur_s": 377.18,
+  "scribe_segments": 25,
+  "n_words": 161,
+  "n_event_tokens": 31,
+  "last_word_end": 377.12,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 3,
+  "speaker_segment_counts": {
+   "speaker_0": 22,
+   "speaker_1": 2,
+   "speaker_2": 1
+  },
+  "struct_issues": [],
+  "n_units": 79,
+  "by_cls": {
+   "MUSIC": 4,
+   "DIALOG": 45,
+   "EVENT_OTHER": 5,
+   "SFX": 22,
+   "LYRICS_LIKELY": 2,
+   "PROMO": 1
+  },
+  "by_status": {
+   "UNKNOWN": 34,
+   "NEEDS REVIEW": 45
+  },
+  "by_priority": {
+   "-": 34,
+   "P2": 35,
+   "P3": 2,
+   "P1": 8
+  },
+  "flag_counts": {
+   "POST_MUSIC_CONTEXT": 4,
+   "EVENT_LONG": 21,
+   "EVENT_OVER_SILENCE": 9,
+   "MANUAL_TERM_CHECK": 10,
+   "UNVERIFIED_ONLY": 28,
+   "RANDOM_SAMPLE": 2,
+   "SEMANTIC_ODD": 3,
+   "LYRICS_LIKELY": 2,
+   "ZERO_DUR": 3,
+   "LANG_MINORITY": 2,
+   "GRAMMAR_SUSPECT": 1,
+   "RATE_TOO_FAST": 1,
+   "MIXED_LANG_IN_UNIT": 1,
+   "PROMO": 1
+  },
+  "lang_dialog": {
+   "EN": 32,
+   "UNK": 11,
+   "DE": 2,
+   "MIXED": 1
+  },
+  "n_acoustic_segments": 48,
+  "untranscribed_acoustic": [
+   {
+    "id": "us-022",
+    "t_start": 161.92,
+    "t_end": 162.47,
+    "dur": 0.55,
+    "kind_guess": "non-ucapan?"
+   },
+   {
+    "id": "us-023",
+    "t_start": 162.78,
+    "t_end": 163.23,
+    "dur": 0.45,
+    "kind_guess": "non-ucapan?"
+   }
+  ],
+  "dialog_time_s": 45.8,
+  "term_cat_counts": {
+   "UNIT_TYPE": 3,
+   "WEAPON": 7
+  }
+ },
+ "soviet": {
+  "src": "soviet",
+  "title": "All Soviet Unit Voiceovers",
+  "audio_dur_s": 371.82,
+  "scribe_segments": 33,
+  "n_words": 116,
+  "n_event_tokens": 12,
+  "last_word_end": 371.76,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 3,
+  "speaker_segment_counts": {
+   "speaker_0": 31,
+   "speaker_1": 1,
+   "speaker_2": 1
+  },
+  "struct_issues": [],
+  "n_units": 51,
+  "by_cls": {
+   "MUSIC": 3,
+   "DIALOG": 38,
+   "EVENT_OTHER": 9,
+   "PROMO": 1
+  },
+  "by_status": {
+   "UNKNOWN": 13,
+   "NEEDS REVIEW": 38
+  },
+  "by_priority": {
+   "-": 13,
+   "P2": 32,
+   "P1": 2,
+   "P3": 4
+  },
+  "flag_counts": {
+   "EVENT_LONG": 8,
+   "POST_MUSIC_CONTEXT": 3,
+   "UNVERIFIED_ONLY": 26,
+   "EVENT_OVER_SILENCE": 5,
+   "ZERO_DUR": 3,
+   "MANUAL_TERM_CHECK": 4,
+   "RANDOM_SAMPLE": 4,
+   "PROMO": 1,
+   "LANG_MINORITY": 1
+  },
+  "lang_dialog": {
+   "RU": 38,
+   "EN": 1
+  },
+  "n_acoustic_segments": 50,
+  "untranscribed_acoustic": [
+   {
+    "id": "soviet-009",
+    "t_start": 71.23,
+    "t_end": 72.33,
+    "dur": 1.1,
+    "kind_guess": "tidak pasti"
+   },
+   {
+    "id": "soviet-042",
+    "t_start": 283.67,
+    "t_end": 286.83,
+    "dur": 3.16,
+    "kind_guess": "tidak pasti"
+   }
+  ],
+  "dialog_time_s": 44.7,
+  "term_cat_counts": {
+   "RANK": 4
+  }
+ },
+ "active": {
+  "src": "active",
+  "title": "Active Skill Voicelines",
+  "audio_dur_s": 226.42,
+  "scribe_segments": 24,
+  "n_words": 76,
+  "n_event_tokens": 13,
+  "last_word_end": 226.36,
+  "last_end_over_audio": false,
+  "language_code_field": null,
+  "n_speaker_labels": 19,
+  "speaker_segment_counts": {
+   "speaker_0": 1,
+   "speaker_1": 1,
+   "speaker_2": 1,
+   "speaker_3": 2,
+   "speaker_4": 1,
+   "speaker_5": 1,
+   "speaker_6": 4,
+   "speaker_7": 1,
+   "speaker_8": 1,
+   "speaker_9": 1,
+   "speaker_10": 1,
+   "speaker_11": 2,
+   "speaker_12": 1,
+   "speaker_13": 1,
+   "speaker_14": 1,
+   "speaker_15": 1,
+   "speaker_16": 1,
+   "speaker_17": 1,
+   "speaker_18": 1
+  },
+  "struct_issues": [],
+  "n_units": 31,
+  "by_cls": {
+   "MUSIC": 3,
+   "DIALOG": 18,
+   "SFX": 4,
+   "NOISE": 3,
+   "VOCAL_NONSPEECH": 1,
+   "SPEECH_UNTRANSCRIBED": 2
+  },
+  "by_status": {
+   "UNKNOWN": 13,
+   "NEEDS REVIEW": 18
+  },
+  "by_priority": {
+   "-": 13,
+   "P2": 11,
+   "P1": 6,
+   "P3": 1
+  },
+  "flag_counts": {
+   "EVENT_OVER_SILENCE": 4,
+   "POST_MUSIC_CONTEXT": 3,
+   "UNVERIFIED_ONLY": 7,
+   "MANUAL_TERM_CHECK": 3,
+   "GRAMMAR_SUSPECT": 1,
+   "ZERO_DUR": 4,
+   "SEMANTIC_ODD": 2,
+   "LONG_WORD": 3,
+   "WORD_OVER_SILENCE": 1,
+   "PARTIAL_ACOUSTIC_MATCH": 1,
+   "EVENT_LONG": 4,
+   "RANDOM_SAMPLE": 1,
+   "LONG_UNIT": 1,
+   "RATE_TOO_SLOW": 1
+  },
+  "lang_dialog": {
+   "DE": 9,
+   "UNK": 2,
+   "EN": 4,
+   "RU": 3
+  },
+  "n_acoustic_segments": 23,
+  "untranscribed_acoustic": [
+   {
+    "id": "active-001",
+    "t_start": 0.4,
+    "t_end": 12.19,
+    "dur": 11.79,
+    "kind_guess": "non-ucapan?"
+   }
+  ],
+  "dialog_time_s": 83.2,
+  "term_cat_counts": {
+   "WEAPON": 3
+  }
+ }
+}
