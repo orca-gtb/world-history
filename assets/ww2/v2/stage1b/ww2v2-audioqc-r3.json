@@ -1,0 +1,136 @@
+{
+ "video": "out/ww2v2-showcase-r3.mp4",
+ "events": [
+  {
+   "event": "Panzer IV menembak",
+   "t_json": 7.9,
+   "t_audio_final": 7.92,
+   "audio_vs_json_ms": 20,
+   "audio_rise_dB_final": 24.8,
+   "ambigu_dengan": [],
+   "pos_layar": [
+    1589,
+    466
+   ],
+   "t_flash_lokal": 7.9,
+   "flash_delta_px": 33,
+   "audio_vs_flash_ms": 20
+  },
+  {
+   "event": "Sherman menembak",
+   "t_json": 10,
+   "t_audio_final": 10.018,
+   "audio_vs_json_ms": 18,
+   "audio_rise_dB_final": 8.4,
+   "ambigu_dengan": [
+    "el2-mg42-2.wav",
+    "el2-bullet-whizz-1.wav",
+    "el2-garand-1.wav",
+    "el2-kar98k-1.wav"
+   ],
+   "pos_layar": [
+    1183,
+    441
+   ],
+   "t_flash_lokal": 10.0,
+   "flash_delta_px": 53,
+   "audio_vs_flash_ms": 18
+  },
+  {
+   "event": "T-34 menembak",
+   "t_json": 12.3,
+   "t_audio_final": 12.182,
+   "audio_vs_json_ms": -118,
+   "audio_rise_dB_final": 38.4,
+   "ambigu_dengan": [
+    "el2-mg42-5.wav",
+    "el2-garand-0.wav",
+    "el2-kar98k-0.wav"
+   ],
+   "pos_layar": [
+    1152,
+    361
+   ],
+   "t_flash_lokal": null,
+   "flash_delta_px": 2,
+   "audio_vs_flash_ms": null
+  },
+  {
+   "event": "Dampak #1",
+   "t_json": 8.55,
+   "t_audio_final": 8.632,
+   "audio_vs_json_ms": 82,
+   "audio_rise_dB_final": 18.4,
+   "ambigu_dengan": [
+    "el2-bullet-whizz-0.wav",
+    "el2-garand-1.wav",
+    "el2-garand-0.wav",
+    "el2-kar98k-0.wav"
+   ],
+   "pos_layar": [
+    701,
+    638
+   ],
+   "t_flash_lokal": 8.533,
+   "flash_delta_px": 1668,
+   "audio_vs_flash_ms": 99
+  },
+  {
+   "event": "Dampak #2",
+   "t_json": 10.75,
+   "t_audio_final": 10.618,
+   "audio_vs_json_ms": -132,
+   "audio_rise_dB_final": 19.8,
+   "ambigu_dengan": [
+    "el2-garand-1.wav",
+    "el2-garand-0.wav"
+   ],
+   "pos_layar": [
+    1685,
+    585
+   ],
+   "t_flash_lokal": 10.733,
+   "flash_delta_px": 1282,
+   "audio_vs_flash_ms": -115
+  },
+  {
+   "event": "Dampak #3",
+   "t_json": 12.95,
+   "t_audio_final": 12.9,
+   "audio_vs_json_ms": -50,
+   "audio_rise_dB_final": 10.1,
+   "ambigu_dengan": [
+    "el2-garand-1.wav"
+   ],
+   "pos_layar": [
+    1261,
+    561
+   ],
+   "t_flash_lokal": 12.933,
+   "flash_delta_px": 59,
+   "audio_vs_flash_ms": -33
+  }
+ ],
+ "radio_over_sfx_dB_fullband": {
+  "median": 27.0,
+  "p10": 3.2,
+  "min": -17.7
+ },
+ "radio_over_sfx_dB_phone_350_6000Hz": {
+  "median": 32.4,
+  "p10": 7.0,
+  "min": -13.4
+ },
+ "true_peak_dBTP": "-4.7",
+ "integrated_LUFS": "-16.2",
+ "mono_foldown_dB": -0.06,
+ "LR_correlation": 0.975,
+ "clicks_outside_events": 1,
+ "energy_pct": {
+  "<250Hz": 9.1,
+  "250-2k": 68.4,
+  "2k-8k": 22.4,
+  ">8k": 0.0
+ },
+ "first_0.5s_rms_dBFS": -23.2
+}

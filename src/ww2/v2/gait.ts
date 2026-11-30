@@ -14,7 +14,7 @@ export const GAITS: Record<"walk" | "run", Gait> = {
   run: { T: 0.64, S: 215, duty: 0.37, lift: 30, hipH: 79, bob: 6, lean: 15, psi0: 12, psi1: 46, fwd: 2 },
 };
 /** kecepatan maju badan (cm/s) untuk animasi; scene harus menggerakkan x dengan nilai ini agar kaki tidak sliding */
-export const speedOf = (a: AnimId) => (a === "walk" ? GAITS.walk.S / GAITS.walk.T : a === "run" ? GAITS.run.S / GAITS.run.T : 0);
+export const speedOf = (a: AnimId, tr?: Traits) => (a === "walk" ? GAITS.walk.S / GAITS.walk.T : a === "run" ? GAITS.run.S / GAITS.run.T : 0) * (tr?.stride ?? 1);
 
 type Foot = { ankle: V; psi: number }; // ankle: relatif pinggul (x), y = -tinggi dari tanah
 const R2 = (p: V, psiDeg: number): V => { const c = Math.cos(psiDeg * D2R), s = Math.sin(psiDeg * D2R); return [p[0] * c + p[1] * s, -p[0] * s + p[1] * c]; };
@@ -38,7 +38,11 @@ export const HOLDS: Record<WClass, Record<"carry" | "port" | "aim", Hold>> = {
   smg: { carry: { butt: [22, 6], elev: 22 }, port: { butt: [25, 4], elev: 40 }, aim: { butt: [49, 7], elev: 2 } },
   mg: { carry: { butt: [18, 2], elev: 30 }, port: { butt: [22, 0], elev: 48 }, aim: { butt: [45, 6], elev: -2 } },
 };
-export type PoseIn = { anim: AnimId; t: number; phase: number; wclass: WClass; aimK?: number; shots?: number[]; kneel?: boolean; handset?: boolean };
+/** Ciri individu: variasi cara bergerak per prajurit (kontak kaki tetap benar karena kecepatan = S*stride/T) */
+export type Traits = { stride?: number; lean?: number; crouch?: number; bob?: number; carry?: "carry" | "port"; look?: number; sway?: number };
+/** Reaksi: duck = merunduk karena ledakan dekat (pulih); fall = terkena tembakan lalu roboh (dir -1 ke belakang, +1 ke depan) */
+export type React = { kind: "duck" | "fall"; t0: number; dir?: 1 | -1 };
+export type PoseIn = { anim: AnimId; t: number; phase: number; wclass: WClass; aimK?: number; shots?: number[]; kneel?: boolean; handset?: boolean; traits?: Traits; react?: React };
 export type Pose = {
   hip: V; lean: number; headTilt: number; shoulderLift: number;
   nearFoot: Foot; farFoot: Foot; nearKnee: V; farKnee: V;
@@ -48,29 +52,40 @@ const shotKick = (t: number, shots: number[] | undefined) => { let r = 0; if (sh
 export function solvePose(pi: PoseIn): Pose {
   const { anim, wclass } = pi; const t = pi.t, ph = pi.phase;
   let hipX = 0, hipH = 90, lean = 3, headTilt = 0, nf: Foot, ff: Foot, hold: Hold, mode = "carry", u = 0, bob = 0, swing = 0, shLift = 0;
-  const g = anim === "walk" ? GAITS.walk : anim === "run" ? GAITS.run : null;
+  const tr = pi.traits ?? {}, sk = tr.stride ?? 1, g0 = anim === "walk" ? GAITS.walk : anim === "run" ? GAITS.run : null;
+  const g = g0 && sk !== 1 ? { ...g0, S: g0.S * sk, lift: g0.lift * (0.9 + 0.1 * sk) } : g0;
   const aimK = anim === "aim" || anim === "fire" ? clamp(pi.aimK ?? 1, 0, 1) : 0;
   if (g) {
     u = frac(t / g.T + ph); nf = foot(u, g); ff = foot(u + 0.5, g);
     const peak = anim === "walk" ? 0.31 : 0.43;
-    bob = g.bob * Math.cos(4 * Math.PI * (u - peak));
+    bob = g.bob * (tr.bob ?? 1) * Math.cos(4 * Math.PI * (u - peak));
     const reach = (f: Foot) => { const dx = f.ankle[0] - hipX; const c = (LEG.thigh + LEG.shin) * 0.992; return -f.ankle[1] + Math.sqrt(Math.max(1, c * c - dx * dx)); };
-    hipH = g.hipH + bob; const inSt = (q: number) => frac(q) < g.duty; if (inSt(u)) hipH = softmin(hipH, reach(nf), 2.2); if (inSt(u + 0.5)) hipH = softmin(hipH, reach(ff), 2.2);
-    lean = g.lean + (anim === "run" ? 2.2 : 1.1) * Math.cos(4 * Math.PI * (u - peak) + 0.9);
-    hold = HOLDS[wclass][anim === "run" ? "port" : "carry"]; mode = anim; swing = Math.sin(2 * Math.PI * u);
-    headTilt = -lean * 0.7;
+    hipH = g.hipH - (tr.crouch ?? 0) + bob; const inSt = (q: number) => frac(q) < g.duty; if (inSt(u)) hipH = softmin(hipH, reach(nf), 2.2); if (inSt(u + 0.5)) hipH = softmin(hipH, reach(ff), 2.2);
+    lean = g.lean + (tr.lean ?? 0) + (tr.crouch ? tr.crouch * 0.5 : 0) + (anim === "run" ? 2.2 : 1.1) * Math.cos(4 * Math.PI * (u - peak) + 0.9);
+    hold = HOLDS[wclass][anim === "run" || tr.carry === "port" ? "port" : "carry"]; mode = anim; swing = Math.sin(2 * Math.PI * u);
+    headTilt = -lean * 0.7 + (tr.look ?? 0) * Math.sin(2 * Math.PI * (t / 3.6 + ph));
   } else {
-    const br = Math.sin((2 * Math.PI * (t + ph * 4.2)) / 4.2), sx = 2.4 * Math.sin((2 * Math.PI * (t + ph * 6.8)) / 6.8);
+    const br = Math.sin((2 * Math.PI * (t + ph * 4.2)) / 4.2), sx = 2.4 * (tr.sway ?? 1) * Math.sin((2 * Math.PI * (t + ph * 6.8)) / 6.8);
     const k = aimK, stanceKneel = !!pi.kneel;
     // idle: kaki menapak, berat badan berpindah; aim: kaki depan maju, badan condong
     const nfx = lerp(-6, -22, k), ffx = lerp(8, 24, k);
     hipX = -sx * (1 - 0.6 * k); hipH = lerp(91 + 0.35 * sx * 0 - 0.5, 84, k) + 0.5 * br - (stanceKneel ? 30 : 0);
-    nf = { ankle: [nfx - hipX + (stanceKneel ? -26 : 0), -8], psi: 0 }; ff = { ankle: [ffx - hipX, stanceKneel ? -8 : -8], psi: 0 };
-    if (stanceKneel) { nf = { ankle: [-52 - hipX, -8], psi: -75 }; ff = { ankle: [22 - hipX, -8], psi: 0 }; hipH = 56 + 0.5 * br; }
-    lean = lerp(3 + 0.9 * br, 9, k); headTilt = lerp(0, 5, k); shLift = 0.8 * br;
+    // kaki menapak TETAP di dunia (bingkai figur); hanya pinggul yang bergeser saat berat badan berpindah
+    nf = { ankle: [nfx + (stanceKneel ? -26 : 0), -8], psi: 0 }; ff = { ankle: [ffx, -8], psi: 0 };
+    if (stanceKneel) { nf = { ankle: [-52, -8], psi: -75 }; ff = { ankle: [22, -8], psi: 0 }; hipH = 56 + 0.5 * br; }
+    lean = lerp(3 + 0.9 * br, 9, k) + (tr.lean ?? 0); headTilt = lerp(0, 5, k) + (tr.look ?? 0) * Math.sin(2 * Math.PI * (t / 3.6 + ph)); shLift = 0.8 * br;
     const cA = HOLDS[wclass].carry, aA = HOLDS[wclass].aim, e = ease(k), ov = k > 0 && k < 1 ? 1.0 + 0.07 * Math.sin(Math.PI * k) : 1;
     hold = { butt: lerpV(cA.butt, aA.butt, e), elev: lerp(cA.elev, aA.elev, e) * ov };
     mode = k > 0.5 ? "aim" : "idle"; u = frac(t / 4.2 + ph); swing = br;
+  }
+  const rc = pi.react;
+  if (rc) {
+    const r = t - rc.t0;
+    if (rc.kind === "duck" && r >= 0 && r < 1.6) { const k = r < 0.12 ? r / 0.12 : Math.exp(-(r - 0.12) / 0.42); hipH -= 16 * k; lean += 20 * k; headTilt -= 12 * k; hold = { butt: hold.butt, elev: hold.elev - 7 * k }; }
+    if (rc.kind === "fall" && r >= 0) {
+      const dir = rc.dir ?? -1, a = clamp(r / 0.08, 0, 1) * Math.exp(-r / 0.22), b = ease(clamp((r - 0.12) / 0.85, 0, 1)), bk = ease(clamp((r - 0.1) / 0.55, 0, 1)), leanT = dir < 0 ? -86 : 80;
+      lean = lerp(lean, leanT, b) + dir * 14 * a; hipH = lerp(hipH, 14, bk); hipX = lerp(hipX, dir * 48, b); headTilt = lerp(headTilt, dir < 0 ? 25 : -20, b); hold = { butt: hold.butt, elev: lerp(hold.elev, leanT - 25, b) };
+    }
   }
   const kick = anim === "fire" ? shotKick(t, pi.shots) : 0;
   const hip: V = [hipX, -hipH];

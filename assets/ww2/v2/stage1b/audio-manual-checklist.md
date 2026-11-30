@@ -18,4 +18,13 @@ Dengar dengan headphone, centang satu per satu:
 | 0:12.3 | T-34 jauh, redam dan terdengar jauh | [ ] |
 | Senapan | Garand (US, kiri) vs Kar 98k (Jerman, kanan) terdengar berbeda | [ ] |
 | Keseluruhan | Tidak ada klik/lonjakan, tidak ada bunyi yang terasa "salah era" | [ ] |
+## Tambahan (usul Angie + temuan QC R3)
+| Pemeriksaan | Dengar apa | Lulus? |
+|---|---|---|
+| Speaker ponsel | Radio tetap jelas, tembakan tidak berubah jadi desis | [ ] |
+| Mono | Putar mono: tidak ada bunyi hilang atau "kosong" (terukur: fold-down -0,06 dB, korelasi L/R 0,975 = hampir mono) | [ ] |
+| Volume rendah | Pada volume kecil, kata radio masih terbaca | [ ] |
+| Transisi ambience | Tidak ada lompatan saat radio mulai/berhenti (terukur: 1 klik >0,30 di luar event) | [ ] |
+| Keseimbangan | Energi: <250 Hz 9,1%, 250-2k 68,4%, 2-8k 22,4%, >8k 0,0%. Treble nyaris hilang: apakah terasa tumpul/teredam? | [ ] |
+| Bertumpuk | Radio Jerman 7,4-13,65 dtk saat ledakan: kata terbaca? (min -17,7 dB terukur pada beberapa jendela 100 ms) | [ ] |
 Catat temuan di sini lalu kirim ke aku; yang tidak lulus kuperbaiki sebelum tahap berikutnya.

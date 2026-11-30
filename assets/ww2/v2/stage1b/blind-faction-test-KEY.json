@@ -1,0 +1,170 @@
+[
+ {
+  "no": 1,
+  "faksi": "Wehrmacht",
+  "skin": 2,
+  "pose": 7,
+  "flip": 0
+ },
+ {
+  "no": 2,
+  "faksi": "Soviet",
+  "skin": 5,
+  "pose": 7,
+  "flip": 0
+ },
+ {
+  "no": 3,
+  "faksi": "Soviet",
+  "skin": 5,
+  "pose": 2,
+  "flip": 1
+ },
+ {
+  "no": 4,
+  "faksi": "US",
+  "skin": 1,
+  "pose": 3,
+  "flip": 0
+ },
+ {
+  "no": 5,
+  "faksi": "Wehrmacht",
+  "skin": 3,
+  "pose": 7,
+  "flip": 1
+ },
+ {
+  "no": 6,
+  "faksi": "US",
+  "skin": 0,
+  "pose": 6,
+  "flip": 1
+ },
+ {
+  "no": 7,
+  "faksi": "Soviet",
+  "skin": 5,
+  "pose": 3,
+  "flip": 1
+ },
+ {
+  "no": 8,
+  "faksi": "Soviet",
+  "skin": 4,
+  "pose": 6,
+  "flip": 1
+ },
+ {
+  "no": 9,
+  "faksi": "Wehrmacht",
+  "skin": 3,
+  "pose": 0,
+  "flip": 1
+ },
+ {
+  "no": 10,
+  "faksi": "Wehrmacht",
+  "skin": 3,
+  "pose": 7,
+  "flip": 0
+ },
+ {
+  "no": 11,
+  "faksi": "US",
+  "skin": 1,
+  "pose": 1,
+  "flip": 1
+ },
+ {
+  "no": 12,
+  "faksi": "Wehrmacht",
+  "skin": 2,
+  "pose": 3,
+  "flip": 1
+ },
+ {
+  "no": 13,
+  "faksi": "Soviet",
+  "skin": 4,
+  "pose": 0,
+  "flip": 0
+ },
+ {
+  "no": 14,
+  "faksi": "Soviet",
+  "skin": 4,
+  "pose": 7,
+  "flip": 1
+ },
+ {
+  "no": 15,
+  "faksi": "Wehrmacht",
+  "skin": 2,
+  "pose": 5,
+  "flip": 1
+ },
+ {
+  "no": 16,
+  "faksi": "US",
+  "skin": 0,
+  "pose": 5,
+  "flip": 1
+ },
+ {
+  "no": 17,
+  "faksi": "Wehrmacht",
+  "skin": 3,
+  "pose": 0,
+  "flip": 0
+ },
+ {
+  "no": 18,
+  "faksi": "Soviet",
+  "skin": 4,
+  "pose": 2,
+  "flip": 0
+ },
+ {
+  "no": 19,
+  "faksi": "US",
+  "skin": 1,
+  "pose": 0,
+  "flip": 0
+ },
+ {
+  "no": 20,
+  "faksi": "Soviet",
+  "skin": 5,
+  "pose": 7,
+  "flip": 1
+ },
+ {
+  "no": 21,
+  "faksi": "US",
+  "skin": 1,
+  "pose": 5,
+  "flip": 0
+ },
+ {
+  "no": 22,
+  "faksi": "US",
+  "skin": 0,
+  "pose": 0,
+  "flip": 0
+ },
+ {
+  "no": 23,
+  "faksi": "Wehrmacht",
+  "skin": 3,
+  "pose": 1,
+  "flip": 0
+ },
+ {
+  "no": 24,
+  "faksi": "US",
+  "skin": 1,
+  "pose": 2,
+  "flip": 1
+ }
+]

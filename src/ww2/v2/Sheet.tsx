@@ -63,12 +63,15 @@ export const SmallGrid: React.FC<{ h: number; haze: number; noWeapon?: boolean }
 };
 
 // ---- harness uji kendaraan: 3 jenis x 2 arah per still; skala (panjang px) dan kabut diatur lewat props ----
-export const VehGrid: React.FC<{ len: number; haze: number }> = ({ len, haze }) => {
+export const VehGrid: React.FC<{ len: number; haze: number; occlude?: boolean }> = ({ len, haze, occlude }) => {
   const px = len / 700, CW = 760, CH = 300;
   return (
     <AbsoluteFill style={{ background: SMALL_BG }}>
       <svg width={3 * CW} height={2 * CH}>
-        {(["sherman", "panzer4", "t34"] as VKind[]).flatMap((k, ci) => [0, 1].map((fl) => <Vehicle key={k + fl} kind={k} t={0.4} x={ci * CW + (fl ? 460 : 300)} y={fl * CH + CH - 24} px={px} flip={!!fl} haze={haze} hazeColor={SMALL_BG} shadow={false} rim={false} />))}
+        {(["sherman", "panzer4", "t34"] as VKind[]).flatMap((k, ci) => [0, 1].map((fl) => {
+          const cx = ci * CW + (fl ? 460 : 300), gy = fl * CH + CH - 24, so = [[-120, 150], [40, -60], [200, -150]][ci][fl], sm = [[60, 120], [-40, 30], [120, 80]][ci][fl];
+          return <g key={k + fl}><Vehicle kind={k} t={0.4} x={cx} y={gy} px={px} flip={!!fl} haze={haze} hazeColor={SMALL_BG} shadow={false} rim={false} />
+            {occlude && <g><Soldier skin="us_rifleman" anim="walk" t={0.3 + ci * 0.2} x={cx + so * px} y={gy} px={px} haze={haze} hazeColor={SMALL_BG} shadow={false} rim={false} /><circle cx={cx + sm * px} cy={gy - 150 * px} r={90 * px} fill="#8d7c63" opacity={0.62} /></g>}</g>; }))}
       </svg>
     </AbsoluteFill>
   );

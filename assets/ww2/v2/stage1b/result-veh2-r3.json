@@ -1,0 +1,92 @@
+{
+ "120_0": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 66.7
+ },
+ "120_35": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 66.7
+ },
+ "120_60": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 66.7
+ },
+ "120_80": {
+  "bersih": 100.0,
+  "oklusi": 83.3,
+  "oklusi+blur": 83.3
+ },
+ "220_0": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "220_35": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "220_60": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "220_80": {
+  "bersih": 100.0,
+  "oklusi": 66.7,
+  "oklusi+blur": 100.0
+ },
+ "400_0": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "400_35": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "400_60": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "400_80": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "700_0": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "700_35": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "700_60": {
+  "bersih": 100.0,
+  "oklusi": 100.0,
+  "oklusi+blur": 100.0
+ },
+ "700_80": {
+  "bersih": 100.0,
+  "oklusi": 83.3,
+  "oklusi+blur": 83.3
+ },
+ "_avg": {
+  "bersih": 100.0,
+  "oklusi": 95.8,
+  "oklusi+blur": 91.7
+ },
+ "_worst": {
+  "bersih": 100.0,
+  "oklusi": 66.7,
+  "oklusi+blur": 66.7
+ }
+}

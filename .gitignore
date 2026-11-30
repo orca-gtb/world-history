@@ -13,3 +13,6 @@ assets-src/music/
 
 research/*/src/
 assets-src/sfx/
+
+# Deliverable video R&D WW2 v2 (sengaja dilacak agar bisa ditinjau lewat GitHub)
+!assets/ww2/v2/**/*.mp4

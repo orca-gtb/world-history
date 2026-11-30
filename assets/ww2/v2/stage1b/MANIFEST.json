@@ -1,0 +1,26 @@
+{
+ "R1": {
+  "path": "assets/ww2/v2/stage1/ww2v2-showcase-r1.mp4",
+  "size": 14998484,
+  "md5": "8691d245bfa2ed7f01b54a6337fb9b1b",
+  "resolusi": "1920x1080",
+  "durasi_s": 15.0,
+  "catatan": "frame 0 HITAM (fade-in 0,6 dtk), kneeler foreground besar sepanjang video, panel kotak bergaya UI"
+ },
+ "R2": {
+  "path": "assets/ww2/v2/stage1b/ww2v2-showcase-r2.mp4",
+  "size": 13232167,
+  "md5": "4fd906d95c59c3432ff703989c4ed4f2",
+  "resolusi": "1920x1080",
+  "durasi_s": 15.0,
+  "catatan": "frame 0 terisi, foreground diredam, panel dokumenter kecil"
+ },
+ "R3": {
+  "path": "assets/ww2/v2/stage1b/ww2v2-showcase-r3.mp4",
+  "size": 13195536,
+  "md5": "8519d3bb75f6087cd600116f73f399ed",
+  "resolusi": "1920x1080",
+  "durasi_s": 15.0,
+  "catatan": "R2 + variasi individu, reaksi duck/fall, panel lebih besar, foot-planting idle/aim/fire diperbaiki"
+ }
+}
