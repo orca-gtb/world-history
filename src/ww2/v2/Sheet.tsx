@@ -41,3 +41,35 @@ export const VehSheet: React.FC<{ t?: number }> = ({ t = 1.3 }) => (
     </svg>
   </AbsoluteFill>
 );
+
+// ---- harness uji skala kecil: grid 12x8 sel, tiap sel 1 prajurit (6 skin x 8 pose x 2 arah). Tanpa bayangan/rim agar yang diuji murni bentuk+nada ----
+export const SMALL_BG = "#b99a70";
+export const SMALL_POSES: { a: AnimId; t: number; k?: number; shots?: number[] }[] = [
+  { a: "idle", t: 1.1 }, { a: "walk", t: 0.1 }, { a: "run", t: 0.05 }, { a: "aim", t: 3 }, { a: "walk", t: 0.55 }, { a: "run", t: 0.37 }, { a: "fire", t: 2.3, shots: [2.25] }, { a: "idle", t: 2.4 },
+];
+export const SMALL_SKINS: SkinId[] = ["us_rifleman", "us_radio", "de_rifleman", "de_mg", "su_smg", "su_rifleman"];
+export const SmallGrid: React.FC<{ h: number; haze: number; noWeapon?: boolean }> = ({ h, haze, noWeapon }) => {
+  const px = h / 180, CW = 210, CH = 125;
+  return (
+    <AbsoluteFill style={{ background: SMALL_BG }}>
+      <svg width={12 * CW} height={8 * CH}>
+        {SMALL_SKINS.flatMap((sk, si) => SMALL_POSES.flatMap((p, pi) => [0, 1].map((fl) => {
+          const idx = si * 16 + pi * 2 + fl, col = idx % 12, row = Math.floor(idx / 12);
+          return <Soldier key={idx} skin={sk} anim={p.a} t={p.t} phase={0.1 * pi} x={col * CW + CW / 2} y={row * CH + CH - 12} px={px} flip={!!fl} aimK={1} shots={p.shots} haze={haze} hazeColor={SMALL_BG} shadow={false} rim={false} kneel={false} noWeapon={noWeapon} />;
+        })))}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// ---- harness uji kendaraan: 3 jenis x 2 arah per still; skala (panjang px) dan kabut diatur lewat props ----
+export const VehGrid: React.FC<{ len: number; haze: number }> = ({ len, haze }) => {
+  const px = len / 700, CW = 760, CH = 300;
+  return (
+    <AbsoluteFill style={{ background: SMALL_BG }}>
+      <svg width={3 * CW} height={2 * CH}>
+        {(["sherman", "panzer4", "t34"] as VKind[]).flatMap((k, ci) => [0, 1].map((fl) => <Vehicle key={k + fl} kind={k} t={0.4} x={ci * CW + (fl ? 460 : 300)} y={fl * CH + CH - 24} px={px} flip={!!fl} haze={haze} hazeColor={SMALL_BG} shadow={false} rim={false} />))}
+      </svg>
+    </AbsoluteFill>
+  );
+};

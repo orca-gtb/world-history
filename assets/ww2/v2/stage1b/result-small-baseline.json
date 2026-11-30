@@ -1,0 +1,92 @@
+{
+ "h40_haze0": {
+  "shape": {
+   "skin": 63.3,
+   "faction": 73.3
+  },
+  "shape+tone": {
+   "skin": 78.3,
+   "faction": 85.0
+  }
+ },
+ "h40_haze35": {
+  "shape": {
+   "skin": 65.0,
+   "faction": 75.0
+  },
+  "shape+tone": {
+   "skin": 70.0,
+   "faction": 80.0
+  }
+ },
+ "h40_haze65": {
+  "shape": {
+   "skin": 63.3,
+   "faction": 75.0
+  },
+  "shape+tone": {
+   "skin": 65.0,
+   "faction": 76.7
+  }
+ },
+ "h70_haze0": {
+  "shape": {
+   "skin": 76.7,
+   "faction": 86.7
+  },
+  "shape+tone": {
+   "skin": 76.7,
+   "faction": 86.7
+  }
+ },
+ "h70_haze35": {
+  "shape": {
+   "skin": 76.7,
+   "faction": 86.7
+  },
+  "shape+tone": {
+   "skin": 76.7,
+   "faction": 86.7
+  }
+ },
+ "h70_haze65": {
+  "shape": {
+   "skin": 76.7,
+   "faction": 86.7
+  },
+  "shape+tone": {
+   "skin": 76.7,
+   "faction": 86.7
+  }
+ },
+ "h110_haze0": {
+  "shape": {
+   "skin": 73.3,
+   "faction": 86.7
+  },
+  "shape+tone": {
+   "skin": 73.3,
+   "faction": 86.7
+  }
+ },
+ "h110_haze35": {
+  "shape": {
+   "skin": 73.3,
+   "faction": 85.0
+  },
+  "shape+tone": {
+   "skin": 73.3,
+   "faction": 86.7
+  }
+ },
+ "h110_haze65": {
+  "shape": {
+   "skin": 75.0,
+   "faction": 85.0
+  },
+  "shape+tone": {
+   "skin": 75.0,
+   "faction": 86.7
+  }
+ }
+}

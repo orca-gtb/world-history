@@ -56,18 +56,18 @@ const Panzer4: React.FC<{ c: VTone; s: VState }> = ({ c, s }) => {
         {[-160, -90, -20, 52].map((x, i) => <circle key={i} cx={x} cy={-60} r={9} fill={c.fill} />)}
         {wx.map((x, i) => <Wheel key={i} cx={x} cy={-24 - bump[i] * 0.45} r={24} ang={ang} c={c} spokes={6} />)}
         <Wheel cx={262} cy={-30} r={29} ang={ang * 0.8} c={c} spokes={8} /><Wheel cx={-268} cy={-24} r={24} ang={ang} c={c} />
-        <path d={poly([[-290, -54], [-292, -122], [-270, -130], [-120, -132], [-86, -140], [-60, -148], [76, -148], [96, -142], [270, -128], [292, -118], [292, -54]])} fill={c.fill} />
+        <path d={poly([[-290, -54], [-294, -136], [-270, -144], [-120, -146], [-86, -154], [-60, -164], [76, -164], [96, -158], [270, -142], [294, -132], [294, -54]])} fill={c.fill} />
         <path d="M96,-142 L270,-128 M-270,-130 L-120,-132" stroke={c.hi} strokeWidth={0.8} opacity={0.35} fill="none" />
         {/* Schürzen: pelat samping, sebagian bengkok/hilang */}
-        {Array.from({ length: 8 }).map((_, i) => { if (i === 3) return null; const x = -258 + i * 53, tilt = (hash(i * 3.1) - 0.5) * 3.2, top = -138 + (i % 3) * 1.4; return <g key={i} transform={`rotate(${F(tilt)} ${x + 25} -90)`}><path d={poly([[x, -58], [x, top], [x + 50, top - 2], [x + 50, -60]])} fill={c.gear} /><path d={`M${x + 4},${top + 6} L${x + 46},${top + 4}`} stroke={c.hi} strokeWidth={0.7} opacity={0.32} /></g>; })}
-        <path d={poly([[-52, -146], [-56, -190], [-40, -210], [50, -210], [64, -194], [64, -150]])} fill={c.fill} />
-        {[-40, -14, 12, 38].map((x, i) => <path key={i} d={poly([[x, -148], [x - 1.4 + hash(i) * 2, -190 + hash(i + 3) * 8], [x + 24, -192], [x + 25, -148]])} fill={c.gear} opacity={0.92} />)}
-        <path d={poly([[-76, -170], [-76, -196], [-52, -196], [-52, -170]])} fill={c.gear} />
-        <rect x={-36} y={-226} width={30} height={20} rx={3} fill={c.fill} /><rect x={-33} y={-221} width={24} height={3} fill={c.hi} opacity={0.25} /><path d="M-22,-226 L-22,-240 M-28,-240 L-14,-240" stroke={c.fill} strokeWidth={2} fill="none" />
-        <g transform={`translate(${F(-rr * 24)},0) rotate(${F(-0.6 - 0.4 * rr)} 66 -178)`}><rect x={58} y={-192} width={22} height={28} rx={5} fill={c.fill} /><rect x={76} y={-182} width={316} height={7.4} fill={c.fill} /><rect x={388} y={-186} width={32} height={15} fill={c.fill} /><rect x={400} y={-188} width={3} height={19} fill={c.gear} /><rect x={412} y={-188} width={3} height={19} fill={c.gear} /></g>
+        {Array.from({ length: 8 }).map((_, i) => { if (i === 3) return null; const x = -258 + i * 53, tilt = (hash(i * 3.1) - 0.5) * 3.2, top = -152 + (i % 3) * 1.4; return <g key={i} transform={`rotate(${F(tilt)} ${x + 25} -90)`}><path d={poly([[x, -58], [x, top], [x + 50, top - 2], [x + 50, -60]])} fill={c.gear} /><path d={`M${x + 4},${top + 6} L${x + 46},${top + 4}`} stroke={c.hi} strokeWidth={0.7} opacity={0.32} /></g>; })}
+        <path d={poly([[-58, -162], [-64, -208], [-48, -230], [60, -230], [72, -208], [72, -164]])} fill={c.fill} />
+        {[-40, -14, 12, 38].map((x, i) => <path key={i} d={poly([[x - 4, -164], [x - 5.4 + hash(i) * 2, -204 + hash(i + 3) * 8], [x + 24, -206], [x + 25, -164]])} fill={c.gear} opacity={0.92} />)}
+        <path d={poly([[-82, -176], [-82, -210], [-58, -210], [-58, -176]])} fill={c.gear} />
+        <rect x={-38} y={-250} width={32} height={22} rx={3} fill={c.fill} /><rect x={-35} y={-245} width={26} height={3} fill={c.hi} opacity={0.25} /><path d="M-22,-250 L-22,-266 M-28,-266 L-14,-266" stroke={c.fill} strokeWidth={2} fill="none" />
+        <g transform={`translate(${F(-rr * 24)},0) rotate(${F(-0.6 - 0.4 * rr)} 72 -192)`}><rect x={64} y={-208} width={24} height={34} rx={6} fill={c.fill} /><rect x={84} y={-196} width={300} height={9} fill={c.fill} /><rect x={378} y={-204} width={46} height={24} rx={2} fill={c.fill} /><rect x={392} y={-207} width={3.4} height={30} fill={c.gear} /><rect x={405} y={-207} width={3.4} height={30} fill={c.gear} /><rect x={417} y={-207} width={3.4} height={30} fill={c.gear} /></g>
         <g fill={c.gear}><rect x={-296} y={-100} width={12} height={9} /><rect x={-296} y={-86} width={12} height={9} /></g>
       </g>
-      {flashOn(s.t, s.fireTimes) && <g transform="translate(424,-178)"><circle r={30} fill="#ffcf73" opacity={0.3} /><path d="M0,0 L56,-20 L30,-3 L84,0 L30,4 L56,21 Z" fill="#fff0c0" /></g>}
+      {flashOn(s.t, s.fireTimes) && <g transform="translate(428,-192)"><circle r={30} fill="#ffcf73" opacity={0.3} /><path d="M0,0 L56,-20 L30,-3 L84,0 L30,4 L56,21 Z" fill="#fff0c0" /></g>}
     </g>
   );
 };
