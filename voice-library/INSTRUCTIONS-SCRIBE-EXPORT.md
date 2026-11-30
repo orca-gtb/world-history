@@ -8,4 +8,4 @@ Untuk KELIMA file, di ElevenLabs → Speech to Text (Scribe v1):
 4. Beri nama file persis: `wehrmacht.json`, `ostheer.json`, `us.json`, `soviet.json`, `active.json`.
 5. Kirim kelimanya ke chat. File asli akan diperlakukan hanya-baca dan disimpan di `voice-library/reference/transcripts_external/` (di-gitignore).
 Jangan membersihkan atau memperbaiki teks sebelum dikirim; kata yang salah dikenali harus tetap terlihat agar bisa ditandai.
-Pemetaan ke segmentasi 219 segmen: `python3 scripts/voicelib-ingest-scribe.py` → `qc/PHASE1-TRANSCRIPT-MATCH-REPORT.md`.
+Pemetaan ke segmentasi 219 segmen: `python3 scripts/voicelib-ingest-scribe.py` → `qc/PHASE1-TRANSCRIPT-MATCH-REPORT.md` dan `qc/PHASE1-VERIFICATION-QUEUE.md` (antrean dengar-manual; semua teks berstatus UNVERIFIED sampai diperiksa manusia).
