@@ -22,5 +22,13 @@
   "resolusi": "1920x1080",
   "durasi_s": 15.0,
   "catatan": "R2 + variasi individu, reaksi duck/fall, panel lebih besar, foot-planting idle/aim/fire diperbaiki"
+ },
+ "R3.1": {
+  "path": "assets/ww2/v2/stage1b/ww2v2-showcase-r3.1.mp4",
+  "size": 13211644,
+  "md5": "ec00ae2ddb27a1516e429b26c1cfb770",
+  "resolusi": "1920x1080",
+  "durasi_s": 15.0,
+  "catatan": "R3 + perbaikan bug dari validasi timeline: waktu tembakan/reaksi tidak dikonversi tempo (kilatan meleset s/d 567 ms), blend berhenti dalam koordinat dunia (slip transisi 15-55 cm -> 0,02-0,2 cm), kuda-kuda bidik jadi tujuan langkah (slip berdiri 17,8 cm/s -> 0), ayunan kaki Hermite (hentakan mendarat), tracer hanya selama burst + satu tracer mengenai u1 + debu kena. Visual/komposisi lain TIDAK diubah."
  }
 }

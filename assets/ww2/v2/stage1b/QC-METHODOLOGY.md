@@ -1,4 +1,5 @@
 # Metodologi QC WW2 v2 — tiga lapis yang TIDAK saling menggantikan
+0. **Validasi timeline scene** — `scripts/ww2v2-scenevalidate.mjs`: mengukur foot sliding (titik telapak), kontinuitas senjata/sendi, kausalitas, memakai `scene-cast.ts` + `solveRigScene` (modul yang sama dengan video).
 1. **Kebenaran kode** — apakah sistem bekerja sesuai implementasinya? `scripts/ww2v2-test.mjs` (gait, jangkauan lengan/kaki, foot-planting semua mode, ciri individu, reaksi duck/fall) dan `tsc`.
 2. **QC teknis** — apakah keluaran memenuhi metrik? `ww2v2-smalltest.py`, `ww2v2-vehtest.py`, `ww2v2-vehtest2.py`, `ww2v2-audioqc.py`.
 3. **Persepsi manusia** — apakah terlihat/terdengar meyakinkan? `blind-faction-test.png` (+KEY, jangan dibuka dulu), `audio-manual-checklist.md`, tinjauan Angie/Dio. TIDAK digantikan oleh angka lapis 1–2.

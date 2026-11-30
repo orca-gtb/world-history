@@ -1,7 +1,7 @@
 import React from "react";
 import { type V, add, mixHex, rot } from "./math";
 import { type AnimId, type React as Rx, type Traits } from "./gait";
-import { solveRig, WD, type Rig } from "./rig2";
+import { solveRigScene, WD, type Rig } from "./rig2";
 import { WEAPON_ART, bipod } from "./weapons2";
 
 // SKIN: identitas visual tiap faksi (helm, potongan seragam, perlengkapan, sepatu). Senjata ditukar lewat skin.weapon, rig tetap sama.
@@ -101,8 +101,8 @@ export function figure(rig: Rig, sk: Skin, c: Tone, anim: AnimId, opt: { bipodY?
   return <g>{out}</g>;
 }
 
-export const Soldier: React.FC<{ skin: SkinId; anim: AnimId; t: number; phase?: number; x: number; y: number; px: number; flip?: boolean; haze?: number; hazeColor?: string; aimK?: number; shots?: number[]; kneel?: boolean; bipodY?: number; shadow?: boolean; rim?: boolean; rimColor?: string; opacity?: number; noWeapon?: boolean; traits?: Traits; react?: Rx; tempo?: number; from?: { anim: AnimId; phase?: number; kneel?: boolean }; k?: number }> = (p) => {
-  const sk = SKINS[p.skin], tt = p.t * (p.tempo ?? 1), rig = solveRig({ anim: p.anim, t: tt, phase: p.phase ?? 0, wclass: WD[sk.weapon].cls, weapon: sk.weapon, aimK: p.aimK, shots: p.shots, kneel: p.kneel, traits: p.traits, react: p.react, handset: sk.handset && (p.anim === "idle") }, p.from ? { from: { ...p.from, t: tt }, k: p.k ?? 1 } : undefined);
+export const Soldier: React.FC<{ skin: SkinId; anim: AnimId; t: number; phase?: number; x: number; y: number; px: number; flip?: boolean; haze?: number; hazeColor?: string; aimK?: number; shots?: number[]; kneel?: boolean; bipodY?: number; shadow?: boolean; rim?: boolean; rimColor?: string; opacity?: number; noWeapon?: boolean; traits?: Traits; react?: Rx; stop?: { t0: number; dX: number; dXf: number }; tempo?: number; from?: { anim: AnimId; phase?: number; kneel?: boolean }; k?: number }> = (p) => {
+  const sk = SKINS[p.skin], rig = solveRigScene({ weapon: sk.weapon, anim: p.anim, t: p.t, tempo: p.tempo, phase: p.phase, aimK: p.aimK, shots: p.shots, kneel: p.kneel, traits: p.traits, react: p.react, handset: sk.handset && p.anim === "idle", from: p.from, k: p.k, stop: p.stop });
   const c = toneOf(sk, p.haze ?? 0, p.hazeColor), s = p.px * sk.hs, sg = p.flip ? -1 : 1, opt = { bipodY: p.bipodY, flash: true, noWeapon: p.noWeapon };
   const rimPx = Math.max(0.9, s * 1.5);
   return (

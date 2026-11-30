@@ -1,0 +1,143 @@
+{
+ "report": {
+  "u0": {
+   "slip_maks_cm_s": {
+    "jalan": 14.36,
+    "transisi": 3.66,
+    "transisi_total": 0.11,
+    "berdiri": 0,
+    "reaksi": 0
+   },
+   "arm_over_cm": 0,
+   "leg_over_cm": 0,
+   "kecepatan_maks_senjata_cm_s": {
+    "popor": 246,
+    "moncong": 617
+   }
+  },
+  "u1": {
+   "slip_maks_cm_s": {
+    "jalan": 16.05,
+    "transisi": 1.15,
+    "transisi_total": 0.02,
+    "berdiri": 0,
+    "reaksi": 0
+   },
+   "arm_over_cm": 0,
+   "leg_over_cm": 0,
+   "kecepatan_maks_senjata_cm_s": {
+    "popor": 322,
+    "moncong": 514
+   }
+  },
+  "u2": {
+   "slip_maks_cm_s": {
+    "jalan": 11.9,
+    "transisi": 11.43,
+    "transisi_total": 0.2,
+    "berdiri": 0,
+    "reaksi": 0
+   },
+   "arm_over_cm": 0,
+   "leg_over_cm": 0,
+   "kecepatan_maks_senjata_cm_s": {
+    "popor": 234,
+    "moncong": 587
+   }
+  },
+  "u3": {
+   "slip_maks_cm_s": {
+    "jalan": 18.09,
+    "transisi": 10.98,
+    "transisi_total": 0.18,
+    "berdiri": 0,
+    "reaksi": 0
+   },
+   "arm_over_cm": 0,
+   "leg_over_cm": 0,
+   "kecepatan_maks_senjata_cm_s": {
+    "popor": 275,
+    "moncong": 746
+   }
+  },
+  "d0": {
+   "slip_maks_cm_s": {
+    "jalan": 0,
+    "transisi": 0,
+    "transisi_total": 0,
+    "berdiri": 0,
+    "reaksi": 0
+   },
+   "arm_over_cm": 0,
+   "leg_over_cm": 0,
+   "kecepatan_maks_senjata_cm_s": {
+    "popor": 247,
+    "moncong": 625
+   }
+  },
+  "mg": {
+   "slip_maks_cm_s": {
+    "jalan": 0,
+    "transisi": 0,
+    "transisi_total": 0,
+    "berdiri": 0,
+    "reaksi": 0
+   },
+   "arm_over_cm": 0,
+   "leg_over_cm": 0,
+   "kecepatan_maks_senjata_cm_s": {
+    "popor": 101,
+    "moncong": 563
+   }
+  },
+  "d2": {
+   "slip_maks_cm_s": {
+    "jalan": 0,
+    "transisi": 0,
+    "transisi_total": 0,
+    "berdiri": 0,
+    "reaksi": 0
+   },
+   "arm_over_cm": 0,
+   "leg_over_cm": 0,
+   "kecepatan_maks_senjata_cm_s": {
+    "popor": 244,
+    "moncong": 615
+   }
+  }
+ },
+ "spikes": [],
+ "caus": {
+  "tracer_di_luar_burst": 0,
+  "tracer_kena": {
+   "burst": 0,
+   "t_lepas": 8.817,
+   "t_tiba": 9.017
+  },
+  "jatuh_t0": 9.017,
+  "selisih_tiba_vs_jatuh_ms": 0,
+  "u1_kilatan_setelah_kena_frame": 0,
+  "kilatan_vs_jadwal_tembak_SESUDAH": {
+   "maks_ms": 0,
+   "per_prajurit_ms": {
+    "u0": 0,
+    "u1": 0,
+    "u2": 0,
+    "u3": 0,
+    "d0": 0,
+    "d2": 0
+   }
+  },
+  "kilatan_vs_jadwal_tembak_GAYA_LAMA": {
+   "maks_ms": 567,
+   "per_prajurit_ms": {
+    "u0": 0,
+    "u1": 333,
+    "u2": 567,
+    "u3": 267,
+    "d0": 0,
+    "d2": 0
+   }
+  }
+ }
+}

@@ -30,7 +30,9 @@ export function foot(u: number, g: Gait): Foot {
   if (u < b) return stance(u, g);
   const A0 = stance(b - 1e-6, g), A1 = stance(0, g), s = (u - b) / (1 - b), e = ease(s);
   const lift = g.lift * Math.pow(Math.sin(Math.PI * s), 1.15);
-  return { ankle: [lerp(A0.ankle[0], A1.ankle[0], e), lerp(A0.ankle[1], A1.ankle[1], e) - lift], psi: lerp(A0.psi, A1.psi, sm(s * 1.1)) };
+  // x: Hermite dengan kecepatan relatif -S di KEDUA ujung (kecepatan tanah = 0 saat lepas dan saat mendarat) -> kaki tidak 'mengerem' saat tumit menyentuh tanah
+  const m = -g.S * (1 - b), s2 = s * s, s3 = s2 * s, x = (2 * s3 - 3 * s2 + 1) * A0.ankle[0] + (s3 - 2 * s2 + s) * m + (-2 * s3 + 3 * s2) * A1.ankle[0] + (s3 - s2) * m;
+  return { ankle: [x, lerp(A0.ankle[1], A1.ankle[1], e) - lift], psi: lerp(A0.psi, A1.psi, sm(s * 1.1)) };
 }
 export type Hold = { butt: V; elev: number }; // butt dalam bingkai badan (t sepanjang tulang punggung, o ke depan); elev = sudut moncong naik (derajat) relatif badan
 export const HOLDS: Record<WClass, Record<"carry" | "port" | "aim", Hold>> = {
@@ -68,7 +70,8 @@ export function solvePose(pi: PoseIn): Pose {
     const br = Math.sin((2 * Math.PI * (t + ph * 4.2)) / 4.2), sx = 2.4 * (tr.sway ?? 1) * Math.sin((2 * Math.PI * (t + ph * 6.8)) / 6.8);
     const k = aimK, stanceKneel = !!pi.kneel;
     // idle: kaki menapak, berat badan berpindah; aim: kaki depan maju, badan condong
-    const nfx = lerp(-6, -22, k), ffx = lerp(8, 24, k);
+    const kf = k > 0 ? 1 : 0; // kuda-kuda bidik = TUJUAN langkah tetap (kaki tidak digeser perlahan); lengan/torso/senjata tetap naik bertahap lewat k
+    const nfx = lerp(-6, -22, kf), ffx = lerp(8, 24, kf);
     hipX = -sx * (1 - 0.6 * k); hipH = lerp(91 + 0.35 * sx * 0 - 0.5, 84, k) + 0.5 * br - (stanceKneel ? 30 : 0);
     // kaki menapak TETAP di dunia (bingkai figur); hanya pinggul yang bergeser saat berat badan berpindah
     nf = { ankle: [nfx + (stanceKneel ? -26 : 0), -8], psi: 0 }; ff = { ankle: [ffx, -8], psi: 0 };
@@ -102,5 +105,25 @@ export function blendPose(a: Pose, b: Pose, k: number): Pose {
   const nk = ik2(hip, an, LEG.thigh, LEG.shin, -1), fk = ik2(hip, af, LEG.thigh, LEG.shin, -1);
   return { hip, lean: L(a.lean, b.lean), headTilt: L(a.headTilt, b.headTilt), shoulderLift: L(a.shoulderLift, b.shoulderLift), nearFoot: { ankle: nk.end, psi: L(a.nearFoot.psi, b.nearFoot.psi) }, farFoot: { ankle: fk.end, psi: L(a.farFoot.psi, b.farFoot.psi) }, nearKnee: nk.mid, farKnee: fk.mid,
     butt: LV(a.butt, b.butt), elev: L(a.elev, b.elev), recoil: L(a.recoil, b.recoil), flash: b.flash, bob: L(a.bob, b.bob), swing: L(a.swing, b.swing), wob: L(a.wob, b.wob), mode: b.mode, u: b.u, legOver: Math.max(a.legOver, b.legOver) };
+}
+/** Blend BERHENTI (walk -> bidik) dalam koordinat DUNIA: kaki tumpu tetap menempel, kaki ayun mendarat di titik tujuan dunia, lalu kaki tumpu melangkah ke posisi bidik.
+ *  dX = perpindahan asal figur sejak mulai berhenti (cm), dXf = perpindahan total sampai berhenti. Posisi kaki dihitung di dunia lalu dikurangi dX -> bingkai figur. */
+export type StopBlend = { k: number; dX: number; dXf: number; start: Pose };
+export function blendStop(a: Pose, b: Pose, st: StopBlend): Pose {
+  const { k, dX, dXf, start } = st, L = (x: number, y: number) => lerp(x, y, ease(k)), LV = (p: V, q: V): V => lerpV(p, q, ease(k));
+  const hip = LV(a.hip, b.hip);
+  const planted = (f: Foot) => -f.ankle[1] <= 8.6 && Math.abs(f.psi) < 1;
+  const feet = [{ f0: start.nearFoot, fb: b.nearFoot }, { f0: start.farFoot, fb: b.farFoot }].map((q) => { const T = dXf + q.fb.ankle[0], P0 = q.f0.ankle[0]; return { ...q, T, P0, pl: planted(q.f0) }; });
+  const nPl = feet.filter((q) => q.pl).length; const order = feet.map((q, i) => ({ i, d: Math.abs(q.T - q.P0), pl: q.pl })).filter((q) => q.pl).sort((x, y) => y.d - x.d);
+  const win = (i: number): [number, number] => { const r = order.findIndex((q) => q.i === i); const swingFirst = nPl < 2; return swingFirst ? [0.5, 0.95] : r === 0 ? [0.15, 0.55] : [0.5, 0.95]; };
+  const out = feet.map((q, i) => {
+    let w: number, y: number, psi: number;
+    if (q.pl) { const [k0, k1] = win(i), s = clamp((k - k0) / (k1 - k0), 0, 1), e = ease(s); w = lerp(q.P0, q.T, e); y = -8 - 7 * Math.sin(Math.PI * s); psi = 0; }
+    else { const kl = 0.5, s = clamp(k / kl, 0, 1), e = ease(s); w = lerp(q.P0, q.T, e); y = lerp(q.f0.ankle[1], -8, e) - 6 * Math.sin(Math.PI * s); psi = lerp(q.f0.psi, 0, e); }
+    return { ankle: [w - dX, y] as V, psi };
+  });
+  const nk = ik2(hip, out[0].ankle, LEG.thigh, LEG.shin, -1), fk = ik2(hip, out[1].ankle, LEG.thigh, LEG.shin, -1);
+  return { hip, lean: L(a.lean, b.lean), headTilt: L(a.headTilt, b.headTilt), shoulderLift: L(a.shoulderLift, b.shoulderLift), nearFoot: { ankle: nk.end, psi: out[0].psi }, farFoot: { ankle: fk.end, psi: out[1].psi }, nearKnee: nk.mid, farKnee: fk.mid,
+    butt: LV(a.butt, b.butt), elev: L(a.elev, b.elev), recoil: L(a.recoil, b.recoil), flash: b.flash, bob: L(a.bob, b.bob), swing: L(a.swing, b.swing), wob: L(a.wob, b.wob), mode: b.mode, u: b.u, legOver: Math.max(nk.over, fk.over) };
 }
 export { hash, add, rot };

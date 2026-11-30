@@ -1,25 +1,22 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Soldier, SKINS, type SkinId } from "./Soldier";
+import { Soldier, type SkinId } from "./Soldier";
 import { Vehicle, Puffs } from "./Vehicles2";
-import { solveRig, WD } from "./rig2";
+import { solveRigScene } from "./rig2";
 import { hash, mixHex, clamp, type V } from "./math";
 import { speedOf, type AnimId, type Traits } from "./gait";
 import EV from "./showcase-events.json";
-import { W, H, RIDGE, camAt, mkProj, dist, type Pj } from "./scene-math";
+import { W, H, RIDGE, camAt, mkProj, dist } from "./scene-math";
+import { US_CAST, DE_CAST, TRACERS, TRAVEL, HIT_TIME, usState, usFinalX, deState } from "./scene-cast";
 
 export const SC_FPS = 30, SC_TOTAL = EV.dur * 30;
 const HAZE = "#c2a074";
 const F = (n: number) => Math.round(n * 10) / 10;
 
 const SOLDIER_EVENTS = EV as any;
-const RX = (id: string) => (EV as any).reactions.find((r: any) => r.id === id) as { kind: "duck" | "fall"; t0: number; dir?: 1 | -1 } | undefined;
 type Item = { z: number; node: React.ReactNode };
-export const mgShots = () => { const o: number[] = []; for (const [a, b] of EV.mg) for (let t = a; t < b; t += EV.mgInterval) o.push(+t.toFixed(3)); return o; };
-const MG = mgShots();
-const muzzleScreen = (skin: SkinId, p: Pj, flip: boolean, anim: AnimId, t: number, extra: any): V => { const sk = SKINS[skin], r = solveRig({ anim, t, phase: 0, wclass: WD[sk.weapon].cls, weapon: sk.weapon, ...extra }); const sg = flip ? -1 : 1; return [p.sx + sg * r.muzzleW[0] * p.pc, p.sy + r.muzzleW[1] * p.pc]; };
 
-export const Showcase: React.FC<{ still?: number }> = ({ still }) => {
+export const Showcase: React.FC<{ still?: number; noFg?: boolean }> = ({ still, noFg }) => {
   const fr = useCurrentFrame(), t = still ?? fr / SC_FPS, pj = mkProj(t), cam = camAt(t), items: Item[] = [];
   const push = (z: number, node: React.ReactNode) => items.push({ z, node });
   const fade = Math.min(1, (EV.dur - t) / 0.6); // visual sudah penuh sejak frame 0; hanya fade-out di akhir
@@ -68,31 +65,31 @@ export const Showcase: React.FC<{ still?: number }> = ({ still }) => {
     push(16.7, <g key="pz"><Puffs x={F(p.sx + 2.7 * p.k)} y={F(p.sy - 0.9 * p.k)} px={p.pc} t={t} n={7} life={3} dx={60} rise={120} r0={6} grow={24} color="#4b4033" alpha={0.26} seed={30} /><Vehicle kind="panzer4" t={t} x={p.sx} y={p.sy} px={p.pc} flip fireTimes={EV.panzer} haze={Math.min(p.haze * 0.6, 0.4)} hazeColor={HAZE} />
       {EV.panzer.map((s, i) => t > s && t < s + 4 ? <Puffs key={i} x={F(mz[0])} y={F(mz[1])} px={p.pc} t={t - s} n={9} life={3.6} dx={-170} rise={40} r0={18} grow={86} color="#b6a68a" alpha={0.5} seed={33 + i} flip={false} /> : null)}</g>); }
   const par = pj(0, 13.6);
-  const DE_TR: Traits[] = [{ sway: 1.3, look: 5 }, { sway: 0.6 }, { sway: 1.0, look: -4 }];
-  const DE: { skin: SkinId; X: number; shots: number[]; key: string }[] = [{ skin: "de_rifleman", X: 6.4, shots: SOLDIER_EVENTS.de_shots.d0, key: "d0" }, { skin: "de_mg", X: 8.7, shots: MG, key: "mg" }, { skin: "de_rifleman", X: 11.0, shots: SOLDIER_EVENTS.de_shots.d2, key: "d2" }];
-  DE.forEach((d, i) => { const p = pj(d.X, 14.1), aimK = clamp((t - 6.7) / 0.7, 0, 1), anim: AnimId = t < 6.7 ? "idle" : t < 8.2 ? "aim" : "fire";
-    push(14.1, <Soldier key={d.key} skin={d.skin} anim={anim} traits={DE_TR[i]} react={RX(d.key)} t={t} phase={i * 0.31} x={p.sx} y={p.sy} px={p.pc} flip kneel aimK={aimK} shots={d.shots} bipodY={d.skin === "de_mg" ? -70 : undefined} haze={Math.min(p.haze * 0.6, 0.4)} hazeColor={HAZE} />); });
+  DE_CAST.forEach((d, i) => { const st = deState(d, t, d.key), p = pj(d.X, 14.1);
+    push(14.1, <Soldier key={d.key} skin={d.skin} anim={st.anim} traits={d.tr} react={st.react} t={t} phase={i * 0.31} x={p.sx} y={p.sy} px={p.pc} flip kneel aimK={st.aimK} shots={d.shots} bipodY={d.skin === "de_mg" ? -70 : undefined} haze={Math.min(p.haze * 0.6, 0.4)} hazeColor={HAZE} />); });
   push(13.6, (() => { const row = (yo: number, off: number) => Array.from({ length: 12 }).map((_, i) => { const X = 4.9 + i * 0.62 + off, a = pj(X, 13.6), b = pj(X + 0.6, 13.6); return <rect key={`${yo}-${i}`} x={F(a.sx)} y={F(a.sy - (yo + 0.24) * a.k)} width={F(b.sx - a.sx + 0.8)} height={F(0.3 * a.k)} rx={F(0.1 * a.k)} fill={mixHex("#28211a", HAZE, par.haze)} stroke="#d9a860" strokeOpacity={0.22} strokeWidth={0.8} />; }); return <g key="parapet">{[0, 0.24, 0.47].map((y, n) => row(y, n % 2 ? 0.3 : 0))}</g>; })());
   // ---- MIDGROUND: Sherman + infanteri US ----
   { const dS = dist(190, t, 7.3, 1.4), X = -15.2 + dS / 100, p = pj(X, 11.6), mv = t < 8.7, mz = [p.sx + 3.52 * p.k, p.sy - 1.9 * p.k] as V;
     push(11.6, <g key="sh"><Puffs x={F(p.sx - 2.9 * p.k)} y={F(p.sy - 1.0 * p.k)} px={p.pc} t={t} n={7} life={2.6} dx={-60} rise={150} r0={6} grow={24} color="#4b4033" alpha={0.3} seed={50} /><Puffs x={F(p.sx - 3.1 * p.k)} y={F(p.sy)} px={p.pc} t={t} n={9} life={2.4} dx={-80} rise={55} r0={22} grow={60} color="#8a7456" alpha={mv ? 0.34 : 0.1} seed={51} /><Vehicle kind="sherman" t={t} x={p.sx} y={p.sy} px={p.pc} dist={dS} moving={mv} fireTimes={EV.sherman} haze={Math.min(p.haze * 0.6, 0.4)} hazeColor={HAZE} />
       {EV.sherman.map((s, i) => t > s && t < s + 4 ? <Puffs key={i} x={F(mz[0])} y={F(mz[1])} px={p.pc} t={t - s} n={9} life={3.4} dx={150} rise={40} r0={16} grow={80} color="#b6a68a" alpha={0.5} seed={60 + i} /> : null)}</g>); }
-  const US: { X0: number; Z: number; ph: number; tp: number; key: string; tr: Traits }[] = [{ X0: -9.6, Z: 9.5, ph: 0.0, tp: 1.0, key: "u0", tr: { stride: 1.0, lean: 2, look: 3 } }, { X0: -11.8, Z: 10.3, ph: 0.37, tp: 1.04, key: "u1", tr: { stride: 0.94, crouch: 6, lean: 4, carry: "port", look: -4 } }, { X0: -8.2, Z: 10.7, ph: 0.71, tp: 0.96, key: "u2", tr: { stride: 1.06, lean: -1, bob: 1.2, look: 5 } }, { X0: -13.4, Z: 9.2, ph: 0.18, tp: 1.02, key: "u3", tr: { stride: 0.98, crouch: 3, carry: "port" } }];
-  const usX = (u: { X0: number; tp: number; tr: Traits }) => u.X0 + dist((speedOf("walk", u.tr) / 100) * u.tp, 99, EV.stop, EV.blend);
-  US.forEach((u) => { const v = (speedOf("walk", u.tr) / 100) * u.tp, X = u.X0 + dist(v, t, EV.stop, EV.blend), p = pj(X, u.Z), k = clamp((t - EV.stop) / EV.blend, 0, 1), aimK = clamp((t - EV.stop) / 0.9, 0, 1), after = t >= EV.stop;
-    push(u.Z, <Soldier key={u.key} skin="us_rifleman" anim={after ? (t > 8.3 ? "fire" : "aim") : "walk"} traits={u.tr} react={RX(u.key)} from={after && k < 1 ? { anim: "walk", phase: u.ph } : undefined} k={k} t={t} tempo={u.tp} phase={u.ph} x={p.sx} y={p.sy} px={p.pc} aimK={aimK} shots={(SOLDIER_EVENTS.us_shots as any)[u.key]} haze={Math.min(p.haze * 0.6, 0.4)} hazeColor={HAZE} />); });
+  US_CAST.forEach((u) => { const st = usState(u, t), p = pj(st.X, u.Z);
+    push(u.Z, <Soldier key={u.key} skin="us_rifleman" anim={st.anim} traits={u.tr} react={st.react} from={st.from} k={st.k} stop={st.stop} t={t} tempo={u.tp} phase={u.ph} x={p.sx} y={p.sy} px={p.pc} aimK={st.aimK} shots={st.shots} haze={Math.min(p.haze * 0.6, 0.4)} hazeColor={HAZE} />); });
   // ---- FOREGROUND: operator radio US + penembak berlutut ----
   { const p = pj(-3.1, 7.0), talking = t > EV.radio[0].t0 - 0.3 && t < EV.radio[0].t0 + EV.radio[0].dur + 0.5; push(7.0, <Soldier key="radio" skin="us_radio" anim="idle" t={t} phase={0.2} x={p.sx} y={p.sy} px={p.pc} haze={Math.min(p.haze * 0.6, 0.4)} hazeColor={HAZE} />); void talking; }
-  { const p = pj(-5.0, 6.4), anim: AnimId = t < 8.1 ? "aim" : "fire"; push(6.4, <g key="kneel" filter="url(#fgblur)" opacity={0.88}><Soldier skin="us_rifleman" anim={anim} t={t} phase={0.6} x={p.sx} y={p.sy} px={p.pc} kneel aimK={1} shots={SOLDIER_EVENTS.us_shots.kneel} haze={0.4} hazeColor="#0a0703" rim={false} shadow={false} /></g>); }
+  if (!noFg) { const p = pj(-5.0, 6.4), anim: AnimId = t < 8.1 ? "aim" : "fire"; push(6.4, <g key="kneel" filter="url(#fgblur)" opacity={0.88}><Soldier skin="us_rifleman" anim={anim} t={t} phase={0.6} x={p.sx} y={p.sy} px={p.pc} kneel aimK={1} shots={SOLDIER_EVENTS.us_shots.kneel} haze={0.4} hazeColor="#0a0703" rim={false} shadow={false} /></g>); }
   // ---- efek: ledakan, tracer, debu melayang ----
   EV.impacts.forEach((im, n) => { const a = t - im.t; if (a < -0.05 || a > 4.5) return; const p = pj(im.X, im.Z), px = p.pc * im.s, parts = Array.from({ length: 26 }).map((_, i) => { const ang = -Math.PI / 2 + (hash(i * 3 + n) - 0.5) * 2.1, sp = 380 + hash(i * 7 + n) * 560, tt = Math.max(0, a); return { x: p.sx + Math.cos(ang) * sp * tt * px * 0.01 * 1.6, y: p.sy + (Math.sin(ang) * sp * tt - 900 * tt * tt * -0.5 * -1) * px * 0.01 * 1.6 * 1, r: (4 + hash(i * 11) * 9) * px * 0.1 * 1.6 }; });
     push(im.Z + 1.6, <g key={"im-s" + n}><Puffs x={p.sx} y={F(p.sy - 20 * px)} px={px} t={Math.max(0, a)} n={10} life={4.6} dx={80} rise={380} r0={34} grow={170} color="#6b5c46" alpha={a > 0 ? 0.42 : 0} seed={70 + n} /></g>);
     push(im.Z - 0.4, <g key={"im" + n}>{a < 0.14 && <circle cx={p.sx} cy={F(p.sy - 60 * px)} r={F((60 + a * 900) * px)} fill="#ffd9a0" opacity={0.85 * (1 - a / 0.14)} />}
       {parts.map((q, i) => <circle key={i} cx={F(q.x)} cy={F(q.y)} r={F(q.r)} fill="#2c2217" opacity={clamp(1 - a / 1.3, 0, 1)} />)}
     </g>); });
-  const burst = EV.mg.find(([a, b]) => t >= a && t <= b + 0.3);
-  const mgP = pj(8.7, 14.1), mgM = muzzleScreen("de_mg", mgP, true, t < 8.2 ? "aim" : "fire", t, { aimK: 1, shots: MG, kneel: true });
-  if (burst) { const u1 = US[1], tp = pj(usX(u1), u1.Z), tgt: V = [tp.sx, tp.sy - 1.0 * tp.k]; for (let r = 0; r < 14; r++) { const t0 = burst[0] + r * 0.09 + hash(r) * 0.03, p = (t - t0) / 0.2; if (p > 0 && p < 1) { const a: V = [mgM[0] + (tgt[0] - mgM[0]) * Math.max(0, p - 0.15), mgM[1] + (tgt[1] - mgM[1]) * Math.max(0, p - 0.15)], b: V = [mgM[0] + (tgt[0] - mgM[0]) * p, mgM[1] + (tgt[1] - mgM[1]) * p]; push(9.0, <g key={"tr" + r}><line x1={F(a[0])} y1={F(a[1])} x2={F(b[0])} y2={F(b[1])} stroke="#ffcf73" strokeWidth={5} opacity={0.35} strokeLinecap="round" /><line x1={F(a[0])} y1={F(a[1])} x2={F(b[0])} y2={F(b[1])} stroke="#fff3cf" strokeWidth={2} strokeLinecap="round" /></g>); } } }
+  const mgP = pj(8.7, 14.1), mgSt = deState(DE_CAST[1], t, "mg"), mgRig = solveRigScene({ weapon: "mg42", anim: mgSt.anim, t, phase: 0.31, aimK: mgSt.aimK, shots: DE_CAST[1].shots, kneel: true, traits: DE_CAST[1].tr, react: mgSt.react }), mgM: V = [mgP.sx - mgRig.muzzleW[0] * mgP.pc, mgP.sy + mgRig.muzzleW[1] * mgP.pc]; // juru MG menghadap kiri (flip)
+  { const u1 = US_CAST[1], fx = usFinalX(u1);
+    TRACERS.forEach((tr, n) => { const pr = (t - tr.t0) / TRAVEL; if (pr <= 0 || pr >= 1) return; const q = pj(fx + tr.offX, u1.Z), tgt: V = [q.sx, q.sy - 1.0 * q.k];
+      const a: V = [mgM[0] + (tgt[0] - mgM[0]) * Math.max(0, pr - 0.15), mgM[1] + (tgt[1] - mgM[1]) * Math.max(0, pr - 0.15)], b: V = [mgM[0] + (tgt[0] - mgM[0]) * pr, mgM[1] + (tgt[1] - mgM[1]) * pr];
+      push(9.0, <g key={"tr" + n}><line x1={F(a[0])} y1={F(a[1])} x2={F(b[0])} y2={F(b[1])} stroke="#ffcf73" strokeWidth={5} opacity={0.35} strokeLinecap="round" /><line x1={F(a[0])} y1={F(a[1])} x2={F(b[0])} y2={F(b[1])} stroke="#fff3cf" strokeWidth={2} strokeLinecap="round" /></g>); });
+    // kena: kepulan debu singkat di dada u1 saat tracer tiba (sebab -> akibat: tracer -> debu -> hentakan -> roboh)
+    const hp = pj(fx, u1.Z); if (t >= HIT_TIME && t < HIT_TIME + 0.55) push(u1.Z - 0.3, <g key="hitpuff"><Puffs x={F(hp.sx)} y={F(hp.sy - 1.05 * hp.k)} px={hp.pc} t={t - HIT_TIME} n={6} life={0.55} dx={-26} rise={14} r0={3} grow={14} color="#a89572" alpha={0.55} seed={91} /></g>); }
   push(4.4, <g key="motes">{Array.from({ length: 34 }).map((_, i) => { const x = ((hash(i) * W + t * (8 + hash(i + 2) * 14) - cam.x * 55) % W + W) % W, y = 120 + hash(i * 3) * 760 + 14 * Math.sin(t * 0.7 + i); return <circle key={i} cx={F(x)} cy={F(y)} r={1 + hash(i * 5) * 2.2} fill="#ffe9bd" opacity={0.18 + 0.2 * hash(i * 9)} />; })}</g>);
   // foreground occlusion (Z dekat, paralaks besar): gundukan tanah, tiang pagar & kawat berduri, rumput
   push(3.2, (() => { const a = pj(-5.2, 3.2), px = a.k; return <g key="fg1" filter="url(#fgblur2)"><path d={`M${F(a.sx - 1.9 * px)},${H + 2} Q${F(a.sx - 1.2 * px)},${F(a.sy - 0.4 * px)} ${F(a.sx)},${F(a.sy - 0.15 * px)} Q${F(a.sx + 1.1 * px)},${F(a.sy + 0.05 * px)} ${F(a.sx + 1.9 * px)},${H + 2} Z`} fill="#0f0b07" />{Array.from({ length: 22 }).map((_, i) => { const x = a.sx + (hash(i) - 0.5) * 3.2 * px, h = (0.25 + hash(i * 3) * 0.55) * px; return <path key={i} d={`M${F(x)},${F(a.sy + 0.1 * px)} q${F(2 + 6 * Math.sin(t * 1.3 + i))},${F(-h * 0.5)} ${F(hash(i) * 14 - 4)},${F(-h)}`} stroke="#0f0b07" strokeWidth={3} fill="none" strokeLinecap="round" />; })}</g>; })());

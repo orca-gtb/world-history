@@ -1,0 +1,194 @@
+[
+ {
+  "no": 1,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 220,
+  "kabut": 0.35,
+  "oklusi": true,
+  "flip": 0
+ },
+ {
+  "no": 2,
+  "kendaraan": "Panzer IV (Wehrmacht)",
+  "panjang_px": 220,
+  "kabut": 0.6,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 3,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 220,
+  "kabut": 0.6,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 4,
+  "kendaraan": "T-34 (Soviet)",
+  "panjang_px": 120,
+  "kabut": 0.35,
+  "oklusi": false,
+  "flip": 0
+ },
+ {
+  "no": 5,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 120,
+  "kabut": 0.6,
+  "oklusi": true,
+  "flip": 0
+ },
+ {
+  "no": 6,
+  "kendaraan": "T-34 (Soviet)",
+  "panjang_px": 220,
+  "kabut": 0.6,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 7,
+  "kendaraan": "Panzer IV (Wehrmacht)",
+  "panjang_px": 400,
+  "kabut": 0.35,
+  "oklusi": true,
+  "flip": 1
+ },
+ {
+  "no": 8,
+  "kendaraan": "Panzer IV (Wehrmacht)",
+  "panjang_px": 220,
+  "kabut": 0.35,
+  "oklusi": true,
+  "flip": 1
+ },
+ {
+  "no": 9,
+  "kendaraan": "Panzer IV (Wehrmacht)",
+  "panjang_px": 400,
+  "kabut": 0.8,
+  "oklusi": false,
+  "flip": 0
+ },
+ {
+  "no": 10,
+  "kendaraan": "Panzer IV (Wehrmacht)",
+  "panjang_px": 400,
+  "kabut": 0.8,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 11,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 120,
+  "kabut": 0.35,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 12,
+  "kendaraan": "Panzer IV (Wehrmacht)",
+  "panjang_px": 120,
+  "kabut": 0.35,
+  "oklusi": false,
+  "flip": 0
+ },
+ {
+  "no": 13,
+  "kendaraan": "T-34 (Soviet)",
+  "panjang_px": 220,
+  "kabut": 0.6,
+  "oklusi": false,
+  "flip": 0
+ },
+ {
+  "no": 14,
+  "kendaraan": "Panzer IV (Wehrmacht)",
+  "panjang_px": 120,
+  "kabut": 0.6,
+  "oklusi": true,
+  "flip": 0
+ },
+ {
+  "no": 15,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 400,
+  "kabut": 0.35,
+  "oklusi": true,
+  "flip": 1
+ },
+ {
+  "no": 16,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 400,
+  "kabut": 0.8,
+  "oklusi": false,
+  "flip": 0
+ },
+ {
+  "no": 17,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 400,
+  "kabut": 0.35,
+  "oklusi": true,
+  "flip": 0
+ },
+ {
+  "no": 18,
+  "kendaraan": "T-34 (Soviet)",
+  "panjang_px": 120,
+  "kabut": 0.35,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 19,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 400,
+  "kabut": 0.8,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 20,
+  "kendaraan": "Panzer IV (Wehrmacht)",
+  "panjang_px": 120,
+  "kabut": 0.35,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 21,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 120,
+  "kabut": 0.35,
+  "oklusi": false,
+  "flip": 0
+ },
+ {
+  "no": 22,
+  "kendaraan": "T-34 (Soviet)",
+  "panjang_px": 400,
+  "kabut": 0.8,
+  "oklusi": false,
+  "flip": 1
+ },
+ {
+  "no": 23,
+  "kendaraan": "T-34 (Soviet)",
+  "panjang_px": 400,
+  "kabut": 0.35,
+  "oklusi": true,
+  "flip": 1
+ },
+ {
+  "no": 24,
+  "kendaraan": "Sherman (US)",
+  "panjang_px": 220,
+  "kabut": 0.35,
+  "oklusi": true,
+  "flip": 1
+ }
+]

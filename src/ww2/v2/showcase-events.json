@@ -1,5 +1,5 @@
 {
- "_note": "Satu sumber waktu untuk gambar (Showcase.tsx) DAN audio (scripts/ww2v2-mix.py). Detik sejak awal scene.",
+ "_note": "Waktu kejadian untuk gambar (Showcase.tsx) DAN audio (scripts/ww2v2-mix.py). reactions.u1.t0 DIGANTI di kode oleh waktu tiba tracer yang mengenai (scene-cast.ts: HIT_TIME).",
  "dur": 15,
  "stop": 7.3,
  "blend": 0.55,
@@ -127,7 +127,7 @@
   {
    "id": "u1",
    "kind": "fall",
-   "t0": 9.0,
+   "t0": 9.017,
    "dir": -1
   },
   {
