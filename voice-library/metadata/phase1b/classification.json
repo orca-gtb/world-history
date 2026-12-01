@@ -1,0 +1,1175 @@
+{
+ "source_label": {
+  "cats": "INFERENCE",
+  "card_type": "VISUAL"
+ },
+ "codes": {
+  "ACK": "Acknowledgment",
+  "MOVE": "Movement",
+  "COMBAT": "Combat",
+  "UF": "Under Fire",
+  "PREP": "Reload / Preparation",
+  "CAS": "Casualty / medis",
+  "CMD": "Command",
+  "SPOT": "Enemy Spotted / targeting",
+  "VEHCOM": "Vehicle Communication",
+  "REINF": "Reinforcement",
+  "SKILL": "Active Skill",
+  "OTHER": "Other / Unknown"
+ },
+ "card_codes": {
+  "INF": "infanteri/regu",
+  "VEH": "kendaraan",
+  "GUN": "meriam/senjata tarik/pos senjata",
+  "BLD": "bangunan/tenda/bunker",
+  "HERO": "kartu potret bingkai ungu",
+  "SKILL": "ikon skill aktif"
+ },
+ "lines": {
+  "wehrmacht-vS07": {
+   "cats": [
+    "CMD"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS08": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS09": {
+   "cats": [
+    "COMBAT",
+    "CMD"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS10": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS11": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS12": {
+   "cats": [
+    "COMBAT",
+    "CMD"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS13": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS14": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS15": {
+   "cats": [
+    "CMD"
+   ],
+   "card_type": "GUN"
+  },
+  "wehrmacht-vS16": {
+   "cats": [
+    "COMBAT",
+    "CMD"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS17": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS18": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS19": {
+   "cats": [
+    "COMBAT",
+    "CMD"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS20": {
+   "cats": [
+    "PREP",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS21": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "GUN"
+  },
+  "wehrmacht-vS22": {
+   "cats": [
+    "ACK",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS23": {
+   "cats": [
+    "PREP",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS24": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "BLD"
+  },
+  "wehrmacht-vS25": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS26": {
+   "cats": [
+    "PREP",
+    "CAS"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS27": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS28": {
+   "cats": [
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS29": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS30": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS31": {
+   "cats": [
+    "UF",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS32": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS33": {
+   "cats": [
+    "SPOT",
+    "COMBAT"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS34": {
+   "cats": [
+    "SPOT",
+    "PREP"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS35": {
+   "cats": [
+    "CMD"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS36": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "wehrmacht-vS37": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS38": {
+   "cats": [
+    "PREP",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "wehrmacht-vS39": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "HERO"
+  },
+  "wehrmacht-vS40": {
+   "cats": [
+    "REINF",
+    "SKILL"
+   ],
+   "card_type": "HERO"
+  },
+  "wehrmacht-vS41": {
+   "cats": [
+    "COMBAT",
+    "CMD"
+   ],
+   "card_type": "HERO"
+  },
+  "wehrmacht-vS42": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "HERO"
+  },
+  "ostheer-vS02": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS03": {
+   "cats": [
+    "CAS"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS04": {
+   "cats": [
+    "COMBAT",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS05": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "BLD"
+  },
+  "ostheer-vS06": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS07": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS08": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS09": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "BLD"
+  },
+  "ostheer-vS10": {
+   "cats": [
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS11": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS12": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS13": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS14": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "GUN"
+  },
+  "ostheer-vS15": {
+   "cats": [
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS16": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS17": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS18": {
+   "cats": [
+    "PREP",
+    "CMD"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS19": {
+   "cats": [
+    "PREP",
+    "CMD"
+   ],
+   "card_type": "GUN"
+  },
+  "ostheer-vS20": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "GUN"
+  },
+  "ostheer-vS21": {
+   "cats": [
+    "ACK",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS22": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "BLD"
+  },
+  "ostheer-vS23": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "BLD"
+  },
+  "ostheer-vS24": {
+   "cats": [
+    "PREP",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS25": {
+   "cats": [
+    "REINF"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS26": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS27": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS28": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS29": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS30": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS31": {
+   "cats": [
+    "MOVE",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS32": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS33": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "ostheer-vS34": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS35": {
+   "cats": [
+    "ACK",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS36": {
+   "cats": [
+    "PREP",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS37": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "HERO"
+  },
+  "ostheer-vS38": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS38b": {
+   "cats": [
+    "CMD",
+    "COMBAT"
+   ],
+   "card_type": "VEH"
+  },
+  "ostheer-vS39": {
+   "cats": [
+    "ACK",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS02": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS03": {
+   "cats": [
+    "PREP",
+    "CAS"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS02b": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS04": {
+   "cats": [
+    "CMD"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS05": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS06": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "GUN"
+  },
+  "us-vS07": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS08": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS09": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS10": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS11": {
+   "cats": [
+    "SPOT",
+    "COMBAT"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS11b": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS12": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "GUN"
+  },
+  "us-vS13": {
+   "cats": [
+    "OTHER",
+    "PREP",
+    "CAS"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS14": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS15": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS17": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "GUN"
+  },
+  "us-vS18": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "BLD"
+  },
+  "us-vS19": {
+   "cats": [
+    "COMBAT",
+    "PREP"
+   ],
+   "card_type": "GUN"
+  },
+  "us-vS20": {
+   "cats": [
+    "ACK",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS21": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS22": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS23": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS24": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS25": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS26": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS27": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS28": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS33": {
+   "cats": [
+    "ACK",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS34": {
+   "cats": [
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS35": {
+   "cats": [
+    "SPOT",
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS36": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS38": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS39": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "us-vS40": {
+   "cats": [
+    "PREP",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "us-vS41": {
+   "cats": [
+    "ACK",
+    "MOVE"
+   ],
+   "card_type": "HERO"
+  },
+  "us-vS42": {
+   "cats": [
+    "CMD"
+   ],
+   "card_type": "HERO"
+  },
+  "us-vS43": {
+   "cats": [
+    "COMBAT",
+    "MOVE"
+   ],
+   "card_type": "HERO"
+  },
+  "us-vS44": {
+   "cats": [
+    "MOVE"
+   ],
+   "card_type": "HERO"
+  },
+  "us-vS45": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "HERO"
+  },
+  "us-vS46": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "HERO"
+  },
+  "us-vS47": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS04": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS05": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS06": {
+   "cats": [
+    "MOVE",
+    "UF"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS07": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS08": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS09": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS10": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "BLD"
+  },
+  "soviet-vS11": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS12": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS13": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS14": {
+   "cats": [
+    "UF",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS15": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS16": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "GUN"
+  },
+  "soviet-vS17": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS18": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS19": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS20": {
+   "cats": [
+    "REINF",
+    "ACK"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS21": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS22": {
+   "cats": [
+    "ACK",
+    "VEHCOM"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS23": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "GUN"
+  },
+  "soviet-vS24": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS25": {
+   "cats": [
+    "CMD"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS26": {
+   "cats": [
+    "REINF"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS27": {
+   "cats": [
+    "ACK",
+    "REINF",
+    "SKILL"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS28": {
+   "cats": [
+    "PREP",
+    "REINF",
+    "SKILL"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS29": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS30": {
+   "cats": [
+    "ACK",
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS31": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS32": {
+   "cats": [
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS33": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS34": {
+   "cats": [
+    "SPOT"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS35": {
+   "cats": [
+    "ACK",
+    "PREP",
+    "CMD",
+    "MOVE"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS36": {
+   "cats": [
+    "COMBAT"
+   ],
+   "card_type": "INF"
+  },
+  "soviet-vS37": {
+   "cats": [
+    "PREP"
+   ],
+   "card_type": "VEH"
+  },
+  "soviet-vS38": {
+   "cats": [
+    "CMD"
+   ],
+   "card_type": "HERO"
+  },
+  "soviet-vS39": {
+   "cats": [
+    "OTHER",
+    "ACK",
+    "PREP"
+   ],
+   "card_type": "HERO"
+  },
+  "soviet-vS40": {
+   "cats": [
+    "CMD",
+    "SKILL"
+   ],
+   "card_type": "HERO"
+  },
+  "soviet-vS41": {
+   "cats": [
+    "COMBAT",
+    "CMD"
+   ],
+   "card_type": "VEH"
+  },
+  "active-vS02": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS03": {
+   "cats": [
+    "CMD",
+    "MOVE",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS04": {
+   "cats": [
+    "OTHER",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS05": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS06": {
+   "cats": [
+    "SPOT",
+    "MOVE",
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS07": {
+   "cats": [
+    "SPOT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS08": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS09": {
+   "cats": [
+    "REINF",
+    "CMD",
+    "PREP",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS10": {
+   "cats": [
+    "ACK",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS11": {
+   "cats": [
+    "PREP",
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS12": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS21": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS28": {
+   "cats": [
+    "COMBAT",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS29": {
+   "cats": [
+    "ACK",
+    "MOVE",
+    "VEHCOM",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS30": {
+   "cats": [
+    "PREP",
+    "VEHCOM",
+    "SKILL"
+   ],
+   "card_type": "SKILL"
+  },
+  "active-vS31b": {
+   "cats": [
+    "ACK"
+   ],
+   "card_type": "VEH"
+  },
+  "active-vS32": {
+   "cats": [
+    "CMD",
+    "COMBAT"
+   ],
+   "card_type": "HERO"
+  },
+  "active-vS32b": {
+   "cats": [
+    "OTHER"
+   ],
+   "card_type": "VEH"
+  }
+ }
+}
