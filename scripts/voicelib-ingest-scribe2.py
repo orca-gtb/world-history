@@ -7,7 +7,7 @@ Pipeline SAMA untuk kelima sumber (wehrmacht, ostheer, us, soviet, active). Tran
 Speaker ID = label teknis dari Scribe; TIDAK dipakai menyimpulkan identitas/pangkat/jenis unit.
 Status: CONFIRMED hanya setelah verifikasi manusia (otomatis tidak pernah diberikan di sini); NEEDS REVIEW; UNKNOWN (bukan dialog / tak dapat dinilai).
 Ambang bersifat heuristik dan dicatat di laporan. Pakai: python3 scripts/voicelib-ingest-scribe2.py [src ...]"""
-import json, re, os, sys, glob, math, random, subprocess, collections
+import json, re, os, sys, glob, math, random, subprocess, collections, hashlib
 import numpy as np
 
 ROOT = "voice-library"; EXT = f"{ROOT}/reference/transcripts_external"; OUTV = f"{ROOT}/reference/transcripts"
@@ -20,6 +20,7 @@ SR = 16000; HOP = 160; FPS = SR / HOP  # 100 frame/dtk
 TH = dict(gap_split=1.5, long_word=3.0, long_unit=12.0, ev_long_sfx=4.0, ev_long_music=20.0, sil_db=-55.0, word_sil_frac=0.5,
           ev_sil_frac=0.3, acoustic_tol=0.25, nomatch_frac=0.2, partial_frac=0.5, collapse_n=3, cps_hi=25.0, cps_lo=3.0, sample_pct=0.15, tol_struct=0.05)
 
+P1_FLAGS = {"ZERO_DUR", "COLLAPSED", "LONG_WORD", "LONG_UNIT", "WORD_OVER_SILENCE", "NO_ACOUSTIC_MATCH", "MIXED_LANG_IN_UNIT", "LANG_MINORITY", "SEMANTIC_ODD", "GRAMMAR_SUSPECT", "LYRICS_LIKELY", "RATE_TOO_FAST", "PARTIAL_ACOUSTIC_MATCH"}  # aturan P1 (satu-satunya definisi)
 EV = re.compile(r"^\[.*\]$")
 PROMO = re.compile(r"(like,?\s+(comment|and\s+subscribe)|subscribe|make sure to like|abonnier|thanks for watching|my channel|in the description|notification bell)", re.I)
 CYR = re.compile(r"[Ѐ-ӿ]")
@@ -108,7 +109,8 @@ def run(src):
     _c = collections.Counter(lang_guess([w["text"].strip() for w in u["words"]]) for u in units if u["kind"] == "DIALOG")
     for k in ("UNK", "MIXED"): _c.pop(k, None)
     MAJ[src] = _c.most_common(1)[0][0] if _c else None
-    rng = random.Random(f"voicelib-{src}"); out = []; last_music_end = -99
+    fzp = f"{OUTA}/p3-sample-frozen.json"; FZ = json.load(open(fzp)) if os.path.exists(fzp) else {}
+    FRESH = src not in FZ; SAMPLE = set(FZ.get(src, [])); DRAWN = []; out = []; last_music_end = -99
     # tandai unit dialog yg mengikuti event MUSIC (kandidat lirik) - konteks objektif, bukan vonis
     for i, u in enumerate(units):
         u["id"] = f"{src}-u{i + 1:03d}"; ws = u["words"]; dur = u["t_end"] - u["t_start"]; flags = []
@@ -155,16 +157,17 @@ def run(src):
         if u["kind"] == "DIALOG" and lang in ("DE", "EN", "RU") and src != "active" and lang != MAJ.get(src): flags.append("LANG_MINORITY")
         mf = manual.get(u["id"], {}); flags += [f for f in mf.get("flags", []) if f not in flags]
         # status / prioritas
-        SEV = {"ZERO_DUR", "COLLAPSED", "LONG_WORD", "LONG_UNIT", "WORD_OVER_SILENCE", "NO_ACOUSTIC_MATCH", "MIXED_LANG_IN_UNIT", "LANG_MINORITY", "SEMANTIC_ODD", "GRAMMAR_SUSPECT", "LYRICS_LIKELY", "RATE_TOO_FAST", "PARTIAL_ACOUSTIC_MATCH"}
+        SEV = P1_FLAGS
         if u["kind"] == "EVENT" or cls == "PROMO" or "LYRICS_LIKELY" in flags: status = "UNKNOWN"; pr = "-"
         elif set(flags) & SEV: status = "NEEDS REVIEW"; pr = "P1"
         elif flags: status = "NEEDS REVIEW"; pr = "P2"
-        elif rng.random() < TH["sample_pct"]: status = "NEEDS REVIEW"; pr = "P3"; flags.append("RANDOM_SAMPLE")
+        elif (u["id"] in SAMPLE if not FRESH else int(hashlib.md5(f"voicelib-{u['id']}".encode()).hexdigest(), 16) % 100 < int(TH["sample_pct"] * 100)): status = "NEEDS REVIEW"; pr = "P3"; flags.append("RANDOM_SAMPLE"); DRAWN.append(u["id"])
         else: status = "NEEDS REVIEW"; pr = "P2"; flags.append("UNVERIFIED_ONLY")
         if "LYRICS_LIKELY" in flags: cls = "LYRICS_LIKELY"
         out.append(dict(id=u["id"], src=src, cls=cls, status=status, priority=pr, seg=u["seg"], spk=u["spk"], t_start=round(u["t_start"], 3), t_end=round(u["t_end"], 3), dur=round(dur, 3),
                         n_words=len(ws) if u["kind"] == "DIALOG" else 0, lang=lang, act_frac=round(af_, 3), ac_overlap=round(ovf, 3), ref_ids=ref_ids, flags=flags,
                         term_cats=sorted({c for c, _ in hits}), n_terms=len(hits), manual_note=mf.get("note"), _text=txt, _terms=sorted({t for _, t in hits})))
+    if FRESH: FZ[src] = DRAWN; json.dump(FZ, open(fzp, "w"), indent=1)
     # segmen akustik tanpa unit transkrip
     unt = []
     for r in ref:
@@ -179,7 +182,7 @@ def run(src):
                 n_acoustic_segments=len(ref), untranscribed_acoustic=unt, dialog_time_s=round(sum(o["dur"] for o in out if o["cls"] == "DIALOG"), 1), term_cat_counts=dict(collections.Counter(c for o in out for c in o["term_cats"])))
     os.makedirs(OUTV, exist_ok=True); os.makedirs(OUTA, exist_ok=True)
     json.dump([dict(id=o["id"], t_start=o["t_start"], t_end=o["t_end"], spk=o["spk"], cls=o["cls"], text=o["_text"], terms=o["_terms"]) for o in out], open(f"{OUTV}/{src}.json", "w"), ensure_ascii=False, indent=1)
-    json.dump(dict(summary=summ, thresholds=TH, units=[{k: v for k, v in o.items() if not k.startswith("_")} for o in out]), open(f"{OUTA}/{src}-annotations.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(dict(summary=summ, thresholds=TH, p1_rule=sorted(P1_FLAGS), units=[{k: v for k, v in o.items() if not k.startswith("_")} for o in out]), open(f"{OUTA}/{src}-annotations.json", "w"), ensure_ascii=False, indent=1)
     return summ, out
 
 if __name__ == "__main__":

@@ -36,8 +36,21 @@ Validasi struktur: segmen monoton, tidak ada durasi negatif, semua kata di dalam
 | soviet | 0 | 38 | 13 | 2 | 32 | 4 |
 | active | 0 | 18 | 13 | 6 | 11 | 1 |
 
-- P1: ada masalah timestamp/akustik, campuran bahasa, kandidat salah transkripsi atau frasa janggal. P2: hanya UNVERIFIED atau istilah militer/kendaraan untuk dicek. P3: sampel acak dari unit tanpa flag (kontrol kualitas).
+- P1 = unit dialog dengan minimal satu flag berikut (aturan tunggal `p1_rule`, disimpan di tiap anotasi): COLLAPSED, GRAMMAR_SUSPECT, LANG_MINORITY, LONG_UNIT, LONG_WORD, LYRICS_LIKELY, MIXED_LANG_IN_UNIT, NO_ACOUSTIC_MATCH, PARTIAL_ACOUSTIC_MATCH, RATE_TOO_FAST, SEMANTIC_ODD, WORD_OVER_SILENCE, ZERO_DUR. P2: hanya UNVERIFIED atau istilah militer/kendaraan untuk dicek. P3: sampel acak dari unit tanpa flag (kontrol kualitas).
 - UNKNOWN = bukan dialog (musik, SFX, noise, vokal non-ucapan, ucapan tak tertranskripsi, promosi YouTube, kandidat lirik) atau tak dapat dinilai.
+
+## 3b. Daftar ID P1 (sumber kebenaran: anotasi)
+
+| sumber | jumlah P1 | ID unit P1 |
+|---|---|---|
+| wehrmacht | 3 | wehrmacht-u011, wehrmacht-u018, wehrmacht-u047 |
+| ostheer | 3 | ostheer-u019, ostheer-u028, ostheer-u041 |
+| us | 8 | us-u028, us-u036, us-u045, us-u057, us-u058, us-u068, us-u071, us-u073 |
+| soviet | 2 | soviet-u006, soviet-u016 |
+| active | 6 | active-u006, active-u007, active-u008, active-u011, active-u022, active-u023 |
+| **total** | 22 |  |
+
+Daftar ini identik dengan baris P1 di `PHASE1-VERIFICATION-QUEUE.md` dan katalog verbatim lokal; kesamaannya dicek otomatis (lihat `PHASE1-P1-RECONCILIATION.md`).
 
 ## 4. Flag per sumber
 

@@ -4,6 +4,17 @@ Total 176 unit dialog. Cara kerja per unit: putar audio pada rentang waktu (beri
 
 Ringkas: P1 22, P2 135, P3 19. Kerjakan P1 dulu; P3 adalah sampel acak sebagai kontrol (jika sampel P3 menunjukkan banyak salah-tulis, seluruh P2 naik prioritas).
 
+## Daftar ID P1 (sumber kebenaran: anotasi; kerjakan ini dulu)
+
+- wehrmacht (3): wehrmacht-u011, wehrmacht-u018, wehrmacht-u047
+- ostheer (3): ostheer-u019, ostheer-u028, ostheer-u041
+- us (8): us-u028, us-u036, us-u045, us-u057, us-u058, us-u068, us-u071, us-u073
+- soviet (2): soviet-u006, soviet-u016
+- active (6): active-u006, active-u007, active-u008, active-u011, active-u022, active-u023
+- **total: 22**
+
+## Seluruh antrean (P1, P2, P3)
+
 | prio | sumber | id | waktu (dtk) | kelas | flag | catatan anotasi |
 |---|---|---|---|---|---|---|
 | P1 | active | active-u006 | 48.54-49.48 | DIALOG | GRAMMAR_SUSPECT | Tata bahasa/kata kerja janggal; kemungkinan salah transkripsi. |

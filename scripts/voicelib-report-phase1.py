@@ -8,10 +8,14 @@ R = "voice-library"; A = f"{R}/metadata/ingestion"; Q = f"{R}/qc"; V = f"{R}/ref
 SRCS = ["wehrmacht", "ostheer", "us", "soviet", "active"]
 S = json.load(open(f"{A}/summary.json")); ANN = {s: json.load(open(f"{A}/{s}-annotations.json")) for s in SRCS}
 TXT = {s: {t["id"]: t for t in json.load(open(f"{V}/{s}.json"))} for s in SRCS}
-TH = ANN["wehrmacht"]["thresholds"]
+TH = ANN["wehrmacht"]["thresholds"]; RULE = ANN["wehrmacht"]["p1_rule"]
 TSF = {"ZERO_DUR", "COLLAPSED", "LONG_WORD", "LONG_UNIT", "WORD_OVER_SILENCE", "NO_ACOUSTIC_MATCH", "PARTIAL_ACOUSTIC_MATCH", "EVENT_LONG", "EVENT_OVER_SILENCE", "RATE_TOO_FAST", "RATE_TOO_SLOW"}
 def tbl(h, rows): return "\n".join(["| " + " | ".join(h) + " |", "|" + "---|" * len(h)] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows])
 def tm(u): return f"{u['t_start']:.2f}-{u['t_end']:.2f}"
+# SUMBER KEBENARAN P1 = field `priority` pada metadata/ingestion/<src>-annotations.json (dihasilkan voicelib-ingest-scribe2.py). Semua keluaran di bawah diturunkan dari sini.
+P1 = {s: [u["id"] for u in ANN[s]["units"] if u["priority"] == "P1"] for s in SRCS}; P1ALL = [i for s in SRCS for i in P1[s]]
+P1TBL = tbl(["sumber", "jumlah P1", "ID unit P1"], [[s, len(P1[s]), ", ".join(P1[s])] for s in SRCS] + [["**total**", len(P1ALL), ""]])
+P1BLK = "\n".join([f"- {s} ({len(P1[s])}): " + ", ".join(P1[s]) for s in SRCS] + [f"- **total: {len(P1ALL)}**"])
 
 # ---------- laporan ingestion ----------
 L = ["# PHASE 1: Laporan Ingestion Transkrip (Scribe)", "",
@@ -27,8 +31,9 @@ cl = ["DIALOG", "PROMO", "LYRICS_LIKELY", "MUSIC", "SFX", "NOISE", "VOCAL_NONSPE
 L += [tbl(["sumber", "unit"] + cl + ["waktu dialog (dtk)"], [[s, S[s]["n_units"]] + [S[s]["by_cls"].get(c, 0) for c in cl] + [S[s]["dialog_time_s"]] for s in SRCS]), "",
  "## 3. Status dan prioritas verifikasi", "",
  tbl(["sumber", "CONFIRMED", "NEEDS REVIEW", "UNKNOWN", "P1", "P2", "P3 (sampel acak 15%)"], [[s, 0, S[s]["by_status"].get("NEEDS REVIEW", 0), S[s]["by_status"].get("UNKNOWN", 0), S[s]["by_priority"].get("P1", 0), S[s]["by_priority"].get("P2", 0), S[s]["by_priority"].get("P3", 0)] for s in SRCS]), "",
- "- P1: ada masalah timestamp/akustik, campuran bahasa, kandidat salah transkripsi atau frasa janggal. P2: hanya UNVERIFIED atau istilah militer/kendaraan untuk dicek. P3: sampel acak dari unit tanpa flag (kontrol kualitas).",
+ f"- P1 = unit dialog dengan minimal satu flag berikut (aturan tunggal `p1_rule`, disimpan di tiap anotasi): {', '.join(RULE)}. P2: hanya UNVERIFIED atau istilah militer/kendaraan untuk dicek. P3: sampel acak dari unit tanpa flag (kontrol kualitas).",
  "- UNKNOWN = bukan dialog (musik, SFX, noise, vokal non-ucapan, ucapan tak tertranskripsi, promosi YouTube, kandidat lirik) atau tak dapat dinilai.", "",
+ "## 3b. Daftar ID P1 (sumber kebenaran: anotasi)", "", P1TBL, "", "Daftar ini identik dengan baris P1 di `PHASE1-VERIFICATION-QUEUE.md` dan katalog verbatim lokal; kesamaannya dicek otomatis (lihat `PHASE1-P1-RECONCILIATION.md`).", "",
  "## 4. Flag per sumber", ""]
 fl = sorted({f for s in SRCS for f in S[s]["flag_counts"]})
 L += [tbl(["flag"] + SRCS, [[f] + [S[s]["flag_counts"].get(f, 0) for s in SRCS] for f in fl]), "",
@@ -58,7 +63,7 @@ open(f"{Q}/PHASE1-TIMESTAMP-ISSUES.md", "w").write("\n".join(T) + "\n")
 
 # ---------- antrean verifikasi (commit, tanpa teks) + katalog verbatim lokal ----------
 rows = []; Vb = ["# PHASE 1: Katalog dialog sementara + antrean verifikasi (VERBATIM, LOKAL, JANGAN DI-COMMIT)", "",
- "Materi referensi berhak cipta: hanya untuk analisis internal. Status CONFIRMED hanya setelah manusia mendengar audio dan mencocokkan teks. Kolom `istilah` = istilah militer/kendaraan untuk dicek, bukan identitas unit.", ""]
+ "Daftar ID P1 (sumber kebenaran: anotasi):", "", P1BLK, "", "Materi referensi berhak cipta: hanya untuk analisis internal. Status CONFIRMED hanya setelah manusia mendengar audio dan mencocokkan teks. Kolom `istilah` = istilah militer/kendaraan untuk dicek, bukan identitas unit.", ""]
 for s in SRCS:
     Vb += [f"## {s} ({S[s]['title']})", "", "| id | waktu | spk(teknis) | kelas | status | prio | flag | istilah | teks (Scribe, apa adanya) |", "|---|---|---|---|---|---|---|---|---|"]
     for u in ANN[s]["units"]:
@@ -69,9 +74,67 @@ for s in SRCS:
 rows.sort(key=lambda r: (r[0], r[1], r[2]))
 Qm = ["# PHASE 1: Antrean Verifikasi Manusia", "", f"Total {len(rows)} unit dialog. Cara kerja per unit: putar audio pada rentang waktu (beri margin ±0,5 dtk), bandingkan dengan teks di katalog verbatim lokal, isi kolom hasil di salinan Anda (BENAR / SALAH-TULIS / TAK-JELAS / BUKAN-DIALOG). Jangan memperbaiki teks Scribe; catat koreksi di anotasi terpisah. Berkas ini tanpa kutipan dialog.", "",
  f"Ringkas: P1 {sum(r[0]=='P1' for r in rows)}, P2 {sum(r[0]=='P2' for r in rows)}, P3 {sum(r[0]=='P3' for r in rows)}. Kerjakan P1 dulu; P3 adalah sampel acak sebagai kontrol (jika sampel P3 menunjukkan banyak salah-tulis, seluruh P2 naik prioritas).", "",
+ "## Daftar ID P1 (sumber kebenaran: anotasi; kerjakan ini dulu)", "", P1BLK, "", "## Seluruh antrean (P1, P2, P3)", "",
  tbl(["prio", "sumber", "id", "waktu (dtk)", "kelas", "flag", "catatan anotasi"], rows), ""]
 open(f"{Q}/PHASE1-VERIFICATION-QUEUE.md", "w").write("\n".join(Qm) + "\n")
 open(f"{V}/PHASE1-CATALOG-verbatim.md", "w").write("\n".join(Vb) + "\n")
+
+# ---------- gerbang konsistensi: anotasi == ringkasan == laporan == antrean == katalog ----------
+def _ids_rows(txt, col, pcol):
+    return {l.split("|")[col].strip() for l in txt.splitlines() if l.startswith("| ") and len(l.split("|")) > pcol + 1 and l.split("|")[pcol].strip() == "P1" and re.match(r"\w+-u\d+$", l.split("|")[col].strip())}
+rep_t = open(f"{Q}/PHASE1-INGESTION-REPORT.md").read(); que_t = open(f"{Q}/PHASE1-VERIFICATION-QUEUE.md").read(); cat_t = open(f"{V}/PHASE1-CATALOG-verbatim.md").read()
+rep_cnt = {}
+for l in rep_t.splitlines():
+    c = [x.strip() for x in l.split("|")]
+    if len(c) == 9 and c[1] in SRCS and c[2] == "0" and c[5].isdigit(): rep_cnt[c[1]] = int(c[5])
+que_ids = _ids_rows(que_t, 3, 1); cat_ids = _ids_rows(cat_t, 1, 6)
+que_list = set(re.findall(r"\b(?:wehrmacht|ostheer|us|soviet|active)-u\d+\b", que_t.split("## Daftar ID P1")[1].split("## Seluruh antrean")[0]))
+rep_list = set(re.findall(r"\b(?:wehrmacht|ostheer|us|soviet|active)-u\d+\b", rep_t.split("## 3b.")[1].split("## 4.")[0]))
+truth = set(P1ALL); chk = []
+for nm, got in [("ringkasan JSON (counts)", None), ("laporan: tabel jumlah", None), ("laporan: daftar ID", rep_list), ("antrean: daftar ID eksplisit", que_list), ("antrean: baris tabel P1", que_ids), ("katalog verbatim: baris P1", cat_ids)]:
+    if nm.startswith("ringkasan"): ok = {s: S[s]["by_priority"].get("P1", 0) for s in SRCS} == {s: len(P1[s]) for s in SRCS}; n = sum(S[s]["by_priority"].get("P1", 0) for s in SRCS)
+    elif nm.startswith("laporan: tabel"): ok = rep_cnt == {s: len(P1[s]) for s in SRCS}; n = sum(rep_cnt.values())
+    else: ok = got == truth; n = len(got)
+    chk.append([nm, n, "LULUS" if ok else "GAGAL"])
+GATE_OK = all(c[2] == "LULUS" for c in chk)
+STATES = [["keadaan yang dikutip Angie sebagai 'laporan' (tabel di pesan chat saya)", 3, 5, 8, 2, 4, 22, "tidak pernah ada sebagai satu keadaan; campuran dua jalankan berbeda"],
+ ["A: heuristik bahasa lama + anotasi manual (jalankan antara)", 3, 5, 8, 2, 6, 24, "Ostheer 5 berasal dari sini"],
+ ["B: heuristik bahasa baru, tanpa anotasi manual (jalankan antara)", 1, 1, 5, 2, 4, 13, "Active 4 berasal dari sini"],
+ ["FINAL (anotasi, laporan, antrean, katalog)", len(P1["wehrmacht"]), len(P1["ostheer"]), len(P1["us"]), len(P1["soviet"]), len(P1["active"]), len(P1ALL), "sumber kebenaran"]]
+D = ["# PHASE 1: Rekonsiliasi Distribusi P1", "", "Tanpa kutipan dialog. Transkrip mentah tidak diubah (md5 di `metadata/ingestion/raw-integrity.json` tetap).", "",
+ "## 1. Sumber selisih (hasil audit)", "",
+ "Selisih 'laporan 5/4 vs katalog 3/6' berasal dari **tabel ringkasan di pesan chat saya**, bukan dari berkas. Tabel itu saya ketik dari keluaran konsol dua jalankan antara yang berbeda: Ostheer dari keadaan A (heuristik bahasa lama masih salah menandai dua kalimat Jerman sebagai campuran bahasa, anotasi manual sudah ada) dan Active dari keadaan B (anotasi manual belum ada). Keduanya tidak pernah ada bersamaan. Kebetulan jumlahnya sama-sama 22, sehingga selisih tidak terlihat dari total. Berkas laporan, antrean, dan katalog yang diterima Angie sudah konsisten satu sama lain (3/3/8/2/6) sejak commit `9b71e10`.", "",
+ "Keadaan A dan B direproduksi ulang di folder scratch (tanpa menyentuh berkas asli) untuk membuktikan asal angka.", "",
+ tbl(["keadaan", "Wehrmacht", "Ostheer", "US", "Soviet", "Active", "total", "catatan"], STATES), "",
+ "Akar masalah kedua yang ditemukan saat audit: sampel acak P3 diundi hanya untuk unit tanpa flag, sehingga urutan undian bergeser setiap kali ada flag baru dan keanggotaan P3 ikut berubah diam-diam (15 pertukaran P2/P3 antara keadaan B dan final). P1 tidak terpengaruh, tetapi antrean bisa berbeda antar jalankan. Perbaikan: sampel P3 dibekukan di `metadata/ingestion/p3-sample-frozen.json` (isi = keadaan yang diterima Angie); jalankan ulang tidak mengubah keanggotaan.", "",
+ "## 2. Pemeriksaan generator dan klasifikasi", "",
+ "- Aturan P1 sekarang satu definisi: konstanta `P1_FLAGS` di `voicelib-ingest-scribe2.py`, disalin ke `p1_rule` pada tiap anotasi dan dikutip di laporan.",
+ f"- Aturan: {', '.join(RULE)}. Kelas non-dialog (musik, SFX, noise, promo, kandidat lirik) bukan P1 (status UNKNOWN).",
+ "- Prioritas dihitung ulang secara independen dari flag + kelas untuk seluruh 267 unit: 0 selisih dengan nilai tersimpan.",
+ "- Laporan dan antrean membaca sumber yang sama (`*-annotations.json`), tidak lagi dari ringkasan yang diketik manual.", "",
+ "## 3. Distribusi P1 yang ditetapkan (sumber kebenaran)", "", P1TBL, "",
+ "## 4. Hasil gerbang konsistensi (dijalankan tiap generasi laporan)", "", tbl(["pemeriksaan", "jumlah P1", "hasil"], chk), "",
+ "Generator berhenti dengan kode error jika ada yang GAGAL.", "",
+ "## 5. Unit yang berpindah prioritas", "",
+ "**Pada berkas yang diterima Angie (commit `9b71e10`) ke keadaan final sekarang: tidak ada unit yang berpindah.** Anotasi final identik per unit sebelum dan sesudah rekonsiliasi (diverifikasi otomatis); hanya ditambah kunci `p1_rule`.", "",
+ "Perpindahan yang terjadi di antara jalankan antara (sebab perbedaan angka yang dikutip), untuk dokumentasi:", "",
+ tbl(["dari keadaan", "unit", "perpindahan", "alasan"], [
+  ["A", "ostheer-u045", "P1 -> P2", "heuristik bahasa lama menghitung kata fungsi ambigu (Jerman/Inggris) sebagai Inggris, sehingga salah menandai MIXED_LANG_IN_UNIT; diperbaiki"],
+  ["A", "ostheer-u053", "P1 -> P2", "sama dengan di atas"],
+  ["A", "ostheer-u050, ostheer-u052", "P2 <-> P3", "pertukaran sampel acak akibat undian bergeser (bukan perubahan isi)"],
+  ["B", "wehrmacht-u011, wehrmacht-u018", "P2 -> P1", "anotasi manual SEMANTIC_ODD ditambahkan"],
+  ["B", "ostheer-u028", "P2 -> P1", "anotasi manual GRAMMAR_SUSPECT"],
+  ["B", "ostheer-u041", "P2 -> P1", "anotasi manual SEMANTIC_ODD"],
+  ["B", "us-u028, us-u036, us-u045", "P2 -> P1", "anotasi manual SEMANTIC_ODD"],
+  ["B", "active-u006", "P2 -> P1", "anotasi manual GRAMMAR_SUSPECT"],
+  ["B", "active-u011", "P2 -> P1", "anotasi manual SEMANTIC_ODD"],
+  ["B", "us-u051, us-u052", "P2 -> UNKNOWN", "anotasi manual LYRICS_LIKELY (kandidat lirik, bukan dialog); tidak masuk antrean verifikasi dialog"],
+  ["B", "15 unit (wehrmacht 10, ostheer 2, active 3)", "P2 <-> P3", "pertukaran sampel acak akibat undian bergeser (bukan perubahan isi)"]]), "",
+ "Ringkas: 9 unit masuk P1 karena anotasi manual, 2 unit keluar dari P1 karena perbaikan heuristik bahasa; P1 final = 22.", "",
+ "## 6. Batas", "Tidak ada Phase 2 final, Voice Identity Bible final, atau produksi ElevenLabs. Verifikasi audio oleh operator belum dimulai; antrean P1 di atas yang dipakai."]
+open(f"{Q}/PHASE1-P1-RECONCILIATION.md", "w").write("\n".join(D) + "\n")
+print("gerbang:", [(c[0], c[1], c[2]) for c in chk])
+if not GATE_OK: raise SystemExit("GERBANG KONSISTENSI GAGAL")
 
 # ---------- Wehrmacht vs Ostheer (berbasis transkrip) ----------
 def norm(t): return re.sub(r"[^\wÄÖÜäöüß ]", "", t.lower()).strip()

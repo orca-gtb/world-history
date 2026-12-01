@@ -1,0 +1,32 @@
+{
+ "note": "Sampel acak P3 (15% unit dialog tanpa flag), dibekukan dari keadaan yang diterima Angie. Jangan diundi ulang: undian lama bergeser tiap flag berubah. Hapus kunci sumber untuk memicu undian baru berbasis hash-id (stabil).",
+ "wehrmacht": [
+  "wehrmacht-u013",
+  "wehrmacht-u015",
+  "wehrmacht-u024",
+  "wehrmacht-u025",
+  "wehrmacht-u034",
+  "wehrmacht-u036",
+  "wehrmacht-u042"
+ ],
+ "ostheer": [
+  "ostheer-u004",
+  "ostheer-u014",
+  "ostheer-u017",
+  "ostheer-u029",
+  "ostheer-u050"
+ ],
+ "us": [
+  "us-u011",
+  "us-u019"
+ ],
+ "soviet": [
+  "soviet-u019",
+  "soviet-u022",
+  "soviet-u034",
+  "soviet-u039"
+ ],
+ "active": [
+  "active-u019"
+ ]
+}

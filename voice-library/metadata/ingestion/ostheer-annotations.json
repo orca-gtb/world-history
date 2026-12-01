@@ -83,6 +83,21 @@
   "sample_pct": 0.15,
   "tol_struct": 0.05
  },
+ "p1_rule": [
+  "COLLAPSED",
+  "GRAMMAR_SUSPECT",
+  "LANG_MINORITY",
+  "LONG_UNIT",
+  "LONG_WORD",
+  "LYRICS_LIKELY",
+  "MIXED_LANG_IN_UNIT",
+  "NO_ACOUSTIC_MATCH",
+  "PARTIAL_ACOUSTIC_MATCH",
+  "RATE_TOO_FAST",
+  "SEMANTIC_ODD",
+  "WORD_OVER_SILENCE",
+  "ZERO_DUR"
+ ],
  "units": [
   {
    "id": "ostheer-u001",
