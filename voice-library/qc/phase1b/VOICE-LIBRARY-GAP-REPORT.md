@@ -15,8 +15,8 @@ Caption video BUKAN ground truth (pembuat video sendiri menulis tanda tanya di b
 |---|---|---|---|---|---|---|
 | MATCH_ALIGNED — tercatat, waktu cocok | 31 | 35 | 26 | 30 | 6 | 128 |
 | CONTAINED — tercatat, digabung Scribe dgn baris lain | 0 | 1 | 2 | 1 | 0 | 4 |
-| MATCH_SHIFTED — teks ada di Scribe, waktu bergeser (bisa baris lain dgn teks sama) | 0 | 1 | 1 | 0 | 1 | 3 |
-| TEXT_DIFFERS — teks mirip tapi berbeda | 2 | 2 | 6 | 3 | 2 | 15 |
+| MATCH_SHIFTED — teks ada di Scribe, waktu bergeser (bisa baris lain dgn teks sama) | 0 | 0 | 1 | 0 | 1 | 2 |
+| TEXT_DIFFERS — teks mirip tapi berbeda | 2 | 3 | 6 | 3 | 2 | 16 |
 | TEXT_CONFLICT — teks berbeda pada waktu sama | 1 | 0 | 5 | 1 | 3 | 10 |
 | PARTLY_CONFLICT — sebagian konflik | 0 | 0 | 0 | 0 | 1 | 1 |
 | PARTLY_NOT_FOUND — sebagian belum tercatat | 0 | 0 | 1 | 0 | 1 | 2 |
@@ -32,13 +32,13 @@ Tindakan: dengar; tentukan caption atau Scribe yang benar (NEEDS HUMAN AUDIO REV
 | ID | waktu caption | caption [VISUAL] | unit Scribe | teks Scribe [TRANSCRIPT] | skor | Δt Scribe−caption (dtk) |
 |---|---|---|---|---|---|---|
 | wehrmacht-vS39 | 286.0–288.4 | [redaksi] | wehrmacht-u041 | [redaksi] | konflik (skor terbaik lain: 0.345) | -0.34 |
-| us-vS09 | 79.2–82.6 | [redaksi] | us-u015 | [redaksi] | konflik (skor terbaik lain: 0.448) | -0.16 |
+| us-vS09 | 79.2–82.6 | [redaksi] | us-u015 | [redaksi] | konflik (skor terbaik lain: 0.414) | -0.16 |
 | us-vS18 | 160.2–164.0 | [redaksi] | us-u033 | [redaksi] | konflik (skor terbaik lain: 0.4) | -0.06 |
-| us-vS25 | 218.6–222.0 | [redaksi] | us-u045 | [redaksi] | konflik (skor terbaik lain: 0.263) | +1.48 |
-| us-vS35 | 265.0–269.2 | [redaksi] | us-u057, us-u058 | [redaksi] | konflik (skor terbaik lain: 0.435, 0.444) | +0.42, +0.50 |
+| us-vS25 | 218.6–222.0 | [redaksi] | us-u045 | [redaksi] | konflik (skor terbaik lain: 0.083) | +1.48 |
+| us-vS35 | 265.0–269.2 | [redaksi] | us-u057, us-u058 | [redaksi] | konflik (skor terbaik lain: 0.435, 0.286) | +0.42, +0.50 |
 | us-vS36 | 272.0–275.4 | [redaksi] | us-u059 | [redaksi] | konflik (skor terbaik lain: 0.464) | -0.06 |
-| soviet-vS15 | 108.8–113.8 | [redaksi] | soviet-u016 | [redaksi] | konflik (skor terbaik lain: 0.375) | +1.10 |
-| active-vS06 | 47.6–53.2 | [redaksi] | active-u006, active-u007 | [redaksi] | konflik (skor terbaik lain: 0.344, 0.383, 0.421) | +0.94, +1.90 |
+| soviet-vS15 | 108.8–113.8 | [redaksi] | soviet-u016 | [redaksi] | konflik (skor terbaik lain: 0.222) | +1.10 |
+| active-vS06 | 47.6–53.2 | [redaksi] | active-u006, active-u007 | [redaksi] | konflik (skor terbaik lain: 0.344, 0.357, 0.421) | +0.94, +1.90 |
 | active-vS32 | 178.8–183.8 | [redaksi] | active-u029 | [redaksi] | konflik (skor terbaik lain: 0.364) | +0.32 |
 | active-vS32b | 187.0–191.5 | [redaksi] | active-u030 | [redaksi] | konflik (skor terbaik lain: 0.216) | -0.04 |
 
@@ -48,9 +48,9 @@ Tindakan: dengar per bagian (NEEDS HUMAN AUDIO REVIEW).
 
 | ID | waktu caption | caption [VISUAL] | unit Scribe | teks Scribe [TRANSCRIPT] | skor | Δt Scribe−caption (dtk) |
 |---|---|---|---|---|---|---|
-| active-vS11 | 89.6–95.4 | [redaksi] | active-u019, active-u022 | [redaksi] | konflik (skor terbaik lain: 0.8, 0.348, 0.231) | +1.02, +3.68 |
+| active-vS11 | 89.6–95.4 | [redaksi] | active-u019, active-u022 | [redaksi] | konflik (skor terbaik lain: 0.8, 0.263, 0.146) | +1.02, +3.68 |
 
-## TEXT_DIFFERS: teks mirip tapi berbeda (15)
+## TEXT_DIFFERS: teks mirip tapi berbeda (16)
 
 Tindakan: dengar; pilih ejaan yang benar (NEEDS HUMAN AUDIO REVIEW).
 
@@ -59,6 +59,7 @@ Tindakan: dengar; pilih ejaan yang benar (NEEDS HUMAN AUDIO REVIEW).
 | wehrmacht-vS18 | 127.4–130.2 | [redaksi] | wehrmacht-u016 | [redaksi] | 0.7 | -0.14 |
 | wehrmacht-vS29 | 210.0–214.6 | [redaksi] | wehrmacht-u030, wehrmacht-u031 | [redaksi] | 0.839 | 0.76 |
 | ostheer-vS05 | 35.4–39.4 | [redaksi] | ostheer-u006 | [redaksi] | 0.5 | 0.28 |
+| ostheer-vS13 | 96.4–101.4 | [redaksi] | ostheer-u019 | [redaksi] | 0.618 | 8.44 |
 | ostheer-vS33 | 247.4–251.2 | [redaksi] | ostheer-u048 | [redaksi] | 0.818 | 0.58 |
 | us-vS08 | 72.4–76.0 | [redaksi] | us-u013 | [redaksi] | 0.5 | -0.34 |
 | us-vS15 | 126.4–130.0 | [redaksi] | us-u027, us-u028 | [redaksi] | 0.531 | -4.38 |
@@ -78,12 +79,12 @@ Tindakan: tambahkan ke katalog setelah didengar (NEEDS HUMAN AUDIO REVIEW).
 
 | ID | waktu caption | caption [VISUAL] | unit Scribe | teks Scribe [TRANSCRIPT] | skor | Δt Scribe−caption (dtk) |
 |---|---|---|---|---|---|---|
-| wehrmacht-vS31 | 225.0–228.4 | [redaksi] | wehrmacht-u035 | [redaksi] | 0.375 | 13.08 |
-| wehrmacht-vS36 | 262.4–264.4 | [redaksi] | wehrmacht-u040 | [redaksi] | 0.316 | 15.08 |
-| us-vS26 | 224.2–226.0 | [redaksi] | us-u043 | [redaksi] | 0.154 | -13.74 |
+| wehrmacht-vS31 | 225.0–228.4 | [redaksi] | wehrmacht-u030, wehrmacht-u031 | [redaksi] | 0.333 | -14.24 |
+| wehrmacht-vS36 | 262.4–264.4 | [redaksi] | - | [redaksi] | 0.0 | None |
+| us-vS26 | 224.2–226.0 | [redaksi] | us-u051 | [redaksi] | 0.129 | 13.84 |
 | soviet-vS07 | 50.4–55.4 | [redaksi] | soviet-u006 | [redaksi] | 0.435 | 8.26 |
-| soviet-vS31 | 245.8–250.8 | [redaksi] | soviet-u031 | [redaksi] | 0.286 | -14.46 |
-| soviet-vS36 | 284.2–289.2 | [redaksi] | soviet-u036, soviet-u039 | [redaksi] | 0.316, 0.429 | -13.92, -4.98 |
+| soviet-vS31 | 245.8–250.8 | [redaksi] | - | [redaksi] | 0.0 | None |
+| soviet-vS36 | 284.2–289.2 | [redaksi] | soviet-u039, soviet-u040 | [redaksi] | 0.235, 0.429 | -4.98, -4.98 |
 | active-vS12 | 98.4–103.0 | [redaksi] | - | [redaksi] | 0.0 | None |
 | active-vS21 | 120.0–121.8 | [redaksi] | - | [redaksi] | 0.0 | None |
 | active-vS28 | 138.6–143.4 | [redaksi] | active-u023 | [redaksi] | 0.293 | 8.16 |
@@ -95,16 +96,15 @@ Tindakan: dengar per bagian (NEEDS HUMAN AUDIO REVIEW).
 
 | ID | waktu caption | caption [VISUAL] | unit Scribe | teks Scribe [TRANSCRIPT] | skor | Δt Scribe−caption (dtk) |
 |---|---|---|---|---|---|---|
-| us-vS13 | 114.8–116.8 | [redaksi] | us-u023, us-u021 | [redaksi] | 1.0, 0.261 | -0.14, -8.02 |
+| us-vS13 | 114.8–116.8 | [redaksi] | us-u023 | [redaksi] | 1.0, 0.261 | -0.14, -0.14 |
 | active-vS29 | 146.6–151.4 | [redaksi] | active-u023 | [redaksi] | 0.596, 0.255 | 0.16, 0.16 |
 
-## MATCH_SHIFTED: teks ada di Scribe, waktu bergeser (bisa baris lain dgn teks sama) (3)
+## MATCH_SHIFTED: teks ada di Scribe, waktu bergeser (bisa baris lain dgn teks sama) (2)
 
 Tindakan: cek: baris dengan teks sama di waktu lain atau timestamp Scribe bergeser (NEEDS HUMAN AUDIO REVIEW).
 
 | ID | waktu caption | caption [VISUAL] | unit Scribe | teks Scribe [TRANSCRIPT] | skor | Δt Scribe−caption (dtk) |
 |---|---|---|---|---|---|---|
-| ostheer-vS13 | 96.4–101.4 | [redaksi] | ostheer-u023 | [redaksi] | 0.944 | 20.0 |
 | us-vS03 | 34.8–35.6 | [redaksi] | us-u004 | [redaksi] | 1.0 | -2.9 |
 | active-vS05 | 39.6–44.4 | [redaksi] | active-u008 | [redaksi] | 1.0 | 12.76 |
 

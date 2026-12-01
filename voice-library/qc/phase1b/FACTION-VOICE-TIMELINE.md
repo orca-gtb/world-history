@@ -77,7 +77,7 @@ Ketelitian waktu: deteksi otomatis ±0,4 dtk (5 fps, tepi fade); baris yang dite
 | 77.4–81.4 | ostheer-vS10 | VOICELINE | [redaksi] | ya (ostheer-012) | tercatat, waktu cocok |
 | 84.2–88.2 | ostheer-vS11 | VOICELINE | [redaksi] | ya (ostheer-013) | tercatat, waktu cocok |
 | 91.2–94.4 | ostheer-vS12 | VOICELINE | [redaksi] | ya (ostheer-014) | tercatat, waktu cocok |
-| 96.4–101.4 | ostheer-vS13 | VOICELINE | [redaksi] | ya (ostheer-015) | teks ada di Scribe, waktu bergeser (bisa baris lain dgn teks sama) |
+| 96.4–101.4 | ostheer-vS13 | VOICELINE | [redaksi] | ya (ostheer-015) | teks mirip tapi berbeda |
 | 104.6–108.2 | ostheer-vS14 | VOICELINE | [redaksi] | ya (ostheer-016) | tercatat, digabung Scribe dgn baris lain |
 | 110.8–114.6 | ostheer-vS15 | VOICELINE | [redaksi] | ya (ostheer-017) | tercatat, waktu cocok |
 | 116.2–121.2 | ostheer-vS16 | VOICELINE | [redaksi] | ya (ostheer-017, ostheer-018) | tercatat, waktu cocok |

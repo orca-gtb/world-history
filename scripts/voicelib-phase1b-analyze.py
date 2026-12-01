@@ -15,9 +15,9 @@ def norm(t):
     t = t.replace("ё", "е")
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", t)).strip()
 SEARCH = 15.0
-def match_part(s, part, t0, t1):
+def match_part(s, part, t0, t1, exclude=frozenset()):
     """Cari teks Scribe terbaik untuk satu bagian caption dalam [t0-15, t1+15]. Kandidat: 1-3 unit dialog berurutan."""
-    p = norm(part); U = [u for u in TR[s] if u["cls"] in ("DIALOG", "PROMO", "LYRICS_LIKELY") and t0 - SEARCH <= u["t_start"] <= t1 + SEARCH]
+    p = norm(part); U = [u for u in TR[s] if u["cls"] in ("DIALOG", "PROMO", "LYRICS_LIKELY") and t0 - SEARCH <= u["t_start"] <= t1 + SEARCH and u["id"] not in exclude]
     best = dict(status="NOT_FOUND", score=0.0, unit_ids=[], dt=None)
     for i in range(len(U)):
         for k in (1, 2, 3):
@@ -56,6 +56,28 @@ for o in lines:
     res.append(dict(id=o["id"], src=s, kind=o["kind"], t0=o["t0"], t1=o["t1"], cats=CL.get(o["id"], {}).get("cats"), card_type=CL.get(o["id"], {}).get("card_type"),
                     acoustic_ids=[g["id"] for g in A], audio={k: (main[k] if main else None) for k in MET}, audio_kind_guess=main.get("kind_guess") if main else None,
                     scribe_in_window=[u["id"] for u in D], scribe_events=[u["id"] for u in E], parts=pr, sim=sim, status=status))
+# tahap 2 (audit 1B-HAR): bagian yang tidak MATCH_ALIGNED dicocokkan ulang TANPA unit yang sudah cocok-waktu milik baris lain
+CLAIM = collections.defaultdict(set)
+for r in res:
+    for q in r.get("parts", []):
+        if q["status"] == "MATCH_ALIGNED": CLAIM[r["src"]].update((u, r["id"]) for u in q["unit_ids"])
+for r in res:
+    if r["kind"] != "VOICELINE" or r["status"] == "MATCH_ALIGNED": continue
+    o = next(x for x in lines if x["id"] == r["id"]); s = r["src"]
+    ex = frozenset(u for u, owner in CLAIM[s] if owner != r["id"])
+    parts = [x for x in re.split(r"\s*\|\s*|\s*\+\s*", o["text_orig"]) if norm(x)]
+    pr = [q if q["status"] == "MATCH_ALIGNED" else match_part(s, x, o["t0"], o["t1"], ex) for x, q in zip(parts, r["parts"])]
+    if pr != r["parts"]:
+        r["rematched_excluding"] = sorted(set(u for q in r["parts"] for u in q["unit_ids"]) & ex)
+        r["parts"] = pr; ks = {q["status"] for q in pr}; A_ = r["acoustic_ids"]
+        r["status"] = ("MATCH_ALIGNED" if ks == {"MATCH_ALIGNED"} else "MATCH_SHIFTED" if ks <= {"MATCH_ALIGNED", "MATCH_SHIFTED"} else
+                       "CONTAINED" if ks <= {"MATCH_ALIGNED", "MATCH_SHIFTED", "CONTAINED"} else "TEXT_DIFFERS" if "NOT_FOUND" not in ks else
+                       ("PARTLY_NOT_FOUND" if ks != {"NOT_FOUND"} else ("NOT_IN_TRANSCRIPT" if A_ else "NOT_IN_TRANSCRIPT_NO_AUDIO")))
+        r["sim"] = round(min(q["score"] for q in pr), 3)
+used_units = collections.defaultdict(set)
+for r in res:
+    for q in r.get("parts", []):
+        if q["status"] != "NOT_FOUND": used_units[r["src"]].update(q["unit_ids"])
 # konflik: bagian caption tidak ditemukan, tetapi di jendela waktunya ada unit dialog Scribe yang belum dipasangkan -> teks berbeda pada waktu sama
 for r in res:
     if r["status"] in ("NOT_IN_TRANSCRIPT", "NOT_IN_TRANSCRIPT_NO_AUDIO", "PARTLY_NOT_FOUND"):
