@@ -38,3 +38,8 @@ Konteks tetap untuk sesi Claude di repo ini. Pemilik: Nanda (Orca / Lone Orca). 
   - Animasi Remotion: `motion-design`. Rencana seri: `content-strategy`.
   - `firecrawl-build-search` / `firecrawl-build-scrape` butuh API key Firecrawl (belum ada); sementara riset pakai WebSearch/WebFetch.
   - Hook SessionStart (`.claude/hooks/session-start.sh`) mengingatkan aturan ini di tiap sesi.
+
+## Infrastruktur produksi episode (Phase 3, 2 Des 2026)
+- Mesin produksi ada di `production/`. CLI: `python3 production/tools/wh.py new|validate|status|step|gate|qa|export-hq|archive`. Uji mandiri: `python3 production/tools/selftest.py`.
+- Panduan harian: `production/docs/PRODUCTION_OPERATIONS_GUIDE.md`. Arsitektur: `production/docs/PRODUCTION_INFRASTRUCTURE_ARCHITECTURE.md`. Peta artefak lama: `production/docs/legacy-map.md`.
+- Gerbang QG0 (greenlight) dan QG5 (publish) hanya Nanda. Voice config hanya boleh merujuk ID `HR-xxx` Voice Library sebagai referensi dengar; tanpa kloning, tanpa audio game ke layanan suara.

@@ -1,0 +1,4 @@
+{
+ "_doc": "Satu entri per take hasil generate. text_sha256 = sha256 teks baris saat generate (mendeteksi baris yang berubah sesudahnya). sha256 = hash file audio. status: candidate|selected|rejected. transcript_check: pending|pass|fail. Tepat 1 take selected per baris sebelum QG3.",
+ "takes": []
+}

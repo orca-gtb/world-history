@@ -1,0 +1,4 @@
+{
+ "_doc": "Adegan dan shot list. shot.asset_ids merujuk assets.json. prompt_ref = nama berkas di prompts/. vo_line_ids = baris yang dibacakan pada adegan.",
+ "scenes": []
+}

@@ -1,0 +1,4 @@
+{
+ "_doc": "type: primary|secondary|tertiary|internal-test. read_directly=true hanya jika isi sumber benar-benar dibaca (bukan sekadar dikutip sumber lain). accessed = tanggal akses (YYYY-MM-DD).",
+ "sources": []
+}

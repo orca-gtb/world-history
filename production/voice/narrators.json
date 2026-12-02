@@ -1,0 +1,8 @@
+{
+ "_doc": "Konfigurasi narator World History. Sumber: CLAUDE.md (Suara) dan ai-senator-workspace registry/studios/wh.json. Voice ID hanya dari sumber itu atau dari operator; jangan ditebak. Library suara game TIDAK terlibat di sini.",
+ "narrators": [
+  {"id": "liam-dale", "role": "primary", "provider": "elevenlabs", "model": "eleven_v4", "voice_id": "w2ZdKT3ghAOcMRbpjC3u", "language": "en", "accent": "British", "takes_per_generate": 1, "source": "CLAUDE.md; wh.json"},
+  {"id": "frederick-surrey", "role": "backup", "provider": "elevenlabs", "model": "eleven_v4", "voice_id": "j9jfwdrw7BRfcR43Qohk", "language": "en", "accent": "British", "takes_per_generate": 1, "source": "CLAUDE.md"},
+  {"id": "daniel", "role": "backup", "provider": "elevenlabs", "model": "eleven_v4", "voice_id": "onwK4e9ZLuTAKqWW03F9", "language": "en", "accent": "British", "takes_per_generate": 1, "source": "CLAUDE.md"}
+ ]
+}

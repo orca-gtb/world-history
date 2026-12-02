@@ -1,0 +1,17 @@
+{
+ "_doc": "status: draft|ready|published. disclosures.* harus true/false eksplisit (bukan null) sebelum QG5. subtitles: [{lang, path}] atau subtitles_justification bila sengaja tanpa subtitle. chapters.t format m:ss. Tidak ada publish otomatis: QG5 hanya oleh Nanda.",
+ "status": "draft",
+ "title_options": [],
+ "title": "",
+ "description": "",
+ "chapters": [],
+ "tags": [],
+ "thumbnail": null,
+ "subtitles": [],
+ "subtitles_justification": null,
+ "sources_and_credits": "",
+ "disclosures": {"ai_synthetic": null, "made_for_kids": null},
+ "platform": {"youtube": {"category": null, "privacy": "private", "video_id": null, "url": null}},
+ "final_video": null,
+ "published_at": null
+}

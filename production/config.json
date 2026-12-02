@@ -1,0 +1,122 @@
+{
+ "_doc": "Satu-satunya tempat ambang dan aturan. Ubah di sini, bukan di kode. Sumber aturan: CLAUDE.md, MASTER-ARCHITECTURE HQ §5, registry/studios/wh.json.",
+ "id_pattern": "^wh-[0-9]{3}-[a-z0-9]+(-[a-z0-9]+)*$",
+ "formats": {
+  "long-form": {
+   "min_target_s": 480,
+   "max_title_chars": 70
+  },
+  "short": {
+   "max_target_s": 180,
+   "max_title_chars": 70
+  }
+ },
+ "loudness": {
+  "target_lufs": -16.0,
+  "tolerance_lu": 1.0,
+  "max_true_peak_db": -1.0,
+  "duration_tolerance_s": 0.5
+ },
+ "intake": {
+  "min_score": 7.0,
+  "score_keys": [
+   "audience_impact",
+   "brand_fit",
+   "search_potential",
+   "credit_cost"
+  ]
+ },
+ "claim_status": [
+  "verified",
+  "corroborated",
+  "contested",
+  "unverified"
+ ],
+ "claim_kind": [
+  "D",
+  "K",
+  "I"
+ ],
+ "claim_ok_for_core": [
+  "verified",
+  "corroborated"
+ ],
+ "source_types": [
+  "primary",
+  "secondary",
+  "tertiary",
+  "internal-test"
+ ],
+ "asset_types": [
+  "photo",
+  "footage",
+  "ai_still",
+  "map",
+  "diagram",
+  "music",
+  "sfx",
+  "font",
+  "other"
+ ],
+ "licenses_ok": [
+  "public-domain",
+  "cc0",
+  "cc-by",
+  "cc-by-sa",
+  "licensed",
+  "own-work",
+  "provided-by-operator",
+  "ai-generated-own",
+  "internal-test"
+ ],
+ "licenses_blocked_for_publish": [
+  "unknown",
+  "cc-by-nc",
+  "nc-restricted"
+ ],
+ "motions_allowed_for_ai_still": [
+  "none",
+  "cut"
+ ],
+ "production_sentence_patterns": [
+  "^\\s*\\[.*\\]\\s*$",
+  "^\\s*\\(.*\\)\\s*$",
+  "(?i)^\\s*(next|scene|cut to|fade (in|out)|title card|chapter|part)\\b\\s*[:\\-\\d]",
+  "(?i)\\b(next:|to be continued|todo|lorem ipsum)\\b"
+ ],
+ "voice": {
+  "allowed_modes": [
+   "preset_voice",
+   "voice_design_text"
+  ],
+  "forbidden_keys": [
+   "source_audio",
+   "reference_audio",
+   "reference_audio_path",
+   "clone",
+   "voice_clone",
+   "speech_to_speech",
+   "audio_prompt"
+  ],
+  "forbidden_path_fragments": [
+   "voice-library/reference"
+  ],
+  "index": "voice-library/phase2/VOICE_SAMPLE_INDEX.csv",
+  "reference_allowed_status": [
+   "REFERENCE-V1",
+   "REFERENCE-V1-CAUTION"
+  ],
+  "required_reference_use": "listening_reference_only",
+  "transcript_check_values": [
+   "pending",
+   "pass",
+   "fail"
+  ]
+ },
+ "todo_marker": "[[TODO]]",
+ "review_snapshots": [
+  "48h",
+  "7d",
+  "28d"
+ ]
+}

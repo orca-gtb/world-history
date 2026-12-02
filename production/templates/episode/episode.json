@@ -1,0 +1,24 @@
+{
+ "_doc": "Identitas dan status episode. Status langkah dan gerbang diubah lewat `wh.py` (tercatat di audit.jsonl), bukan diedit tangan.",
+ "id": "{{ID}}",
+ "slug": "{{SLUG}}",
+ "title": "{{TITLE}}",
+ "property": "wh",
+ "format": "{{FORMAT}}",
+ "series": null,
+ "part": null,
+ "language": "en",
+ "dummy": false,
+ "hq_project_id": null,
+ "created": "{{DATE}}",
+ "target_duration_s": null,
+ "intake": {
+  "thesis": "",
+  "scores": {"audience_impact": null, "brand_fit": null, "search_potential": null, "credit_cost": null},
+  "slot_available": null,
+  "notes": ""
+ },
+ "paths": {"code": null, "legacy": []},
+ "archived": false,
+ "notes": ""
+}

@@ -1,0 +1,4 @@
+{
+ "_doc": "Aset yang dipakai lintas episode. Satu entri = satu berkas (path relatif repo). Episode merujuk lewat assets.json: {\"shared_ref\": \"<id>\"} supaya tidak menyalin berkas. Aset lama (public/, assets-src/) boleh didaftarkan di sini tanpa dipindah.",
+ "assets": []
+}

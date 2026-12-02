@@ -1,0 +1,4 @@
+{
+ "_doc": "status: verified|corroborated|contested|unverified (vokabulari src/episodes/schema.ts). kind: D terdokumentasi | K klaim/anekdot | I interpretasi. core=true untuk klaim inti. contested wajib uncertainty. sources = id di sources.json.",
+ "claims": []
+}

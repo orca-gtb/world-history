@@ -1,0 +1,133 @@
+{
+ "_doc": "Identitas dan status episode. Status langkah dan gerbang diubah lewat `wh.py` (tercatat di audit.jsonl), bukan diedit tangan.",
+ "id": "wh-000-pilot-dummy",
+ "slug": "pilot-dummy",
+ "title": "Pilot Dummy: uji infrastruktur",
+ "property": "wh",
+ "format": "long-form",
+ "series": null,
+ "part": null,
+ "language": "en",
+ "dummy": true,
+ "hq_project_id": null,
+ "created": "2026-12-02",
+ "target_duration_s": null,
+ "intake": {
+  "thesis": "",
+  "scores": {
+   "audience_impact": null,
+   "brand_fit": null,
+   "search_potential": null,
+   "credit_cost": null
+  },
+  "slot_available": null,
+  "notes": ""
+ },
+ "paths": {
+  "code": null,
+  "legacy": []
+ },
+ "archived": false,
+ "notes": "",
+ "steps": {
+  "greenlight": {
+   "status": "not_started",
+   "updated": null
+  },
+  "research": {
+   "status": "not_started",
+   "updated": null
+  },
+  "fact_check": {
+   "status": "not_started",
+   "updated": null
+  },
+  "outline": {
+   "status": "not_started",
+   "updated": null
+  },
+  "script": {
+   "status": "not_started",
+   "updated": null
+  },
+  "script_approval": {
+   "status": "not_started",
+   "updated": null
+  },
+  "voice_production": {
+   "status": "not_started",
+   "updated": null
+  },
+  "visual_production": {
+   "status": "not_started",
+   "updated": null
+  },
+  "editing": {
+   "status": "not_started",
+   "updated": null
+  },
+  "quality_assurance": {
+   "status": "not_started",
+   "updated": null
+  },
+  "publishing": {
+   "status": "not_started",
+   "updated": null
+  },
+  "archive": {
+   "status": "not_started",
+   "updated": null
+  }
+ },
+ "gates": {
+  "QG0": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG1": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG2": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG3": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG4": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG5": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG6": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  }
+ }
+}

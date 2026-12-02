@@ -1,0 +1,12 @@
+{
+ "_doc": "Checklist rakit akhir. Semua done=true sebelum QG4.",
+ "items": [
+  {"id": "duration", "text": "Durasi file sesuai target", "done": false},
+  {"id": "loudness", "text": "Loudness dan true peak terukur (wh.py qa)", "done": false},
+  {"id": "contact_sheet", "text": "Contact sheet tiap adegan dicek", "done": false},
+  {"id": "vo_match", "text": "Transkrip VO = naskah, tanpa kalimat tambahan", "done": false},
+  {"id": "policy", "text": "Tanpa simbol terlarang; label ilustrasi/rekonstruksi AI ada", "done": false},
+  {"id": "ai_stills", "text": "Still rekonstruksi AI tidak dianimasi", "done": false},
+  {"id": "credits", "text": "Sumber dan kredit aset lengkap", "done": false}
+ ]
+}
