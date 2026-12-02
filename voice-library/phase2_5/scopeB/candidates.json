@@ -1,0 +1,686 @@
+[
+ {
+  "visual_id": "ostheer-vS25",
+  "src": "ostheer",
+  "seg": "ostheer-031",
+  "t0": 188.0,
+  "t1": 191.19,
+  "dur": 3.19,
+  "vr": 0.41,
+  "f0": 144.1,
+  "span": 6.1,
+  "syl": 1.57,
+  "rel": "SEDANG",
+  "floor": -73.3,
+  "cats": [
+   "REINF"
+  ],
+  "card": "VEH",
+  "lang": "German",
+  "scribe": [
+   "ostheer-u037"
+  ],
+  "why": "menambah fungsi: Reinforcement",
+  "score": 3.7,
+  "batch": 1,
+  "no": 1,
+  "file": "B1-01.mp3",
+  "reel_t": 0.75
+ },
+ {
+  "visual_id": "ostheer-vS11",
+  "src": "ostheer",
+  "seg": "ostheer-013",
+  "t0": 84.91,
+  "t1": 86.11,
+  "dur": 1.2,
+  "vr": 0.66,
+  "f0": 140.4,
+  "span": 11.6,
+  "syl": 3.33,
+  "rel": "TINGGI",
+  "floor": -72.1,
+  "cats": [
+   "SPOT"
+  ],
+  "card": "INF",
+  "lang": "German",
+  "scribe": [
+   "ostheer-u016"
+  ],
+  "why": "menambah fungsi: Enemy Spotted / targeting",
+  "score": 5.3,
+  "batch": 1,
+  "no": 2,
+  "file": "B1-02.mp3",
+  "reel_t": 11.68
+ },
+ {
+  "visual_id": "ostheer-vS09",
+  "src": "ostheer",
+  "seg": "ostheer-010",
+  "t0": 64.14,
+  "t1": 65.55,
+  "dur": 1.41,
+  "vr": 0.72,
+  "f0": 200.0,
+  "span": 5.3,
+  "syl": 4.26,
+  "rel": "TINGGI",
+  "floor": -74.7,
+  "cats": [
+   "PREP"
+  ],
+  "card": "BLD",
+  "lang": "German",
+  "scribe": [
+   "ostheer-u012"
+  ],
+  "why": "variasi nada/tipe kartu",
+  "score": 1.15,
+  "batch": 1,
+  "no": 3,
+  "file": "B1-03.mp3",
+  "reel_t": 18.63
+ },
+ {
+  "visual_id": "ostheer-vS37",
+  "src": "ostheer",
+  "seg": "ostheer-044",
+  "t0": 274.65,
+  "t1": 276.11,
+  "dur": 1.46,
+  "vr": 0.75,
+  "f0": 142.9,
+  "span": 6.4,
+  "syl": 4.79,
+  "rel": "TINGGI",
+  "floor": -73.1,
+  "cats": [
+   "OTHER"
+  ],
+  "card": "HERO",
+  "lang": "German",
+  "scribe": [
+   "ostheer-u052"
+  ],
+  "why": "menambah fungsi: Other / Unknown",
+  "score": 0.52,
+  "batch": 1,
+  "no": 4,
+  "file": "B1-04.mp3",
+  "reel_t": 26.0
+ },
+ {
+  "visual_id": "ostheer-vS24",
+  "src": "ostheer",
+  "seg": "ostheer-030",
+  "t0": 181.19,
+  "t1": 183.93,
+  "dur": 2.74,
+  "vr": 0.38,
+  "f0": 141.6,
+  "span": 19.1,
+  "syl": 2.55,
+  "rel": "SEDANG",
+  "floor": -73.1,
+  "cats": [
+   "PREP",
+   "VEHCOM"
+  ],
+  "card": "VEH",
+  "lang": "German",
+  "scribe": [
+   "ostheer-u036"
+  ],
+  "why": "menambah fungsi: Vehicle Communication",
+  "score": 2.55,
+  "batch": 1,
+  "no": 5,
+  "file": "B1-05.mp3",
+  "reel_t": 33.47
+ },
+ {
+  "visual_id": "ostheer-vS06",
+  "src": "ostheer",
+  "seg": "ostheer-007",
+  "t0": 42.62,
+  "t1": 43.78,
+  "dur": 1.16,
+  "vr": 0.8,
+  "f0": 171.1,
+  "span": 8.4,
+  "syl": 3.45,
+  "rel": "TINGGI",
+  "floor": -74.4,
+  "cats": [
+   "ACK"
+  ],
+  "card": "INF",
+  "lang": "German",
+  "scribe": [
+   "ostheer-u007"
+  ],
+  "why": "menambah fungsi: Acknowledgment",
+  "score": 2.9,
+  "batch": 1,
+  "no": 6,
+  "file": "B1-06.mp3",
+  "reel_t": 43.5
+ },
+ {
+  "visual_id": "ostheer-vS17",
+  "src": "ostheer",
+  "seg": "ostheer-019",
+  "t0": 123.74,
+  "t1": 127.09,
+  "dur": 3.35,
+  "vr": 0.38,
+  "f0": 144.1,
+  "span": 5.7,
+  "syl": 2.09,
+  "rel": "SEDANG",
+  "floor": -73.0,
+  "cats": [
+   "COMBAT"
+  ],
+  "card": "VEH",
+  "lang": "German",
+  "scribe": [
+   "ostheer-u024"
+  ],
+  "why": "menambah fungsi: Combat",
+  "score": 1.6,
+  "batch": 1,
+  "no": 7,
+  "file": "B1-07.mp3",
+  "reel_t": 50.37
+ },
+ {
+  "visual_id": "ostheer-vS08",
+  "src": "ostheer",
+  "seg": "ostheer-009",
+  "t0": 57.37,
+  "t1": 58.48,
+  "dur": 1.11,
+  "vr": 0.76,
+  "f0": 254.0,
+  "span": 5.3,
+  "syl": 2.7,
+  "rel": "TINGGI",
+  "floor": -74.4,
+  "cats": [
+   "CMD",
+   "MOVE"
+  ],
+  "card": "INF",
+  "lang": "German",
+  "scribe": [
+   "ostheer-u011"
+  ],
+  "why": "menambah fungsi: Command, Movement",
+  "score": 6.6,
+  "batch": 1,
+  "no": 8,
+  "file": "B1-08.mp3",
+  "reel_t": 61.62
+ },
+ {
+  "visual_id": "wehrmacht-vS30",
+  "src": "wehrmacht",
+  "seg": "wehrmacht-034",
+  "t0": 219.68,
+  "t1": 220.8,
+  "dur": 1.12,
+  "vr": 0.78,
+  "f0": 197.6,
+  "span": 16.3,
+  "syl": 3.57,
+  "rel": "TINGGI",
+  "floor": -72.6,
+  "cats": [
+   "PREP"
+  ],
+  "card": "INF",
+  "lang": "German",
+  "scribe": [
+   "wehrmacht-u032"
+  ],
+  "why": "variasi nada/tipe kartu",
+  "score": 0.65,
+  "batch": 2,
+  "no": 1,
+  "file": "B2-01.mp3",
+  "reel_t": 0.75
+ },
+ {
+  "visual_id": "wehrmacht-vS25",
+  "src": "wehrmacht",
+  "seg": "wehrmacht-029",
+  "t0": 186.98,
+  "t1": 188.73,
+  "dur": 1.75,
+  "vr": 0.8,
+  "f0": 219.2,
+  "span": 9.4,
+  "syl": 4.0,
+  "rel": "TINGGI",
+  "floor": -72.0,
+  "cats": [
+   "CMD",
+   "MOVE"
+  ],
+  "card": "INF",
+  "lang": "German",
+  "scribe": [
+   "wehrmacht-u025"
+  ],
+  "why": "menambah fungsi: Command, Movement",
+  "score": 6.1,
+  "batch": 2,
+  "no": 2,
+  "file": "B2-02.mp3",
+  "reel_t": 7.54
+ },
+ {
+  "visual_id": "wehrmacht-vS11",
+  "src": "wehrmacht",
+  "seg": "wehrmacht-009",
+  "t0": 60.39,
+  "t1": 62.09,
+  "dur": 1.7,
+  "vr": 0.66,
+  "f0": 266.7,
+  "span": 5.2,
+  "syl": 3.53,
+  "rel": "TINGGI",
+  "floor": -70.2,
+  "cats": [
+   "COMBAT"
+  ],
+  "card": "VEH",
+  "lang": "German",
+  "scribe": [
+   "wehrmacht-u007"
+  ],
+  "why": "variasi nada/tipe kartu",
+  "score": 1.23,
+  "batch": 2,
+  "no": 3,
+  "file": "B2-03.mp3",
+  "reel_t": 15.59
+ },
+ {
+  "visual_id": "wehrmacht-vS14",
+  "src": "wehrmacht",
+  "seg": "wehrmacht-016",
+  "t0": 100.31,
+  "t1": 101.32,
+  "dur": 1.01,
+  "vr": 0.35,
+  "f0": 94.7,
+  "span": 6.5,
+  "syl": 4.95,
+  "rel": "SEDANG",
+  "floor": -70.7,
+  "cats": [
+   "ACK"
+  ],
+  "card": "INF",
+  "lang": "German",
+  "scribe": [
+   "wehrmacht-u011"
+  ],
+  "why": "menambah fungsi: Acknowledgment",
+  "score": 2.4,
+  "batch": 2,
+  "no": 4,
+  "file": "B2-04.mp3",
+  "reel_t": 23.54
+ },
+ {
+  "visual_id": "wehrmacht-vS26",
+  "src": "wehrmacht",
+  "seg": "wehrmacht-030",
+  "t0": 193.22,
+  "t1": 194.25,
+  "dur": 1.03,
+  "vr": 0.75,
+  "f0": 115.1,
+  "span": 9.5,
+  "syl": 3.88,
+  "rel": "TINGGI",
+  "floor": -72.1,
+  "cats": [
+   "PREP",
+   "CAS"
+  ],
+  "card": "INF",
+  "lang": "German",
+  "scribe": [
+   "wehrmacht-u026"
+  ],
+  "why": "menambah fungsi: Reload / Preparation, Casualty / medis",
+  "score": 7.4,
+  "batch": 2,
+  "no": 5,
+  "file": "B2-05.mp3",
+  "reel_t": 30.11
+ },
+ {
+  "visual_id": "wehrmacht-vS27",
+  "src": "wehrmacht",
+  "seg": "wehrmacht-031",
+  "t0": 199.93,
+  "t1": 201.12,
+  "dur": 1.19,
+  "vr": 0.67,
+  "f0": 148.1,
+  "span": 10.0,
+  "syl": 5.88,
+  "rel": "TINGGI",
+  "floor": -69.8,
+  "cats": [
+   "CMD",
+   "MOVE"
+  ],
+  "card": "INF",
+  "lang": "German",
+  "scribe": [
+   "wehrmacht-u027"
+  ],
+  "why": "variasi nada/tipe kartu",
+  "score": 1.02,
+  "batch": 2,
+  "no": 6,
+  "file": "B2-06.mp3",
+  "reel_t": 36.72
+ },
+ {
+  "visual_id": "us-vS33",
+  "src": "us",
+  "seg": "us-035",
+  "t0": 248.13,
+  "t1": 251.15,
+  "dur": 3.02,
+  "vr": 0.35,
+  "f0": 262.3,
+  "span": 17.4,
+  "syl": 2.32,
+  "rel": "SEDANG",
+  "floor": -120.0,
+  "cats": [
+   "ACK",
+   "MOVE"
+  ],
+  "card": "VEH",
+  "lang": "English",
+  "scribe": [
+   "us-u053"
+  ],
+  "why": "variasi nada/tipe kartu",
+  "score": 0.95,
+  "batch": 3,
+  "no": 1,
+  "file": "B3-01.mp3",
+  "reel_t": 0.75
+ },
+ {
+  "visual_id": "us-vS06",
+  "src": "us",
+  "seg": "us-008",
+  "t0": 58.86,
+  "t1": 59.92,
+  "dur": 1.06,
+  "vr": 0.78,
+  "f0": 381.0,
+  "span": 3.9,
+  "syl": 2.83,
+  "rel": "TINGGI",
+  "floor": -76.0,
+  "cats": [
+   "COMBAT"
+  ],
+  "card": "GUN",
+  "lang": "English",
+  "scribe": [
+   "us-u010"
+  ],
+  "why": "variasi nada/tipe kartu",
+  "score": 1.23,
+  "batch": 3,
+  "no": 2,
+  "file": "B3-02.mp3",
+  "reel_t": 11.34
+ },
+ {
+  "visual_id": "us-vS02",
+  "src": "us",
+  "seg": "us-002",
+  "t0": 18.22,
+  "t1": 18.9,
+  "dur": 0.68,
+  "vr": 0.66,
+  "f0": 320.0,
+  "span": 3.9,
+  "syl": 2.94,
+  "rel": "TINGGI",
+  "floor": -75.6,
+  "cats": [
+   "PREP"
+  ],
+  "card": "INF",
+  "lang": "English",
+  "scribe": [
+   "us-u002"
+  ],
+  "why": "menambah fungsi: Reload / Preparation",
+  "score": 2.6,
+  "batch": 3,
+  "no": 3,
+  "file": "B3-03.mp3",
+  "reel_t": 18.01
+ },
+ {
+  "visual_id": "us-vS41",
+  "src": "us",
+  "seg": "us-042",
+  "t0": 303.8,
+  "t1": 305.0,
+  "dur": 1.2,
+  "vr": 0.64,
+  "f0": 290.9,
+  "span": 9.3,
+  "syl": 2.5,
+  "rel": "TINGGI",
+  "floor": -72.9,
+  "cats": [
+   "ACK",
+   "MOVE"
+  ],
+  "card": "HERO",
+  "lang": "English",
+  "scribe": [
+   "us-u066"
+  ],
+  "why": "variasi nada/tipe kartu",
+  "score": 1.45,
+  "batch": 3,
+  "no": 4,
+  "file": "B3-04.mp3",
+  "reel_t": 23.92
+ },
+ {
+  "visual_id": "soviet-vS09",
+  "src": "soviet",
+  "seg": "soviet-008",
+  "t0": 64.88,
+  "t1": 66.56,
+  "dur": 1.68,
+  "vr": 0.66,
+  "f0": 258.1,
+  "span": 10.5,
+  "syl": 2.38,
+  "rel": "TINGGI",
+  "floor": -77.3,
+  "cats": [
+   "COMBAT"
+  ],
+  "card": "INF",
+  "lang": "Russian",
+  "scribe": [
+   "soviet-u007"
+  ],
+  "why": "menambah fungsi: Combat",
+  "score": 2.9,
+  "batch": 4,
+  "no": 1,
+  "file": "B4-01.mp3",
+  "reel_t": 0.75
+ },
+ {
+  "visual_id": "soviet-vS28",
+  "src": "soviet",
+  "seg": "soviet-032",
+  "t0": 224.83,
+  "t1": 227.02,
+  "dur": 2.19,
+  "vr": 0.53,
+  "f0": 153.8,
+  "span": 7.0,
+  "syl": 2.74,
+  "rel": "TINGGI",
+  "floor": -76.2,
+  "cats": [
+   "PREP",
+   "REINF",
+   "SKILL"
+  ],
+  "card": "VEH",
+  "lang": "Russian",
+  "scribe": [
+   "soviet-u030"
+  ],
+  "why": "menambah fungsi: Reinforcement, Active Skill",
+  "score": 6.75,
+  "batch": 4,
+  "no": 2,
+  "file": "B4-02.mp3",
+  "reel_t": 8.66
+ },
+ {
+  "visual_id": "soviet-vS22",
+  "src": "soviet",
+  "seg": "soviet-025",
+  "t0": 179.76,
+  "t1": 182.94,
+  "dur": 3.18,
+  "vr": 0.26,
+  "f0": 225.4,
+  "span": 2.4,
+  "syl": 2.83,
+  "rel": "SEDANG",
+  "floor": -120.0,
+  "cats": [
+   "ACK",
+   "VEHCOM"
+  ],
+  "card": "VEH",
+  "lang": "Russian",
+  "scribe": [
+   "soviet-u024"
+  ],
+  "why": "menambah fungsi: Vehicle Communication",
+  "score": 3.43,
+  "batch": 4,
+  "no": 3,
+  "file": "B4-03.mp3",
+  "reel_t": 17.59
+ },
+ {
+  "visual_id": "soviet-vS17",
+  "src": "soviet",
+  "seg": "soviet-020",
+  "t0": 135.6,
+  "t1": 136.29,
+  "dur": 0.69,
+  "vr": 0.71,
+  "f0": 132.2,
+  "span": 6.7,
+  "syl": 2.9,
+  "rel": "TINGGI",
+  "floor": -70.4,
+  "cats": [
+   "SPOT"
+  ],
+  "card": "INF",
+  "lang": "Russian",
+  "scribe": [
+   "soviet-u019"
+  ],
+  "why": "menambah fungsi: Enemy Spotted / targeting",
+  "score": 5.8,
+  "batch": 4,
+  "no": 4,
+  "file": "B4-04.mp3",
+  "reel_t": 28.5
+ },
+ {
+  "visual_id": "active-vS10",
+  "src": "active",
+  "seg": "active-011",
+  "t0": 81.02,
+  "t1": 83.33,
+  "dur": 2.31,
+  "vr": 0.29,
+  "f0": 155.3,
+  "span": 21.9,
+  "syl": 1.73,
+  "rel": "SEDANG",
+  "floor": -120.0,
+  "cats": [
+   "ACK",
+   "SKILL"
+  ],
+  "card": "SKILL",
+  "lang": "English",
+  "scribe": [
+   "active-u013"
+  ],
+  "why": "menambah fungsi: Acknowledgment",
+  "score": 3.05,
+  "batch": 5,
+  "no": 1,
+  "file": "B5-01.mp3",
+  "reel_t": 0.75
+ },
+ {
+  "visual_id": "active-vS04",
+  "src": "active",
+  "seg": "active-004",
+  "t0": 31.53,
+  "t1": 35.16,
+  "dur": 3.63,
+  "vr": 0.66,
+  "f0": 242.4,
+  "span": 7.4,
+  "syl": 4.41,
+  "rel": "SEDANG",
+  "floor": -67.5,
+  "cats": [
+   "OTHER",
+   "SKILL"
+  ],
+  "card": "SKILL",
+  "lang": "German",
+  "scribe": [
+   "active-u004"
+  ],
+  "why": "menambah fungsi: Other / Unknown",
+  "score": 0.47,
+  "batch": 5,
+  "no": 2,
+  "file": "B5-02.mp3",
+  "reel_t": 9.92
+ }
+]
