@@ -8,3 +8,9 @@ Folder ini HANYA untuk hasil dengar manusia. Berkas sumber (VISUAL, TRANSCRIPT, 
 - Teks game verbatim di kolom yang_terdengar adalah materi referensi berhak cipta: simpan hasil lengkap lokal; yang di-commit hanya versi tanpa kolom teks (atau setelah keputusan Angie).
 - Status CONFIRMED untuk satu baris referensi hanya boleh diberikan dari hasil di folder ini, bukan dari caption atau Scribe.
 
+
+## Log hasil
+
+| berkas | isi | status |
+|---|---|---|
+| `listening-reel-results-2026-12-02-PROVISIONAL.csv` | Human Listening Reel, laporan operator klip 1–25 | SEMENTARA. Klip 26–27 belum diperiksa; HR-027 dan HR-005 belum dilaporkan; ada 3 konflik input (HR-042 ganda + nomor klip 16/17, HR-046 ganda). Faksi semua item: BELUM DIKONFIRMASI. Versi lengkap (memuat frasa game) hanya lokal di `reference/phase1b/human-review-local/`. |
