@@ -1,0 +1,4 @@
+{
+ "_doc": "Manifest aset. type: photo|footage|ai_still|map|diagram|music|sfx|font|other. status: planned|present. license: public-domain|cc0|cc-by|cc-by-sa|licensed|own-work|provided-by-operator|ai-generated-own|unknown|cc-by-nc|nc-restricted (dua terakhir dan unknown memblok publish). shared_ref = id di production/shared/assets.json (tanpa path sendiri).",
+ "assets": []
+}

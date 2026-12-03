@@ -1,0 +1,5 @@
+{
+ "_doc": "QG6: isi snapshot metrik (angka dari Studio/vidIQ, bukan tebakan) dan satu pelajaran. null = belum ada data.",
+ "snapshots": {"48h": null, "7d": null, "28d": null},
+ "lesson": ""
+}

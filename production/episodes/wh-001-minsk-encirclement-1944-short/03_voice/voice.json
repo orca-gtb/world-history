@@ -1,0 +1,6 @@
+{
+ "_doc": "narrator.ref = id di production/voice/narrators.json. Karakter: mode preset_voice atau voice_design_text. reference_samples = ID HR-xxx dari voice-library/phase2/VOICE_SAMPLE_INDEX.csv, hanya sebagai referensi DENGAR (reference_use=listening_reference_only). Dilarang: audio game, path voice-library/reference, clone, speech-to-speech. faction_claim harus 'none' (faksi sampel library belum terverifikasi).",
+ "narrator": {"ref": "liam-dale", "overrides": {}},
+ "characters": [],
+ "generation_defaults": {"takes_per_generate": 1}
+}

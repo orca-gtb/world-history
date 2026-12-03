@@ -1,0 +1,7 @@
+{
+ "_doc": "Diisi oleh `wh.py qa <id>` dari file akhir (ffprobe + ebur128). Jangan diisi tangan.",
+ "final_video": null,
+ "measured": {"duration_s": null, "integrated_lufs": null, "true_peak_db": null, "container": null},
+ "measured_at": null,
+ "tool": null
+}

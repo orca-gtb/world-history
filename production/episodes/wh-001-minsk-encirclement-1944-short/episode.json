@@ -1,0 +1,133 @@
+{
+ "_doc": "Identitas dan status episode. Status langkah dan gerbang diubah lewat `wh.py` (tercatat di audit.jsonl), bukan diedit tangan.",
+ "id": "wh-001-minsk-encirclement-1944-short",
+ "slug": "minsk-encirclement-1944-short",
+ "title": "The Trap That Destroyed Germany's Army Group Centre",
+ "property": "wh",
+ "format": "short",
+ "series": null,
+ "part": null,
+ "language": "en",
+ "dummy": false,
+ "hq_project_id": null,
+ "created": "2026-12-03",
+ "target_duration_s": null,
+ "intake": {
+  "thesis": "Army Group Centre's 4th Army was not simply outfought at Minsk: Hitler's hold-at-all-costs orders and 'fortified places' (Feste Plaetze) kept it east of the Berezina while two Soviet tank pincers met behind it at Minsk on 3 July 1944, so the trap was closed as much by German orders as by Soviet tanks. [DRAF - semua fakta di tesis ini diverifikasi di tahap riset/QG1; interpretasi ditandai I]",
+  "scores": {
+   "audience_impact": 6,
+   "brand_fit": 9,
+   "search_potential": 5,
+   "credit_cost": 8
+  },
+  "slot_available": null,
+  "notes": "DRAF Claude 2026-12-03, BELUM disetujui. Skor = usulan Claude, keputusan akhir Nanda. slot_available sengaja null: keputusan operator. Bukti lengkap: INTAKE_QG0.md di folder episode ini. Sumber: vidIQ keyword research + outliers + channel analytics (3 Des 2026, 25 kredit vidIQ), ElevenLabs account usage (3 Des 2026)."
+ },
+ "paths": {
+  "code": null,
+  "legacy": []
+ },
+ "archived": false,
+ "notes": "",
+ "steps": {
+  "greenlight": {
+   "status": "not_started",
+   "updated": null
+  },
+  "research": {
+   "status": "not_started",
+   "updated": null
+  },
+  "fact_check": {
+   "status": "not_started",
+   "updated": null
+  },
+  "outline": {
+   "status": "not_started",
+   "updated": null
+  },
+  "script": {
+   "status": "not_started",
+   "updated": null
+  },
+  "script_approval": {
+   "status": "not_started",
+   "updated": null
+  },
+  "voice_production": {
+   "status": "not_started",
+   "updated": null
+  },
+  "visual_production": {
+   "status": "not_started",
+   "updated": null
+  },
+  "editing": {
+   "status": "not_started",
+   "updated": null
+  },
+  "quality_assurance": {
+   "status": "not_started",
+   "updated": null
+  },
+  "publishing": {
+   "status": "not_started",
+   "updated": null
+  },
+  "archive": {
+   "status": "not_started",
+   "updated": null
+  }
+ },
+ "gates": {
+  "QG0": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG1": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG2": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG3": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG4": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG5": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  },
+  "QG6": {
+   "status": "pending",
+   "by": null,
+   "at": null,
+   "hash": null,
+   "note": null
+  }
+ }
+}

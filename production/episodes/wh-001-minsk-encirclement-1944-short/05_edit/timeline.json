@@ -1,0 +1,6 @@
+{
+ "_doc": "entries berurutan; motion: none|cut|slide|zoom (still AI hanya none/cut). tracks.music/sfx: {asset_id, start_s, end_s, gain_db}. Waktu dalam detik.",
+ "entries": [],
+ "tracks": {"music": [], "sfx": []},
+ "final_video": null
+}

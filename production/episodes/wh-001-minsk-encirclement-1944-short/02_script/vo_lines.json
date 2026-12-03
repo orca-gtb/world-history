@@ -1,0 +1,4 @@
+{
+ "_doc": "Teks yang diucapkan. speaker: 'narrator' atau id karakter di voice.json. claim_ids: klaim faktual yang dimuat baris ini. hedged=true bila baris sengaja memuat klaim yang belum terverifikasi dengan penanda ketidakpastian. Jangan masukkan arahan produksi (judul bab, 'Next:', tanda kurung).",
+ "lines": []
+}
