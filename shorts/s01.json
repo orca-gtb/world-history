@@ -1,5 +1,5 @@
 {
- "title": "300,000 Men Vanished in 14 Days (Operation Bagration)",
+ "title": "Germany Lost ~300,000 Men in 2 Weeks (Operation Bagration, 1944)",
  "tail": 1.4,
  "items": [
   {
@@ -39,8 +39,7 @@
   {
    "clip": "vo-bagration-p1/p1_0",
    "sent": [
-    4,
-    5
+    4
    ],
    "scene": "road",
    "x": [
@@ -87,10 +86,10 @@
    "type": "hook",
    "kick": "JUNE 1944",
    "big": 300000,
-   "prefix": "\u2212",
-   "sub": "MEN LOST IN TWO WEEKS",
+   "sub": "MEN LOST IN 2 WEEKS · ESTIMATE",
    "t0": 0.15,
-   "t1": 3.9
+   "t1": 3.9,
+   "est": true
   },
   {
    "type": "bars",
@@ -98,12 +97,26 @@
    "at_word": "million",
    "lead": -0.6,
    "dur": 9.0,
-   "at2_word": "Facing"
+   "at2_word": "Facing",
+   "title": "MEN · BELARUS, JUNE 1944 · ESTIMATES",
+   "rows": [
+    {
+     "label": "SOVIET FORCES",
+     "val": "1,500,000+",
+     "basis": "COMBAT + SUPPORT PERSONNEL"
+    },
+    {
+     "label": "GERMAN ARMY GROUP CENTRE",
+     "val": "< 500,000",
+     "basis": "COMBAT TROOPS ONLY"
+    }
+   ],
+   "foot": "DIFFERENT COUNTING BASES · NOT A DIRECT RATIO"
   },
   {
    "type": "end",
    "text": "THE FULL STORY IS ON THE CHANNEL",
-   "sub": "OPERATION BAGRATION \u00b7 PART 1",
+   "sub": "OPERATION BAGRATION · PART 1",
    "end": true,
    "dur": 2.6
   }
