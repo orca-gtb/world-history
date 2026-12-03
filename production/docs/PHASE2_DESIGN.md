@@ -508,3 +508,91 @@ Urutan ini sesuai permintaan: **A dan B dulu, C dan D setelahnya.** A dan B bisa
 | P4 | Data front demo: per fase (cepat) atau per hari (butuh buku)? | Per fase dulu, ditandai `uncertainty` |
 | P5 | (Lama) S01 `yuvj420p`: render ulang atau biarkan? | Masih menunggu |
 | P6 | (Lama, D8) Pembersihan cache bundle lama (42 MB/versi) | Perintah `prune` di Phase 2, tanpa hapus `out/` |
+
+---
+
+## 7. Revisi R1: syarat persetujuan Nanda (3 Des 2026)
+
+Status: **P1 disetujui bersyarat. P3 disetujui. P4 diputuskan: per fase.** Ketentuan di bawah ini mengikat dan mengalahkan bagian 1–6 kalau ada yang bertentangan.
+
+### 7.1 Standar referensi (menggantikan sebagian §3.1)
+
+1. **Angka dari Wikipedia/sumber sekunder bukan ground truth.** Statusnya hanya "angka awal" sampai dicocokkan dengan sumber primer.
+2. **Varian dikunci dulu sebelum mengukur.** Satu aset = satu varian, lengkap dengan pabrik/periode produksinya bila diketahui. Tidak boleh mencampur dimensi atau bentuk antar varian.
+3. **Urutan prioritas sumber:** manual teknis periode → blueprint/gambar teknik terukur → foto arsip → kendaraan museum (varian terverifikasi) → buku spesialis → sekunder web.
+4. **Sherman:** varian harus dipilih eksplisit. Kandidat yang relevan dengan konteks channel:
+   - **M4A1** (hull cor, sisi membulat).
+   - **M4A3** (hull las, mesin Ford GAA).
+   - **M4A2** (diesel; dipakai Lend-Lease Soviet, relevan untuk Front Timur).
+
+   Glacis, bentuk hull, suspensi (VVSS/HVSS), turret (75 mm/76 mm), dan tinggi diambil dari varian itu saja. **Keputusan varian Sherman: menunggu Nanda** (usulanku M4A2 75 mm VVSS bila untuk Front Timur, M4A1 75 mm untuk Barat).
+5. **T-34:** kunci "T-34/76 obr. 1943" dengan turret heksagonal ("gaika"). Catat pabriknya, karena bentuk turret dan roda berbeda antar pabrik (contoh: Pabrik 183, UTZ, Krasnoye Sormovo).
+6. **Panzer IV:** kunci "Ausf. H" (Schürzen, laras KwK 40 L/48). Pisahkan dari Ausf. G/J.
+
+### 7.2 Evaluasi komponen, bukan hanya dimensi total
+
+Tabel per komponen wajib ada di katalog. Komponen yang dievaluasi: hull, glacis, turret, mantlet, laras, kubah, fender, roda jalan, sproket, idler, return roller, rantai.
+
+| Ukuran | Contoh |
+|---|---|
+| Proporsi relatif | panjang turret / panjang hull; tinggi turret / tinggi total; diameter roda / tinggi hull |
+| Posisi | pusat turret dari depan hull (% panjang); posisi mantlet |
+| Kontur | sudut tiap muka; lengkung tepi (cor vs las); overlay garis tepi di atas blueprint/foto |
+| Jumlah dan jarak | roda, return roller, celah antar roda |
+
+**Hubungan antar komponen** (evaluasi tank tambahan):
+- Turret duduk di cincin yang benar.
+- Rantai melilit roda dan sproket.
+- Suspensi meneruskan gerak roda ke hull.
+- Laras berputar di trunnion mantlet.
+- Recoil menggerakkan hull.
+
+### 7.3 Uji 3 ukuran (semua varian tank dan infanteri)
+
+| Ukuran | Tank (panjang) | Infanteri (tinggi) | Pertanyaan |
+|---|---|---|---|
+| Besar (close-up) | ±900 px | ±600 px | Detail dan kontur benar? |
+| Normal dalam adegan | ±240 px | ±120 px | Bentuk dan gerak terbaca? |
+| Kecil (simbol peta) | ±48 px | ±24 px | Masih bisa dibedakan antar tipe/faksi? |
+
+### 7.4 Infanteri: karakter gerak (ditambahkan ke §4.5)
+
+| Gerak | Syarat lulus |
+|---|---|
+| Idle | Tegak natural. Condong < 3°, lutut hampir lurus, napas/sway halus. Tidak selalu membungkuk |
+| Walk/run | Perpindahan berat terlihat: pinggul bergeser ke kaki tumpu, bahu berlawanan, badan stabil (osilasi vertikal kepala walk 2–4 cm, run 5–8 cm) |
+| Aim vs fire | Dua aksi berbeda: fire punya recoil bahu, sentakan kepala, kilat moncong, dan (untuk bolt-action) gerak bolt sesudahnya |
+| Reload, crouch-walk, prone | **Wajib diimplementasikan** (sekarang belum ada) |
+| Fall | Tidak ada titik tubuh/senjata di bawah tanah (uji otomatis per frame) |
+
+**Ukuran tambahan di samping foot-slide** (dihitung otomatis dari rig, per frame):
+- Slide telapak ≤ 0,5 cm per fase stance (baseline v2 dipertahankan: US 0,14/0,08, DE 2,14/2,27, SU 1,85/1,89 cm).
+- Penetrasi tanah: titik terendah tubuh/senjata ≥ 0 (toleransi 0,5 cm).
+- Kontak kaki: saat stance, tinggi telapak ≤ 0,5 cm; saat swing, tidak menyeret (≥ 2 cm di tengah swing).
+- Stabilitas badan: jitter kepala frame-ke-frame (turunan kedua posisi) di bawah ambang.
+- Perpindahan berat: proyeksi pusat massa berada di antara/di atas kaki tumpu selama stance.
+
+### 7.5 Data frontline per fase (P4)
+
+Skema wajib tiap fase di `fronts.json`:
+
+```json
+{
+  "phase": "1: terobosan Vitebsk dan Bobruisk",
+  "date_from": "1944-06-22", "date_to": "1944-06-28",
+  "geometry": "…",
+  "source": ["Ziemke, Stalingrad to Berlin (CMH Pub 30-5), Map …"],
+  "certainty": "tinggi | sedang | rendah",
+  "nature": "dari peta sumber | rekonstruksi | estimasi",
+  "note": "posisi di antara kota-kota bertanggal diinterpolasi"
+}
+```
+
+- **Tidak ada data harian buatan.** Animasi antar fase memakai morph yang diberi label rentang tanggal, bukan tanggal harian palsu.
+- Sumber utama yang diusulkan (domain publik): Ziemke, *Stalingrad to Berlin* (US Army CMH Pub 30-5), dan atlas WWII USMA (West Point). Glantz & House serta Frieser untuk tanggal kota.
+
+### 7.6 Batas pengerjaan
+
+- Urutan tetap: A1 → A2 → A3, B1 → B2 → B3, lalu C, lalu D.
+- Review visual di tiap checkpoint. Tidak ada ekspansi aset baru (truk, artileri, pesawat) sebelum mapping, siluet, dan animasi dasar lulus.
+- Tiap tahap menghasilkan bukti visual yang bisa diperiksa langsung (PNG sheet + MP4), bukan hanya laporan dan unit test.
