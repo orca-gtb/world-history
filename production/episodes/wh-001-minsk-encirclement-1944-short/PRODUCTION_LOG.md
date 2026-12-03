@@ -26,7 +26,7 @@ Catatan faktual: waktu, kredit, kegagalan gerbang, pekerjaan manual, hambatan. L
 | Ukuran | Nilai | Sumber |
 |---|---|---|
 | Waktu greenlight-ke-publish | n/a | audit.jsonl |
-| Kredit vidIQ / ElevenLabs / visual | 25 / n/a / n/a | log ini |
+| Kredit vidIQ / ElevenLabs / visual | 50 / 0 / n/a | log ini |
 | Percobaan gagal per gerbang | n/a | audit.jsonl (`gate_fail`) |
 | Views 48 j / 7 h / 28 h | n/a | Studio |
 | Rata-rata % ditonton, swipe-away, subs dari video | n/a | Studio |
