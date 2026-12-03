@@ -40,7 +40,7 @@ Hasil: `production/episodes/wh-NNN-<slug>/` (nomor urut otomatis) berisi `episod
 |---|---|
 | Lihat status semua / satu episode | `WH status [id]` |
 | Ubah status langkah | `WH step <id> <langkah> <not_started\|in_progress\|blocked\|done> [--note ".."]` |
-| Jalankan gerbang | `WH gate <id> QG1` (QG0 dan QG5 wajib `--by Nanda` atau `--by Orca`) |
+| Jalankan gerbang | `WH gate <id> QG1` (QG0 dan QG5 wajib `--by Nanda`; `Orca` = alias Nanda, orang yang sama, bukan penyetuju tambahan) |
 | Ukur video akhir (durasi, LUFS, true peak) | `WH qa <id> --video <file>` |
 | Cek berkas + metadata | `WH validate [id]` |
 | Rekam kompatibel registry HQ | `WH export-hq <id> [--out file]` |
@@ -54,6 +54,10 @@ Hasil: `production/episodes/wh-NNN-<slug>/` (nomor urut otomatis) berisi `episod
 - **Visual:** still AI hanya `motion: none|cut`; aset berlisensi `unknown`/`cc-by-nc`/`nc-restricted` diblok.
 - **QG4:** loudness dalam toleransi `config.json`, checklist semua done. **QG5:** judul ≤ 70 karakter, bab mulai 0:00 menaik, disclosure AI dan made-for-kids eksplisit.
 - **Audit:** `audit.jsonl` hanya ditambah. Edit manual terdeteksi.
+
+## 4a. Siapa yang menyetujui QG0 dan QG5
+- Hanya **Nanda**. CLI menerima `--by Nanda` atau `--by Orca`; keduanya orang yang sama (Orca = alias Nanda). Tidak ada pihak lain yang berwenang.
+- Batasan jujur: `--by` adalah teks, bukan login. CLI tidak bisa membuktikan siapa yang mengetik. Perlindungannya: (1) aturan bahwa Claude/agent tidak pernah menjalankan QG0/QG5 dengan nama Nanda/Orca, (2) setiap persetujuan tercatat di `audit.jsonl` dengan waktu dan nama, (3) validator menolak QG0/QG5 yang tercatat atas nama lain.
 
 ## 5. Mengubah episode yang sudah disetujui
 1. Edit berkasnya. 2. `WH validate <id>` akan menampilkan gerbang mana yang batal. 3. Perbaiki lalu jalankan ulang gerbang itu (QG0/QG5 oleh Nanda). Riwayat tetap ada di `audit.jsonl`.

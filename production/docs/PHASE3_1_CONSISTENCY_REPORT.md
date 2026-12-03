@@ -44,7 +44,7 @@ Skrip menemukan folder `production/` dari lokasinya sendiri, jadi path absolut j
 ## 4. File yang diperbaiki
 | File | Perubahan |
 |---|---|
-| `production/docs/PRODUCTION_OPERATIONS_GUIDE.md` | Jalur QG6 → `07_archive/review.json`; bagian "Cara menjalankan CLI"; `wh` jadi singkatan dokumen eksplisit; status langkah lengkap (`not_started/in_progress/blocked/done`); `--by Nanda` atau `Orca`; **koreksi klaim keliru**: kata `credited/not proven/confirmed` ternyata **tidak** dicek otomatis (yang dicek = pola kalimat produksi/petunjuk panggung) |
+| `production/docs/PRODUCTION_OPERATIONS_GUIDE.md` | Jalur QG6 → `07_archive/review.json`; bagian "Cara menjalankan CLI"; `wh` jadi singkatan dokumen eksplisit; status langkah lengkap (`not_started/in_progress/blocked/done`); `--by Nanda` (`Orca` = alias Nanda, bukan penyetuju tambahan; diklarifikasi 3 Des 2026); **koreksi klaim keliru**: kata `credited/not proven/confirmed` ternyata **tidak** dicek otomatis (yang dicek = pola kalimat produksi/petunjuk panggung) |
 | `production/docs/PRODUCTION_INFRASTRUCTURE_ARCHITECTURE.md` | "11 langkah" → 12 langkah (11 brief + `greenlight`); jalur QG6/arsip disebut eksplisit; perintah lengkap |
 | `production/docs/PHASE3_IMPLEMENTATION_REPORT.md`, `legacy-map.md` | Perintah lengkap; catatan pembaruan 3.1 |
 | `production/README.md` | Identitas repo, cara menjalankan, lokasi review/arsip |
