@@ -23,3 +23,7 @@ voice-library/reference/
 # Produksi (Phase 3): video akhir dan audio mentah besar tidak ikut git; metadata, hash, audit tetap dilacak
 production/episodes/*/05_edit/final/
 production/episodes/*/03_voice/audio/
+
+# Cache Python
+__pycache__/
+*.pyc

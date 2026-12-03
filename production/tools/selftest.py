@@ -31,6 +31,13 @@ try:
     for d in ("config.json", "voice", "shared", "templates"):
         s = PROD / d; (shutil.copytree if s.is_dir() else shutil.copy)(s, TMP / d)
     (TMP / "episodes").mkdir()
+    # ---- T0 konsistensi jalur arsip (Phase 3.1): satu lokasi review/archive di kode, template, dan dokumen
+    rv, av = wh.F["review"], wh.F["archive"]
+    check("T0 review.json & archive.json di 07_archive (kode)", rv == "07_archive/review.json" and av == "07_archive/archive.json", (rv, av))
+    check("T0 template punya 07_archive/review.json, tidak ada review.json lain", (PROD / "templates/episode" / rv).is_file() and [str(p.relative_to(PROD / "templates/episode")) for p in (PROD / "templates/episode").rglob("review.json")] == [rv])
+    docs = [PROD / "README.md"] + sorted((PROD / "docs").glob("*.md"))
+    bad = [(d.name, m) for d in docs for m in __import__("re").findall(r"[\w./]*review\.json", d.read_text(encoding="utf-8")) if not m.endswith(rv) and m != "review.json"]
+    check("T0 dokumen hanya merujuk 07_archive/review.json", not bad, bad)
     # ---- T1 new
     c, o = run("new", "pilot", "Uji alur lengkap (sintetis)", "--format", "short", "--by", "selftest"); I = "wh-001-pilot"
     check("T1 new membuat episode dan lolos validate", c == 0 and run("validate", I)[0] == 0, o)

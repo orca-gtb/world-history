@@ -8,7 +8,7 @@ Dokumen ini menjelaskan *mengapa* strukturnya begini. Cara memakainya ada di `PR
 
 | temuan | akibat ke desain |
 |---|---|
-| HQ (`ai-senator-workspace`) sudah punya tahap **S0–S9**, gerbang **QG0–QG6**, `registry/projects/<id>.json`, `registry/studios/wh.json`, dan CLI `senator` | Phase 3 **tidak membuat pipeline baru**. Alur 11 langkah di brief dipetakan ke S0–S9/QG0–QG6; `episode.json` bisa diekspor menjadi record registry HQ |
+| HQ (`ai-senator-workspace`) sudah punya tahap **S0–S9**, gerbang **QG0–QG6**, `registry/projects/<id>.json`, `registry/studios/wh.json`, dan CLI `senator` | Phase 3 **tidak membuat pipeline baru**. Alur 11 langkah di brief ditambah `greenlight` (wajib di HQ) menjadi 12 langkah, dipetakan ke S0–S9/QG0–QG6; `episode.json` bisa diekspor menjadi record registry HQ |
 | QG0 (greenlight) dan QG5 (publish) adalah satu-satunya gerbang manusia, hanya Nanda; tidak ada publish otomatis | Diterapkan apa adanya di validator dan CLI. Alur brief tidak menyebut greenlight; ditambahkan sebagai langkah 0 karena HQ mewajibkannya sebelum riset |
 | Setiap video sekarang tersebar: `longform/` (satu episode), `research/`, `vo*/` (6 folder iterasi), `jurnal/`, `upload/`, `shorts/`, `public/` | Tidak dipindah (non-destruktif). Episode baru memakai satu folder sendiri; artefak lama dipetakan lewat `legacy_paths` dan `legacy-map.md` |
 | Sudah ada vokabulari fakta yang konsisten: status `verified / corroborated / contested / unverified` (`src/episodes/schema.ts`) dan kategori `D / K / I` (`longform/source-ledger.md`) | Dipakai ulang persis di `claims.json`, bukan vokabulari baru |
@@ -24,7 +24,7 @@ Dokumen ini menjelaskan *mengapa* strukturnya begini. Cara memakainya ada di `PR
 4. **Validator bukan formalitas.** Gerbang memeriksa isi (klaim bersumber, teks VO = naskah, lisensi aset, loudness terukur), bukan sekadar keberadaan berkas.
 5. **Persetujuan terikat pada isi.** Setiap persetujuan menyimpan hash. Mengubah naskah setelah QG2, atau take setelah QG3, membatalkan persetujuan secara otomatis (validator menyatakan ERROR).
 6. **Jejak audit.** Semua perubahan status lewat CLI tercatat di `audit.jsonl` (append-only). Persetujuan yang tidak punya catatan audit terdeteksi.
-7. **Hindari overengineering.** 11 langkah, 7 gerbang, 1 CLI, 1 template. Belum ada database, dashboard, atau antrean.
+7. **Hindari overengineering.** 12 langkah, 7 gerbang, 1 CLI, 1 template. Belum ada database, dashboard, atau antrean.
 
 ## 3. Struktur folder
 
@@ -32,7 +32,7 @@ Dokumen ini menjelaskan *mengapa* strukturnya begini. Cara memakainya ada di `PR
 production/
 ├── config.json                  ambang dan aturan (satu tempat)
 ├── docs/                        dokumen ini, panduan operasi, laporan, legacy-map
-├── templates/episode/           kerangka episode (disalin oleh `wh.py new`)
+├── templates/episode/           kerangka episode (disalin oleh `python3 production/tools/wh.py new`)
 ├── tools/
 │   ├── wh.py                    CLI: new · validate · status · step · gate · qa · export-hq · archive
 │   └── selftest.py              uji end-to-end pada episode sementara
@@ -81,7 +81,7 @@ Langkah di brief → tahap/gerbang HQ. Langkah boleh paralel selama prasyaratnya
 | 8 | `editing` | voice_production, visual_production | S6 | – | – |
 | 9 | `quality_assurance` | editing | S6 | **QG4** | otomatis |
 | 10 | `publishing` | quality_assurance | S7–S8 | **QG5** | **Nanda** |
-| 11 | `archive` | publishing | S9 | **QG6** | otomatis |
+| 11 | `archive` | publishing | S9 | **QG6** (`07_archive/review.json`) | otomatis |
 
 S3 (kemasan) ada di `publish.json` (opsi judul) dan diperiksa di QG5. Status langkah: `not_started`, `in_progress`, `blocked`, `done`. Langkah ber-gerbang hanya bisa `done` jika gerbangnya `pass`.
 
@@ -108,7 +108,7 @@ Narator memakai konfigurasi yang sudah ada (Liam Dale, cadangan Frederick Surrey
 | **QG3** | tiap baris VO punya tepat 1 take `selected`; file ada dan hash cocok; hash teks take = teks baris saat ini (bukan stale); `transcript_check` = pass; konfigurasi voice lolos pagar; kredit tercatat |
 | **QG4** | timeline berurutan tanpa tumpang tindih; rujukan baris VO dan aset valid; aset berlisensi jelas (bukan `unknown`/NC); **still AI tidak dianimasi**; checklist selesai; `qa.json` terukur: durasi ≈ target, −16 ± 1 LUFS, true peak ≤ −1 dBTP |
 | **QG5** | judul ≤ 70 karakter; bab mulai 0:00, menaik, dalam durasi; deskripsi, sumber dan kredit, thumbnail, subtitle (atau justifikasi); disclosure AI dan made-for-kids **eksplisit**; episode `dummy` tidak boleh lolos; disetujui Nanda |
-| **QG6** | snapshot metrik 48 jam / 7 hari / 28 hari dan satu pelajaran tercatat |
+| **QG6** | `07_archive/review.json`: snapshot metrik 48 jam / 7 hari / 28 hari dan satu pelajaran tercatat; setelah lulus, `archive` menulis `07_archive/archive.json` (manifest hash) |
 
 Heuristik (mis. pola kalimat produksi) dinyatakan sebagai heuristik; gerbang tidak menggantikan penilaian editor.
 
@@ -122,7 +122,7 @@ Heuristik (mis. pola kalimat produksi) dinyatakan sebagai heuristik; gerbang tid
 
 ## 9. Kompatibilitas HQ
 
-`wh.py export-hq <id>` menghasilkan record yang memenuhi kontrak `registry/projects/<id>.json` HQ (kunci wajib, tahap S, status gerbang, aturan "gerbang sebelum tahap"). Phase 3 **tidak menulis ke repo HQ**; operator (atau langkah lanjutan yang disetujui) menyalin hasil ekspor. Uji kompatibilitas menjalankan validator HQ pada hasil ekspor.
+`python3 production/tools/wh.py export-hq <id>` menghasilkan record yang memenuhi kontrak `registry/projects/<id>.json` HQ (kunci wajib, tahap S, status gerbang, aturan "gerbang sebelum tahap"). Phase 3 **tidak menulis ke repo HQ**; operator (atau langkah lanjutan yang disetujui) menyalin hasil ekspor. Uji kompatibilitas menjalankan validator HQ pada hasil ekspor.
 
 ## 10. Yang sengaja belum dibangun
 

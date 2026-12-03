@@ -1,5 +1,7 @@
 # PHASE 3: Laporan Implementasi Infrastruktur Produksi (2 Des 2026)
 
+> Diperbarui Phase 3.1 (3 Des 2026): lihat `PHASE3_1_CONSISTENCY_REPORT.md` untuk identitas repo, jalur arsip final, cara menjalankan CLI, dan koreksi dokumen. Angka uji di bawah adalah kondisi Phase 3 (61/61); setelah Phase 3.1 menjadi 64/64.
+
 ## 1. Apa yang ditemukan
 | Temuan audit | Dampak | Keputusan desain |
 |---|---|---|
@@ -36,7 +38,7 @@ Tidak ada artefak Phase 1B, 2, 2.5, atau episode lama yang diubah, dipindah, ata
 | Pemeriksaan | Hasil |
 |---|---|
 | `selftest.py` (media sintetis, folder sementara) | **61/61 lulus** |
-| `wh validate` pada repo asli | OK, 1 episode, 0 error, 0 peringatan |
+| `python3 production/tools/wh.py validate` pada repo asli | OK, 1 episode, 0 error, 0 peringatan |
 | Pagar Voice Library | 9 jenis pelanggaran ditolak (ID bukan HR, source_audio, clone, speech_to_speech, path reference, dll.) |
 | Hash persetujuan | Perubahan pasca-QG ditolak; edit teks intake pasca-QG0 = peringatan; catat tayang pasca-QG5 tidak membatalkan |
 | Gerbang QG1–QG5 | Kasus negatif dan positif lulus (klaim, naskah, take, lisensi/still AI/loudness, dummy/Nanda/disclosure/judul) |
@@ -57,7 +59,7 @@ Dua bug ditemukan dan diperbaiki lewat uji: tahap HQ salah (S6 saat QG5 lulus) d
 ## 6. Rekomendasi langkah berikutnya
 | # | Langkah | Alasan |
 |---|---|---|
-| 1 | Pakai `wh new` untuk episode World History berikutnya yang benar-benar akan tayang; QG0 oleh Nanda | Satu episode nyata menguji mesin lebih baik dari uji sintetis |
+| 1 | Pakai `python3 production/tools/wh.py new` untuk episode World History berikutnya yang benar-benar akan tayang; QG0 oleh Nanda | Satu episode nyata menguji mesin lebih baik dari uji sintetis |
 | 2 | Jalankan satu episode sampai QG4 dengan video asli, lalu catat gesekan | Dasar perbaikan Stage berikutnya |
 | 3 | Hubungkan `export-hq` ke `./senator validate` di HQ setelah episode nyata pertama | Menutup loop registry tanpa menulis otomatis |
 | 4 | Tambah ASR hanya bila transcript_check manual terbukti memakan waktu | Sesuai prinsip BUILD TO PRODUCE |

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """wh: CLI infrastruktur produksi World History (Phase 3). Hanya stdlib.
+Jalankan: python3 production/tools/wh.py <perintah>  (tidak ada alias/executable `wh` terpasang).
 
   wh.py new <slug> "<judul>" [--format long-form|short] [--dummy]   buat episode dari template
   wh.py validate [<id>]            validasi struktur + gerbang yang sudah pass (tanpa id = semua episode)
@@ -351,7 +352,7 @@ def chk_QG4(E):
     qa = E["qa"] or {}; m = qa.get("measured", {})
     fv = tl.get("final_video"); p = E.fp(fv)
     if not fv or not p or not p.is_file(): e.append("timeline.final_video tidak ada / berkas hilang")
-    if qa.get("final_video") != fv: e.append("qa.json diukur dari berkas lain / belum diukur (jalankan wh.py qa)")
+    if qa.get("final_video") != fv: e.append("qa.json diukur dari berkas lain / belum diukur (jalankan: python3 production/tools/wh.py qa <id> --video <file>)")
     for k in ("duration_s", "integrated_lufs", "true_peak_db"):
         if m.get(k) is None: e.append(f"qa.measured.{k} belum terukur")
     if not e or all("belum terukur" not in x for x in e):
@@ -456,7 +457,7 @@ def next_steps(ep):
 
 def cmd_status(a):
     ids = [a.id] if a.id else all_ids()
-    if not ids: print("Belum ada episode. Buat dengan: wh.py new <slug> \"<judul>\""); return 0
+    if not ids: print("Belum ada episode. Buat dengan: python3 production/tools/wh.py new <slug> \"<judul>\""); return 0
     ok = {"not_started": "·", "in_progress": "▶", "blocked": "✗", "done": "✓"}
     for i in ids:
         E = Ep(i); ep = E.ep
@@ -489,7 +490,7 @@ def cmd_step(a):
         miss = [r for r in req if st[r]["status"] != "done"]
         if miss: print(f"prasyarat belum done: {miss}"); return 1
     if a.status == "done":
-        if a.step == "archive": print("gunakan: wh.py archive <id>"); return 1
+        if a.step == "archive": print("gunakan: python3 production/tools/wh.py archive <id>"); return 1
         if gate and ep["gates"][gate]["status"] != "pass": print(f"{gate} belum pass; jalankan: wh.py gate {a.id} {gate}"); return 1
         if a.step == "publishing" and (E["publish"] or {}).get("status") != "published": print("publishing done butuh publish.json status 'published' (diisi setelah tayang)"); return 1
     old = st[a.step]["status"]; st[a.step] = {"status": a.status, "updated": now()}; save_ep(E, ep)
@@ -593,7 +594,7 @@ def cmd_archive(a):
 
 def main(argv=None):
     global ROOT
-    ap = argparse.ArgumentParser(prog="wh", description=__doc__.split("\n")[0]); ap.add_argument("--root", default=None)
+    ap = argparse.ArgumentParser(prog="python3 production/tools/wh.py", description=__doc__.split("\n")[0]); ap.add_argument("--root", default=None)
     com = argparse.ArgumentParser(add_help=False); com.add_argument("--by", default=None)
     sp = ap.add_subparsers(dest="cmd", required=True)
     n = sp.add_parser("new", parents=[com]); n.add_argument("slug"); n.add_argument("title"); n.add_argument("--format", default="long-form", choices=["long-form", "short"]); n.add_argument("--dummy", action="store_true"); n.add_argument("--number", type=int); n.set_defaults(fn=cmd_new)

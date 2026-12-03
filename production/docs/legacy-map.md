@@ -11,4 +11,4 @@ Adopsi non-destruktif: tidak ada berkas lama yang dipindah, diubah, atau dihapus
 | Rencana upload | `upload/UPLOAD-PLAN.md` | `06_publish/publish.json` | Tidak dimigrasi |
 | Voice Library | `voice-library/` | rujukan ID `HR-xxx` di `voice.json` | Dibaca, tidak ditulis |
 | Config narator | CLAUDE.md | `production/voice/narrators.json` | Liam Dale utama |
-| Registry HQ | repo `ai-senator-workspace` | `wh export-hq` | Hanya ekspor; tidak menulis ke HQ |
+| Registry HQ | repo `ai-senator-workspace` | `python3 production/tools/wh.py export-hq` | Hanya ekspor; tidak menulis ke HQ |
