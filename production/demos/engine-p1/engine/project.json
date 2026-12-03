@@ -1,0 +1,12 @@
+{
+ "id": "engine-p1-demo",
+ "title": "Engine Phase 1 demo (bukan episode)",
+ "schema": 1,
+ "engine": "0.1.0",
+ "packs": ["ww2"],
+ "export_profile": "youtube_1080p",
+ "mode": "draft",
+ "created": "2026-12-03",
+ "note": "Demo teknis Phase 1. Tidak terkait WH-001 atau wh.py. Tanpa audio (D11: nol kredit ElevenLabs).",
+ "tracks": {"narration": [], "music": [], "sfx": [], "subtitles": []}
+}

@@ -1,0 +1,280 @@
+{
+ "scenes": [
+  {
+   "id": "map_belarus",
+   "mode": "map",
+   "duration": 8,
+   "note": "Peta teater Belarus. Kamera meluncur tanpa ubah skala (aturan zoom channel). Panah = diagram ilustrasi.",
+   "camera": {
+    "from": {
+     "x": 860,
+     "y": 540,
+     "z": 1
+    },
+    "to": {
+     "x": 1060,
+     "y": 520,
+     "z": 1
+    },
+    "ease": "in_out"
+   },
+   "layers": [
+    {
+     "type": "map",
+     "basemap": "ne10m-belarus-theatre",
+     "view": {
+      "lon": 28.8,
+      "lat": 54.0,
+      "scale": 420
+     },
+     "features": [
+      "rivers",
+      "rail"
+     ],
+     "cities": [
+      {
+       "name": "Minsk",
+       "lon": 27.567,
+       "lat": 53.9,
+       "source": "koordinat kota (GeoNames)"
+      },
+      {
+       "name": "Vitebsk",
+       "lon": 30.204,
+       "lat": 55.19,
+       "source": "koordinat kota (GeoNames)"
+      },
+      {
+       "name": "Orsha",
+       "lon": 30.426,
+       "lat": 54.509,
+       "source": "koordinat kota (GeoNames)"
+      },
+      {
+       "name": "Mogilev",
+       "lon": 30.331,
+       "lat": 53.913,
+       "source": "koordinat kota (GeoNames)"
+      },
+      {
+       "name": "Bobruisk",
+       "lon": 29.222,
+       "lat": 53.138,
+       "source": "koordinat kota (GeoNames)"
+      }
+     ],
+     "lines": [
+      {
+       "id": "north_arrow",
+       "coords": [
+        [
+         31.4,
+         54.9
+        ],
+        [
+         30.3,
+         54.45
+        ],
+        [
+         29.0,
+         54.15
+        ],
+        [
+         27.85,
+         53.95
+        ]
+       ],
+       "draw": {
+        "start": 1.0,
+        "dur": 3.0
+       },
+       "uncertainty": "diagram arah umum, bukan garis depan terverifikasi"
+      },
+      {
+       "id": "south_arrow",
+       "coords": [
+        [
+         30.6,
+         52.8
+        ],
+        [
+         29.5,
+         53.05
+        ],
+        [
+         28.5,
+         53.55
+        ],
+        [
+         27.8,
+         53.85
+        ]
+       ],
+       "draw": {
+        "start": 2.2,
+        "dur": 3.0
+       },
+       "uncertainty": "diagram arah umum, bukan garis depan terverifikasi"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "role": "kicker",
+     "text": "BELARUS · JUNE 1944",
+     "x": 80,
+     "y": 110,
+     "start": 0.3,
+     "color": "#5a2a1c"
+    },
+    {
+     "type": "text",
+     "role": "caption",
+     "text": "Illustrative directions of advance",
+     "x": 80,
+     "y": 1000,
+     "start": 1.2,
+     "size": 38,
+     "color": "#2a2418"
+    }
+   ]
+  },
+  {
+   "id": "advance",
+   "mode": "cinematic",
+   "duration": 8,
+   "transition_in": {
+    "type": "dip",
+    "dur": 0.7
+   },
+   "note": "Satu profil gerak per aktor, kecepatan sebagai data (km/j atau gait).",
+   "layers": [
+    {
+     "type": "background",
+     "top": "#8f8a7c",
+     "bottom": "#c9b48d",
+     "horizon": 760,
+     "ground": "#7d6c50"
+    },
+    {
+     "type": "actor",
+     "id": "t34_a",
+     "asset": "ww2:t34_43",
+     "scale": 0.62,
+     "depth": 1,
+     "motion": {
+      "profile": "vehicle_advance",
+      "params": {
+       "path": [
+        [
+         -320,
+         780
+        ],
+        [
+         2300,
+         780
+        ]
+       ],
+       "speed_kmh": 12,
+       "terrain": "rough",
+       "dust": 1.0
+      }
+     }
+    },
+    {
+     "type": "actor",
+     "id": "rifleman_1",
+     "asset": "ww2:su_rifleman",
+     "scale": 0.7,
+     "depth": 2,
+     "motion": {
+      "profile": "infantry_advance",
+      "params": {
+       "path": [
+        [
+         -140,
+         840
+        ],
+        [
+         2200,
+         840
+        ]
+       ],
+       "gait": "walk",
+       "start": 0.4
+      }
+     }
+    },
+    {
+     "type": "actor",
+     "id": "smg_1",
+     "asset": "ww2:su_smg",
+     "scale": 0.74,
+     "depth": 3,
+     "motion": {
+      "profile": "infantry_advance",
+      "params": {
+       "path": [
+        [
+         -420,
+         880
+        ],
+        [
+         2200,
+         880
+        ]
+       ],
+       "gait": "run",
+       "start": 1.5,
+       "phase": 0.3
+      }
+     }
+    },
+    {
+     "type": "text",
+     "role": "kicker",
+     "text": "ENGINE TEST · T-34 AT 12 KM/H · INFANTRY ON FOOT",
+     "x": 80,
+     "y": 110,
+     "start": 0.6,
+     "color": "#3a2e20"
+    }
+   ]
+  },
+  {
+   "id": "title_card",
+   "mode": "card",
+   "duration": 5,
+   "transition_in": {
+    "type": "dip",
+    "dur": 0.7
+   },
+   "layers": [
+    {
+     "type": "background",
+     "top": "#1b1712",
+     "bottom": "#0d0b08"
+    },
+    {
+     "type": "text",
+     "role": "kicker",
+     "text": "22 JUNE 1944",
+     "x": 960,
+     "y": 470,
+     "align": "center",
+     "start": 0.4
+    },
+    {
+     "type": "text",
+     "role": "title",
+     "text": "OPERATION BAGRATION",
+     "x": 960,
+     "y": 580,
+     "align": "center",
+     "start": 0.8,
+     "size": 96
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5881 @@
+{
+ "root": "out",
+ "generated_utc": "2026-12-03T09:51:01Z",
+ "files": 734,
+ "bytes": 12656246069,
+ "seconds": 351.5,
+ "items": [
+  {
+   "path": "bagration-part1-v2.mp4",
+   "bytes": 468379143,
+   "sha256": "7c722dbb586090e77d005f3a1ef618079740d435998ae723a56f954e8481eee5",
+   "mtime": "2026-11-23 13:15",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part1-v3.mp4",
+   "bytes": 467339431,
+   "sha256": "c1cac11444cb867c0c5a5f17372f15ee8496386f55cef4ba75ea4737ee8321fb",
+   "mtime": "2026-11-23 23:30",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/part1-muted.mp4",
+   "bytes": 447779984,
+   "sha256": "41a5bb93d6582903eccc21315b161bbf7d74097151faedc1a600a52e482c3a09",
+   "mtime": "2026-11-23 23:28",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-fullhd-v35.mp4",
+   "bytes": 445393046,
+   "sha256": "203a6b6a8a9a0a2de0c1799f7a2c13e7ebd796129e947c0fcdb41e0f17eaec5d",
+   "mtime": "2026-11-19 02:32",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-fullhd.mp4",
+   "bytes": 445393046,
+   "sha256": "203a6b6a8a9a0a2de0c1799f7a2c13e7ebd796129e947c0fcdb41e0f17eaec5d",
+   "mtime": "2026-11-19 02:32",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-fullhd-v34.mp4",
+   "bytes": 426082037,
+   "sha256": "48be7ddf6060d59de6d66ff698e59d57083fced48c09d70f023c220e55ff9bfd",
+   "mtime": "2026-11-18 13:06",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-fullhd-mixkit.mp4",
+   "bytes": 393788156,
+   "sha256": "8878e8ab125ec169a6a5375e9fa27430bc8bbe777d589f3606bb3b0cf348198c",
+   "mtime": "2026-11-18 08:40",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-fullhd-v33.mp4",
+   "bytes": 393726686,
+   "sha256": "8e639476f37a7b77022af20b3d036ceeb3cc251d3628a8ad57cf2d7ab5946250",
+   "mtime": "2026-11-18 11:42",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part2-v4.mp4",
+   "bytes": 389843490,
+   "sha256": "e9aa6e6fe1350204b646109d9916dd604b782a6335cd790cc8a6787442abf568",
+   "mtime": "2026-11-25 13:29",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part2-v3.mp4",
+   "bytes": 381345789,
+   "sha256": "fe7ea6818aed7e79ec8252ccd46923c2bafd9fc1877ba85bda1efe320f27eabd",
+   "mtime": "2026-11-25 10:32",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-fullhd-v2-sprites.mp4",
+   "bytes": 377726184,
+   "sha256": "9955ccd6001e4088262daa512305f3df99132e8d69074a8e8feecb901039222a",
+   "mtime": "2026-11-18 03:59",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-fullhd-v1-silhouette.mp4",
+   "bytes": 376403016,
+   "sha256": "182c197b99fd7d456383fca15ce20f33cf4e6dc5499e7e0201ff9c68dd13cca5",
+   "mtime": "2026-11-18 00:55",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/part2-muted.mp4",
+   "bytes": 373456935,
+   "sha256": "d14ed2ce6e90649afdfb4f7c10efb44143e8b15ba697f4fa7f82c43ab80751fd",
+   "mtime": "2026-11-25 13:27",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part2-v2.mp4",
+   "bytes": 333975852,
+   "sha256": "424a70a61deb3b20744bab97e454eb3e964249c60cd226f326f1ca09461bcf9b",
+   "mtime": "2026-11-25 04:40",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b0.wav",
+   "bytes": 189895794,
+   "sha256": "bf79073bda1917a2a1b4b022ec1233f8b91325fa2fe74dd744765582ad6b9d01",
+   "mtime": "2026-11-25 13:30",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b1.wav",
+   "bytes": 189895794,
+   "sha256": "362ba8738d412ad1c46c751d0b97342c9f8782340006ffdb0ca4524400509023",
+   "mtime": "2026-11-25 13:30",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b10.wav",
+   "bytes": 189895794,
+   "sha256": "49905cd67c4e87c6a87accb9c3bf68658f2637292da6924c89bec627dd5df6b7",
+   "mtime": "2026-11-25 13:31",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b11.wav",
+   "bytes": 189895794,
+   "sha256": "11fa0a4d1c107ccfc5593caa13f983bfd54e8bb23ed0454389f639842afb7275",
+   "mtime": "2026-11-25 13:31",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b2.wav",
+   "bytes": 189895794,
+   "sha256": "a2d0bc9d346f56a8b5dc2a5952b8d273b464a619515dce2eed43b4d0a32ccdc1",
+   "mtime": "2026-11-25 13:30",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b3.wav",
+   "bytes": 189895794,
+   "sha256": "e3c8f2deec8810165aab38a89fa9b00ff2380e24a29fbcd8830f776bac28326a",
+   "mtime": "2026-11-25 13:30",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b4.wav",
+   "bytes": 189895794,
+   "sha256": "0a95e7d0b8de757f82de721bd77789ac056b3449440f12ad920eed0370e68434",
+   "mtime": "2026-11-25 13:30",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b5.wav",
+   "bytes": 189895794,
+   "sha256": "98c5decdbddeacd1311387f45b6614b5af18dcbf9dc18f2b4204c04069f7e44d",
+   "mtime": "2026-11-25 13:30",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b6.wav",
+   "bytes": 189895794,
+   "sha256": "22ebfbe4ea00989fed4bf439657820fdaa0102560144623b63892d14960616b6",
+   "mtime": "2026-11-25 13:30",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b7.wav",
+   "bytes": 189895794,
+   "sha256": "c5099b8dc78a09c13e8125a81b36ceab8b0fbdf2a32ae7b944e23aeb5deee859",
+   "mtime": "2026-11-25 13:30",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b8.wav",
+   "bytes": 189895794,
+   "sha256": "256d91f5c8e0255084185b89ace588653bd367e5d9afbc1dd0fe27bf56fa0273",
+   "mtime": "2026-11-25 13:31",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2sfx/b9.wav",
+   "bytes": 189895794,
+   "sha256": "d060b3f94a4857f2df4114a0a4d115f3c1cc5cf8ab26a3e4426aff7f9093149e",
+   "mtime": "2026-11-25 13:31",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2-music.f32",
+   "bytes": 189895680,
+   "sha256": "8d0fa7ddf9b1e70f11d0d12474a4db2bd6eece6ecf204dfaae22f5ffb3dd4da7",
+   "mtime": "2026-11-25 13:31",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bobruisk-pilot-v1.mp4",
+   "bytes": 189195039,
+   "sha256": "751c087fd69d0eb7a93dc86868989d25aabc3f936137e441fb57d9ce89e100ec",
+   "mtime": "2026-11-22 15:03",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/pilot-muted.mp4",
+   "bytes": 182489876,
+   "sha256": "bf93df629a030bed42d3066c8b2096a0c0e7c40bc1710788bd104fee7fff6cac",
+   "mtime": "2026-11-22 15:02",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-v35-share.mp4",
+   "bytes": 124568540,
+   "sha256": "bb3c9477a860187797e1c98ddd3d87002194c97a67d2862d80b78d444ecac123",
+   "mtime": "2026-11-19 02:38",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-v34-share.mp4",
+   "bytes": 118867957,
+   "sha256": "98b36db9d5b7ddc76beeb01c8128989547eca4030b9fd0298eca0d9c7c30538f",
+   "mtime": "2026-11-18 13:09",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/part1-audio.wav",
+   "bytes": 113205198,
+   "sha256": "a2081819a847948a430b790ad2107b854aa3d22960434ea8da727853604a0dd1",
+   "mtime": "2026-11-23 23:29",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/part2-audio.wav",
+   "bytes": 94947918,
+   "sha256": "8c8a57bfe7e85c3968f9b4df18d7ba42a4db3de08ea9275bb4be2541dbdca083",
+   "mtime": "2026-11-25 13:29",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-master-kam.wav",
+   "bytes": 94406478,
+   "sha256": "7cc1837d0cec1f79d5e48a5453722f624466a62ab0b874741c557d8832cf7d98",
+   "mtime": "2026-11-18 11:42",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-master-mixkit.wav",
+   "bytes": 94406478,
+   "sha256": "9df51a4bb4a4d9cc999876ff37a285dd1457a3a0f100beb4ca40b6d38a129627",
+   "mtime": "2026-11-18 08:40",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-bed-kam.wav",
+   "bytes": 94406444,
+   "sha256": "bcf0634044ab06f57b3e15dfb847a6b3018081c8345a037201c249dc8c88684d",
+   "mtime": "2026-11-18 11:41",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-bed-mixkit.wav",
+   "bytes": 94406444,
+   "sha256": "e06420b61d685f2c06c1f6957040d3e3e52ae830e48512c580a858e201facad2",
+   "mtime": "2026-11-18 08:40",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-bed.wav",
+   "bytes": 94406444,
+   "sha256": "8aa8044fa8385b666e9a05761f16ef09128062a07af9a6e7385d5d5c06950691",
+   "mtime": "2026-11-17 22:39",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-mix-kam.wav",
+   "bytes": 94406444,
+   "sha256": "9aed9e6ac4b018689f6534f4067ed0688bf8f426ecda14d7ef462aaf01d7e5c8",
+   "mtime": "2026-11-18 11:42",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-mix-mixkit.wav",
+   "bytes": 94406444,
+   "sha256": "d2befece7512cb94b6b91a2b62d44495324896f606f1669c5962710db42aee44",
+   "mtime": "2026-11-18 08:40",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-mix.wav",
+   "bytes": 94406444,
+   "sha256": "aa08d5bdd8db290e5c15606d482a81b1a149bcdbc08b667caf791b9e254b97df",
+   "mtime": "2026-11-17 22:40",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-master-final.wav",
+   "bytes": 93171278,
+   "sha256": "3b0686e3134d63ddca0d34913cd7dfdbd540ba104c89dc4fe731f57dcfb34333",
+   "mtime": "2026-11-19 01:36",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-master-final2.wav",
+   "bytes": 93171278,
+   "sha256": "bce141c98b7c4329c6b10c7b463e7aa739f4ff3d517453eed5f24444005a68e6",
+   "mtime": "2026-11-19 02:10",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-master-final3.wav",
+   "bytes": 93171278,
+   "sha256": "43e8375152208f1493ae62b3be2884802e32103ddcaf2e7d2b5b26457dc932d0",
+   "mtime": "2026-11-19 02:14",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-master-final4.wav",
+   "bytes": 93171278,
+   "sha256": "fadf222b540334809b93427f1fb418eb5592d89544724095db430b5718ef6101",
+   "mtime": "2026-11-19 02:24",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-master-v34.wav",
+   "bytes": 93171278,
+   "sha256": "c2737fe24fda097d632035b7be303a37fe3e0d1758b37306da38b0f237ebc85c",
+   "mtime": "2026-11-18 12:11",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-bed-final.wav",
+   "bytes": 93171244,
+   "sha256": "33000385bdb12a285573ef136857041b140cc4c24208dd920f965526eeadf5d0",
+   "mtime": "2026-11-19 02:24",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-bed-v34.wav",
+   "bytes": 93171244,
+   "sha256": "51779c1faf75130c6749b6ea916fdda265c5c257cc6419ffcf23ce46f269d1d6",
+   "mtime": "2026-11-18 12:10",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-mix-final.wav",
+   "bytes": 93171244,
+   "sha256": "02d462adbaecbb73c508dbb39009868177ff1ebcaa5bec22daee44aacf587efb",
+   "mtime": "2026-11-19 02:24",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-mix-v34.wav",
+   "bytes": 93171244,
+   "sha256": "bfd0f0a4bf5d9d44e5da1e49448b6ab395ae8b6e7e71f7b10c0ee650dcef1a8f",
+   "mtime": "2026-11-18 12:11",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "longform-sfx.wav",
+   "bytes": 93171244,
+   "sha256": "0e356b52a8ef0ece6f5fc1cb415029641351bbfd308de256ff34a9312bb54c92",
+   "mtime": "2026-11-19 02:24",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-longform-roughcut.mp4",
+   "bytes": 65740236,
+   "sha256": "9f4b426fec8141aef26ba123b826cf6b0335a38f5b346621cfc836f06d585bcd",
+   "mtime": "2026-11-17 17:39",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ace-hartmann-v5.mp4",
+   "bytes": 65083713,
+   "sha256": "e77a12ab68cf8d8dee8791da13521b0e7d893a5297abcb0f2b1e61f077b04f31",
+   "mtime": "2026-11-17 14:51",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ace-hartmann-v7.mp4",
+   "bytes": 60435671,
+   "sha256": "5e72c05ddd0bdaf2a4bba0df9e0d36970feb10b5da65a7f82db533aca4c2b8b4",
+   "mtime": "2026-11-17 15:33",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ace-hartmann-v6.mp4",
+   "bytes": 60207928,
+   "sha256": "764d87a822072cda105f72b92becdfa76ad41873e2779767e251f40436ca95b3",
+   "mtime": "2026-11-17 15:10",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p03.mp4",
+   "bytes": 58717559,
+   "sha256": "59b7a4ad0024d37eda4fd47b571471a9f54d5253cfca37661d8dc69e9723fe90",
+   "mtime": "2026-11-19 01:52",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ace-hartmann-v3.mp4",
+   "bytes": 58465081,
+   "sha256": "467509bacd998d7e07c8f0ab7de805c9239504aad9946b8cd480ba51161e2d30",
+   "mtime": "2026-11-16 16:46",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p00.mp4",
+   "bytes": 54526477,
+   "sha256": "db7a139b1540f2dde2cfd58df95e56ba7ea06946837a87e3af720daff1f74ec3",
+   "mtime": "2026-11-19 01:40",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ace-hartmann-v2.mp4",
+   "bytes": 53962585,
+   "sha256": "0afb81d9ad3e674c518f3d40eed65b897d2196c4f64344aec2f786d678a01823",
+   "mtime": "2026-11-16 11:46",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ace-hartmann-v4.mp4",
+   "bytes": 53374087,
+   "sha256": "e238ed723b41c54a9f0b63806ff8b794bbbc34baf01420fc0dd515098ad1092f",
+   "mtime": "2026-11-16 22:59",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p02.mp4",
+   "bytes": 53158531,
+   "sha256": "b7d61afd79fe7e4329afebc066a4dbc6bb779ddc426acba0323135f163cd60e6",
+   "mtime": "2026-11-19 02:28",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p05.mp4",
+   "bytes": 45405280,
+   "sha256": "39c1a6e84be6053c2cfe845e4bbb4ee88d6242e0961500240e0d2a47e42c362e",
+   "mtime": "2026-11-19 02:32",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p06.mp4",
+   "bytes": 45197426,
+   "sha256": "3c4eeb73c3962cf0756afd6e13e1c738af35d3eb02df7d70edb88643b82474ac",
+   "mtime": "2026-11-19 02:02",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p01.mp4",
+   "bytes": 45073555,
+   "sha256": "3879e4ee196e3e22a4b86b0d135b804703908302b89d069bdc623f7a42d29d73",
+   "mtime": "2026-11-19 01:44",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bobruisk-proto-v2.mp4",
+   "bytes": 39715865,
+   "sha256": "17f8dd66d040545619285387ed3b2dd15abf5edd3890733bda48afd0457a9bc5",
+   "mtime": "2026-11-22 09:37",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bobruisk-proto-v2-mapamb.mp4",
+   "bytes": 39715156,
+   "sha256": "7111ade9ca1e2d8a6ab0c859d6b2215d2b60f2b915b1ae3fbe58fe71c206e1af",
+   "mtime": "2026-11-22 10:06",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/proto2-muted.mp4",
+   "bytes": 38636908,
+   "sha256": "8af06a2858acff691ba839b2a530c2af23fb7d4be922bd02e55154cfd05bde9f",
+   "mtime": "2026-11-22 09:36",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/pilot-audio.wav",
+   "bytes": 38592078,
+   "sha256": "0c8d3b9bc54586d671b25f837c6270189c52b67fa4b5b16212224fc502a744b7",
+   "mtime": "2026-11-22 15:03",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p04.mp4",
+   "bytes": 35366584,
+   "sha256": "46712aae94eb98e0f4b414a78fd091cb7aa1232790f5108f8177e8ed3144b520",
+   "mtime": "2026-11-19 01:55",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p07.mp4",
+   "bytes": 35290179,
+   "sha256": "73f99abd2e59af02ce026d94bee1525468ad4b6daef6f51bd043ffdd024ea096",
+   "mtime": "2026-11-19 02:05",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p08.mp4",
+   "bytes": 35177519,
+   "sha256": "fd7cf2e8a7c73f048afbc2330b742fb9a1add2b1bc3bb1c0a2669ea420d8de94",
+   "mtime": "2026-11-19 02:08",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bobruisk-proto-v3.mp4",
+   "bytes": 34050026,
+   "sha256": "effb31cdac266b846c8584ae58206a1cf122a3a371de6a451c33564f0becaa4a",
+   "mtime": "2026-11-22 12:19",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/proto3-muted.mp4",
+   "bytes": 33034955,
+   "sha256": "620aca7dbc1e3e3e967cb0aa0baedb750c650b57f15626c186ce51b98005f6f0",
+   "mtime": "2026-11-22 12:19",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bobruisk-test-v1.mp4",
+   "bytes": 28522249,
+   "sha256": "ee07e7c0c480046793de66da48a90599ab88a4d211fcb271f1573a34e85e9fe7",
+   "mtime": "2026-11-22 06:46",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "hartmann-teaser-short-v1.mp4",
+   "bytes": 28263750,
+   "sha256": "feacecbc416acfecda19a609ab35972061a6c8b5364cf7e01b6aba0812a44239",
+   "mtime": "2026-11-21 12:14",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/video-muted.mp4",
+   "bytes": 27462276,
+   "sha256": "62985ff0c328d9168e2e48cf4c9a1cfc97f8b5efda0578462228d0225957a644",
+   "mtime": "2026-11-22 06:46",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/video-muted.mp4",
+   "bytes": 26498161,
+   "sha256": "fa1e57c93130716ce78aea76f841e72b294ea3a4bcb34d28fcf18030225f7922",
+   "mtime": "2026-11-21 12:14",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part2-v4-preview.mp4",
+   "bytes": 26402483,
+   "sha256": "17f27f4a180180c03be773c1bc5a82729cbfb8e357e8b4a1093cf6aacf73781e",
+   "mtime": "2026-11-25 13:34",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bobruisk-proto-v1.mp4",
+   "bytes": 24296732,
+   "sha256": "f15c589f6c1c84e9c0a89af5bd1348e6a6a3f37a55ac461c39a0506fa35dbc97",
+   "mtime": "2026-11-22 09:35",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/proto-muted.mp4",
+   "bytes": 23467151,
+   "sha256": "fb084dd9ffd650c23ff925cad03f14fc9365e9914cfe27bf8b4fcd75da5a9278",
+   "mtime": "2026-11-22 08:50",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part1-v2-preview.mp4",
+   "bytes": 22620564,
+   "sha256": "6ae114584351087bda91796219dadf05700eb0929cc5d969876ad40e4c9367ad",
+   "mtime": "2026-11-23 13:17",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part1-v3-preview.mp4",
+   "bytes": 22428602,
+   "sha256": "e6221fb5a3b172048e0cc1e86389fde38dcae6b0b0dcfd7a4aae21c7dbac5eaa",
+   "mtime": "2026-11-23 23:31",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "shorts/s01.mp4",
+   "bytes": 21563715,
+   "sha256": "cd927eae752f9f52432f947155d389a98df3010f32419347237255dc4dbaa2e4",
+   "mtime": "2026-12-03 06:23",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/p09.mp4",
+   "bytes": 21203986,
+   "sha256": "3acc362b11c982ea451004d9331a9fbddcec7d4abfc6547bbd3713633ece4ad8",
+   "mtime": "2026-11-19 02:10",
+   "class": "kandidat-final",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "shorts/s01-muted.mp4",
+   "bytes": 20296246,
+   "sha256": "7c43c8cc4e99b92b13e6037e42afba3f6772c5c5cd528294ccfe35492d5d3ccc",
+   "mtime": "2026-12-03 06:22",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "kameraden-synth.wav",
+   "bytes": 18231016,
+   "sha256": "56bb1514e6b748eefe87d55c094bb0ec0d6c2367187d5f92f2bb9025cc876bd8",
+   "mtime": "2026-11-18 11:19",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part1-v1-preview.mp4",
+   "bytes": 16523236,
+   "sha256": "e0b5c6adc235b54ddfb895810754e48596678cd06b8326f5ad705f58cb8e5b83",
+   "mtime": "2026-11-23 00:12",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "pegasus-bridge-v2.mp4",
+   "bytes": 16183164,
+   "sha256": "e1fc8b166ebd1a4b5b1860c891a2e73a2b8f87f973d961ab11a63e4aacbc350b",
+   "mtime": "2026-11-16 05:04",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "pegasus-bridge-v1.mp4",
+   "bytes": 15837825,
+   "sha256": "f0cbd109dcaa2be4237e0bb35565b552fecc5c6ce040a2b22838ff16e3606f47",
+   "mtime": "2026-11-16 04:41",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bagration-part2-v1-preview.mp4",
+   "bytes": 15563305,
+   "sha256": "a066ca1d9342b128a9434658952c879af7a1ef5add1003393f9d60f3deaecddb",
+   "mtime": "2026-11-25 03:59",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stage1/ww2v2-showcase.mp4",
+   "bytes": 14998484,
+   "sha256": "bfc761c23e5358f14e69531a2aa8640bc4aa510a164ad93543fe42db87717212",
+   "mtime": "2026-11-26 10:35",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2-demo-audio.wav",
+   "bytes": 14592102,
+   "sha256": "5c469c6d5bd087dc62b9ffc9bbccf5dd7b7009066ddf923c73aa1cfafee7a962",
+   "mtime": "2026-11-26 05:49",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-showcase.mp4",
+   "bytes": 13211644,
+   "sha256": "a96698ded86329956b809cab5b21802596fb73e9132153783f08786aa1f1aecf",
+   "mtime": "2026-11-30 13:38",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-showcase-r3.mp4",
+   "bytes": 13195536,
+   "sha256": "0b924e96a45b5d5f535de27f8577e3e5eaaa04fe472f4883fceef832f8808cb3",
+   "mtime": "2026-11-30 06:22",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-muted.mp4",
+   "bytes": 12833939,
+   "sha256": "7d0bf6c1aba2666991bd95105c7fb81cc495fdfa5e87591c42d5612ee5e93d22",
+   "mtime": "2026-11-30 13:37",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/pilot-draft.mp4",
+   "bytes": 11284909,
+   "sha256": "11eec254e4744760fac0fb60207625995f3f9e7d1af1e3f25d3b67e6a3ad0a57",
+   "mtime": "2026-11-22 14:51",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ace-hartmann-v1.mp4",
+   "bytes": 10765741,
+   "sha256": "6fb85d56dff3ea718952799d44c47c058f2a367f8e63f2a8679bf84cb6288fb3",
+   "mtime": "2026-11-16 11:27",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "aces-v5-bed.wav",
+   "bytes": 9984044,
+   "sha256": "b0c66bde1ca743676aac9ea4580d6375ac28a60d11241e7417e9b40b111c24d9",
+   "mtime": "2026-11-17 14:44",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "aces-v5-mix.wav",
+   "bytes": 9984044,
+   "sha256": "541950c9e463ae24616a2d8a9d1851356459b6eee3976bdb5abe74f190e4b7a6",
+   "mtime": "2026-11-17 14:45",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/audio.wav",
+   "bytes": 9945678,
+   "sha256": "5c236a10b10b7dd31b71f0673dd92e3fdbcc02b41e263779908b396526ff2511",
+   "mtime": "2026-11-21 12:14",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "aces-v6-bed.wav",
+   "bytes": 9792044,
+   "sha256": "b854d1460dd9efeff7be076a95a4f245fae5d1e5a264477999dbb7eeb505f04e",
+   "mtime": "2026-11-17 15:04",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "aces-v6-mix.wav",
+   "bytes": 9792044,
+   "sha256": "7afc961874cdb47bf060dc6d2a9db640dbb0aa68868aba6c92a70101d235d39a",
+   "mtime": "2026-11-17 15:04",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "shorts/s01-audio.wav",
+   "bytes": 9429198,
+   "sha256": "9fd652434a6782cf2693be8d55b9412da9902f19bebed88ba3ab0e82fe1ae692",
+   "mtime": "2026-12-03 06:23",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "aces-v2-backup.wav",
+   "bytes": 8128078,
+   "sha256": "494e53f8bc98fa0993f44851481501f208172e910aad09438a74069f77767743",
+   "mtime": "2026-11-16 16:41",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "aces-v3.wav",
+   "bytes": 8128078,
+   "sha256": "5b356cfd293407adbeead9f169d9e379563e65d3006524c7aa5eefcb3443fd15",
+   "mtime": "2026-11-16 16:46",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "aces-raw.wav",
+   "bytes": 8128044,
+   "sha256": "4f8fd5e00087aaf057ca02d84225a35082e3567560c9aee2f48f3e99ab215f7b",
+   "mtime": "2026-11-16 16:46",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "aces-v4-raw.wav",
+   "bytes": 8128044,
+   "sha256": "f609647937147722f9408572017a6a18011483abe94f1c66cb8f58d1833a7557",
+   "mtime": "2026-11-16 22:54",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "parts/p2.mp4",
+   "bytes": 7551519,
+   "sha256": "06ea37eb730b07593a03890f5039ffc86ffb5d9b5831d78d5c2a63a81274f042",
+   "mtime": "2026-11-16 05:04",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "parts/p1.mp4",
+   "bytes": 6615517,
+   "sha256": "fa0f66cf3aafccabe495ac0474585e1ded96740e549e11c9751454536a50771d",
+   "mtime": "2026-11-16 05:01",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/proto2-audio.wav",
+   "bytes": 6336078,
+   "sha256": "3fb48f0e51a62aa50fe55d6dd8779e0018da9287e27cff21419ea7bd346def3f",
+   "mtime": "2026-11-22 09:36",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/proto3-audio.wav",
+   "bytes": 6336078,
+   "sha256": "4f2faea1c9767ba3d17c2a3ed7c024dcf4fea32107b0a1a0a37c98cdadef3517",
+   "mtime": "2026-11-22 10:06",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/proto4-audio.wav",
+   "bytes": 5952078,
+   "sha256": "d4877dbe268b6f50c82fb43e05254b858cda3fee02079f91cfc6714358e325b0",
+   "mtime": "2026-11-22 12:19",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/proto-audio.wav",
+   "bytes": 4992078,
+   "sha256": "9f0a3e9b4f781dc60bab1182e19eae67c76cf570148ea6f372f12f8d2c7b2cd9",
+   "mtime": "2026-11-22 09:35",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "portrait-demo.mp4",
+   "bytes": 4958471,
+   "sha256": "65049a190c42abf3e242c4a4f01a66b7086bb6d76d628b82a3d900617584167e",
+   "mtime": "2026-11-17 14:20",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2-demo.mp4",
+   "bytes": 4896086,
+   "sha256": "0f9ed2cf3094bf88bcb3f8e51e493b7e7759f2cc6e246ff613e4d677c887e920",
+   "mtime": "2026-11-26 05:49",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "glider-landing-v2.mp4",
+   "bytes": 4796605,
+   "sha256": "b6a6c8195909481cbeabd43bf396feda7fd276bec02568d9508d326b5dce7a73",
+   "mtime": "2026-11-16 04:30",
+   "class": "versi-render",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "parts_ace/p1.mp4",
+   "bytes": 4553386,
+   "sha256": "89d3fe5196597ce1d3394b98860f886a4f6d22c72c1d267d5f64e2ce97fb8d95",
+   "mtime": "2026-11-16 11:26",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2-demo-muted.mp4",
+   "bytes": 4421378,
+   "sha256": "a5fd29b3a60e600f7cb22acefb1ff8046926c373834c6050898dbd069e09d0d3",
+   "mtime": "2026-11-26 05:49",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "pegasus-preview.mp4",
+   "bytes": 4212588,
+   "sha256": "6558bac26b83f2d640b9d93565488ee9a8577334be92451218c5bc9996d9a28c",
+   "mtime": "2026-11-16 04:10",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "parts_ace/p2.mp4",
+   "bytes": 4199438,
+   "sha256": "7cb7abd7e0f95bf07868b7c13fc88ccc7e0c3a998a5f43174b7789e1e31a1ba1",
+   "mtime": "2026-11-16 11:27",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "dogfight3d-test.mp4",
+   "bytes": 3461959,
+   "sha256": "4b2454aa7f3c2df332d7649e69845bf6787793ef9f9912ef3daa38dd60009fbc",
+   "mtime": "2026-11-18 03:42",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r430.png",
+   "bytes": 3394652,
+   "sha256": "c13f68aad9d4817fb0425eb79ba145056f2691d2f15a12dfef533b2dff25a4f1",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q600.png",
+   "bytes": 3348412,
+   "sha256": "306cefde54a0dcad0602cf10b9b1b9fbcb7d7564f6aaec824089f3fdd495158a",
+   "mtime": "2026-11-22 09:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r520.png",
+   "bytes": 3332323,
+   "sha256": "efdf710dc0cdb73c4c059d698506f233e98232af0f6f7542702024f37b43a444",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q400.png",
+   "bytes": 3232587,
+   "sha256": "29fd78c8509377b80cf988d3225a5e77a5f9123113359033aec230738dce71b0",
+   "mtime": "2026-11-22 09:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q880.png",
+   "bytes": 3203441,
+   "sha256": "9b5126e6429e1fee1d2b2204ddf21513f5e7e64e6c5cfa01e612c326a7c75d7a",
+   "mtime": "2026-11-22 09:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r560.png",
+   "bytes": 3191200,
+   "sha256": "0f4e9ea5efc3280d3cfdda3335d6c8a6f18bb037ff9a24e783bd6b36b5b8833d",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/s480.png",
+   "bytes": 3188111,
+   "sha256": "290eea7b1dd7e00ef43b6e93c80dc554375944ef778b1dde6ef69dd2d4839135",
+   "mtime": "2026-11-22 06:43",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q830.png",
+   "bytes": 3183590,
+   "sha256": "cfa01a2fe05fd38acfe1c556c75eeee5a6370207e502e2cc15a2b0fd114c9e1b",
+   "mtime": "2026-11-22 09:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p200.png",
+   "bytes": 3179145,
+   "sha256": "1589d3a61a41ab16c2a984e076c84c939a8594a5f68f19e3829230672c0dde42",
+   "mtime": "2026-11-22 08:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r640.png",
+   "bytes": 3171362,
+   "sha256": "fe81acc0f4316f4a0097492859a75d6e72b1347635a0483326261cbeb8204f5f",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "shorts/s01-preview.mp4",
+   "bytes": 3169795,
+   "sha256": "3d544cf32d5c2c104a6dcab9bbba448df113eadbc09e0e58b1657f23084c6851",
+   "mtime": "2026-11-26 01:02",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p470.png",
+   "bytes": 3169461,
+   "sha256": "6b3806dc72620be725b49442b5b4854ff6fd96683791eead6fd69531ab9081bf",
+   "mtime": "2026-11-22 08:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r300.png",
+   "bytes": 3162157,
+   "sha256": "657be5eb16f02cad32d90fd1cf682588f5b66a5e31eab31bdc1927a786eeaf98",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r860.png",
+   "bytes": 3162121,
+   "sha256": "ca482cdc432cfbf70376bb365bb61ecf6277882f359bee932e150b6ea75248c5",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/s900.png",
+   "bytes": 3158814,
+   "sha256": "54ed075007efe0c36a386eb4d0659683a1dbeb7ad5b35b27c5acf38ddad5e919",
+   "mtime": "2026-11-22 06:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q290.png",
+   "bytes": 3157527,
+   "sha256": "f17f80e0a1e4f6c1399dddd1d9be11871dca466c5e580af543a2cacd4f146d2e",
+   "mtime": "2026-11-22 09:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q370.png",
+   "bytes": 3154709,
+   "sha256": "1b4eb33a04096960a92f312e135fb618602527d0663c2214c916f3ff840f144b",
+   "mtime": "2026-11-22 09:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q200.png",
+   "bytes": 3154450,
+   "sha256": "8e9994cea97b3f80f0c67a9cdbf383b40b23ece1ab405f5817b7c47ba9c6228b",
+   "mtime": "2026-11-22 09:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r160.png",
+   "bytes": 3153955,
+   "sha256": "1d59792b99d21875bcf5dcf623972bf84a5b6aace54a870bebe78a8d275262f6",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p540.png",
+   "bytes": 3152027,
+   "sha256": "b6672b14712dfdc2708c947507e41c2194779db63ff5f86bad835bd3f7a240c1",
+   "mtime": "2026-11-22 08:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r360.png",
+   "bytes": 3144007,
+   "sha256": "06fe7e46aa5a9e4956927bbd838df443aa602cc81e5c658a62b359f120f9eb3a",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/s930.png",
+   "bytes": 3143701,
+   "sha256": "ddef1811fedea2ecf452f7598cba4090400167b7050ca9bccce0457e7cc38f8b",
+   "mtime": "2026-11-22 06:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q960.png",
+   "bytes": 3138259,
+   "sha256": "974c0ba4de56b425aa7545f296b3c4f1fcadeb2e3664352d0241bf7d13840e23",
+   "mtime": "2026-11-22 09:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/s150.png",
+   "bytes": 3138228,
+   "sha256": "2716c657f0a6f56f9cd5630e34b9dfca00c9b402efe8d1f44c4f82e588875aac",
+   "mtime": "2026-11-22 06:43",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q790.png",
+   "bytes": 3135984,
+   "sha256": "c0496bb0549c9eb231728519e37ab3787c7465a024c2162e55f1a71f94294781",
+   "mtime": "2026-11-22 09:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p700.png",
+   "bytes": 3130508,
+   "sha256": "6de5d7064a19c7f1f26e810625f7045bc8bb263a10392a362884af3bf269e7ea",
+   "mtime": "2026-11-22 08:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r230.png",
+   "bytes": 3128647,
+   "sha256": "e97c29ee872fa935223abbe1d0e129285595227bd76e3dddecafedf1bd48dfe8",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p120.png",
+   "bytes": 3115118,
+   "sha256": "da452cf4e7a2cbf1b241e1e93ec4ea2c995f718523f3ae0f1b492dd4af946b94",
+   "mtime": "2026-11-22 08:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r60.png",
+   "bytes": 3112502,
+   "sha256": "2802b6b2e24844315e469e5f6f3093993d8325af41f3401dea54fcb695c40714",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p600.png",
+   "bytes": 3107278,
+   "sha256": "7b318fb5c0a18bcb0caf119f20822bcd1041f2d310e02f8aefa6b3c6eb6751e2",
+   "mtime": "2026-11-22 08:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/r760.png",
+   "bytes": 3103095,
+   "sha256": "10af016dac511008a568f753c4df102abd34123362ee4ae0d9a9b404e6a9f1ac",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/s640.png",
+   "bytes": 3095925,
+   "sha256": "6ea5ac1bac6d1433f323e9b3f23835bfd68a3234e75fa8f52a6ab1fbc7a1eb57",
+   "mtime": "2026-11-22 06:43",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p15.png",
+   "bytes": 3091762,
+   "sha256": "2a62023fd203e757b12aa94a7c98a7442c2fa1364951093c0ed7833fad6f8d0b",
+   "mtime": "2026-11-22 08:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/q60.png",
+   "bytes": 3089653,
+   "sha256": "d430299f99c3a79fd17423a6ff9c7308934e0e9e7c1892e6c0b7691a841b8e80",
+   "mtime": "2026-11-22 09:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/s330.png",
+   "bytes": 3085628,
+   "sha256": "164c3701c7ca0aa4ca01f5ba4b14fb52efc7fba36207f5256f15111c087190e3",
+   "mtime": "2026-11-22 06:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/s760.png",
+   "bytes": 3082330,
+   "sha256": "7aeadc3078e8f372b124300a0277e073a5532aa5cfac086218910bb182e18885",
+   "mtime": "2026-11-22 06:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-audio.wav",
+   "bytes": 2880078,
+   "sha256": "e11188ca1c9c0d217429fa045bda3edd0742de3c21ccc7238b2cdfe5f68789e3",
+   "mtime": "2026-11-30 13:38",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-stem-radio.wav",
+   "bytes": 2880078,
+   "sha256": "685440e7d5ebc69365e8fc18bc26b563b8b36c38a0c6ef4430ddf692d788f69f",
+   "mtime": "2026-11-30 13:38",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-stem-sfx.wav",
+   "bytes": 2880078,
+   "sha256": "d9c81d9f5c730054f90bc9e827e7d63e7e9611beccc9a57a12a002c85b0a5f3b",
+   "mtime": "2026-11-30 13:38",
+   "class": "audio-antara",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p430.png",
+   "bytes": 2837764,
+   "sha256": "c6669da60e20dc3e1922d13121f57b5c20064fd80959a7f4852f41f24f127a45",
+   "mtime": "2026-11-22 08:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s330.png",
+   "bytes": 2815151,
+   "sha256": "ecbcbf73484d3c60684023dc9ae11bb836748b38e553ed9e01f2e999223bb91b",
+   "mtime": "2026-11-21 12:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "thumbs/p1-B-full.png",
+   "bytes": 2802205,
+   "sha256": "382a3d20798014b392751e9e1cfb2e6afbfaeed43f54d29f650d9b6520b15e0d",
+   "mtime": "2026-11-25 03:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "thumbs/p1-A-full.png",
+   "bytes": 2787890,
+   "sha256": "f86ef35f1f72e9b1447d83d719029a8a663d7d89cb01c449a2eb215c370984cd",
+   "mtime": "2026-11-25 03:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p330.png",
+   "bytes": 2768152,
+   "sha256": "9a9e5b98d445548c329866aa32a096ee1355a1b8515820e71e1508ae22a0b7af",
+   "mtime": "2026-11-22 08:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p260.png",
+   "bytes": 2768148,
+   "sha256": "7e276787e983d851b113908e5ed5af082ab8335343d638e2010c08f24476f350",
+   "mtime": "2026-11-22 08:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s880.png",
+   "bytes": 2643271,
+   "sha256": "13daf0bac7c88fef48e0029a4475b6bcd8def49a1054601b973d5229a9cd4124",
+   "mtime": "2026-11-21 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s560.png",
+   "bytes": 2590862,
+   "sha256": "4ae22f49e2c5b4346f6b5554fb6742c92be1fba117aca029e58fa36be0a738ab",
+   "mtime": "2026-11-21 12:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s1300.png",
+   "bytes": 2568196,
+   "sha256": "70be47bc1d7e392762417eb6d167debf1a968c9425f609f1aff9822c55e48af5",
+   "mtime": "2026-11-21 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s740.png",
+   "bytes": 2546959,
+   "sha256": "f43fc2adc353784dd6b84522973a69b602e4718c470de04433cf39464b7301e8",
+   "mtime": "2026-11-21 12:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "glider-landing.mp4",
+   "bytes": 2519693,
+   "sha256": "7a5b4e8aca276b7514b8ba2b1507439dab59ea816c79173892bb0d8f0b2329fe",
+   "mtime": "2026-11-16 04:25",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s1.png",
+   "bytes": 2502689,
+   "sha256": "8b7e11ba138ef5648c70e36ae72024ac1f8559727bc18207754fd5dc275b6afe",
+   "mtime": "2026-11-21 12:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s1480.png",
+   "bytes": 2198904,
+   "sha256": "3171ffeb17258ac6b5cdaa2af37632c0904a5775993771814a0beb25cee7691a",
+   "mtime": "2026-11-21 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s1000.png",
+   "bytes": 2102192,
+   "sha256": "b1dff207e00a742f4054ee9e75a00a6ca5726cc085196ef4d0fb88e4c0b5d4cf",
+   "mtime": "2026-11-21 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/rsheet.png",
+   "bytes": 2085856,
+   "sha256": "496247c38cdd615e337a27ae7714e80d25ff8c5e55c995f64ee7ef844caa1d49",
+   "mtime": "2026-11-22 11:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "teaser/s1130.png",
+   "bytes": 1993626,
+   "sha256": "585a023d0a37e1820bc357456be3a80ceb2aff6f650142f2c458ad064c4995c9",
+   "mtime": "2026-11-21 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/qsheet.png",
+   "bytes": 1862198,
+   "sha256": "b32335228079d8f0bef9f9702c17a3fbe74ec487cb239c89f9a11948794bef36",
+   "mtime": "2026-11-22 09:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/sheet.png",
+   "bytes": 1473991,
+   "sha256": "07f4def65dcc1daad3a91465607743814c7af44a3def55520fe16468b99e2ca3",
+   "mtime": "2026-11-22 06:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v3-f9.png",
+   "bytes": 1470351,
+   "sha256": "5054e3a85bb6efb26769d12eefeeedb1f7ae0018a202596a25e75aa4490928cb",
+   "mtime": "2026-11-30 03:49",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "r3-8.4.png",
+   "bytes": 1444422,
+   "sha256": "93b75cdd35b11dc8e77670f52c89dfcc1977d24edd0b8cea6a49a94abc41d6fa",
+   "mtime": "2026-11-30 06:15",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stop-8.2.png",
+   "bytes": 1439258,
+   "sha256": "28e494b8c9769a232db11ce36698d3da97ccc3dc624541ce55248b7c731eaa80",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stop-7.9.png",
+   "bytes": 1437884,
+   "sha256": "668e04f322277a2cc51f1114cc285a264133a60f735dc912c32321cdd13a2e0b",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "r3-9.5.png",
+   "bytes": 1436484,
+   "sha256": "8f779294ef79ab835dfeea756bb68a4ef81c04e6699fa89893633f41f3d6b294",
+   "mtime": "2026-11-30 06:15",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stop-7.7.png",
+   "bytes": 1434065,
+   "sha256": "7e162da3cac8d0b2c2b0ac7847c4c0642a297b19b22a60a79a4b07dcf6cd4610",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stop-7.4.png",
+   "bytes": 1433939,
+   "sha256": "5242e2115ffca22377bef037e98e7ed155220fa4c17f406714531f9aca164194",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "r3-9.9.png",
+   "bytes": 1432080,
+   "sha256": "f748aee3b5a0b505ed619bdc2a38bfcf3914a5579fc363d8fe682c7844b02aa8",
+   "mtime": "2026-11-30 06:15",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stop-7.55.png",
+   "bytes": 1430708,
+   "sha256": "21ab2775cc5002c1b9f4ebd5976da11f00f37b04e8df64c9684aa71492661b1d",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stop-7.2.png",
+   "bytes": 1424001,
+   "sha256": "853ec1c252e4af86cc4381d77a18cf4f056d2cca4895f77a2886d30a740daa84",
+   "mtime": "2026-11-30 13:25",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-show-11.0.png",
+   "bytes": 1380269,
+   "sha256": "a68457a1ad834473572cbcced27ea51563f01207a5a44450d5bfb5d2b781e8f3",
+   "mtime": "2026-11-26 10:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "bf109-3d-TEST-NC.mp4",
+   "bytes": 1374281,
+   "sha256": "d718dc4fae9121a31ef5e4184224be7bf7db77114aa7fe23ad7b6315790e0867",
+   "mtime": "2026-11-17 23:22",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-show-13.6.png",
+   "bytes": 1352784,
+   "sha256": "95f7723bb1169f9b110b1e03b071a577532eb1004c16f65fc39b5eb270a18394",
+   "mtime": "2026-11-26 10:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "fg-with-60.png",
+   "bytes": 1351760,
+   "sha256": "e90932b9cdc3ba9dd5a00bee08d8cf640d7027e15a045dd2f385d647fb304314",
+   "mtime": "2026-11-30 13:35",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-show-9.3.png",
+   "bytes": 1348603,
+   "sha256": "22ff3e9cd664b4f9192c46a047e75fb51f5c7a5816daad89b3fe32cd1c8b628a",
+   "mtime": "2026-11-26 10:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v3-f0.png",
+   "bytes": 1341338,
+   "sha256": "6a5f83fd18e39acf94a33121601a3459c908c72f7d5e179806e6ed25640128e9",
+   "mtime": "2026-11-30 03:49",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-show-6.2.png",
+   "bytes": 1339811,
+   "sha256": "19fab1a267456cce805a9b8a75c1bb21f0f1dfed8b2b77b798e27908c4d23e97",
+   "mtime": "2026-11-26 10:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "fg-without-60.png",
+   "bytes": 1333497,
+   "sha256": "55b9e9896e83af403da35408a565c601f02727ceb72302e6f0bff489bf489dde",
+   "mtime": "2026-11-30 13:35",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "fg-with-15.png",
+   "bytes": 1324295,
+   "sha256": "4eeaf9980b821d0433b932d9e74e12f718dcb78e0f7f892c56b1c002e12b3299",
+   "mtime": "2026-11-30 13:35",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "fg-without-15.png",
+   "bytes": 1298780,
+   "sha256": "d574617001de614427ff688258c1001fbb78262187c60c20042be06104d88a72",
+   "mtime": "2026-11-30 13:35",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/psheet.png",
+   "bytes": 1287880,
+   "sha256": "79b984f1f6c51c07dc98725a5005443fe8ed86d47664697d4b14e83d7cc08fb1",
+   "mtime": "2026-11-22 08:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-show-3.png",
+   "bytes": 1261977,
+   "sha256": "ec148d33ed47449fd866c393be0a40fb7d3471953cf0adbcb37589d64d98c13b",
+   "mtime": "2026-11-26 10:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stage1/composition-preview-12.4s.png",
+   "bytes": 1184028,
+   "sha256": "a13a73aedb3de052e0c4c8a6b4825488329f3618e9c726ea8e106d4e363de058",
+   "mtime": "2026-11-26 10:35",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stage1/composition-preview-9.3s.png",
+   "bytes": 1170692,
+   "sha256": "7bbffd4a15bcb4e6cd5cf6be60b444b74e23c5e353f8aa6a109e9497ae2db6c0",
+   "mtime": "2026-11-26 10:35",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v3-t9.2.png",
+   "bytes": 1098866,
+   "sha256": "d57f15c2e43d0d906b5edbcf7b73c7ebdaa15eae75eba16970f12a2cb2067d90",
+   "mtime": "2026-11-30 03:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v3-t9.png",
+   "bytes": 1093494,
+   "sha256": "d974662a69af2531324284bb4801393a2f54e492d145384a89b0db0b1aec4c2b",
+   "mtime": "2026-11-30 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "r3-t3.png",
+   "bytes": 955898,
+   "sha256": "aa585a087056d35550e08a90b7eb33458ac9f74f838c7cc6673025fbf37d37d1",
+   "mtime": "2026-11-30 06:22",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v3-t2.5.png",
+   "bytes": 934682,
+   "sha256": "dfd028d2cca39e76527dfa6c542ca12b8fdfe95a774c188235b0eb031d67f8ad",
+   "mtime": "2026-11-30 03:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v3-t0.png",
+   "bytes": 788080,
+   "sha256": "ea29a5a3c308d3068c7844845b8bfddf382b98f4a96f07a798c03dc7cdc5ec7b",
+   "mtime": "2026-11-30 03:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "r3-t0.png",
+   "bytes": 788067,
+   "sha256": "14a9e74481431ba130dbc1907e9c3422dfb98e7d9ae2a938f09404c01604d5d2",
+   "mtime": "2026-11-30 06:22",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v3-first-frame.png",
+   "bytes": 785434,
+   "sha256": "3d1965b491365aaca071c1f5d5eb2dfabe3893e7d1411c7798a3b9e417172cb2",
+   "mtime": "2026-11-30 03:56",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/sheet2.png",
+   "bytes": 774134,
+   "sha256": "d2a7c345389f2786bb17ace28a83813e21fa4711041d79e7c5050d5a351e9b52",
+   "mtime": "2026-11-22 06:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf/test.mp4",
+   "bytes": 740140,
+   "sha256": "8ebb0ec9ccfbad23c7e8f839d6b690daf01ed5ff1c012bbd71a192366516d20d",
+   "mtime": "2026-11-17 17:30",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-factions-compare.png",
+   "bytes": 658728,
+   "sha256": "531e3b9069cc3986cbf0a428d00eed3b2c9449a03990546df4053d8c707c561b",
+   "mtime": "2026-11-30 03:46",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stop-strip.png",
+   "bytes": 653314,
+   "sha256": "0d3ca20330d557d27475962a2557110b4308a831cc0816b2190b9a8bda9c7b64",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "r3-react.png",
+   "bytes": 640154,
+   "sha256": "a95db36c356ea58dc8234eb1888632710321e1e522449b2427b93b04d28080dc",
+   "mtime": "2026-11-30 06:15",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "kameraden-test.mp3",
+   "bytes": 632829,
+   "sha256": "d62f5d5939072684661acbe820c85b0eb1f4f2ea95c98f1d0b220d0c7282a5cc",
+   "mtime": "2026-11-18 11:19",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "parts_ace/p3.mp4",
+   "bytes": 612874,
+   "sha256": "3e400e3dea2c40cd1e9fcb25322c021e706dd73e31e6402903fef32ec7f6959b",
+   "mtime": "2026-11-16 11:27",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v3-pair.png",
+   "bytes": 578033,
+   "sha256": "5dd07a77f6c02581c83b317a65173c6b4d3b9d2526e4ab6b37aaf920bf29de65",
+   "mtime": "2026-11-30 03:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-sheet-US.png",
+   "bytes": 568109,
+   "sha256": "1668680bcd514e476b94c5ee3587419b48e9a7d8b04355d9c455d18e16c92a81",
+   "mtime": "2026-11-30 03:46",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-sheet-DE.png",
+   "bytes": 563863,
+   "sha256": "5bf47b348c2a8acc102e938aa0ddde2b8f9ec73701d0528e317674e78cd4f9c7",
+   "mtime": "2026-11-30 03:46",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stage1/v2-sheet-US.png",
+   "bytes": 558967,
+   "sha256": "6e87b6d353507a073123709d8ccb0015767e727b4ea37f031db702dc3fb5721f",
+   "mtime": "2026-11-26 10:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stage1/v2-sheet-DE.png",
+   "bytes": 533018,
+   "sha256": "48b7e358428e830c62ea9e9dc4e73bf11a25aef61fc9feee7accd56b66f58873",
+   "mtime": "2026-11-26 10:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stage1/v2-sheet-SU.png",
+   "bytes": 521273,
+   "sha256": "58ebb5f9ddc6f08e517980c13edca8e55168a2a8abeda87acf53975cc9366199",
+   "mtime": "2026-11-26 10:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-sheet-SU.png",
+   "bytes": 513236,
+   "sha256": "902201b45b7dcff0894cbb0f90b19d5352cf69c57a4aaca858e8f390f27842c9",
+   "mtime": "2026-11-30 03:46",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-110-0.png",
+   "bytes": 480522,
+   "sha256": "e41f4a789a8018bc503cf0c4d1694644ee54465a66fd0bfa4b5f1835e747e012",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-110-0.png",
+   "bytes": 464210,
+   "sha256": "1f938aaab8e834c7d3b2f2f6436e26b3a159ff6822a21f79ecbe195deea5676d",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-110-35.png",
+   "bytes": 458356,
+   "sha256": "1dc31ff6186a5d229ad714ca928b533eed2e5dfd298bad4a1aaa4874ee023ae2",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-110-35.png",
+   "bytes": 443808,
+   "sha256": "0634f56080becc3fdbc90d34b08c6e814ba45f97ca4547135ba7d2b95b3ad687",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-110-65.png",
+   "bytes": 427858,
+   "sha256": "12503725e024be44e9041be6339ec1ccccb25cefcf88598583f1758c29b80ecb",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2-demo-f4.png",
+   "bytes": 419478,
+   "sha256": "86f6666ba43102c07c2bf9424376278935386eb52e5d8e45587f68e168bbb2d4",
+   "mtime": "2026-11-26 05:49",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-110-0.png",
+   "bytes": 412967,
+   "sha256": "355791122cffdb2b54746b2505fd2e394ee47c27f174f667dc4c8c85795a14c1",
+   "mtime": "2026-11-30 03:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-110-65.png",
+   "bytes": 412837,
+   "sha256": "88bd98f5dd005f62f7e05c180ba1adf232d60747b83729c01772bc2a9150efd6",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first.jpg",
+   "bytes": 402909,
+   "sha256": "b01f6a1cbdc4f8a684bce5cb0fb993748ad034dd8f9a92487f7c21a55138cb45",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-110-0.png",
+   "bytes": 396482,
+   "sha256": "d2a2722e9a1500c32680f6431b1054149947c0078d21993ca770fb5fbe61e2b7",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2-demo-f176.png",
+   "bytes": 395328,
+   "sha256": "a08de744a2734c848cd9708ef72a9c967dbf22c806883ef36b671e56be6afbad",
+   "mtime": "2026-11-26 05:49",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-110-35.png",
+   "bytes": 394735,
+   "sha256": "60710c372fc9522cfa4386b742046f9905a72877c5ef3dd761595cbdf12139c5",
+   "mtime": "2026-11-30 03:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-veh.png",
+   "bytes": 394423,
+   "sha256": "d32e066cc83fea776657e36a091c94dd9a8256b2505fe7ff247be5864383db81",
+   "mtime": "2026-11-30 03:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stage1/v2-veh.png",
+   "bytes": 392813,
+   "sha256": "b4d7d8cb7a05726e181ef412451367c64fe6dc00181bc3ab70521d9a71a55b42",
+   "mtime": "2026-11-26 10:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-110-35.png",
+   "bytes": 379795,
+   "sha256": "0ba5ef2cb3a089d6ec8aaf7d4ee4467695be06b07b3f8dab4d50c1f50c7a9208",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-110-65.png",
+   "bytes": 370662,
+   "sha256": "3a684be64b452a4eeec137e99afe907967987970b00c47858663f9298b04207e",
+   "mtime": "2026-11-30 03:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ag.jpg",
+   "bytes": 370503,
+   "sha256": "8f4c12a8a7bf288a79f2cedf118dc08c9cf905167d743b3141ca818d297a46e9",
+   "mtime": "2026-11-18 03:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-110-65.png",
+   "bytes": 355320,
+   "sha256": "6a11fc38bda691265eacf73fcfea0f4f1c054e9b56fefad9b9a35c9ea950149e",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/ju_tex_grid.png",
+   "bytes": 339027,
+   "sha256": "dcd73d7213f1b713ea7ea132ba24c88a7ee25a7ce787ab72f3f5150c0015938d",
+   "mtime": "2026-11-18 00:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "v2-close.png",
+   "bytes": 322653,
+   "sha256": "89cc0250778ae609c6ebf333ad2bacd38b8128ba5be8426c1a39b725a72b145d",
+   "mtime": "2026-11-26 10:25",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stage1/v2-close.png",
+   "bytes": 322653,
+   "sha256": "89cc0250778ae609c6ebf333ad2bacd38b8128ba5be8426c1a39b725a72b145d",
+   "mtime": "2026-11-26 10:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-70-0.png",
+   "bytes": 314587,
+   "sha256": "86f1a1c5e9a5b345fa0632ea0ba5aebfad3ab97878c1bc0e26fbbb733fe80039",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-70-0.png",
+   "bytes": 305410,
+   "sha256": "af437a949aa28708919ee123e903409165e660f24270380b5048fa5bd8aaa54d",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/sheet.jpg",
+   "bytes": 303834,
+   "sha256": "93f279a6907353190887a5170efd0e394b53c719298943a329623981f2bc2847",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-70-35.png",
+   "bytes": 300494,
+   "sha256": "372c860ef21f3ab4d188e3b13517a0edb1860456586d1c550256dc06eb48d176",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-70-35.png",
+   "bytes": 293337,
+   "sha256": "ea195b4849f57e148cf1c496cefbf51d8575f93a5c5b118a318c89dafeeeca7e",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/sheet.jpg",
+   "bytes": 292867,
+   "sha256": "29cb2829a121b7c97ae30e14e73d901bc5d0ed550387205e0d0232bf10f8b159",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-70-65.png",
+   "bytes": 281085,
+   "sha256": "2553e5a0b929596efbeb3bf42242f2c6c82e3f67d978ffd80b56214306790a0a",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-70-0.png",
+   "bytes": 274182,
+   "sha256": "068aa969d3161358550c8d4ff353fe83728aa80bac115f3f3d1ad0de1f454a9e",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-70-65.png",
+   "bytes": 273269,
+   "sha256": "0405958e8d18db6fe3d3477d0865bdae35edc60e9d9a6215edc649ceb9c7503c",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-70-0.png",
+   "bytes": 264751,
+   "sha256": "ccb71c2ca978fe2fe49dd00953fbfc321b5dc095a52a8442cab30d936a10e306",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/goebel.jpg",
+   "bytes": 262924,
+   "sha256": "9bde826b06933452c9d14cec98b834574e36db967014700cafb1cde0fdf77fa0",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-70-35.png",
+   "bytes": 262516,
+   "sha256": "111012aa6ca3ce690e147960bbe35ba04f0707ebed712f1bff939f69b0fb7c18",
+   "mtime": "2026-11-30 03:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/new4.jpg",
+   "bytes": 260480,
+   "sha256": "8c7bcd9274ebfcfd89c9d6b27e3d49a65f81faff5a667cca278bbc40e9179cd7",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/sheet.jpg",
+   "bytes": 260325,
+   "sha256": "262b7636b1d34d0cad946265a28933c2274ac0c4bd0b22e32f8326c0a1800931",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/final.jpg",
+   "bytes": 258877,
+   "sha256": "e7b96a14171b9a7eebadf9caf54d4c9280caed02a4bfc8988b3e6487e7057586",
+   "mtime": "2026-11-18 05:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/brno.jpg",
+   "bytes": 255443,
+   "sha256": "d09d4dc230718c8e020f759e80a37ab8acfb86275de10d09922eb450db648cf4",
+   "mtime": "2026-11-18 03:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-70-35.png",
+   "bytes": 254780,
+   "sha256": "63aa8055efa31fd0c5608058973af3f097eb8e047f7f0d74c20b88a5ddf1d67e",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/rep4.jpg",
+   "bytes": 251452,
+   "sha256": "b3a7cb17d7fac82ac15cdb2f5c789e2c3dfa88243b74ecaddc051e4586796e18",
+   "mtime": "2026-11-19 01:24",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/sheet.jpg",
+   "bytes": 249384,
+   "sha256": "17a46e293260c41e2f7f19d1bf8d5185b670f2b3b18315bb6e2936c134d53b54",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-70-65.png",
+   "bytes": 247445,
+   "sha256": "36a02cb17dc641e623066f40f5c647eb49c2afe82ea702546ba73f0814677216",
+   "mtime": "2026-11-30 03:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-700-0-o.png",
+   "bytes": 246395,
+   "sha256": "b77bb2defbb3dbf5fdb8c5ccb311ef42fb9210f92380e9d576c9fdf5f13b5258",
+   "mtime": "2026-11-30 13:34",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-700-0-o.png",
+   "bytes": 246395,
+   "sha256": "b77bb2defbb3dbf5fdb8c5ccb311ef42fb9210f92380e9d576c9fdf5f13b5258",
+   "mtime": "2026-11-30 13:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-700-0-o.png",
+   "bytes": 246263,
+   "sha256": "605bc55a6f8a66e0be6effd524d85ea5dde1cba6a4b75addf6310792134b45df",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v34.jpg",
+   "bytes": 245697,
+   "sha256": "6e55a866be103e95363ce88c6d8ea42b13187535f58a2b2ad580fba2ce04170a",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/fx/s0120.jpg",
+   "bytes": 242792,
+   "sha256": "39bc3bc1ae038fd5aea68d415d0042ff4df45b3615ab88811e92a3f829e9d83a",
+   "mtime": "2026-11-18 07:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/fx/s0090.jpg",
+   "bytes": 241324,
+   "sha256": "94ce604733ecb6560763f94b578d574d4be9910ba0cba83d025e133fac985cb5",
+   "mtime": "2026-11-18 07:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "pt/s0060.jpg",
+   "bytes": 240269,
+   "sha256": "ed37f2d63be37b191f3477e960f9b13880f9b5011a8cd40093fb7b86ee097adf",
+   "mtime": "2026-11-17 14:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/sheet.jpg",
+   "bytes": 239197,
+   "sha256": "552cbe596963f2c9fac6bcdd9715ff86dbb09e37e27acefc07e5cd0ae0b018e3",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-70-65.png",
+   "bytes": 238722,
+   "sha256": "b280de877f3b457835836b145404b098fdcaed3b0b29432e5133581fe303d7d8",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-700-35-o.png",
+   "bytes": 234517,
+   "sha256": "e28460147416b80d0961676fa9eafe409a5afc1956fd8998711e8f30616f6a29",
+   "mtime": "2026-11-30 13:34",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-700-35-o.png",
+   "bytes": 234517,
+   "sha256": "e28460147416b80d0961676fa9eafe409a5afc1956fd8998711e8f30616f6a29",
+   "mtime": "2026-11-30 13:30",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-700-35-o.png",
+   "bytes": 234274,
+   "sha256": "67ce72ec720be7f0d9d71d301a06788ed9d4776e327e960dff7a634200ba5bce",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "illus_check.jpg",
+   "bytes": 230384,
+   "sha256": "4611878d5a96c3485904d964f7d15abf4e71814927467b6945cc28c3140a37e2",
+   "mtime": "2026-11-17 17:19",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/u_yak.png",
+   "bytes": 227621,
+   "sha256": "e5ca79f6968255abe8efbd4b770ac2d9f1f539f47faf70341a5c42ffed794322",
+   "mtime": "2026-11-18 00:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "glb_tex.jpg",
+   "bytes": 226951,
+   "sha256": "b5b1ae63972583d8476ba87dcb0bbe844bfcfaaed831b248c46fb4130cf57327",
+   "mtime": "2026-11-17 23:11",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2-demo-f80.png",
+   "bytes": 220250,
+   "sha256": "1161b550fc9144db2a2b573ac32439a66f0ec7445d5ae7ec234fa39bce65fe82",
+   "mtime": "2026-11-26 05:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/fx/s0066.jpg",
+   "bytes": 220015,
+   "sha256": "c161fc06fa92b8ff7e8814f8ae8a6d9a811e2eebaa58b3b50a64b645d9e43203",
+   "mtime": "2026-11-18 07:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-700-60-o.png",
+   "bytes": 219456,
+   "sha256": "a62ab6a9be9a3d2f95a00e940a3d1eee42cae1a46cf6c74a6379fb9af599ca5f",
+   "mtime": "2026-11-30 13:34",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-700-60-o.png",
+   "bytes": 219456,
+   "sha256": "a62ab6a9be9a3d2f95a00e940a3d1eee42cae1a46cf6c74a6379fb9af599ca5f",
+   "mtime": "2026-11-30 13:30",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-700-60-o.png",
+   "bytes": 219069,
+   "sha256": "06cad2b4845bd13a6367c7ba8d29b9a0bc380d3cbc9f9ba3806f11cd75b7b543",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/sheet10.jpg",
+   "bytes": 219031,
+   "sha256": "25862634774825832f0d2579fb69e7c43c9fad23571ce41ce8adde8d918cad27",
+   "mtime": "2026-11-18 11:46",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/s10394.jpg",
+   "bytes": 216449,
+   "sha256": "b9fb9373d8504ef198371751818a2e910b8a48663af038c6ab6223a157028cb4",
+   "mtime": "2026-11-18 03:59",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2-demo-f400.png",
+   "bytes": 207440,
+   "sha256": "d8531ee00a9e0f9c2eae5d44d92790d8cc68d9eed1deaa6f5dd4cf686acf8bd7",
+   "mtime": "2026-11-26 05:48",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/q4.jpg",
+   "bytes": 207159,
+   "sha256": "1adb36ff5fbd254f8a8ab12e863f3a7a9fa440215737090f810ceba0b5374394",
+   "mtime": "2026-11-19 02:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/f_yak1.png",
+   "bytes": 203781,
+   "sha256": "acc0d22a270b4cb6103f8f217eb452b9b601daceba79fe01b953a4ffafc75784",
+   "mtime": "2026-11-18 00:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s1000.jpg",
+   "bytes": 201818,
+   "sha256": "a8891c93f26e64e8c81f038ede540ba4c0c391d01bf1e208410b55b0efd8bb19",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-700-80-o.png",
+   "bytes": 199725,
+   "sha256": "6913ddd4c8f677c1963aea17f5bbc164be76fcbb5a8648ebb382bd7992cbf250",
+   "mtime": "2026-11-30 13:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-700-80-o.png",
+   "bytes": 199725,
+   "sha256": "6913ddd4c8f677c1963aea17f5bbc164be76fcbb5a8648ebb382bd7992cbf250",
+   "mtime": "2026-11-30 13:30",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-700-80-o.png",
+   "bytes": 199559,
+   "sha256": "40f0db0781a424b0845edd6571dbba59dbd863889e9d07a3d66806fd93d511bc",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/f_ju87.png",
+   "bytes": 198298,
+   "sha256": "4e5b5a39c45da582514e2b9a1c1af1e1cecc18c744645815e4fd87ebe2f9b027",
+   "mtime": "2026-11-18 00:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/stalk/s0129.jpg",
+   "bytes": 196331,
+   "sha256": "d17aa4b3959470a01724b0a82e6ff6df29b8553f90ae7142a0c870279a78839c",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/stalk/s0024.jpg",
+   "bytes": 195051,
+   "sha256": "500d3a1bdd9289b8bd2f5ff0a81f553d40634eae12168cd68dabec6af368cf3d",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/stalk/s0249.jpg",
+   "bytes": 194845,
+   "sha256": "6e9bdb3eeb41ab5645eab88d430813d42a1ca2a45f4fc558697fb31c1c6bf265",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s0830.jpg",
+   "bytes": 194500,
+   "sha256": "4e9d1f93dc1ccef9435df2edf65963264904cf4238fdc5a4945b5f210af010fe",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s1050.jpg",
+   "bytes": 193864,
+   "sha256": "83f0ae625c3b6186a01f8285c96d72547f5c439473273b25116780a0d0587c92",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s0900.jpg",
+   "bytes": 193641,
+   "sha256": "e8e64ba5e516ec9a88d97bd2206a073e934e5ad246c176acc0a7d1adcd067274",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0235.jpg",
+   "bytes": 192978,
+   "sha256": "31f22a9dfafc6105f969e17c380abb6910b7c760fa76ea7e1a64217a7cb1885f",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s0830.jpg",
+   "bytes": 188600,
+   "sha256": "7fc23604e2f41091af6fb8d90d4fb119c3dee5e54ad191d45f52516d94908774",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/check.jpg",
+   "bytes": 187938,
+   "sha256": "e5c169264f27fba465ac92771195be8326468866ef55eb9e96563ecda71eb702",
+   "mtime": "2026-11-17 14:52",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0780.jpg",
+   "bytes": 187901,
+   "sha256": "3ce85c0b8d4a24214ed78bf61e5dfdaa69970ec50fcc19145db86cd1f7ce018c",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s0900.jpg",
+   "bytes": 185273,
+   "sha256": "e9246224f3fcb1d534e951ea61e33f28efc8a4f703751335c32c3f223275750a",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-700-0-c.png",
+   "bytes": 185008,
+   "sha256": "7a2c85daad577e618d60c3aed1bcbb2e35d42ed118326a0de31c507de328c73a",
+   "mtime": "2026-11-30 13:34",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-700-0-c.png",
+   "bytes": 185008,
+   "sha256": "7a2c85daad577e618d60c3aed1bcbb2e35d42ed118326a0de31c507de328c73a",
+   "mtime": "2026-11-30 13:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-700-0-c.png",
+   "bytes": 185008,
+   "sha256": "7a2c85daad577e618d60c3aed1bcbb2e35d42ed118326a0de31c507de328c73a",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-700-0.png",
+   "bytes": 185008,
+   "sha256": "7a2c85daad577e618d60c3aed1bcbb2e35d42ed118326a0de31c507de328c73a",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-400-0-o.png",
+   "bytes": 184954,
+   "sha256": "26f2f6988e481b8b80e8f3e61da031099c5940fe80fce3b209efc7d809082176",
+   "mtime": "2026-11-30 13:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-400-0-o.png",
+   "bytes": 184954,
+   "sha256": "26f2f6988e481b8b80e8f3e61da031099c5940fe80fce3b209efc7d809082176",
+   "mtime": "2026-11-30 13:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-400-0-o.png",
+   "bytes": 184900,
+   "sha256": "e942068ead4fe3fa93744f9df51cc3474b06f3499427f1405c6ce27d39ee7e91",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0232.jpg",
+   "bytes": 183117,
+   "sha256": "8862d1aecbc61fe006437bcea78316de2c997e6d99bab577dc3ef9c4e21092f8",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-700-0.png",
+   "bytes": 182839,
+   "sha256": "06ad674936a1650a866d228648157138c4a371e17a20f084cd9df47998ad67b4",
+   "mtime": "2026-11-30 03:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/u_bf.png",
+   "bytes": 181979,
+   "sha256": "ee8757a950f083d2abdd2d0b55e0f0168afbcc76eddab752a89b79754f1cc472",
+   "mtime": "2026-11-18 00:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "tex_all.jpg",
+   "bytes": 181502,
+   "sha256": "da0f20bc33178c1510955fc915dd250b9b05b0b7df565e7ece6917a02f53ee11",
+   "mtime": "2026-11-18 00:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0920.jpg",
+   "bytes": 180562,
+   "sha256": "50018a9ef88803c04cd370ae216de1b234005e3a37656491135ef55f392b68d2",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/sheet.jpg",
+   "bytes": 180506,
+   "sha256": "5e69e97ddedc2239101dc1a6b15f9a350c06f90f569bed5ee0ddade5e318a32a",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s1000.jpg",
+   "bytes": 179303,
+   "sha256": "7cd6d18f42d89c8aadd5301f817ae4acb4f77620057d8de2e38faa9a23326266",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-700-35-c.png",
+   "bytes": 179078,
+   "sha256": "decf0588ccff2574cdebbff970eace043ab4900f36680106171dfbe926f05316",
+   "mtime": "2026-11-30 13:34",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-700-35-c.png",
+   "bytes": 179078,
+   "sha256": "decf0588ccff2574cdebbff970eace043ab4900f36680106171dfbe926f05316",
+   "mtime": "2026-11-30 13:30",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-700-35-c.png",
+   "bytes": 179078,
+   "sha256": "decf0588ccff2574cdebbff970eace043ab4900f36680106171dfbe926f05316",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-700-35.png",
+   "bytes": 179078,
+   "sha256": "decf0588ccff2574cdebbff970eace043ab4900f36680106171dfbe926f05316",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s1103.jpg",
+   "bytes": 177560,
+   "sha256": "6a30cad30f435ab1753e1aec0e02facc3046cd239114a893d48135e4f85e933e",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-700-35.png",
+   "bytes": 176742,
+   "sha256": "79ce9141067ee283af6d6255603009bb963a02008dbff35f8f33c4eda9b43a3f",
+   "mtime": "2026-11-30 03:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0228.jpg",
+   "bytes": 175922,
+   "sha256": "a97a1d27802cbeb661be7c5545081c355758aac2cde8eb70a818d5063ed62513",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s0399.jpg",
+   "bytes": 175894,
+   "sha256": "066ca8072483b9ca1b72ba76355735b9225a97176bc3b424739727b0dfadcfbf",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/fx.jpg",
+   "bytes": 175695,
+   "sha256": "3584ef59156d4695ba19d3c5fb3fa3434a9d752592da32991b358130f49d376b",
+   "mtime": "2026-11-18 07:58",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-400-35-o.png",
+   "bytes": 174936,
+   "sha256": "27520e91ede5893bad22b9ab13b473f6edc8ba13dad69b398b4f8814f8569d00",
+   "mtime": "2026-11-30 13:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-400-35-o.png",
+   "bytes": 174936,
+   "sha256": "27520e91ede5893bad22b9ab13b473f6edc8ba13dad69b398b4f8814f8569d00",
+   "mtime": "2026-11-30 13:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-400-35-o.png",
+   "bytes": 174755,
+   "sha256": "dd297b71f598164c813164b8c94f9f7171af744b0b0e11332b91565781253473",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/w.jpg",
+   "bytes": 172289,
+   "sha256": "bd8b2cf02446409e1806122b1ab561ec130b50ce11931827dcdb548d786648d0",
+   "mtime": "2026-11-19 02:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/sheet.jpg",
+   "bytes": 171866,
+   "sha256": "80ec23616a576116575371505c5c6085489e6d1c228b43e92878fd3b8577b6dc",
+   "mtime": "2026-11-17 17:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/s0743.jpg",
+   "bytes": 170295,
+   "sha256": "f8c85bd2f6856d413ddb102a42075ed57cff8e04d7f49618e469974225b0dd86",
+   "mtime": "2026-11-17 17:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/q3.jpg",
+   "bytes": 170120,
+   "sha256": "35b4d83f91ae86d2c11dff30e7d435585fd45525681a531ac215f62c661996e1",
+   "mtime": "2026-11-19 02:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/fix2.jpg",
+   "bytes": 169697,
+   "sha256": "47eef103b235b980b328ad0a620c7bfe53dec0555e781754529755f25330c251",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st2/sheet.jpg",
+   "bytes": 168973,
+   "sha256": "dd34196254ab123b8721bd0ba4b4fb697f914401e67121973d855eb52328110c",
+   "mtime": "2026-11-16 16:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-700-60-c.png",
+   "bytes": 168971,
+   "sha256": "bbee7e5b2b8ddf41b284277656fa43f647014546c9acb783bfd73812c29d05b7",
+   "mtime": "2026-11-30 13:34",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-700-60-c.png",
+   "bytes": 168971,
+   "sha256": "bbee7e5b2b8ddf41b284277656fa43f647014546c9acb783bfd73812c29d05b7",
+   "mtime": "2026-11-30 13:30",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-700-60-c.png",
+   "bytes": 168971,
+   "sha256": "bbee7e5b2b8ddf41b284277656fa43f647014546c9acb783bfd73812c29d05b7",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-700-60.png",
+   "bytes": 168971,
+   "sha256": "bbee7e5b2b8ddf41b284277656fa43f647014546c9acb783bfd73812c29d05b7",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/brno/s0082.jpg",
+   "bytes": 167913,
+   "sha256": "584a087b63c759452be5426b2f34d77f8520462f395dc4dd8af69a3efcd19775",
+   "mtime": "2026-11-18 03:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/alfred/s0036.jpg",
+   "bytes": 167249,
+   "sha256": "3bb4aaf9d3a610a43d590281b6816fb4edcca5c74b9f9ef82563074e63d543f6",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/f_bf109.png",
+   "bytes": 167201,
+   "sha256": "5896275dd275bb35e552c84b86d439d7e6e5a2f14ceee7025f1aa4c89b27c648",
+   "mtime": "2026-11-18 00:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/alfred/s0126.jpg",
+   "bytes": 166897,
+   "sha256": "89ec2a4f9fcb3ddde7eac0bef69c3f924566b688ac67388dbc0eda92485a7f3e",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-700-60.png",
+   "bytes": 166722,
+   "sha256": "0857e9a5fda127587d06c81bbd6a434bb41c1eaa15238b0b6a1f474bb34e925e",
+   "mtime": "2026-11-30 03:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/alfred/s0216.jpg",
+   "bytes": 165654,
+   "sha256": "1d5b918426730e5d9a84593acfcb6dc3bac1a6bc222c8ad65756292f58531ebf",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/brno/s0036.jpg",
+   "bytes": 165633,
+   "sha256": "d09ba60c230a163e2fbf5c1f135bef34e6d23507704ed150fb9113070a51e5e2",
+   "mtime": "2026-11-18 03:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s0863.jpg",
+   "bytes": 164336,
+   "sha256": "f4ca5459f5024cf8c145df1f26edc12b716ea8425afdc9a7f48779aa8bbc10f5",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s1035.jpg",
+   "bytes": 164162,
+   "sha256": "7c21bbf6cfc0460c559c155064a87f133b91f665d708504b7b446ca60ff268b4",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/goebel/s0360.jpg",
+   "bytes": 163803,
+   "sha256": "49f8581340b63ef266696ffb9b0184e7405ca70c43b6a1f8c9780320997dcdde",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0171.jpg",
+   "bytes": 163685,
+   "sha256": "b98fe33c09c361062d4f514e5f72502c834b2cc8d3e848dfd1da1972f059d024",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/brno/s0100.jpg",
+   "bytes": 162815,
+   "sha256": "c1d059d6a1ff337b61947dbe9d69fd5e9a488aa74e631607dde7c8e0c8bf3e7b",
+   "mtime": "2026-11-18 03:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/goebel/s0348.jpg",
+   "bytes": 162098,
+   "sha256": "27424eeed1f1ec86e1312cc1791d0c89768793e314057c7a7e87b9b34e8d2026",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-400-60-o.png",
+   "bytes": 162024,
+   "sha256": "5119732500fb5d04381dad31b9601c5ebbcd829965e9284c3ae72f23ae7858fd",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-400-60-o.png",
+   "bytes": 162017,
+   "sha256": "967353831d0ceed4e3013b8296ab43e34fde5e3f206d4276f8727ea0949e009c",
+   "mtime": "2026-11-30 13:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-400-60-o.png",
+   "bytes": 162017,
+   "sha256": "967353831d0ceed4e3013b8296ab43e34fde5e3f206d4276f8727ea0949e009c",
+   "mtime": "2026-11-30 13:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/brno/s0070.jpg",
+   "bytes": 161374,
+   "sha256": "3a54afbc165e0449ebf6b53fbb46b17c39a3f82a785c6dffd7f9093eea68edb0",
+   "mtime": "2026-11-18 03:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s1520.jpg",
+   "bytes": 161188,
+   "sha256": "f8ef921cfb804c083461007f3685c8412d1c0ec9d688a84a44b3cbadd82d2a61",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s1260.jpg",
+   "bytes": 160082,
+   "sha256": "938ba40a15e251e22ae211a26d4b48727a61755f371c415c7f2df5b1bef1bbb3",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0309.jpg",
+   "bytes": 160051,
+   "sha256": "4211b27f8350992e5994a87e4a0655daa93a79410ab742339d45ad48ae7c3a89",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/goebel/s0375.jpg",
+   "bytes": 159925,
+   "sha256": "05d576456633f6067c22c1fb2204e0aa0af10a8d5530b6e28ba9b70c8f84638a",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0189.jpg",
+   "bytes": 159691,
+   "sha256": "568f6d802da00d4271e25c409fb04505b857569ebb80f18e54f9fb3214bdb9bd",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st2/s0300.jpg",
+   "bytes": 159370,
+   "sha256": "feaefbf26bf5d64e80b31365ced326488695061c998e0e9fc88c78927673a2fe",
+   "mtime": "2026-11-16 16:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st7/s0330.jpg",
+   "bytes": 159175,
+   "sha256": "2f550542e2bf5989a39c69e0952d51bfdeaf8dd715562c4c96698f6339fd8108",
+   "mtime": "2026-11-17 15:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s0330.jpg",
+   "bytes": 158014,
+   "sha256": "a8bae127e90c6c28b1040dfec90e8082046191626cf9ee8cfca6c33af17df797",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/f_all.jpg",
+   "bytes": 157947,
+   "sha256": "680882f71abffbf840419762a1377eb6baaba85546931a5f2b57bbe952b95026",
+   "mtime": "2026-11-18 00:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/stays/s0018.jpg",
+   "bytes": 157929,
+   "sha256": "d45883dd32d9d790dbac52dd6e0be102cfc9fa7fbc765be51b4acf3dd0990f28",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/s8215.jpg",
+   "bytes": 157360,
+   "sha256": "cb145b9d1f11b0a83c373df3732eb23f5ede5bf438efd429e9c407595a029227",
+   "mtime": "2026-11-18 03:59",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/stays/s0123.jpg",
+   "bytes": 157289,
+   "sha256": "7ac6fe3ccb24cfe8fc746f156d3eb06a5a7c1d01306580fdf54e6b5b1a28d5b9",
+   "mtime": "2026-11-19 01:24",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-40-0.png",
+   "bytes": 156882,
+   "sha256": "02ecffa29aa4f699a02ac8e5b8f632ccc3e387437d00c999bab972a09f293fc1",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-400-0-c.png",
+   "bytes": 156379,
+   "sha256": "d02132da98008ab96f119caee706f81bf9a1bb8fb52b09db31103445643e4f62",
+   "mtime": "2026-11-30 13:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-400-0-c.png",
+   "bytes": 156379,
+   "sha256": "d02132da98008ab96f119caee706f81bf9a1bb8fb52b09db31103445643e4f62",
+   "mtime": "2026-11-30 13:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-400-0-c.png",
+   "bytes": 156379,
+   "sha256": "d02132da98008ab96f119caee706f81bf9a1bb8fb52b09db31103445643e4f62",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-400-0.png",
+   "bytes": 156379,
+   "sha256": "d02132da98008ab96f119caee706f81bf9a1bb8fb52b09db31103445643e4f62",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s0210.jpg",
+   "bytes": 155415,
+   "sha256": "6f2a377fb1f3cacc9760f3c78d7f5d639cd0fc49ca20ac61ddb2755b9d9c8550",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-400-0.png",
+   "bytes": 155128,
+   "sha256": "30bc4dcd92be55794aafdf96b65d1d349ef9ad147f6805fcf0e323b4b28e8f10",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st2/s0160.jpg",
+   "bytes": 155051,
+   "sha256": "92f4b9ed94530af9cac2c0b54acf644a5c54d29a4ec45332dfe87eb04d6655f3",
+   "mtime": "2026-11-16 16:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/stays/s0243.jpg",
+   "bytes": 154919,
+   "sha256": "7d4a461cf093ab8e1b2999115be513211e8b0fb478a6365559634a565cedd4a3",
+   "mtime": "2026-11-19 01:24",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s1150.jpg",
+   "bytes": 154396,
+   "sha256": "f86f580a35ab52d3ebf6e8c1658b6c0c71de41b592381227288d2ae6993a98b1",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/h.jpg",
+   "bytes": 154334,
+   "sha256": "16248229a18385e8635a4471d5c637a5efc87c9a23ad622992f5198a0cfd7ba9",
+   "mtime": "2026-11-18 08:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/c_all.jpg",
+   "bytes": 154185,
+   "sha256": "7008561aed31f20bfe6305a4a98611b875ec75ce6b6b6009ae420b2ca9c4ee07",
+   "mtime": "2026-11-18 00:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-40-0.png",
+   "bytes": 154054,
+   "sha256": "d6c27e80e3459ea159f3dbf66c0087406353e8d7cb6873550b2bb31fd8e52aa7",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-700-80-c.png",
+   "bytes": 153781,
+   "sha256": "06834ee7762d427f590468f73e2987c95f7490dca7e9c2c4c58edf25f056476d",
+   "mtime": "2026-11-30 13:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-700-80-c.png",
+   "bytes": 153781,
+   "sha256": "06834ee7762d427f590468f73e2987c95f7490dca7e9c2c4c58edf25f056476d",
+   "mtime": "2026-11-30 13:30",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-700-80-c.png",
+   "bytes": 153781,
+   "sha256": "06834ee7762d427f590468f73e2987c95f7490dca7e9c2c4c58edf25f056476d",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-700-80.png",
+   "bytes": 153781,
+   "sha256": "06834ee7762d427f590468f73e2987c95f7490dca7e9c2c4c58edf25f056476d",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0330.jpg",
+   "bytes": 153153,
+   "sha256": "926f99ce768bd3fc41255031c57f159614490ef5b7c8acafb08d385a1e53f8b1",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s0560.jpg",
+   "bytes": 153112,
+   "sha256": "9ded92ffa39321a923de6678286771d6ee193423ea10dbf8c761f69e3b429e4a",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0290.jpg",
+   "bytes": 152346,
+   "sha256": "ff553bb2412e36a975be06b8fca5f86b89fa52f04e36b8446a54a10992fc4515",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s0470.jpg",
+   "bytes": 152040,
+   "sha256": "6efce30d17660f127952e2e8cb4048a1eea6ca99d6120493c28b437e8c8fa795",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/goebel/s0447.jpg",
+   "bytes": 151875,
+   "sha256": "2d90ead975c6719745b345b1fde4563013d3eb5f522321111b7424f7b65c72d5",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-700-80.png",
+   "bytes": 151493,
+   "sha256": "31cdb30752e6096d9221e5f54a6cf5dba11863d1dcf5ed0ff63d26f8ab8f6d58",
+   "mtime": "2026-11-30 03:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-40-35.png",
+   "bytes": 151282,
+   "sha256": "d9cfb37c09e80c57a341838150bb5a658d657a4c2667fac41345ce6fdd4334e9",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0100.jpg",
+   "bytes": 151159,
+   "sha256": "1191f48966501d9dd3d7027e9824e11a4dcc2a94a40c0dca809e45f17ebdbcc1",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/q2.jpg",
+   "bytes": 151056,
+   "sha256": "33fe631a30340c0593fd09c62b5f0a30de34c8e8016d1a05baad95bb54fe3a33",
+   "mtime": "2026-11-19 02:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "thumbs/bagration-p1-cover-B.jpg",
+   "bytes": 150947,
+   "sha256": "3cd90b2d72e1582588b142d2929c3ae586631aac1d21ec97fe23b363b24b48cf",
+   "mtime": "2026-11-25 03:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-400-35-c.png",
+   "bytes": 149617,
+   "sha256": "3138175901250a8ae50b019c2b4b40fc3d5b19219d52745714410187646d4a31",
+   "mtime": "2026-11-30 13:31",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-400-35-c.png",
+   "bytes": 149617,
+   "sha256": "3138175901250a8ae50b019c2b4b40fc3d5b19219d52745714410187646d4a31",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-400-35-c.png",
+   "bytes": 149617,
+   "sha256": "3138175901250a8ae50b019c2b4b40fc3d5b19219d52745714410187646d4a31",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-400-35.png",
+   "bytes": 149617,
+   "sha256": "3138175901250a8ae50b019c2b4b40fc3d5b19219d52745714410187646d4a31",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-40-35.png",
+   "bytes": 148698,
+   "sha256": "507c2ca19cca97f0ebea99438701ea4ed6c8f695a1f46897da6b62ddb8defd80",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-400-35.png",
+   "bytes": 148276,
+   "sha256": "cace960e36d6fb545138f5a5c01c5709cce30b8bf4165143abcbf0ba595925a4",
+   "mtime": "2026-11-30 03:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ambush/s0231.jpg",
+   "bytes": 147440,
+   "sha256": "9cdc7c9df27f20d8ff3634a41250dc878e9bbc0a38cf31dc95a68d49ff0face7",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s1400.jpg",
+   "bytes": 147422,
+   "sha256": "effd708a3d2857156612b5b3a45b73c46aca53b18a99c7da0605cd898313002c",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/teaser/s0138.jpg",
+   "bytes": 146937,
+   "sha256": "222bfd73b8cd74a96db7ab9746535296eede9c5bb8c2be11a6aad47d210a29f4",
+   "mtime": "2026-11-18 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0381.jpg",
+   "bytes": 146454,
+   "sha256": "6ae5e8795792aaed60122cc60a006b92a3184b1f45f58011914285e206053538",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s1350.jpg",
+   "bytes": 146074,
+   "sha256": "0aa995fc977c11c33dfa2c6a71394fe0e332ea0989306970346d8ec23daf9e34",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s0640.jpg",
+   "bytes": 146057,
+   "sha256": "c2270174ada594a49048b09c1f53b70978ef6d01d0f3efb07c0bef30eabce6e5",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s8452.jpg",
+   "bytes": 144992,
+   "sha256": "14c0482aeb73c9644305cf52a2ac18755a9edc357e799c7e8e5a0569c8ec7bc1",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ambush/s0216.jpg",
+   "bytes": 144923,
+   "sha256": "6395cc374e5ec3708d472d78cf9edf00d9c1fc9aee8161d6d1b11876e8fef393",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-400-80-o.png",
+   "bytes": 144707,
+   "sha256": "d6f471d60ee73e87d2976873023dc0564495405a1cbc16ab837db1ef08c679d3",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-400-80-o.png",
+   "bytes": 144699,
+   "sha256": "e0c0d21548babe1915753f343a26f46f8c96dd808e8f9ca115aa61baeb251a8c",
+   "mtime": "2026-11-30 13:34",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-400-80-o.png",
+   "bytes": 144699,
+   "sha256": "e0c0d21548babe1915753f343a26f46f8c96dd808e8f9ca115aa61baeb251a8c",
+   "mtime": "2026-11-30 13:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "thumbs/bagration-p1-cover-A.jpg",
+   "bytes": 144491,
+   "sha256": "837b6adbe47b9599461fdc629683b0423e84274c42ba56a24d8cfee06ed9a8ea",
+   "mtime": "2026-11-25 03:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s0470.jpg",
+   "bytes": 144339,
+   "sha256": "69e074c26423fa2bae00e00d0b03c9d2dd9b7005947ac85d643492331b4276e7",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ambush/s0201.jpg",
+   "bytes": 143313,
+   "sha256": "4eab934eedbceca9be123389bc5cb92daf9d65e61a93d39faa309f40406dc6b0",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/teaser/s0180.jpg",
+   "bytes": 143019,
+   "sha256": "6fa6ed353cdc3b4f81e85920624d0ad6dfcb4f3f02e9f6bfd1522aaf3cef0241",
+   "mtime": "2026-11-18 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/g-40-65.png",
+   "bytes": 142998,
+   "sha256": "95f63503064107d3b553da9b2544f14bdc062d28f1b4227c502361ac4f691f27",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st2/s0445.jpg",
+   "bytes": 142322,
+   "sha256": "051f35799cd88ce2716a488824cea0cd8c549d5c8da78c4589a02298f9fffe35",
+   "mtime": "2026-11-16 16:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s1450.jpg",
+   "bytes": 141342,
+   "sha256": "7cc63cfb2d539b49ee116ab37dcf015cd3add95b6abe2c33909982f48835037d",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s0640.jpg",
+   "bytes": 141166,
+   "sha256": "809416eb41a82f165c590bbc4ca78c949ccf7defd406e752603a4ee123b6affd",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s1105.jpg",
+   "bytes": 141137,
+   "sha256": "c2a2035e9f29e812e8cd91c9557a67090eea3e4d8f3f704839c014a56fea9ed3",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/q1.jpg",
+   "bytes": 140961,
+   "sha256": "eab32b082f3154727be8f8144430d662cb578f7db600cde9a71233c5ae1d65eb",
+   "mtime": "2026-11-19 02:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s8554.jpg",
+   "bytes": 140818,
+   "sha256": "38336c74f354315d412ead5a0c8b2aaff34cfb93e408f0defe0de2d488a4d64b",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/g-40-65.png",
+   "bytes": 140724,
+   "sha256": "e096d23bd6dbb16195c203168796bccc6de4cfe31dc050e96a6ca7d9d467d360",
+   "mtime": "2026-11-30 03:44",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/brno/s0050.jpg",
+   "bytes": 140567,
+   "sha256": "27deeeda56eb36754a34d5976c12baf149f2bded5135ba79dfc1999de005b685",
+   "mtime": "2026-11-18 03:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-40-0.png",
+   "bytes": 140524,
+   "sha256": "0f644024fd5834ff9e8cf41b9640686255e42c6a94cf22cd0b7aba2ed8141b63",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/teaser/s0081.jpg",
+   "bytes": 140417,
+   "sha256": "019d7135ae4b550d7a98c8dc173bfbef6700bd4e513ac30d5bc89f5b0515195c",
+   "mtime": "2026-11-18 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/first/s0021.jpg",
+   "bytes": 139808,
+   "sha256": "7767dee4263db531b4ab4001f4674f270343ee0d143c66a79416d46ecd43bf5d",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s3201.jpg",
+   "bytes": 139807,
+   "sha256": "62fec443c89ee61d80e5f1b33ba3e4ac218a8016a39f47fd7fabff92be15c07f",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-400-60-c.png",
+   "bytes": 139545,
+   "sha256": "6eed38838d8c366acc3e717810e21cb3306f53b1ad2e2a495e7e525e30ac729c",
+   "mtime": "2026-11-30 13:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-400-60-c.png",
+   "bytes": 139545,
+   "sha256": "6eed38838d8c366acc3e717810e21cb3306f53b1ad2e2a495e7e525e30ac729c",
+   "mtime": "2026-11-30 13:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-400-60-c.png",
+   "bytes": 139545,
+   "sha256": "6eed38838d8c366acc3e717810e21cb3306f53b1ad2e2a495e7e525e30ac729c",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-400-60.png",
+   "bytes": 139545,
+   "sha256": "6eed38838d8c366acc3e717810e21cb3306f53b1ad2e2a495e7e525e30ac729c",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s1480.jpg",
+   "bytes": 139186,
+   "sha256": "fbaf5e6393380b752ba7dcc079682c49c8ad056e360a52fac734b8391e4f4f7a",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/closeup/s0018.jpg",
+   "bytes": 138448,
+   "sha256": "09859479d939aa90709ac15636d372339117d3a6636e85c777046666eda123ef",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-400-60.png",
+   "bytes": 138344,
+   "sha256": "2aaadbb350814f2edfb6c1fab12678a580b90e8ff661464c94668a2251ee8cfc",
+   "mtime": "2026-11-30 03:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-40-0.png",
+   "bytes": 137730,
+   "sha256": "c3c9e87e2667c7358a9b5dd4e9094fbeb302c84f1ae53e6ccf5446cbbf043ab2",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/goebel/s0243.jpg",
+   "bytes": 137574,
+   "sha256": "6bd3cd5326416c03080b1d71ca8a1f79e61ef97a9ea6c61ee687664b21776a52",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/g.jpg",
+   "bytes": 137038,
+   "sha256": "3a6b56ff70430ff31225c5be7cf3583a254c974df7a64fe38111754ddb255cb5",
+   "mtime": "2026-11-18 07:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s1100.jpg",
+   "bytes": 136394,
+   "sha256": "aa6d38b28bc2f228e33b299029420b8ab3fd08a67704e1ed38d73cf7f6616f6e",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/mustang/s0051.jpg",
+   "bytes": 135779,
+   "sha256": "a64335f7346dfdcbd8029f78df32dc787561ffae14890ea5a2ad92d3c891ddd6",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-40-35.png",
+   "bytes": 135734,
+   "sha256": "2fa28020f9bcfd03fcc7f11ecc581620cb93cdf8583b2fc5750a5fcd0db086a8",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/goebel/s0183.jpg",
+   "bytes": 135237,
+   "sha256": "b5dd5517afd2c72ee733c1d639c80fa571681ddac8c7657f63f5e1d4b816a055",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0180.jpg",
+   "bytes": 134537,
+   "sha256": "452a434480dcbeb4ae8d5d23da104f18f34a7acd9cfe9899492370c8391c097b",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/teaser/s0114.jpg",
+   "bytes": 134381,
+   "sha256": "25f2f020f4ea3c89b6d902b82e9d515b6bb35469468e3a8e4b73d508a4885683",
+   "mtime": "2026-11-18 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0640.jpg",
+   "bytes": 133781,
+   "sha256": "cec6aea1535c4e914e1a86e07805173f3e38a67a100e3b37801ea866f712153d",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ferry/s0195.jpg",
+   "bytes": 133732,
+   "sha256": "f45354dd50ad4f112c191f8aff9981319d2f0475ee3f71087b12bbc285190d42",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ferry/s0102.jpg",
+   "bytes": 133302,
+   "sha256": "35643dc68c56eae3e79e2291761be6241e3a3ad948cc84ee1815137ba4a16d5f",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-40-35.png",
+   "bytes": 133144,
+   "sha256": "8621078e1c875ca4fe468e58b7c3b85c3e53c2eb62db565f406b836a75f85045",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/mustang/s0099.jpg",
+   "bytes": 132844,
+   "sha256": "adc80c1c5bb7c105e5ca3ce5e3bd60ca4a7643d081892a207f232d58bbe72c7b",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "tex_yak1.jpg",
+   "bytes": 132353,
+   "sha256": "ba3abd00558e774d480783acd41db87928dcbb0323cdb9ffc81ea3da9a6fd19c",
+   "mtime": "2026-11-18 00:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0380.jpg",
+   "bytes": 132270,
+   "sha256": "93bae4cdf572142d4b0d0c68724fe8b75b01297284a502eb5674f397d99ccf0b",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s1583.jpg",
+   "bytes": 131960,
+   "sha256": "08558508a7f0a522b98624935f795bed8855a66a2765b51795f3555d467443e6",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s1400.jpg",
+   "bytes": 130580,
+   "sha256": "313ff37b5f962041077e7201c98357a2565f23e8bc98e558f61c11d4f23204a2",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "d3/s0030.jpg",
+   "bytes": 129752,
+   "sha256": "0e5b0df3bf2d35cddd82a43d820ffb20f377b8dee5111d76b0461acbacb3ed3d",
+   "mtime": "2026-11-18 03:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ferry/s0258.jpg",
+   "bytes": 129280,
+   "sha256": "7031f1b14aa9834a32c25d7af1fce0619da3a43494e1c419bec565e1e38da36a",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/g-40-65.png",
+   "bytes": 129185,
+   "sha256": "0edd4351a562bb51e8f71e89d035c98dab196c83a81063b77c7fdc160ba9dedd",
+   "mtime": "2026-11-30 03:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s0700.jpg",
+   "bytes": 128883,
+   "sha256": "72a06aeccda1c295f14cfbc83d16e21f852bf7e73f9d2c10d08b0ac41a39b7bc",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0520.jpg",
+   "bytes": 128627,
+   "sha256": "55eedfa017d39a7fb2f74e7f26f80167d636e3f2e048105c01837143fa74bf4d",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/brno/s0006.jpg",
+   "bytes": 128339,
+   "sha256": "ece75d47b41a8f50e8b96279e9936b83289e5ee127fba59c438a52dba9371d65",
+   "mtime": "2026-11-18 03:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st2/s0428.jpg",
+   "bytes": 128201,
+   "sha256": "8a5078f800490ae894779303eac6193777fcc29dced7f9e3d292e7d925cd0717",
+   "mtime": "2026-11-16 16:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ferry/s0159.jpg",
+   "bytes": 127221,
+   "sha256": "a8d2bb280afe22e7aab8236ba6e138492c7e77ef50c27b7462523b7072c5dec5",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s3720.jpg",
+   "bytes": 126842,
+   "sha256": "6e064de5c1be77d03f2c3f2d1f0595312bc7214f1efff4deee9b159ead922b86",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s8365.jpg",
+   "bytes": 126740,
+   "sha256": "d9ef78dec43cdcd9df4876e7e86bd7ccf174b0164a784f544fe900b23ec3ab52",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/g-40-65.png",
+   "bytes": 126720,
+   "sha256": "808e7b88c85da45b00a315452145e5275c519e8d293360cf65e1abf978643f00",
+   "mtime": "2026-11-30 03:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/closeup/s0108.jpg",
+   "bytes": 126637,
+   "sha256": "b2a4bf17dd5ac39582f4846ff75761086e3a0557c0c0599ae9da29202405099a",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0430.jpg",
+   "bytes": 124555,
+   "sha256": "ee7298c9eace18ac70a76773f80bc68f96c69c96b4bc2d52be3a6cf064d4c240",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-400-80-c.png",
+   "bytes": 123995,
+   "sha256": "af2a2939acd5709300498e45b51ea1da3006c2ad980ef586e1be2916c9235c04",
+   "mtime": "2026-11-30 13:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-400-80-c.png",
+   "bytes": 123995,
+   "sha256": "af2a2939acd5709300498e45b51ea1da3006c2ad980ef586e1be2916c9235c04",
+   "mtime": "2026-11-30 13:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-400-80-c.png",
+   "bytes": 123995,
+   "sha256": "af2a2939acd5709300498e45b51ea1da3006c2ad980ef586e1be2916c9235c04",
+   "mtime": "2026-11-30 06:20",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-400-80.png",
+   "bytes": 123995,
+   "sha256": "af2a2939acd5709300498e45b51ea1da3006c2ad980ef586e1be2916c9235c04",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ferry/s0039.jpg",
+   "bytes": 123529,
+   "sha256": "6e0aacce4e40466a6a854e75ee9bf19e0e70362930fc5d0de68d4ff8c062175c",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ferry/s0219.jpg",
+   "bytes": 123399,
+   "sha256": "270dcdba3cc5baf74ce5c1b186dcd70852602788d2fa696ec5f0a86494fbcdc5",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-400-80.png",
+   "bytes": 123130,
+   "sha256": "822fa458cddcec475df2917f6b8554769528bd2495218b7bb34c071e846cfc5a",
+   "mtime": "2026-11-30 03:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/closeup/s0258.jpg",
+   "bytes": 122514,
+   "sha256": "f3dc530d4a0b18d8c00d2df911187a6fc5a50c561650d9450cac21677b2866c9",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s3790.jpg",
+   "bytes": 122180,
+   "sha256": "27b0909416d3a8aee008936b2cd7e3fb3d8b7d5b689c0c087369cb8af830c3c7",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/ambush.jpg",
+   "bytes": 122017,
+   "sha256": "0b7dd56da4fc46a9feffeb4432b433a3dcf299800441b534c62b53f53a5a3f4e",
+   "mtime": "2026-11-18 03:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s10400.jpg",
+   "bytes": 121221,
+   "sha256": "b9224d00b32f67fe65a63b1d7313be84cacd21828d0dd9f34d1abf5f288364b1",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/closeup/s0198.jpg",
+   "bytes": 120498,
+   "sha256": "cac83f155509e2d3ef895e66e39f242a9c7e29626352200751226a908c592206",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s10413.jpg",
+   "bytes": 119725,
+   "sha256": "c7a3dbca9e732fdb89acb12528d95aeb52ac65cd536dec46dab58795b9e383cb",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/flyby/s0012.jpg",
+   "bytes": 118815,
+   "sha256": "f9500288d3bb2d0ad6e28b3681299604190a7ee01ee058a344657ddd61908aa6",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s10428.jpg",
+   "bytes": 118627,
+   "sha256": "869e467dc797bcddc3d5c191676dbeed3f344e0283181d789ada055e3b36f60b",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s1230.jpg",
+   "bytes": 118518,
+   "sha256": "0f1db94b7397c7663d81561f503f1683f5ac66877e616b55901e26dfb859c42c",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s13580.jpg",
+   "bytes": 118018,
+   "sha256": "a8e4cd1dc12bab679e580506b2b3e0b0b386029cbc255e9b17ecba5e634a70b2",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s8290.jpg",
+   "bytes": 115686,
+   "sha256": "380be08ff57a8c5d32a5f3a1c2fee52f73a3eeedc886ef5aed47f8b8bfd47b11",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s1300.jpg",
+   "bytes": 115652,
+   "sha256": "cae8b0957b50b3c924233782d38c61b682cefb484d0e0e3308adfe4177c66ff7",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/s8290.jpg",
+   "bytes": 115603,
+   "sha256": "609a62b80587db6c781c076f3d8720713cbc267879ac5c7b22c8b36f7654266c",
+   "mtime": "2026-11-17 17:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s3861.jpg",
+   "bytes": 114840,
+   "sha256": "7b365024b6b0101a6d8a59a82e36b13d5fce196adbbfe7c4cf71a61394ad4296",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s3501.jpg",
+   "bytes": 114780,
+   "sha256": "8daf969af3a23f5b673c141f7f3142135571871d2680c88730b9c0435d3cb21c",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s1150.jpg",
+   "bytes": 114680,
+   "sha256": "bb8234c50b4f5517578e6da7975ab041df0b6d92cfe1d9b3be1f18dedc29b7d2",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s5094.jpg",
+   "bytes": 114261,
+   "sha256": "4de01e037482738b21036abbbaff62fc0b626f4ec85e4c1612983619f326ecdf",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s3636.jpg",
+   "bytes": 114005,
+   "sha256": "9e629e0259951a0df9f8beb84ab1abd1c9666b15ab77f61845205954a97cc873",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s1200.jpg",
+   "bytes": 112192,
+   "sha256": "a4855f3a79fcdc08e3bdc9f8f7871044f86fccc00ac249909ce925b3edfc8cf5",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0700.jpg",
+   "bytes": 110604,
+   "sha256": "a502201c2c798e420f1df51f724c529de7b2d305b85643be95770b65ca872243",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s10352.jpg",
+   "bytes": 110095,
+   "sha256": "b1d6da9ce947f57d3377bb6aa83502976283f072565ee30aef5c8919267f3903",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/teaser/s0006.jpg",
+   "bytes": 109990,
+   "sha256": "85c6095577ad8590188a14d124f7346e6f42a4c19113190605f19a5b9011d8e4",
+   "mtime": "2026-11-18 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/teaser/s0042.jpg",
+   "bytes": 109474,
+   "sha256": "0b5a145b7075092b6bec7f71c955798d72511a543c18d0a93ec4a8baa4066887",
+   "mtime": "2026-11-18 12:08",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/c_ju_top.png",
+   "bytes": 108818,
+   "sha256": "dd2f2a244ceb9ce3ce1d9d651f218606f1b3ee8dcaad46721e968f5a18bdaf99",
+   "mtime": "2026-11-18 00:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s1913.jpg",
+   "bytes": 108646,
+   "sha256": "bb0386864abbcc097a2f73e6e6f6d22d7618962fbc1d2db2497ca1856fb89316",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "glb_clean.jpg",
+   "bytes": 108339,
+   "sha256": "239e8d4dc2ea40aea0cf9c0058488d522768e40c40a72af43b525619bac95159",
+   "mtime": "2026-11-17 23:12",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/flyby/s0108.jpg",
+   "bytes": 107948,
+   "sha256": "dc131be8e6d3c75776d27645be88de910976447d60e672e1af6523408f01f685",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s10391.jpg",
+   "bytes": 107655,
+   "sha256": "fb0c630594fd6ec82f0d1db1b9eec20a77a9da6525b1dd43dda8f2a05397f1e2",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "d3/s0100.jpg",
+   "bytes": 106380,
+   "sha256": "01318419599d08fbd73ed9edabda15e8a3f466815241ddd05aa72805b04bf8aa",
+   "mtime": "2026-11-18 03:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s3867.jpg",
+   "bytes": 105466,
+   "sha256": "603cc3b44917da06b58407bc42a5897f3c4ff61afb16e179dad154a2b50bbcac",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s3786.jpg",
+   "bytes": 105404,
+   "sha256": "b7791b059a59a4ecfabdcd64784978362262afe234a31673a39fd5338a4b9b09",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s5043.jpg",
+   "bytes": 104847,
+   "sha256": "d9c4e2210ed634e2bfce0c6c37fa6d0314601c0abacad0535fbbf50ce8378a13",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s8170.jpg",
+   "bytes": 103667,
+   "sha256": "8e950440e32cb2ff71af92b96c6cdb55cfdd0ddadd275c02e7fb9a3ebc10e2f0",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "crops.jpg",
+   "bytes": 102604,
+   "sha256": "7f05f103287169db8e4c05aaed812b8e1382f7c03f67e6d3ece57f816b5ba708",
+   "mtime": "2026-11-17 14:43",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s3747.jpg",
+   "bytes": 102082,
+   "sha256": "ebe242e6f66e8228c1b084eeb7e2d1a43ef6d25ee42c179410a7741c414b8340",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s11570.jpg",
+   "bytes": 101409,
+   "sha256": "abba30f173d1519c19eb99fbe8c54ca1f0e36e8b479ad3162f836f77b89a646d",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/flyby/s0213.jpg",
+   "bytes": 100998,
+   "sha256": "ea9264b48435d85f4072f948cce5fd63163124b7cbffb49815196020b9b754cf",
+   "mtime": "2026-11-18 12:09",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/c_ju.png",
+   "bytes": 100524,
+   "sha256": "a65f7078f9d8c27072cbce43d628fa8de6ece8de6a919358ec7393879b29c0e5",
+   "mtime": "2026-11-18 00:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/rc_sheet.jpg",
+   "bytes": 99489,
+   "sha256": "295b43e0f9c0e52e9021fb6c72ad35868256e675db68cd2e2224849994206884",
+   "mtime": "2026-11-17 17:39",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s13500.jpg",
+   "bytes": 99388,
+   "sha256": "015b1555c76c915a65088248fbe8e73b2c9f51ab75a826daee798af30e92e890",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-220-0-o.png",
+   "bytes": 96134,
+   "sha256": "594b9db6d9e4dc6bdcf2853dd333730cb8dd9e683a89ea9b27d2b54194645138",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-220-0-o.png",
+   "bytes": 96134,
+   "sha256": "594b9db6d9e4dc6bdcf2853dd333730cb8dd9e683a89ea9b27d2b54194645138",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-220-0-o.png",
+   "bytes": 96078,
+   "sha256": "1f9142ef430f146a7620ec072de3cbe2719c787aca3f9a42b2116ed50bd04a61",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s5001.jpg",
+   "bytes": 95829,
+   "sha256": "df083a14af1dc248c079847686b777d42b8a79f96d35c434642f8d57e5ae4c52",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/sheet.jpg",
+   "bytes": 95785,
+   "sha256": "f05f04db9720f4e2e83336c8590d5d9ff9d6918c0c19afcee510f36770e2f09b",
+   "mtime": "2026-11-18 03:59",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s4680.jpg",
+   "bytes": 94773,
+   "sha256": "92a4601a246f5f5d6f3eada2280cd77594dc3ad0ff492ef7d4affcd594bb75eb",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s4620.jpg",
+   "bytes": 94532,
+   "sha256": "171a8e11ae134716e79a71b58e62bc31237c3159e6dfe2865ea89bfd3ec7d102",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "render2.log",
+   "bytes": 92723,
+   "sha256": "f3120dd39a61942c5fb7815892600933b68783aca6395fbdda7b4c513787fa86",
+   "mtime": "2026-11-16 05:04",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s9585.jpg",
+   "bytes": 92586,
+   "sha256": "aca04403cbbf6ccff613ed2860581ba5a13c23381b828d31edf5c67b25f0f112",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "render.log",
+   "bytes": 91666,
+   "sha256": "6706107a2423315f591f2867a2f61e90a4df6c67b1ca691e2c44922f0513c2b1",
+   "mtime": "2026-11-16 04:41",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-220-35-o.png",
+   "bytes": 91290,
+   "sha256": "158c0df950e4fb8c0eade18ffa2fdf964082f65d06a2d4234a56b35aa0fc283b",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-220-35-o.png",
+   "bytes": 91290,
+   "sha256": "158c0df950e4fb8c0eade18ffa2fdf964082f65d06a2d4234a56b35aa0fc283b",
+   "mtime": "2026-11-30 13:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-220-35-o.png",
+   "bytes": 91218,
+   "sha256": "16badda6514f5d99887e34a62c67c12ca040667417e1f18c863bb3a75aa6cf32",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sts/s4911.jpg",
+   "bytes": 89375,
+   "sha256": "5c37c1e788bfb9a72269c44c068de486a6fdc367bb94722f2c873ca61712046e",
+   "mtime": "2026-11-17 22:40",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s6054.jpg",
+   "bytes": 88035,
+   "sha256": "80e55e01b0fbc00cb96e0da076ccaa8e652a126b3d3273f61ad9270b0e7e9b5c",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s5934.jpg",
+   "bytes": 86792,
+   "sha256": "35208ed5e94aef59c6b2cc03fce3a1b81faf9345d6028720520fcc338c578996",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/c_yak.png",
+   "bytes": 85707,
+   "sha256": "0730bc6bd6b253330ffcc406a603b3685dc64e367fa5acbc7c9978d4cd0c2da3",
+   "mtime": "2026-11-18 00:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-220-60-o.png",
+   "bytes": 85272,
+   "sha256": "5a9631529f96e458d25d10575a6c6a4a1ee9f4fb34990e59f81a07ebdde9b367",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-220-60-o.png",
+   "bytes": 85272,
+   "sha256": "5a9631529f96e458d25d10575a6c6a4a1ee9f4fb34990e59f81a07ebdde9b367",
+   "mtime": "2026-11-30 13:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-220-60-o.png",
+   "bytes": 85228,
+   "sha256": "d581c1cbeb25ec84bf3d3963208e5de4df6746bbe4cdbfa55ac3fe7141e66359",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s10460.jpg",
+   "bytes": 84953,
+   "sha256": "13aefec60944310ba61732774e914aa14bd4021739f305d0894de2827a7cbba0",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/bf_tex_grid.png",
+   "bytes": 84812,
+   "sha256": "2e9ea8b621a1ff1330346b74fcae85f15bb8a6cc1fc2c874d7b3c17a49dbaf61",
+   "mtime": "2026-11-18 00:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/s0100.jpg",
+   "bytes": 84177,
+   "sha256": "483b045ae6dd66171d4216892c7280917804c17c2ee45b9c60c33f28482a11df",
+   "mtime": "2026-11-17 23:15",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/s7270.jpg",
+   "bytes": 83430,
+   "sha256": "3d56123ce4649038c3493507dd8eee90029aec9ff39c6a24a1bc3ce57460676e",
+   "mtime": "2026-11-17 17:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-220-0-c.png",
+   "bytes": 83332,
+   "sha256": "2d2bcd86bcdaa28fe4741c2b5a3cf59eede9f53ff42b509191a2250e691069a7",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-220-0-c.png",
+   "bytes": 83332,
+   "sha256": "2d2bcd86bcdaa28fe4741c2b5a3cf59eede9f53ff42b509191a2250e691069a7",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-220-0-c.png",
+   "bytes": 83332,
+   "sha256": "2d2bcd86bcdaa28fe4741c2b5a3cf59eede9f53ff42b509191a2250e691069a7",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-220-0.png",
+   "bytes": 83332,
+   "sha256": "2d2bcd86bcdaa28fe4741c2b5a3cf59eede9f53ff42b509191a2250e691069a7",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/c_bf.png",
+   "bytes": 82700,
+   "sha256": "d7782919be97a5ded97f0fd0d8451f0f3966889ce042b2c14590712fafd9d09b",
+   "mtime": "2026-11-18 00:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-220-0.png",
+   "bytes": 82599,
+   "sha256": "b0dc25ed228d8f32b9d4fed0ddbc1642d0f95230d0c43a40df17a02f59d9de6f",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-220-35-c.png",
+   "bytes": 79756,
+   "sha256": "d7bd769db6bd7975d4e168e71b3efffade1145f54c93c1e6e44927ce04674abd",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-220-35-c.png",
+   "bytes": 79756,
+   "sha256": "d7bd769db6bd7975d4e168e71b3efffade1145f54c93c1e6e44927ce04674abd",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-220-35-c.png",
+   "bytes": 79756,
+   "sha256": "d7bd769db6bd7975d4e168e71b3efffade1145f54c93c1e6e44927ce04674abd",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-220-35.png",
+   "bytes": 79756,
+   "sha256": "d7bd769db6bd7975d4e168e71b3efffade1145f54c93c1e6e44927ce04674abd",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-220-35.png",
+   "bytes": 79042,
+   "sha256": "d0a3bf98f657071efd4c969add0fa722f6c5471f7c9b38ca6997fef63f028988",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-220-80-o.png",
+   "bytes": 78228,
+   "sha256": "7dfdabe6b11dc411a4d1ae5b8e586752a3c1c5a323f61f84f6d2f293c1fa5906",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-220-80-o.png",
+   "bytes": 78186,
+   "sha256": "fdeabe4a82f54615f46843c647afed9ddddc4ee0830965ad9f7f08f878b84f50",
+   "mtime": "2026-11-30 13:33",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-220-80-o.png",
+   "bytes": 78186,
+   "sha256": "fdeabe4a82f54615f46843c647afed9ddddc4ee0830965ad9f7f08f878b84f50",
+   "mtime": "2026-11-30 13:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/f_p51.png",
+   "bytes": 77970,
+   "sha256": "06f1119dd220fbe5a9a46d5dbc2d1cd81d817c1bb0d7300f817030f5a05c6e59",
+   "mtime": "2026-11-18 00:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/sc/s4560.jpg",
+   "bytes": 77358,
+   "sha256": "82f9b2709e068908e855456c565c962330bb1aaf1805311c904fa8b1fecfc722",
+   "mtime": "2026-11-18 00:55",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "d3/sheet.jpg",
+   "bytes": 76865,
+   "sha256": "4818120f0bfa46a4ad8678a28245ad4a1af4b3bee823ae8e479c0da810aaf745",
+   "mtime": "2026-11-18 03:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/final.jpg",
+   "bytes": 76082,
+   "sha256": "454d35b51b1fb74794cc37f1d4ccd3f929522e9e20f527f956b54a0706484121",
+   "mtime": "2026-11-17 15:10",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-220-60-c.png",
+   "bytes": 75020,
+   "sha256": "d2203aef7a7e49fc044319ac5b4378f5f921ff3e40e69d64ac294c5ca616662b",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-220-60-c.png",
+   "bytes": 75020,
+   "sha256": "d2203aef7a7e49fc044319ac5b4378f5f921ff3e40e69d64ac294c5ca616662b",
+   "mtime": "2026-11-30 13:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-220-60-c.png",
+   "bytes": 75020,
+   "sha256": "d2203aef7a7e49fc044319ac5b4378f5f921ff3e40e69d64ac294c5ca616662b",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-220-60.png",
+   "bytes": 75020,
+   "sha256": "d2203aef7a7e49fc044319ac5b4378f5f921ff3e40e69d64ac294c5ca616662b",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-220-60.png",
+   "bytes": 74387,
+   "sha256": "f58330a1c9beca77ae34a649f64ce381ad47464d1fb076f443b38c5898a1795b",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s4821.jpg",
+   "bytes": 73879,
+   "sha256": "905943da865e9f98b9871226969d983243f0c2b4c31e977741d906b235a90466",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s7270.jpg",
+   "bytes": 71697,
+   "sha256": "7d0a6b90be87c8b5d646d9f59be27710cae085555d43e02ed6f4c3ea82678dae",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-220-80-c.png",
+   "bytes": 68430,
+   "sha256": "b4bcbce72949b99bdd210ec255e08e50d4ed519622a957d6c25d7948ca5c9c09",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-220-80-c.png",
+   "bytes": 68430,
+   "sha256": "b4bcbce72949b99bdd210ec255e08e50d4ed519622a957d6c25d7948ca5c9c09",
+   "mtime": "2026-11-30 13:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-220-80-c.png",
+   "bytes": 68430,
+   "sha256": "b4bcbce72949b99bdd210ec255e08e50d4ed519622a957d6c25d7948ca5c9c09",
+   "mtime": "2026-11-30 06:19",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-220-80.png",
+   "bytes": 68430,
+   "sha256": "b4bcbce72949b99bdd210ec255e08e50d4ed519622a957d6c25d7948ca5c9c09",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st7/crop.jpg",
+   "bytes": 68318,
+   "sha256": "1648a96e1a6dbae30690544703722630fdf4d131b6956bbe5387333b2c3b0a76",
+   "mtime": "2026-11-17 15:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-220-80.png",
+   "bytes": 67817,
+   "sha256": "c6aa220563a4903c4c27509e07fc7630076afc248965eb61aaa40d944d7555ec",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/crop_board.jpg",
+   "bytes": 66442,
+   "sha256": "bc3548f1c28bb7f9214de9c6ad17ee270cfc0b8c97e01fd07d2d800070aead13",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-120-0-o.png",
+   "bytes": 66258,
+   "sha256": "9eed0fbf2d61cef0dd11caedbe34e7c9320913b86569b8c2c90461ee0a026922",
+   "mtime": "2026-11-30 13:31",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-120-0-o.png",
+   "bytes": 66258,
+   "sha256": "9eed0fbf2d61cef0dd11caedbe34e7c9320913b86569b8c2c90461ee0a026922",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-120-0-o.png",
+   "bytes": 66193,
+   "sha256": "0380fb613ec2b137305a307f7ef1739079bd3c74ea8df7e28126cf568e0c6913",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/toon_all.jpg",
+   "bytes": 65518,
+   "sha256": "e45cb4ee10e8c7c6b30a416e4acd819b090eb387a1e31ae54ebdef3a4ab788f4",
+   "mtime": "2026-11-18 00:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s0030.jpg",
+   "bytes": 65181,
+   "sha256": "132a1fee301cf946a4054f4561fd80aa0289c5069f01a64ef7decaebb2e7ee57",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/s0050.jpg",
+   "bytes": 64564,
+   "sha256": "5d9edbf93d5d7d122d1c23120aa7d456f9bea5b7d63754a5bacaa906d3b9b4b2",
+   "mtime": "2026-11-17 23:15",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/s0030.jpg",
+   "bytes": 63696,
+   "sha256": "2f4816759c07a28e2eae2e1daf03b7bf64023209eca2e34527adf6fa20a30b1f",
+   "mtime": "2026-11-17 15:04",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-120-35-o.png",
+   "bytes": 63334,
+   "sha256": "e7daca8c1d0b42567a62a896ce7cf95a2e7027c4b70aa5b73cbf9a06bbb1150a",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-120-35-o.png",
+   "bytes": 63286,
+   "sha256": "8c3680a367d179b49b76381602ac564f1f98506c2a75bb9fa6ff5b6e74a4826b",
+   "mtime": "2026-11-30 13:31",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-120-35-o.png",
+   "bytes": 63286,
+   "sha256": "8c3680a367d179b49b76381602ac564f1f98506c2a75bb9fa6ff5b6e74a4826b",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "render_ace.log",
+   "bytes": 62597,
+   "sha256": "5bf1f38fea93b41f713e1452d6e777dce06cfbbab2ac0e92a7ef77558f8316ec",
+   "mtime": "2026-11-16 11:27",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st4/s0040.jpg",
+   "bytes": 61730,
+   "sha256": "f0f236399638870f1516d1a401e6e7dbbd5a8cbf2549b33895d4bd4326994197",
+   "mtime": "2026-11-16 22:54",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/t_all.jpg",
+   "bytes": 61324,
+   "sha256": "f04a9db432075a9606d2f94e5b66826abc1165e18808703dd16ce661f46c9520",
+   "mtime": "2026-11-18 00:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-120-60-o.png",
+   "bytes": 59867,
+   "sha256": "9400b2e7a4fc4accf30d53bf620a68494255e68d378b554ef3350c0eb9f56eec",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-120-60-o.png",
+   "bytes": 59809,
+   "sha256": "43bd3fca4c5b95445b83eeb49db1d298faec70e23a83e861af08cc8aa5c7e507",
+   "mtime": "2026-11-30 13:31",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-120-60-o.png",
+   "bytes": 59809,
+   "sha256": "43bd3fca4c5b95445b83eeb49db1d298faec70e23a83e861af08cc8aa5c7e507",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-120-0-c.png",
+   "bytes": 59700,
+   "sha256": "f446399ab80d285ccc984fbbde3d36cc926854ee456f7f19c50614c2cda97706",
+   "mtime": "2026-11-30 13:31",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-120-0-c.png",
+   "bytes": 59700,
+   "sha256": "f446399ab80d285ccc984fbbde3d36cc926854ee456f7f19c50614c2cda97706",
+   "mtime": "2026-11-30 13:26",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-120-0-c.png",
+   "bytes": 59700,
+   "sha256": "f446399ab80d285ccc984fbbde3d36cc926854ee456f7f19c50614c2cda97706",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-120-0.png",
+   "bytes": 59700,
+   "sha256": "f446399ab80d285ccc984fbbde3d36cc926854ee456f7f19c50614c2cda97706",
+   "mtime": "2026-11-30 03:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-120-0.png",
+   "bytes": 58926,
+   "sha256": "015190218bc77c91c2e3a1e7372727ba4461461a6c9e5e4c23adf53e9edc2c5a",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_yak1_y.png",
+   "bytes": 58540,
+   "sha256": "11cc621ce73490f1193a9f8b0a2549d50d0e3a43883addeb2b9ee54f7e4d075f",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/hook.jpg",
+   "bytes": 58163,
+   "sha256": "9b106ff14c7636494d8ff439ee4cefad8ad41181b7860a8be2284bd4d8af313b",
+   "mtime": "2026-11-18 11:46",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "d3/clouds.jpg",
+   "bytes": 58068,
+   "sha256": "190b612faec1afad968c7bf881a7f0259249a2c1032c1578e47eabb8c2c2d367",
+   "mtime": "2026-11-18 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-120-35-c.png",
+   "bytes": 57174,
+   "sha256": "6bec6bcdd2a0c8431873a0423acb78a9e3698ad34de7ac3597e3d2993e9a9e1b",
+   "mtime": "2026-11-30 13:31",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-120-35-c.png",
+   "bytes": 57174,
+   "sha256": "6bec6bcdd2a0c8431873a0423acb78a9e3698ad34de7ac3597e3d2993e9a9e1b",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-120-35-c.png",
+   "bytes": 57174,
+   "sha256": "6bec6bcdd2a0c8431873a0423acb78a9e3698ad34de7ac3597e3d2993e9a9e1b",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-120-35.png",
+   "bytes": 57174,
+   "sha256": "6bec6bcdd2a0c8431873a0423acb78a9e3698ad34de7ac3597e3d2993e9a9e1b",
+   "mtime": "2026-11-30 03:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-120-35.png",
+   "bytes": 56511,
+   "sha256": "97b90d620252857e7810f4f78854bbf037fe8ff24b6296cdffec8ece799bdf5b",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/s0054.jpg",
+   "bytes": 55972,
+   "sha256": "4f53e5988e53e2983a64022d03b4340aea6375eae1edd873170dd52405e0fc7a",
+   "mtime": "2026-11-17 17:29",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-120-80-o.png",
+   "bytes": 55191,
+   "sha256": "b5ca798be7a69fa1f1ec670f4d483c7c33006664488f81d2d9096626716cb8c3",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-120-80-o.png",
+   "bytes": 55166,
+   "sha256": "0a765fe3d8bb96db8f3eb18d139d1f1ef639a20c8f2141e8bfe116ec4919c6b8",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-120-80-o.png",
+   "bytes": 55166,
+   "sha256": "0a765fe3d8bb96db8f3eb18d139d1f1ef639a20c8f2141e8bfe116ec4919c6b8",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl/s0093.jpg",
+   "bytes": 54934,
+   "sha256": "3ca1fabd7e37d357cddc03957b73fe044b477d63e0a0edfc0a3c79f6b8ed19a8",
+   "mtime": "2026-11-17 17:28",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-120-60-c.png",
+   "bytes": 54361,
+   "sha256": "17f40a0522d2bfbb00b5dbab43a522c007422f97ef97476b72db65f4240e37a1",
+   "mtime": "2026-11-30 13:31",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-120-60-c.png",
+   "bytes": 54361,
+   "sha256": "17f40a0522d2bfbb00b5dbab43a522c007422f97ef97476b72db65f4240e37a1",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-120-60-c.png",
+   "bytes": 54361,
+   "sha256": "17f40a0522d2bfbb00b5dbab43a522c007422f97ef97476b72db65f4240e37a1",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-120-60.png",
+   "bytes": 54361,
+   "sha256": "17f40a0522d2bfbb00b5dbab43a522c007422f97ef97476b72db65f4240e37a1",
+   "mtime": "2026-11-30 03:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-120-60.png",
+   "bytes": 53718,
+   "sha256": "61ef97c4f34698871d6f124f288da7e2c1300ae22498536ba1117100801ab79d",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/v-120-80-c.png",
+   "bytes": 50155,
+   "sha256": "8d66eac03711c3305c0c325ed7724bfa916db8bccaeaecd5b88f6b5e720777d8",
+   "mtime": "2026-11-30 13:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/v-120-80-c.png",
+   "bytes": 50155,
+   "sha256": "8d66eac03711c3305c0c325ed7724bfa916db8bccaeaecd5b88f6b5e720777d8",
+   "mtime": "2026-11-30 13:27",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/v-120-80-c.png",
+   "bytes": 50155,
+   "sha256": "8d66eac03711c3305c0c325ed7724bfa916db8bccaeaecd5b88f6b5e720777d8",
+   "mtime": "2026-11-30 06:18",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/v-120-80.png",
+   "bytes": 50155,
+   "sha256": "8d66eac03711c3305c0c325ed7724bfa916db8bccaeaecd5b88f6b5e720777d8",
+   "mtime": "2026-11-30 03:53",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/toon_ju87.png",
+   "bytes": 50062,
+   "sha256": "e73407a682a1afafd9f7b8fe99ab8c4ff6d8fde19be3c4b02a4c34efbb37c208",
+   "mtime": "2026-11-18 00:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/sheet.jpg",
+   "bytes": 49858,
+   "sha256": "83d067480d5e6454680c7d4bac6b8946d6084549fad6bf774c967fca59a7153a",
+   "mtime": "2026-11-17 23:15",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/v-120-80.png",
+   "bytes": 49689,
+   "sha256": "85fbc4727e2c3d526d1c79524bc7e86fac5d4a7545aed5d8af7c639078fe91d6",
+   "mtime": "2026-11-30 03:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/toon_bf109g6.png",
+   "bytes": 49412,
+   "sha256": "b13eeae7dec2e3b625bb5a768900b33ef5ae73f6c7a34f846c030e0b4e93c40e",
+   "mtime": "2026-11-18 00:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/t_yak_pilot.png",
+   "bytes": 49219,
+   "sha256": "a38e41577a1d1ff0aac387a76934aa2da8fa0bbf5127f9eb2927ab92c2c25204",
+   "mtime": "2026-11-18 00:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/t_bf.png",
+   "bytes": 49181,
+   "sha256": "5b679476d07919dea917414b1a6c7b6f0b496f848fa0e17a912f5e282446163b",
+   "mtime": "2026-11-18 00:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_bf109g6_y.png",
+   "bytes": 48807,
+   "sha256": "fb0c986e8d2c13ec4c9da69fd9aeb3f9a94ff2cb5ed262ba1b446309d604bc26",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/vcheck.jpg",
+   "bytes": 48040,
+   "sha256": "3ba48a927450cd7728ae83a5da382097900a17637ea6660870a9fbdac13fd39d",
+   "mtime": "2026-11-18 01:12",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/s0000.jpg",
+   "bytes": 47480,
+   "sha256": "1db76988813f66a288777d9fe98f5a870746ef4ece3e6169fe06f857f64e82bb",
+   "mtime": "2026-11-17 23:15",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_ju87_y.png",
+   "bytes": 46369,
+   "sha256": "b6a9507eb4dad63039a7e3562d5dc15ebd8fa069ab6942c3d3d8c4c2f8e670eb",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/toon_yak1.png",
+   "bytes": 45736,
+   "sha256": "fdeaabc6521523b0289c7504f3a722194187c55d29d6d44c2bea0177afdf446e",
+   "mtime": "2026-11-18 00:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/ju_crops.png",
+   "bytes": 45219,
+   "sha256": "33f885784d20d56023fa33d4f986be3a3cc40988baf5fc17a97141bef011a384",
+   "mtime": "2026-11-18 00:53",
+   "class": "uji/prototipe",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/t_yak_nohull.png",
+   "bytes": 43214,
+   "sha256": "6b4c0cff71991b64f723849d98bcc4493e9c9d0cdd4b179950cd702330c4c43d",
+   "mtime": "2026-11-18 00:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/v5_28.6.jpg",
+   "bytes": 42599,
+   "sha256": "def5c63884c5451e049b88b5373501008c2544ebc6e6f3922959b55ef3c24a33",
+   "mtime": "2026-11-17 14:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/v5_45.0.jpg",
+   "bytes": 40267,
+   "sha256": "592e503b0c4587e162a73ae826f590602505fd157e4b6f559e0a4aae5c921b62",
+   "mtime": "2026-11-17 14:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/h_123.4.jpg",
+   "bytes": 39279,
+   "sha256": "55fd9887178b965e07e0561a3f4cb44f7304a873a55ec9384a157c960834d16c",
+   "mtime": "2026-11-18 08:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/h_122.2.jpg",
+   "bytes": 38521,
+   "sha256": "d54283210ae184a31a7702bb3e19acda638d8e6d22285b9bc730746780d50bf8",
+   "mtime": "2026-11-18 08:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/fin_sheet.jpg",
+   "bytes": 38506,
+   "sha256": "550f02e75465ccea9dd7d1d8f2f75eba247c2cddf1093984089fe574629303d7",
+   "mtime": "2026-11-17 23:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/v5_48.3.jpg",
+   "bytes": 37417,
+   "sha256": "31f7d7734489a84202894778b1acd0aa53f291b8b7be30bef4b9130272bf8cd7",
+   "mtime": "2026-11-17 14:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_all.jpg",
+   "bytes": 36594,
+   "sha256": "ac0dee7b79e4259fd2ca32e539bfbccddc5a4a56d8bfc2900726376d9d6f30d0",
+   "mtime": "2026-11-18 00:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "s3/mustang/s0-15.jpg",
+   "bytes": 36492,
+   "sha256": "32c9ff9f03b8c394c21c12199a0d31f00035a367728e98c8dac91f6577dc0213",
+   "mtime": "2026-11-19 01:23",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/g_122.jpg",
+   "bytes": 35505,
+   "sha256": "284803e418edc2431b3d1ef53093a7b8158071c75bc77204a64e4ce12941a3a0",
+   "mtime": "2026-11-18 07:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/toon_p51b.png",
+   "bytes": 35241,
+   "sha256": "2f1d95e2f9ff788683c46fca1b25905f5568d81e0aafbfbcbca19241bf255a7b",
+   "mtime": "2026-11-18 00:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st2/s0030.jpg",
+   "bytes": 35227,
+   "sha256": "d7729bea68f4dfa77d1f500f1224e4f68e472ee0a8c8d5f04af9ce7f9eb6dfd3",
+   "mtime": "2026-11-16 16:41",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "tex_ju87.jpg",
+   "bytes": 35142,
+   "sha256": "59820a8ea3440044aa740036c8887e9bb4f56df09cc33fa47cb0cc9e5671da44",
+   "mtime": "2026-11-18 00:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "pv/s0000.jpg",
+   "bytes": 34774,
+   "sha256": "2b97c33f90667b5aba91285ec8e2f1d1bf66a67c6f7e7612172434cb21e52fa8",
+   "mtime": "2026-11-17 15:02",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_bf109g6_x.png",
+   "bytes": 34679,
+   "sha256": "be1ce66e7a0162a0279a10d782105c3ec713f26e64f28c595722a769fa3ae7ba",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/f_347.07.jpg",
+   "bytes": 34017,
+   "sha256": "aaedad86038b1804a269e3b22031096eff3f866a9240e8f61352ee16a5e6c5f9",
+   "mtime": "2026-11-18 05:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_yak1_z.png",
+   "bytes": 33840,
+   "sha256": "810036a02ff33f7614d197b16acb50043fe7b2af512bd351695ed39b667fdf07",
+   "mtime": "2026-11-18 00:51",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_yak1_x.png",
+   "bytes": 33527,
+   "sha256": "de7f98e18752098a1013dcdae9cdd01600ffeab078062bccf1141956f4d9ab8b",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/t_p51.png",
+   "bytes": 33186,
+   "sha256": "ba7131f747b01c07afdf5ec6eb8fe22f8f521986e5095438a21a8110d81acdb8",
+   "mtime": "2026-11-18 00:52",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sil_preview.jpg",
+   "bytes": 32826,
+   "sha256": "259f2704caf3c87e2014cad6516adb6c1cb25456604eacc1023cb4cca25e229c",
+   "mtime": "2026-11-17 15:27",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_ju87_x.png",
+   "bytes": 31265,
+   "sha256": "2ecc84343d116fc888c7f552d72396ed105d867c4fe2bcc71417fda7b819bb30",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/f_168.0.jpg",
+   "bytes": 30732,
+   "sha256": "1a0a8285868910cb1e6fb0177692e8e394e42bfa824ebccf6d400cd0c08e1130",
+   "mtime": "2026-11-18 05:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/f_281.93.jpg",
+   "bytes": 29799,
+   "sha256": "dbe3798658c413d18c3cdf40ae333f431ab36e869a7d31dc82d28b8b9e0af63a",
+   "mtime": "2026-11-18 05:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/f_130.0.jpg",
+   "bytes": 29185,
+   "sha256": "c352dce6f978c6d123ada1881833f46a6b1d432284c5fe35fd9ab247f00b4aa1",
+   "mtime": "2026-11-18 05:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/f_126.6.jpg",
+   "bytes": 28588,
+   "sha256": "4b3b44f683aee3f29647e63c79a7437f7adb9dfd928f09fdd78c4a40edd3b0ce",
+   "mtime": "2026-11-18 05:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_ju87_z.png",
+   "bytes": 28141,
+   "sha256": "e297cc6b72ca5538ad80864893253977a7385d3e6bd60517040ebefb21aba8fa",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sil2_preview.jpg",
+   "bytes": 27832,
+   "sha256": "7c798e7ade415d27b419e94b7175cacccf9dc8a733a7a65520fbd323334962b4",
+   "mtime": "2026-11-17 17:19",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_p51b_y.png",
+   "bytes": 27824,
+   "sha256": "c43a62df926fa0112e33971e1705d9ef5244c8546765aed553d12944029bae6b",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/mid.jpg",
+   "bytes": 26840,
+   "sha256": "54c291723f41e8a4a69557f0657dafa80e61156f9b6eed372bcfda7a63c95cb2",
+   "mtime": "2026-11-17 23:22",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_p51b_z.png",
+   "bytes": 26195,
+   "sha256": "683a8c20244681161cd9131e3b68d3ef588637f058b0f5308997b86b831623a7",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/g_121.jpg",
+   "bytes": 25230,
+   "sha256": "b001c5baa080231e8cc9df9072a9e08365ae5b863f98573e22b617c19224b411",
+   "mtime": "2026-11-18 07:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/v125.jpg",
+   "bytes": 25113,
+   "sha256": "8e7bbcc62c3328f0bfb774d26ff9727ad67af79c4c97807e2ac3827e5811d4af",
+   "mtime": "2026-11-18 01:12",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/g_120.5.jpg",
+   "bytes": 24858,
+   "sha256": "dbd88182923f2d874ae860a5f9404629b4f4d111e24b8f312ca555a278ddd1da",
+   "mtime": "2026-11-18 07:57",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/h_120.6.jpg",
+   "bytes": 24846,
+   "sha256": "950c4fb20626aa2eb0adad7d449724799e1fb1cc1482e96319d7e6c102cd6850",
+   "mtime": "2026-11-18 08:07",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/v129.jpg",
+   "bytes": 24619,
+   "sha256": "bb6347cb6ce584ce62c4ae7ec6a73daeb713261eccdd42dbca5319f52caf3356",
+   "mtime": "2026-11-18 01:12",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_bf109g6_z.png",
+   "bytes": 24523,
+   "sha256": "7a18b237991c6f8d2e5ce6f4cf28fcbf4420751106ccdc8a82426cc8051ed1d6",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/dbg_p51b_x.png",
+   "bytes": 24288,
+   "sha256": "cebfd09056720253210c4a3e1fbd0ff7fa3b40c23257041a36e78f7c3bfa0185",
+   "mtime": "2026-11-18 00:50",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lfchk/f_119.7.jpg",
+   "bytes": 24161,
+   "sha256": "b70a75009475cd3b6e8e0c09b97f3af92da80fbc8ccb02ba395aa08a5ca61ad5",
+   "mtime": "2026-11-18 05:32",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/w5.jpg",
+   "bytes": 23932,
+   "sha256": "3952701e8e21276633f8d0e69dd7314e5dea4331fdef42591057ee23660faf51",
+   "mtime": "2026-11-19 02:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/f_10.5.jpg",
+   "bytes": 23909,
+   "sha256": "d0cea56b0c5072e635d006246a4d08c659a65b397284e894461199357f7ce8a5",
+   "mtime": "2026-11-17 15:10",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/w1.jpg",
+   "bytes": 23839,
+   "sha256": "839bbd91ee347c978e805b0e372c7e96a06ced3f4238f161983a005582724ca1",
+   "mtime": "2026-11-19 02:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/w4.jpg",
+   "bytes": 23548,
+   "sha256": "53df8293762a977edcaf14adfc9607625868b7648809d2346809b442e1e4a53b",
+   "mtime": "2026-11-19 02:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/w2.jpg",
+   "bytes": 23270,
+   "sha256": "00645f9e5b689470af43b9556681966ebdfef34b4a4a4051696a4305d205700e",
+   "mtime": "2026-11-19 02:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/w3.jpg",
+   "bytes": 21049,
+   "sha256": "b6853c530e91848506a0485f0373603f9b959bb7b9a35fec91d5d033b7f30ab2",
+   "mtime": "2026-11-19 02:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/w0.jpg",
+   "bytes": 20451,
+   "sha256": "29e205dfda1c8b09df8bed99490668782f7f5fe5645524f57957405805e67e93",
+   "mtime": "2026-11-19 02:35",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/f_49.0.jpg",
+   "bytes": 20358,
+   "sha256": "1aa5788eef8dd1c6a74daa202173390eae47684cdaf1ab3396d99a44eda8f8f5",
+   "mtime": "2026-11-17 15:10",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "spr/v460.jpg",
+   "bytes": 20206,
+   "sha256": "aa50de45131a0e7967b761dc26882ec988c5b11fdf6ea51d155645cb5c2b712b",
+   "mtime": "2026-11-18 01:12",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st5/s1550.jpg",
+   "bytes": 20049,
+   "sha256": "a920a4e7963bda6e055d9450a3e54f914bd66c57725fae73c609a128c344b5b0",
+   "mtime": "2026-11-17 14:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sil3_preview.jpg",
+   "bytes": 18827,
+   "sha256": "01ecbca43ca79db990adf42dd2c04752bc455e20ac5723dea0e6404a457ae966",
+   "mtime": "2026-11-17 17:19",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v06.jpg",
+   "bytes": 18248,
+   "sha256": "456707e365d4ecdb2992989ee3f914511af01b2193a397951d98c47596df88d0",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "conquer/p2-cues.json",
+   "bytes": 17907,
+   "sha256": "b6cc8dfe8e21b9b921b4726f22ceaee619747f1c576403678a902de30b1166d5",
+   "mtime": "2026-11-25 13:30",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v14.jpg",
+   "bytes": 17906,
+   "sha256": "68a2145d4c870a8c8bfbcb6c23d0f4b24fb58668966e6bb37a21a4be8f088423",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v13.jpg",
+   "bytes": 16856,
+   "sha256": "658e7866976b0b5f4ba3d9eaabbea7f0bf788efa5b266999752ce2f5428d3669",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v03.jpg",
+   "bytes": 16740,
+   "sha256": "6e8cf2039bd95d4e7ead776f7ad2e1d08c4a263443eccedc3fef824751b07ae2",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v12.jpg",
+   "bytes": 16202,
+   "sha256": "44c39f94e0611339e5bd4bacfafc0de9c88e33339c77772815586dd75a5ad23b",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v08.jpg",
+   "bytes": 14180,
+   "sha256": "d5d5bf0a94c78c8c114cffa22fdbd66031cd7585c8ae9da8e44d0ce625637999",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v02.jpg",
+   "bytes": 13892,
+   "sha256": "574ff16fb9474959320a1a744794e1c836795785d33c6ca3b3dd92a3eb65e8e7",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v07.jpg",
+   "bytes": 13830,
+   "sha256": "94ba8212e6857b49f949c386d5d89328384e54cf1c16c2834ccc17de7bac9fa3",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v04.jpg",
+   "bytes": 13584,
+   "sha256": "af34b1344846642fe19094b85be361838d133fc57c86230883741d5d826261bf",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/rc_470.jpg",
+   "bytes": 13412,
+   "sha256": "d5b7c1047c7cbffdd7133577ea9b393ff0cc75bd8de6f5c9a4b736f136f34f16",
+   "mtime": "2026-11-17 17:39",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "st6/f_2.0.jpg",
+   "bytes": 13027,
+   "sha256": "5fc9f24bae9323f7b13a317153afa39a80aa5af6b9195150dfa1c746a9126e62",
+   "mtime": "2026-11-17 15:10",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/rc_55.jpg",
+   "bytes": 12741,
+   "sha256": "d24a1b3ee10a4eb14fdd974bdc301355a8f49ebe3438a29248030f003e9b47a4",
+   "mtime": "2026-11-17 17:39",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/rc_262.jpg",
+   "bytes": 12691,
+   "sha256": "f54a1945f4778b32f2205e4b56a739193bba9091dd4b41c9a040fe42da5167f1",
+   "mtime": "2026-11-17 17:39",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "sil4_preview.jpg",
+   "bytes": 12318,
+   "sha256": "036140e330ddc05cffea0228c85a5ca5b0e3fade94c5a46ba065d855782267fb",
+   "mtime": "2026-11-17 17:20",
+   "class": "preview",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/rc_335.jpg",
+   "bytes": 11313,
+   "sha256": "1459302bfe9f2181e5f60e94094254f3feaa101ae586d9404dcd1fbe39e73db8",
+   "mtime": "2026-11-17 17:39",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v11.jpg",
+   "bytes": 11212,
+   "sha256": "57e58e3e805d2ff5a2abd13f3ee6e15f2a4bf10753e74891f6c3d7812ebcb18c",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "tex_bf109g6.jpg",
+   "bytes": 10876,
+   "sha256": "83489dfda3366113aecbec8f377de46686221d7b15c28831db6e9d1c2a6b7238",
+   "mtime": "2026-11-18 00:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/fin_440.jpg",
+   "bytes": 10707,
+   "sha256": "6c07ad091640cd83cd0cafd6aa323c34eb83d5dd259233555ee08cc832bd2725",
+   "mtime": "2026-11-17 23:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/rc_170.jpg",
+   "bytes": 10274,
+   "sha256": "54e3c596cf8620f7acf1bd73dc871fcfb22b92401ceca0eaaa95a6c2d4c46004",
+   "mtime": "2026-11-17 17:39",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/fin_205.jpg",
+   "bytes": 10095,
+   "sha256": "32d4f5945a95429409b7aef71a3c4b7b9d1b69ff00c08df32698f061a5a5cd9c",
+   "mtime": "2026-11-17 23:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v10.jpg",
+   "bytes": 9347,
+   "sha256": "dc5b347d8b5df0ce8300e664a51dd8666d8912bb520b47bbf2788de26dcd9c4e",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-cues.json",
+   "bytes": 9303,
+   "sha256": "d5e98c8cf24622d00e00bbed1dd5c7de47d5a3ce53ec6aa7db3a5cdce869df53",
+   "mtime": "2026-11-30 13:38",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/rc_405.jpg",
+   "bytes": 8317,
+   "sha256": "4b5a34fa3eabafd84f451a5229b48b867334cfff5ad5575a7e6832a96aee2d20",
+   "mtime": "2026-11-17 17:39",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v01.jpg",
+   "bytes": 8047,
+   "sha256": "890fabbe29e38bb3e556607e58de8a24398100f6f31937c624d0985b91a0553d",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v00.jpg",
+   "bytes": 7752,
+   "sha256": "685ccddf7202aaebcd43a7cef3ad4e1e52e179cfd16b684a15aa98da292af69e",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/fin_372.jpg",
+   "bytes": 7475,
+   "sha256": "e3b6a872f203f3b0b2910559b1dfc00d9951148cb30d809aee0ef42b8a64e2eb",
+   "mtime": "2026-11-17 23:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "tex_p51b.jpg",
+   "bytes": 7039,
+   "sha256": "17b7e510255ebc471dc7fb018138b003e7c12e5708765ef1f7510dde261a76bc",
+   "mtime": "2026-11-18 00:47",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v09.jpg",
+   "bytes": 6908,
+   "sha256": "2536264fe7074eaa9edb1f8c7e92968744815460809cb7f0f40df00c6f171158",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v05.jpg",
+   "bytes": 6203,
+   "sha256": "56f6580404a24d0ef421c6f3146c1eedf34f7ac601f794a37088851b811c49cb",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "rev/v15.jpg",
+   "bytes": 6100,
+   "sha256": "0a6069f1bc919a5428def3a252b38901522f8423adb6b66237daa075508488f5",
+   "mtime": "2026-11-18 13:05",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "stl2/rc_485.jpg",
+   "bytes": 5972,
+   "sha256": "38cd431a9d42dbadb6669c85afc1d67a4ee698890e490e5279601db59a5f5aa4",
+   "mtime": "2026-11-17 17:39",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "g3/fin_20.jpg",
+   "bytes": 4533,
+   "sha256": "3a24cd3fbbb555279d226a9c521d75833b3d81c19ea8a476eb9b4bb3bd44af3e",
+   "mtime": "2026-11-17 23:45",
+   "class": "gambar-cek",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-audioqc.json",
+   "bytes": 2600,
+   "sha256": "b736c14dfe4da55fe25aed383056018e9a0649a47837c4ab6f013564d9570df0",
+   "mtime": "2026-11-30 13:38",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "scene-validation-r3b.json",
+   "bytes": 2456,
+   "sha256": "65d157348647de3a300c2f69c8bcee6642a2ced9d33b23d02cf7a15bc1a92d32",
+   "mtime": "2026-11-30 13:24",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "scene-validation-r3.1.json",
+   "bytes": 2439,
+   "sha256": "db0f4a8ef8165a8efa3c09e2bc794ce8edab417579f5985bd15567074f430df6",
+   "mtime": "2026-11-30 13:38",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "scene-validation-r3c.json",
+   "bytes": 2439,
+   "sha256": "db0f4a8ef8165a8efa3c09e2bc794ce8edab417579f5985bd15567074f430df6",
+   "mtime": "2026-11-30 13:25",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-before/result.json",
+   "bytes": 2146,
+   "sha256": "f1dcbd8045a93e04eaf3d7508a6f87087404e4e5ce0be1d3fe54dda81869b3f3",
+   "mtime": "2026-11-30 03:51",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh-after/result.json",
+   "bytes": 2102,
+   "sha256": "c47b1272c8e0d39b2213c8ba93b107a22b06b116f01f246c2863c67c742f073b",
+   "mtime": "2026-11-30 03:54",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3c/result.json",
+   "bytes": 1920,
+   "sha256": "4de802a091d919293edbf73933ac72cdbbe1170222e08955d2bb7d3dda1ff5c9",
+   "mtime": "2026-11-30 13:35",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3b/result.json",
+   "bytes": 1918,
+   "sha256": "4695e46821baa8f190b922bd40ecce2b315bafa02ea28e1d96e0f2dd4fa7bb52",
+   "mtime": "2026-11-30 13:30",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "timing.cjs",
+   "bytes": 1646,
+   "sha256": "fc3a9787c78a63b700a48083178781f75eb8d478ed692bc7252cbe3d4afe582b",
+   "mtime": "2026-11-16 04:59",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "veh2-r3/result.json",
+   "bytes": 1388,
+   "sha256": "f8e5b09f33bc43012fa22632749cf0fb55083a8f3b7910ed40edcd745429dc28",
+   "mtime": "2026-11-30 06:20",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline/result.json",
+   "bytes": 1199,
+   "sha256": "b049d7263aa030da90a0dcc15e7470d83897ccec0acc1de840472cf89e66f647",
+   "mtime": "2026-11-30 03:45",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-baseline-noweapon/result.json",
+   "bytes": 1199,
+   "sha256": "06182091614c41369aae1a72eb691a1b69f6812a978a0c16b5023ce5c5326bc2",
+   "mtime": "2026-11-30 03:45",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after/result.json",
+   "bytes": 1199,
+   "sha256": "77a58588765277c5a6834201077384339fbafd2ab1660e0186e052746588549e",
+   "mtime": "2026-11-30 03:47",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "small-after-noweapon/result.json",
+   "bytes": 1199,
+   "sha256": "bf0e623dd0742bf9baf2d15f7748fe8f6d7094ae4a78cced459f694858f4637d",
+   "mtime": "2026-11-30 03:48",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "final-build.log",
+   "bytes": 1021,
+   "sha256": "324dac5672d59c2eadcec40dd69238eb3fbfa8df30eb1222dbb109d2def9932e",
+   "mtime": "2026-11-19 02:10",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "ww2v2-eventpos.json",
+   "bytes": 589,
+   "sha256": "3c3af6cba7698cece879b093f7627b086057a07efe0e25507a2f2cf5a6a7132f",
+   "mtime": "2026-11-30 13:38",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/render2.log",
+   "bytes": 269,
+   "sha256": "801be71514e4bec44e44141763358b5a1e4b84ef79ad8e996f052e9c7367915d",
+   "mtime": "2026-11-18 08:06",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/render.log",
+   "bytes": 249,
+   "sha256": "ba672f36944669d9fbf084ddcd88fe586cbe228df7cf60b44cde603848d3f280",
+   "mtime": "2026-11-18 05:32",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/render3.log",
+   "bytes": 249,
+   "sha256": "991c14efad3e69da0f871de403dbfb5e1a508aeb2391b6b14f5357ae82451d7e",
+   "mtime": "2026-11-18 13:04",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/render4.log",
+   "bytes": 249,
+   "sha256": "991c14efad3e69da0f871de403dbfb5e1a508aeb2391b6b14f5357ae82451d7e",
+   "mtime": "2026-11-19 02:32",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "scenes-render.log",
+   "bytes": 164,
+   "sha256": "d1c0c01b3769258ea620c6830f4b188996bebab7eb6d492fcda4fc14083672f6",
+   "mtime": "2026-11-18 12:28",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "timing.json",
+   "bytes": 150,
+   "sha256": "605aa880688b54409ead8be347cef4aedb6f2e6f815a7d3cf87e164752153e1c",
+   "mtime": "2026-11-16 04:59",
+   "class": "log/metadata",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "lf-final/list.txt",
+   "bytes": 150,
+   "sha256": "92a755a3ac2786de4dd2c13857d21a2fdc459371af62a739350851347e6841e8",
+   "mtime": "2026-11-19 02:32",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "parts_ace/list.txt",
+   "bytes": 42,
+   "sha256": "c930c58edc4de077ea6ea324db6962a67bcb5f7f4517e2f4ea854a44f889680e",
+   "mtime": "2026-11-16 11:27",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  },
+  {
+   "path": "parts/list.txt",
+   "bytes": 28,
+   "sha256": "f2c285d6ef4dc0b090592ba3767767b93fb6029e33006052eced3aea2e1501d1",
+   "mtime": "2026-11-16 05:04",
+   "class": "lain",
+   "class_basis": "nama berkas (perkiraan)"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "profiles": {
+  "vehicle_advance": {
+   "base": "move_path", "applies_to": ["vehicle"],
+   "doc": "Kendaraan bergerak sepanjang jalur dengan kecepatan nyata (km/j). Roda/rantai berputar sesuai jarak tempuh, suspensi mengikuti medan.",
+   "params": {
+    "path": {"type": "path", "required": true},
+    "speed_kmh": {"type": "number", "default": 12, "min": 0, "max": 70},
+    "start": {"type": "number", "default": 0, "min": 0},
+    "ease": {"enum": ["linear", "in_out", "out"], "default": "linear"},
+    "terrain": {"enum": ["flat", "rough"], "default": "rough"},
+    "dust": {"type": "number", "default": 0.6, "min": 0, "max": 1}
+   },
+   "flags": {"speed_units": "kmh"}
+  },
+  "vehicle_idle": {
+   "base": "static", "applies_to": ["vehicle"],
+   "doc": "Kendaraan diam, mesin hidup (asap knalpot tipis).",
+   "params": {"exhaust": {"type": "number", "default": 0.4, "min": 0, "max": 1}},
+   "flags": {}
+  },
+  "infantry_advance": {
+   "base": "move_path", "applies_to": ["infantry"],
+   "doc": "Prajurit maju sepanjang jalur. Kecepatan diambil dari gait (walk/run) supaya kaki tidak meluncur.",
+   "params": {
+    "path": {"type": "path", "required": true},
+    "gait": {"enum": ["walk", "run"], "default": "walk"},
+    "start": {"type": "number", "default": 0, "min": 0},
+    "phase": {"type": "number", "default": 0, "min": 0, "max": 1}
+   },
+   "flags": {"speed_units": "natural"}
+  },
+  "infantry_hold": {
+   "base": "static", "applies_to": ["infantry"],
+   "doc": "Prajurit diam (idle) atau membidik.",
+   "params": {"pose": {"enum": ["idle", "aim"], "default": "idle"}},
+   "flags": {}
+  }
+ }
+}

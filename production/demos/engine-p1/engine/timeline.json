@@ -1,0 +1,47 @@
+{
+ "profile_id": "youtube_1080p",
+ "profile": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "vcodec": "libx264",
+  "crf": 18,
+  "preset": "medium",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "acodec": "aac",
+  "abitrate": "192k"
+ },
+ "fps": 30,
+ "total_frames": 630,
+ "total_s": 21.0,
+ "tracks": {
+  "video": [
+   {
+    "scene": "map_belarus",
+    "start_frame": 0,
+    "frames": 240,
+    "start_s": 0.0,
+    "dur_s": 8.0
+   },
+   {
+    "scene": "advance",
+    "start_frame": 240,
+    "frames": 240,
+    "start_s": 8.0,
+    "dur_s": 8.0
+   },
+   {
+    "scene": "title_card",
+    "start_frame": 480,
+    "frames": 150,
+    "start_s": 16.0,
+    "dur_s": 5.0
+   }
+  ],
+  "narration": [],
+  "music": [],
+  "sfx": [],
+  "subtitles": []
+ }
+}

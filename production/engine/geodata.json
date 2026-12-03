@@ -1,0 +1,11 @@
+{
+ "basemaps": {
+  "ne10m-belarus-theatre": {
+   "features": ["rivers", "rail"],
+   "file": "src/conquer/basemap-theatre.json",
+   "source": "Natural Earth 1:10m (rivers, railroads), public domain",
+   "attribution": "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com",
+   "period_note": "Sungai: stabil. Rel: jaringan modern NE, dipakai sebagai perkiraan jaringan 1944; tandai bila dipakai sebagai klaim."
+  }
+ }
+}

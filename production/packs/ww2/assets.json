@@ -1,0 +1,402 @@
+{
+ "pack": "ww2",
+ "assets": [
+  {
+   "id": "t34_43",
+   "name": "T-34 mod. 1943",
+   "kind": "vehicle",
+   "faction": "soviet",
+   "designation": "T-34 (produksi 1943, meriam 76 mm)",
+   "renderer": "ww2.vehicle",
+   "renderer_props": {
+    "model": "t34"
+   },
+   "size_cm": {
+    "length": 700
+   },
+   "components": [
+    "hull",
+    "turret",
+    "main gun (recoil)",
+    "road wheels (5, rotate)",
+    "suspension (per wheel)",
+    "tracks"
+   ],
+   "profiles": [
+    "vehicle_advance",
+    "vehicle_idle",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg",
+    "source": "src/ww2/v2/Vehicles2.tsx",
+    "references": [],
+    "references_note": "referensi foto/3-view per aset belum dicatat (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 0.62,
+    "t": 1.2,
+    "moving": true
+   }
+  },
+  {
+   "id": "pz4_h",
+   "name": "Panzer IV Ausf. H",
+   "kind": "vehicle",
+   "faction": "germany",
+   "designation": "PzKpfw IV Ausf. H (75 mm KwK 40)",
+   "renderer": "ww2.vehicle",
+   "renderer_props": {
+    "model": "panzer4"
+   },
+   "size_cm": {
+    "length": 700
+   },
+   "components": [
+    "hull",
+    "turret",
+    "main gun (recoil)",
+    "road wheels (8, rotate)",
+    "suspension (per wheel)",
+    "tracks",
+    "side skirts"
+   ],
+   "profiles": [
+    "vehicle_advance",
+    "vehicle_idle",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg",
+    "source": "src/ww2/v2/Vehicles2.tsx",
+    "references": [],
+    "references_note": "referensi foto/3-view per aset belum dicatat (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 0.62,
+    "t": 1.2,
+    "moving": true
+   }
+  },
+  {
+   "id": "m4_sherman",
+   "name": "M4 Sherman",
+   "kind": "vehicle",
+   "faction": "us",
+   "designation": "M4 Sherman (75 mm, VVSS)",
+   "renderer": "ww2.vehicle",
+   "renderer_props": {
+    "model": "sherman"
+   },
+   "size_cm": {
+    "length": 700
+   },
+   "components": [
+    "hull",
+    "turret",
+    "main gun (recoil)",
+    "road wheels (6, rotate)",
+    "VVSS bogies",
+    "tracks"
+   ],
+   "profiles": [
+    "vehicle_advance",
+    "vehicle_idle",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg",
+    "source": "src/ww2/v2/Vehicles2.tsx",
+    "references": [],
+    "references_note": "referensi foto/3-view per aset belum dicatat (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 0.62,
+    "t": 1.2,
+    "moving": true
+   }
+  },
+  {
+   "id": "su_rifleman",
+   "name": "Red Army Rifleman",
+   "kind": "infantry",
+   "faction": "soviet",
+   "designation": "Strelok, Mosin-Nagant",
+   "renderer": "ww2.soldier",
+   "renderer_props": {
+    "skin": "su_rifleman"
+   },
+   "size_cm": {
+    "height": 172
+   },
+   "components": [
+    "legs (gait IK)",
+    "arms (IK ke senjata)",
+    "torso",
+    "head/helmet",
+    "weapon",
+    "pack"
+   ],
+   "profiles": [
+    "infantry_advance",
+    "infantry_hold",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg-rig",
+    "source": "src/ww2/v2/Soldier.tsx + gait.ts",
+    "references": [],
+    "references_note": "referensi seragam per faksi belum dicatat per aset (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 1.1,
+    "t": 0.4,
+    "moving": true
+   }
+  },
+  {
+   "id": "su_smg",
+   "name": "Red Army SMG Trooper",
+   "kind": "infantry",
+   "faction": "soviet",
+   "designation": "Avtomatchik, PPSh-41",
+   "renderer": "ww2.soldier",
+   "renderer_props": {
+    "skin": "su_smg"
+   },
+   "size_cm": {
+    "height": 172
+   },
+   "components": [
+    "legs (gait IK)",
+    "arms (IK ke senjata)",
+    "torso",
+    "head/helmet",
+    "weapon",
+    "pack"
+   ],
+   "profiles": [
+    "infantry_advance",
+    "infantry_hold",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg-rig",
+    "source": "src/ww2/v2/Soldier.tsx + gait.ts",
+    "references": [],
+    "references_note": "referensi seragam per faksi belum dicatat per aset (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 1.1,
+    "t": 0.4,
+    "moving": true
+   }
+  },
+  {
+   "id": "de_rifleman",
+   "name": "Wehrmacht Rifleman",
+   "kind": "infantry",
+   "faction": "germany",
+   "designation": "Schütze, Kar 98k",
+   "renderer": "ww2.soldier",
+   "renderer_props": {
+    "skin": "de_rifleman"
+   },
+   "size_cm": {
+    "height": 172
+   },
+   "components": [
+    "legs (gait IK)",
+    "arms (IK ke senjata)",
+    "torso",
+    "head/helmet",
+    "weapon",
+    "pack"
+   ],
+   "profiles": [
+    "infantry_advance",
+    "infantry_hold",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg-rig",
+    "source": "src/ww2/v2/Soldier.tsx + gait.ts",
+    "references": [],
+    "references_note": "referensi seragam per faksi belum dicatat per aset (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 1.1,
+    "t": 0.4,
+    "moving": true
+   }
+  },
+  {
+   "id": "de_mg",
+   "name": "Wehrmacht MG Gunner",
+   "kind": "infantry",
+   "faction": "germany",
+   "designation": "MG-Schütze, MG 42",
+   "renderer": "ww2.soldier",
+   "renderer_props": {
+    "skin": "de_mg"
+   },
+   "size_cm": {
+    "height": 172
+   },
+   "components": [
+    "legs (gait IK)",
+    "arms (IK ke senjata)",
+    "torso",
+    "head/helmet",
+    "weapon",
+    "pack"
+   ],
+   "profiles": [
+    "infantry_advance",
+    "infantry_hold",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg-rig",
+    "source": "src/ww2/v2/Soldier.tsx + gait.ts",
+    "references": [],
+    "references_note": "referensi seragam per faksi belum dicatat per aset (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 1.1,
+    "t": 0.4,
+    "moving": true
+   }
+  },
+  {
+   "id": "us_rifleman",
+   "name": "US Rifleman",
+   "kind": "infantry",
+   "faction": "us",
+   "designation": "Rifleman, M1 Garand",
+   "renderer": "ww2.soldier",
+   "renderer_props": {
+    "skin": "us_rifleman"
+   },
+   "size_cm": {
+    "height": 172
+   },
+   "components": [
+    "legs (gait IK)",
+    "arms (IK ke senjata)",
+    "torso",
+    "head/helmet",
+    "weapon",
+    "pack"
+   ],
+   "profiles": [
+    "infantry_advance",
+    "infantry_hold",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg-rig",
+    "source": "src/ww2/v2/Soldier.tsx + gait.ts",
+    "references": [],
+    "references_note": "referensi seragam per faksi belum dicatat per aset (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 1.1,
+    "t": 0.4,
+    "moving": true
+   }
+  },
+  {
+   "id": "us_radio",
+   "name": "US Radio Operator",
+   "kind": "infantry",
+   "faction": "us",
+   "designation": "Radio operator, SCR-300",
+   "renderer": "ww2.soldier",
+   "renderer_props": {
+    "skin": "us_radio"
+   },
+   "size_cm": {
+    "height": 172
+   },
+   "components": [
+    "legs (gait IK)",
+    "arms (IK ke senjata)",
+    "torso",
+    "head/helmet",
+    "weapon",
+    "pack"
+   ],
+   "profiles": [
+    "infantry_advance",
+    "infantry_hold",
+    "static"
+   ],
+   "provenance": {
+    "method": "procedural-svg-rig",
+    "source": "src/ww2/v2/Soldier.tsx + gait.ts",
+    "references": [],
+    "references_note": "referensi seragam per faksi belum dicatat per aset (target Phase 2)"
+   },
+   "license": {
+    "status": "owned",
+    "note": "digambar dengan kode untuk channel ini (tanpa aset pihak ketiga)"
+   },
+   "version": "2.0.0",
+   "status": "available",
+   "preview": {
+    "px": 1.1,
+    "t": 0.4,
+    "moving": true
+   }
+  }
+ ]
+}

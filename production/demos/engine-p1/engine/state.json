@@ -1,0 +1,254 @@
+{
+ "tasks": {
+  "validate": {
+   "status": "done",
+   "key": "6b382441400d8142b578685537322bf9f3caf8bf3607b9778d78f30e6a22ef5d",
+   "secs": 0.0,
+   "finished": "2026-12-03T10:00:50",
+   "outputs": [
+    "production/demos/engine-p1/engine/cache/resolved_scenes.json"
+   ],
+   "scenes": 3
+  },
+  "pack-sync": {
+   "status": "done",
+   "key": "9fc5bdf1811fc5f6ee549e6914d889725ab4969e39705885751055f9caea37d7",
+   "secs": 0.0,
+   "finished": "2026-12-03T09:59:56",
+   "outputs": [
+    "src/engine/packs.generated.ts"
+   ],
+   "packs": [
+    "ww2"
+   ],
+   "changed": false
+  },
+  "bundle": {
+   "status": "done",
+   "key": "43cb89b4a49e5450634b8e071cf39e686644180ca330854d1aaf4fd41c3798b7",
+   "secs": 0.0,
+   "finished": "2026-12-03T09:59:56",
+   "outputs": [
+    "production/engine/.cache/bundle-67bc1e49677a/index.html"
+   ],
+   "reused": true
+  },
+  "timeline": {
+   "status": "done",
+   "key": "86704cfb0385f0ca8dc0fe3348278257e1b9a6a1d5add01ac094445569b20187",
+   "secs": 0.0,
+   "finished": "2026-12-03T09:59:56",
+   "outputs": [
+    "production/demos/engine-p1/engine/timeline.json"
+   ],
+   "total_s": 21.0
+  },
+  "render:map_belarus": {
+   "status": "done",
+   "key": "e7fd8ad1585b3f45b3bb8b67ec249f118b8a1d5646c79f9c9aa9ab4ff175bace",
+   "secs": 17.87,
+   "finished": "2026-12-03T10:01:15",
+   "outputs": [
+    "production/demos/engine-p1/engine/cache/scenes/map_belarus.mp4"
+   ],
+   "bytes": 6148045
+  },
+  "render:advance": {
+   "status": "done",
+   "key": "6789781442a29a232455e06eb2050e83de5492d5506d8c84cec8c607336efa0c",
+   "secs": 12.25,
+   "finished": "2026-12-03T10:01:28",
+   "outputs": [
+    "production/demos/engine-p1/engine/cache/scenes/advance.mp4"
+   ],
+   "bytes": 823275
+  },
+  "render:title_card": {
+   "status": "done",
+   "key": "5998de773ad76f80843beda693d9008b61f3273713fb98d8d026562ce629b9fa",
+   "secs": 7.97,
+   "finished": "2026-12-03T10:00:41",
+   "outputs": [
+    "production/demos/engine-p1/engine/cache/scenes/title_card.mp4"
+   ],
+   "bytes": 94350
+  },
+  "concat": {
+   "status": "done",
+   "key": "134652bf71174c16d53fe251934b776ac21685964e68e345d9e43899e981e0da",
+   "secs": 0.11,
+   "finished": "2026-12-03T10:01:28",
+   "outputs": [
+    "production/demos/engine-p1/engine/out/engine-p1-demo.mp4"
+   ],
+   "bytes": 7063865
+  },
+  "qa": {
+   "status": "done",
+   "key": "881fbafb0acb19d134a59f837e6070942d5847912271bbf91e68f5a1d2c00cbe",
+   "secs": 1.5,
+   "finished": "2026-12-03T10:01:29",
+   "outputs": [
+    "production/demos/engine-p1/engine/out/qa.json"
+   ],
+   "checks": 6
+  }
+ },
+ "runs": [
+  {
+   "started": "2026-12-03T09:56:34",
+   "pid": 936,
+   "ran": [
+    "validate",
+    "pack-sync",
+    "bundle"
+   ],
+   "cached": [],
+   "finished": "2026-12-03T09:56:34"
+  },
+  {
+   "started": "2026-12-03T09:56:47",
+   "pid": 1275,
+   "ran": [
+    "timeline",
+    "render:map_belarus",
+    "render:advance",
+    "render:title_card",
+    "concat"
+   ],
+   "cached": [
+    "validate",
+    "pack-sync",
+    "bundle"
+   ]
+  },
+  {
+   "started": "2026-12-03T09:57:51",
+   "pid": 2019,
+   "ran": [
+    "timeline",
+    "render:map_belarus",
+    "render:advance",
+    "render:title_card",
+    "concat",
+    "qa"
+   ],
+   "cached": [
+    "validate",
+    "pack-sync",
+    "bundle"
+   ],
+   "finished": "2026-12-03T09:58:29"
+  },
+  {
+   "started": "2026-12-03T09:58:57",
+   "pid": 2810,
+   "ran": [
+    "validate",
+    "pack-sync"
+   ],
+   "cached": []
+  },
+  {
+   "started": "2026-12-03T09:58:58",
+   "pid": 2813,
+   "ran": [
+    "bundle",
+    "timeline",
+    "render:map_belarus",
+    "render:advance",
+    "render:title_card",
+    "concat",
+    "qa"
+   ],
+   "cached": [
+    "validate",
+    "pack-sync"
+   ],
+   "finished": "2026-12-03T09:59:36"
+  },
+  {
+   "started": "2026-12-03T09:59:56",
+   "pid": 3370,
+   "ran": [
+    "pack-sync",
+    "bundle",
+    "timeline",
+    "render:map_belarus",
+    "render:advance",
+    "render:title_card",
+    "concat",
+    "qa"
+   ],
+   "cached": [
+    "validate"
+   ],
+   "finished": "2026-12-03T10:00:33"
+  },
+  {
+   "started": "2026-12-03T10:00:33",
+   "pid": 3899,
+   "ran": [],
+   "cached": [
+    "validate",
+    "pack-sync",
+    "bundle",
+    "timeline",
+    "render:map_belarus",
+    "render:advance",
+    "render:title_card",
+    "concat",
+    "qa"
+   ],
+   "finished": "2026-12-03T10:00:33"
+  },
+  {
+   "started": "2026-12-03T10:00:33",
+   "pid": 3903,
+   "ran": [
+    "validate",
+    "render:title_card",
+    "concat",
+    "qa"
+   ],
+   "cached": [
+    "pack-sync",
+    "bundle",
+    "timeline",
+    "render:map_belarus",
+    "render:advance"
+   ],
+   "finished": "2026-12-03T10:00:43"
+  },
+  {
+   "started": "2026-12-03T10:00:50",
+   "pid": 4102,
+   "ran": [
+    "validate"
+   ],
+   "cached": [
+    "pack-sync",
+    "bundle",
+    "timeline"
+   ]
+  },
+  {
+   "started": "2026-12-03T10:00:58",
+   "pid": 4277,
+   "ran": [
+    "render:map_belarus",
+    "render:advance",
+    "concat",
+    "qa"
+   ],
+   "cached": [
+    "validate",
+    "pack-sync",
+    "bundle",
+    "timeline",
+    "render:title_card"
+   ],
+   "finished": "2026-12-03T10:01:29"
+  }
+ ]
+}

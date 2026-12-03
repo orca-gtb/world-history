@@ -27,3 +27,9 @@ production/episodes/*/03_voice/audio/
 # Cache Python
 __pycache__/
 *.pyc
+
+# Engine dokumenter (Phase 1): cache bundle, cache render per scene, dan output demo bisa dibuat ulang
+production/engine/.cache/
+production/**/engine/cache/
+production/**/engine/out/
+production/**/engine/.lock

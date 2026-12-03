@@ -1,0 +1,19 @@
+{
+ "id": "ww2",
+ "name": "World War II — Historical Visual Pack",
+ "version": "0.1.0",
+ "schema": 1,
+ "engine": {"min": "0.1.0", "max_exclusive": "0.2.0"},
+ "period": {"from": 1939, "to": 1945, "label": "Second World War"},
+ "regions": ["europe-east", "europe-west"],
+ "description": "Aset vektor bergaya (2D/2.5D) untuk Perang Dunia II: infanteri berrig, kendaraan berkomponen, profil gerak. Identitas visual D3 (disetujui 3 Des 2026).",
+ "capabilities": ["actor.infantry", "actor.tracked_vehicle"],
+ "assets": "assets.json",
+ "profiles": "animations/profiles.json",
+ "components": "components/index.tsx",
+ "code_deps": ["src/ww2/v2"],
+ "style": {"profile": "stylized-vector-2.5d", "palette_note": "warna tanah hangat, siluet bertepi cahaya, tanpa wajah, tanpa simbol Nazi"},
+ "accuracy_notes": ["Bentuk kendaraan dari proporsi umum per model (lihat komentar di src/ww2/v2/Vehicles2.tsx); belum dibandingkan 3-view resmi per aset.", "Seragam/perlengkapan infanteri disederhanakan; detail insignia sengaja tidak digambar."],
+ "limitations": ["Kendaraan hanya tampak samping.", "Belum ada belok, rotasi turret bebas, rantai per link (Phase 3).", "Belum ada truk, artileri, pesawat dalam registry pack (Phase 2)."],
+ "incompatible_with": []
+}

@@ -1,0 +1,134 @@
+{"ts": 1796291794.384, "ev": "run_start", "targets": ["bundle"]}
+{"ts": 1796291794.39, "ev": "task_start", "task": "validate"}
+{"ts": 1796291794.391, "ev": "task_done", "task": "validate", "secs": 0.0}
+{"ts": 1796291794.392, "ev": "task_start", "task": "pack-sync"}
+{"ts": 1796291794.392, "ev": "task_done", "task": "pack-sync", "secs": 0.0}
+{"ts": 1796291794.393, "ev": "task_start", "task": "bundle"}
+{"ts": 1796291794.393, "ev": "task_done", "task": "bundle", "secs": 0.0}
+{"ts": 1796291794.394, "ev": "run_done", "ran": 3, "cached": 0}
+{"ts": 1796291807.214, "ev": "run_start", "targets": null}
+{"ts": 1796291807.214, "ev": "cache_hit", "task": "validate"}
+{"ts": 1796291807.214, "ev": "cache_hit", "task": "pack-sync"}
+{"ts": 1796291807.214, "ev": "cache_hit", "task": "bundle"}
+{"ts": 1796291807.215, "ev": "task_start", "task": "timeline"}
+{"ts": 1796291807.216, "ev": "task_done", "task": "timeline", "secs": 0.0}
+{"ts": 1796291807.216, "ev": "task_start", "task": "render:map_belarus"}
+{"ts": 1796291822.547, "ev": "task_done", "task": "render:map_belarus", "secs": 15.33}
+{"ts": 1796291822.548, "ev": "task_start", "task": "render:advance"}
+{"ts": 1796291836.368, "ev": "task_done", "task": "render:advance", "secs": 13.82}
+{"ts": 1796291836.368, "ev": "task_start", "task": "render:title_card"}
+{"ts": 1796291844.126, "ev": "task_done", "task": "render:title_card", "secs": 7.76}
+{"ts": 1796291844.126, "ev": "task_start", "task": "concat"}
+{"ts": 1796291844.505, "ev": "task_done", "task": "concat", "secs": 0.38}
+{"ts": 1796291844.506, "ev": "task_start", "task": "qa"}
+{"ts": 1796291846.277, "ev": "task_fail", "task": "qa", "error": "QA gagal: ['pix_fmt']"}
+{"ts": 1796291871.912, "ev": "run_start", "targets": null}
+{"ts": 1796291871.912, "ev": "cache_hit", "task": "validate"}
+{"ts": 1796291871.912, "ev": "cache_hit", "task": "pack-sync"}
+{"ts": 1796291871.912, "ev": "cache_hit", "task": "bundle"}
+{"ts": 1796291871.913, "ev": "task_start", "task": "timeline"}
+{"ts": 1796291871.914, "ev": "task_done", "task": "timeline", "secs": 0.0}
+{"ts": 1796291871.914, "ev": "task_start", "task": "render:map_belarus"}
+{"ts": 1796291886.51, "ev": "task_done", "task": "render:map_belarus", "secs": 14.59}
+{"ts": 1796291886.51, "ev": "task_start", "task": "render:advance"}
+{"ts": 1796291899.591, "ev": "task_done", "task": "render:advance", "secs": 13.08}
+{"ts": 1796291899.591, "ev": "task_start", "task": "render:title_card"}
+{"ts": 1796291907.418, "ev": "task_done", "task": "render:title_card", "secs": 7.83}
+{"ts": 1796291907.418, "ev": "task_start", "task": "concat"}
+{"ts": 1796291907.531, "ev": "task_done", "task": "concat", "secs": 0.11}
+{"ts": 1796291907.532, "ev": "task_start", "task": "qa"}
+{"ts": 1796291909.137, "ev": "task_done", "task": "qa", "secs": 1.6}
+{"ts": 1796291909.138, "ev": "run_done", "ran": 6, "cached": 3}
+{"ts": 1796291937.938, "ev": "run_start", "targets": null}
+{"ts": 1796291937.939, "ev": "task_start", "task": "validate"}
+{"ts": 1796291937.941, "ev": "task_done", "task": "validate", "secs": 0.0}
+{"ts": 1796291937.942, "ev": "task_start", "task": "pack-sync"}
+{"ts": 1796291937.942, "ev": "task_done", "task": "pack-sync", "secs": 0.0}
+{"ts": 1796291937.942, "ev": "injected_kill", "after": "pack-sync"}
+{"ts": 1796291938.02, "ev": "stale_lock", "pid": 2810}
+{"ts": 1796291938.022, "ev": "run_start", "targets": null}
+{"ts": 1796291938.022, "ev": "cache_hit", "task": "validate"}
+{"ts": 1796291938.022, "ev": "cache_hit", "task": "pack-sync"}
+{"ts": 1796291938.022, "ev": "task_start", "task": "bundle"}
+{"ts": 1796291938.023, "ev": "task_done", "task": "bundle", "secs": 0.0}
+{"ts": 1796291938.023, "ev": "task_start", "task": "timeline"}
+{"ts": 1796291938.024, "ev": "task_done", "task": "timeline", "secs": 0.0}
+{"ts": 1796291938.024, "ev": "task_start", "task": "render:map_belarus"}
+{"ts": 1796291952.586, "ev": "task_done", "task": "render:map_belarus", "secs": 14.56}
+{"ts": 1796291952.587, "ev": "task_start", "task": "render:advance"}
+{"ts": 1796291966.632, "ev": "task_done", "task": "render:advance", "secs": 14.04}
+{"ts": 1796291966.632, "ev": "task_start", "task": "render:title_card"}
+{"ts": 1796291974.805, "ev": "task_done", "task": "render:title_card", "secs": 8.17}
+{"ts": 1796291974.806, "ev": "task_start", "task": "concat"}
+{"ts": 1796291974.993, "ev": "task_done", "task": "concat", "secs": 0.19}
+{"ts": 1796291974.994, "ev": "task_start", "task": "qa"}
+{"ts": 1796291976.602, "ev": "task_done", "task": "qa", "secs": 1.61}
+{"ts": 1796291976.603, "ev": "run_done", "ran": 7, "cached": 2}
+{"ts": 1796291996.698, "ev": "run_start", "targets": null}
+{"ts": 1796291996.698, "ev": "cache_hit", "task": "validate"}
+{"ts": 1796291996.699, "ev": "task_start", "task": "pack-sync"}
+{"ts": 1796291996.7, "ev": "task_done", "task": "pack-sync", "secs": 0.0}
+{"ts": 1796291996.7, "ev": "task_start", "task": "bundle"}
+{"ts": 1796291996.701, "ev": "task_done", "task": "bundle", "secs": 0.0}
+{"ts": 1796291996.702, "ev": "task_start", "task": "timeline"}
+{"ts": 1796291996.703, "ev": "task_done", "task": "timeline", "secs": 0.0}
+{"ts": 1796291996.704, "ev": "task_start", "task": "render:map_belarus"}
+{"ts": 1796292010.943, "ev": "task_done", "task": "render:map_belarus", "secs": 14.24}
+{"ts": 1796292010.943, "ev": "task_start", "task": "render:advance"}
+{"ts": 1796292023.964, "ev": "task_done", "task": "render:advance", "secs": 13.02}
+{"ts": 1796292023.965, "ev": "task_start", "task": "render:title_card"}
+{"ts": 1796292031.874, "ev": "task_done", "task": "render:title_card", "secs": 7.91}
+{"ts": 1796292031.875, "ev": "task_start", "task": "concat"}
+{"ts": 1796292032.027, "ev": "task_done", "task": "concat", "secs": 0.13}
+{"ts": 1796292032.039, "ev": "task_start", "task": "qa"}
+{"ts": 1796292033.587, "ev": "task_done", "task": "qa", "secs": 1.55}
+{"ts": 1796292033.588, "ev": "run_done", "ran": 8, "cached": 1}
+{"ts": 1796292033.631, "ev": "run_start", "targets": null}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "validate"}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "pack-sync"}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "bundle"}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "timeline"}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "render:map_belarus"}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "render:advance"}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "render:title_card"}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "concat"}
+{"ts": 1796292033.631, "ev": "cache_hit", "task": "qa"}
+{"ts": 1796292033.631, "ev": "run_done", "ran": 0, "cached": 9}
+{"ts": 1796292033.769, "ev": "run_start", "targets": null}
+{"ts": 1796292033.77, "ev": "task_start", "task": "validate"}
+{"ts": 1796292033.772, "ev": "task_done", "task": "validate", "secs": 0.0}
+{"ts": 1796292033.772, "ev": "cache_hit", "task": "pack-sync"}
+{"ts": 1796292033.772, "ev": "cache_hit", "task": "bundle"}
+{"ts": 1796292033.772, "ev": "cache_hit", "task": "timeline"}
+{"ts": 1796292033.772, "ev": "cache_hit", "task": "render:map_belarus"}
+{"ts": 1796292033.772, "ev": "cache_hit", "task": "render:advance"}
+{"ts": 1796292033.772, "ev": "task_start", "task": "render:title_card"}
+{"ts": 1796292041.742, "ev": "task_done", "task": "render:title_card", "secs": 7.97}
+{"ts": 1796292041.742, "ev": "task_start", "task": "concat"}
+{"ts": 1796292041.865, "ev": "task_done", "task": "concat", "secs": 0.12}
+{"ts": 1796292041.865, "ev": "task_start", "task": "qa"}
+{"ts": 1796292043.3, "ev": "task_done", "task": "qa", "secs": 1.43}
+{"ts": 1796292043.3, "ev": "run_done", "ran": 4, "cached": 5}
+{"ts": 1796292050.947, "ev": "run_start", "targets": null}
+{"ts": 1796292050.948, "ev": "task_start", "task": "validate"}
+{"ts": 1796292050.949, "ev": "task_done", "task": "validate", "secs": 0.0}
+{"ts": 1796292050.949, "ev": "cache_hit", "task": "pack-sync"}
+{"ts": 1796292050.949, "ev": "cache_hit", "task": "bundle"}
+{"ts": 1796292050.949, "ev": "cache_hit", "task": "timeline"}
+{"ts": 1796292050.95, "ev": "task_start", "task": "render:map_belarus"}
+{"ts": 1796292058.032, "ev": "stale_lock", "pid": 4102}
+{"ts": 1796292058.034, "ev": "run_start", "targets": null}
+{"ts": 1796292058.034, "ev": "cache_hit", "task": "validate"}
+{"ts": 1796292058.034, "ev": "cache_hit", "task": "pack-sync"}
+{"ts": 1796292058.034, "ev": "cache_hit", "task": "bundle"}
+{"ts": 1796292058.034, "ev": "cache_hit", "task": "timeline"}
+{"ts": 1796292058.081, "ev": "task_start", "task": "render:map_belarus"}
+{"ts": 1796292075.956, "ev": "task_done", "task": "render:map_belarus", "secs": 17.87}
+{"ts": 1796292075.957, "ev": "task_start", "task": "render:advance"}
+{"ts": 1796292088.214, "ev": "task_done", "task": "render:advance", "secs": 12.25}
+{"ts": 1796292088.214, "ev": "cache_hit", "task": "render:title_card"}
+{"ts": 1796292088.217, "ev": "task_start", "task": "concat"}
+{"ts": 1796292088.329, "ev": "task_done", "task": "concat", "secs": 0.11}
+{"ts": 1796292088.33, "ev": "task_start", "task": "qa"}
+{"ts": 1796292089.826, "ev": "task_done", "task": "qa", "secs": 1.5}
+{"ts": 1796292089.827, "ev": "run_done", "ran": 4, "cached": 5}
