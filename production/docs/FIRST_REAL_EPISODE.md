@@ -48,7 +48,7 @@ Kerangka siap salin (ganti nilainya; `null` sengaja agar QG0 gagal kalau lupa di
 ## 4. Prosedur CLI langkah demi langkah
 | # | Siapa | Perintah / tindakan | Hasil yang diharapkan |
 |---|---|---|---|
-| 1 | Nanda/Claude | `WH new <slug> "<judul kerja>" --format short --by Nanda` (atau `--format long-form`) | Folder `production/episodes/wh-001-<slug>/`. Nomor 001 karena 000 dipakai dummy |
+| 1 | Nanda/Claude | `WH new <slug> "<judul kerja>" --format short --by <yang menjalankan: Nanda atau Claude>` (atau `--format long-form`) | Folder `production/episodes/wh-001-<slug>/`. Nomor 001 karena 000 dipakai dummy |
 | 2 | Nanda/Claude | `WH status wh-001-<slug>` | `siap dimulai: greenlight` |
 | 3 | Nanda (Claude boleh menyiapkan draf) | Isi `intake` sesuai §3, lalu `WH validate wh-001-<slug>` | 0 error |
 | 4 | **Nanda saja** | `WH gate wh-001-<slug> QG0 --by Nanda` | `QG0 PASS`, langkah `greenlight` otomatis done. Kalau gagal, CLI menulis masalahnya; perbaiki lalu ulangi |
