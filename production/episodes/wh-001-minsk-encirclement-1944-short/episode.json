@@ -13,15 +13,15 @@
  "created": "2026-12-03",
  "target_duration_s": null,
  "intake": {
-  "thesis": "Army Group Centre's 4th Army was not simply outfought at Minsk: Hitler's hold-at-all-costs orders and 'fortified places' (Feste Plaetze) kept it east of the Berezina while two Soviet tank pincers met behind it at Minsk on 3 July 1944, so the trap was closed as much by German orders as by Soviet tanks. [DRAF - semua fakta di tesis ini diverifikasi di tahap riset/QG1; interpretasi ditandai I]",
+  "thesis": "[HIPOTESIS EDITORIAL, BUKAN FAKTA FINAL; klaim belum diverifikasi, lihat INTAKE_QG0.md bagian 2] Army Group Centre's 4th Army was caught east of Minsk partly because of German command decisions (refused or reversed withdrawals, 'fortified places' held at all costs) as well as Soviet armoured thrusts; how large the German share was compared with the Soviet one is an interpretation to be tested against at least two secondary sources, and the claim is narrowed or dropped if they do not support it.",
   "scores": {
-   "audience_impact": 6,
-   "brand_fit": 9,
-   "search_potential": 5,
-   "credit_cost": 8
+   "audience_impact": 5,
+   "brand_fit": 8,
+   "search_potential": 4,
+   "credit_cost": 7
   },
   "slot_available": null,
-  "notes": "DRAF Claude 2026-12-03, BELUM disetujui. Skor = usulan Claude, keputusan akhir Nanda. slot_available sengaja null: keputusan operator. Bukti lengkap: INTAKE_QG0.md di folder episode ini. Sumber: vidIQ keyword research + outliers + channel analytics (3 Des 2026, 25 kredit vidIQ), ElevenLabs account usage (3 Des 2026)."
+  "notes": "DRAF REVISI 1, 2026-12-03, BELUM disetujui. Skor = penilaian ulang Claude dari bukti; rata-rata (5+8+4+7)/4 = 6.0, DI BAWAH ambang 7.0 sehingga QG0 akan GAGAL bila dijalankan dengan skor ini. Keputusan skor dan slot_available ada di Nanda. Data: vidIQ (3 Des 2026, 50 kredit vidIQ total untuk episode ini), ElevenLabs account usage (tier creator, 3 Des 2026). Detail, batas data, dan ketidakpastian: INTAKE_QG0.md."
  },
  "paths": {
   "code": null,
