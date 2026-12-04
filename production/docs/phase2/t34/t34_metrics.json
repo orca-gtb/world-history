@@ -1,0 +1,18 @@
+{
+  "source": "rumus disalin dari Vehicles2.tsx L9, L77–L84 (bukan diubah)",
+  "samples": 5001,
+  "wheel_vs_static_track_max_cm": 3.36,
+  "hull_pitch_max_deg": 0.22,
+  "hull_bounce_max_cm": 1.88,
+  "track_bottom_below_ground_max_cm": 4.67,
+  "track_bottom_above_ground_max_cm": 0.62,
+  "note_ground": "tepi luar track y=+2 sudah 2 cm di bawah tanah saat diam (lihat static_track_bottom_cm)",
+  "static_track_bottom_cm": 2,
+  "sprocket_rate_code": 0.9,
+  "sprocket_rate_no_slip": 1.108,
+  "idler_rate_code": 1.1,
+  "idler_rate_no_slip": 1.323,
+  "roadwheel_rate_code": "dist/41 rad (tanpa slip, benar untuk r=41)",
+  "track_dash_rate_cm_per_cm": 1,
+  "v1_wheel_rot_px": "rot = x/17 rad; radius efektif 19,5×0,9 = 17,55 px → slip 3,1%"
+}
