@@ -1,0 +1,191 @@
+{
+ "_doc": "Ukuran resmi (cm) dari sumber sekunder (dicari 5 Des 2026). anchor = ukuran yang dipakai untuk skala gambar referensi; sisanya jadi cek independen. L_hull = panjang tanpa laras, L_over = panjang dengan laras ke depan, H = tinggi. Rentang ditulis [min,max] bila sumber berbeda.",
+ "stuh42": {
+  "anchor": "H",
+  "H": 216,
+  "note": "StuH 42 = sasis StuG III Ausf. G; tinggi diasumsikan sama dengan StuG III G",
+  "src": [
+   "https://www.historyofwar.org/articles/weapons_StuG_III_Ausf_G.html"
+  ]
+ },
+ "stug3g": {
+  "anchor": "H",
+  "H": 216,
+  "L_over": [
+   677,
+   685
+  ],
+  "src": [
+   "https://www.historyofwar.org/articles/weapons_StuG_III_Ausf_G.html",
+   "https://www.quartermastersection.com/german/afvs/470/StugIIIG",
+   "https://mobileapps.wikiwand.com/en/StuG_III"
+  ]
+ },
+ "isu152": {
+  "anchor": "H",
+  "H": 248,
+  "L_over": [
+   900,
+   918
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/ISU-152",
+   "https://mail.onwar.com/wwii/tanks/ussr/su009isu152.html"
+  ]
+ },
+ "su152": {
+  "anchor": "H",
+  "H": 245,
+  "L_over": 895,
+  "src": [
+   "https://en.wikipedia.org/wiki/SU-152",
+   "https://mail.onwar.com/wwii/tanks/ussr/su023su152.html"
+  ]
+ },
+ "valentine": {
+  "anchor": "L_hull",
+  "L_hull": 541,
+  "H": 227.3,
+  "src": [
+   "https://en.wikipedia.org/wiki/Valentine_tank",
+   "https://tanksinworldwar2.com/uk-infantry-tank-mk-iii-valentine.php"
+  ]
+ },
+ "is2": {
+  "anchor": "H",
+  "H": 273,
+  "L_over": 990,
+  "src": [
+   "https://en.wikipedia.org/wiki/IS-2",
+   "https://ww2db.com/vehicle_spec.php?q=a258"
+  ]
+ },
+ "kv1s": {
+  "anchor": "L_hull",
+  "L_hull": 680,
+  "H": 260,
+  "src": [
+   "https://www.historyofwar.org/articles/weapons_KV1S.html",
+   "https://il2sturmovik.com/museum/vehicles/kv-1s-chtz-1943",
+   "https://tankarchives.blogspot.com/2014/11/85-mm-guns.html"
+  ]
+ },
+ "kv85": {
+  "anchor": "L_over",
+  "L_over": 849,
+  "H": [
+   280,
+   287
+  ],
+  "note": "8,49 m diasumsikan termasuk laras (tidak dinyatakan sumber)",
+  "src": [
+   "https://tanks-encyclopedia.com/ww2/soviet/soviet_KV-85.php",
+   "https://www.historyofwar.org/articles/weapons_KV85.html"
+  ]
+ },
+ "panther": {
+  "anchor": "L_hull",
+  "L_hull": 687,
+  "L_over": 866,
+  "H": 299,
+  "src": [
+   "https://en.wikipedia.org/wiki/Panther_tank"
+  ]
+ },
+ "tiger2": {
+  "anchor": "L_hull",
+  "L_hull": 738,
+  "L_over": 1028.6,
+  "H": 309,
+  "src": [
+   "https://en.wikipedia.org/wiki/Tiger_II"
+  ]
+ },
+ "stug4": {
+  "anchor": "H",
+  "H": 220,
+  "L_any": 670,
+  "note": "6,70 m: tidak jelas hull atau dengan laras",
+  "src": [
+   "https://en.wikipedia.org/wiki/Sturmgesch%C3%BCtz_IV",
+   "https://mail.onwar.com/wwii/tanks/germany/ge065stug4.html"
+  ]
+ },
+ "grille": {
+  "anchor": "H",
+  "H": 247,
+  "L_hull": 495,
+  "note": "ukuran Ausf. K/M; varian referensi tidak pasti",
+  "src": [
+   "https://www.tanks-encyclopedia.com/ww2/germany/sIG-33_auf_SdKfz38(t)-Ausf-H-M_Grille.php",
+   "https://ww2db.com/vehicle_spec.php?q=c283"
+  ]
+ },
+ "nashorn": {
+  "anchor": "L_over",
+  "L_over": 844,
+  "H": 265,
+  "src": [
+   "https://en.wikipedia.org/wiki/Nashorn",
+   "https://tank-afv.com/ww2/germany/Sd-Kfz-164_Nashorn.php"
+  ]
+ },
+ "jagdpz4": {
+  "anchor": "H",
+  "L_over": 685,
+  "H": 185,
+  "note": "Ref cocok dengan Jagdpanzer IV L/48 (panjang total 6,85 m, tinggi 1,85 m), bukan IV/70 (8,5 m). Dicek: anchor H -> laras memberi L_over 685.",
+  "src": [
+   "https://en.wikipedia.org/wiki/Jagdpanzer_IV"
+  ]
+ },
+ "sdkfz250": {
+  "anchor": "L_hull",
+  "L_hull": 456,
+  "H": [
+   166,
+   198
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Sd.Kfz._250",
+   "https://www.dday-overlord.com/en/material/vehicles/sdkfz-250"
+  ]
+ },
+ "puma": {
+  "anchor": "L_hull",
+  "L_hull": 602,
+  "L_over": 680,
+  "H": [
+   210,
+   229
+  ],
+  "wheelbase": 275,
+  "bogie_spacing": 135,
+  "src": [
+   "https://en.wikipedia.org/wiki/Sd.Kfz._234",
+   "https://lonesentry.com/ordnance/?p=470",
+   "https://www.miniatures.de/sdkfz-234-2-puma-armoured-car.html"
+  ]
+ },
+ "rso": {
+  "anchor": "L_hull",
+  "L_hull": 442.5,
+  "H": [
+   253,
+   260
+  ],
+  "src": [
+   "https://en.wikipedia.org/wiki/Raupenschlepper_Ost",
+   "https://www.miniatures.de/tractor-RSO.html"
+  ]
+ },
+ "sdkfz251": {
+  "anchor": "L_hull",
+  "L_hull": 580,
+  "H": 175,
+  "src": [
+   "https://en.wikipedia.org/wiki/Sd.Kfz._251",
+   "https://www.hitechcreations.com/wiki/index.php/SdKfz_251"
+  ]
+ }
+}

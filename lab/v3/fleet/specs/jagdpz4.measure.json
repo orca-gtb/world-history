@@ -1,0 +1,84 @@
+{
+ "veh": "jagdpz4",
+ "n_refs": 3,
+ "L_body_cm": 564.7,
+ "anchor": "H",
+ "L_anchor_spread": 0.068,
+ "H_wide_med_cm": 185.0,
+ "H_top_med_cm": 192.1,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 564,
+  "x_rear": -282,
+  "x_front": 282,
+  "H_cm": 193
+ },
+ "iou_loo_mean": 0.904,
+ "gun": {
+  "muzzle_x": 383.0,
+  "axis_h": 159.4,
+  "d": 13.6,
+  "d_end": 18.5,
+  "brake_len": 0.0,
+  "L_over_cm": 665.4,
+  "n": 3,
+  "spread_muzzle_x": 171.7
+ },
+ "refs": [
+  {
+   "key": "jagdpz4__37396_0",
+   "s_cm_per_px": 1.1572,
+   "L_anchor_est": 567.8,
+   "H_top_cm": 192.1,
+   "H_wide_cm": 184.0,
+   "gun": {
+    "muzzle_x": 383.0,
+    "axis_h": 131.9,
+    "d": 12.7,
+    "d_end": 11.0,
+    "brake_len": 0.0,
+    "L_over_cm": 665.4
+   },
+   "iou_loo_body": 0.923,
+   "iou_cons_body": 0.956
+  },
+  {
+   "key": "jagdpz4__37397_1",
+   "s_cm_per_px": 2.4342,
+   "L_anchor_est": 564.7,
+   "H_top_cm": 185.0,
+   "H_wide_cm": 185.0,
+   "gun": {
+    "muzzle_x": 542.8,
+    "axis_h": 159.4,
+    "d": 19.5,
+    "d_end": 21.9,
+    "brake_len": 0.0,
+    "L_over_cm": 825.2
+   },
+   "iou_loo_body": 0.897,
+   "iou_cons_body": 0.943
+  },
+  {
+   "key": "jagdpz4__37398_2",
+   "s_cm_per_px": 1.233,
+   "L_anchor_est": 529.6,
+   "H_top_cm": 202.2,
+   "H_wide_cm": 197.3,
+   "gun": {
+    "muzzle_x": 371.1,
+    "axis_h": 167.1,
+    "d": 13.6,
+    "d_end": 18.5,
+    "brake_len": 24.7,
+    "L_over_cm": 653.5
+   },
+   "iou_loo_body": 0.891,
+   "iou_cons_body": 0.943
+  }
+ ]
+}

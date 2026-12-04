@@ -1,0 +1,118 @@
+{
+ "veh": "tiger2",
+ "n_refs": 5,
+ "L_body_cm": 738.0,
+ "anchor": "L_hull",
+ "L_anchor_spread": 0.0,
+ "H_wide_med_cm": 324.0,
+ "H_top_med_cm": 324.0,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 738,
+  "x_rear": -369,
+  "x_front": 369,
+  "H_cm": 325
+ },
+ "iou_loo_mean": 0.881,
+ "gun": {
+  "muzzle_x": 637.7,
+  "axis_h": 241.2,
+  "d": 20.3,
+  "d_end": 26.1,
+  "brake_len": 12.1,
+  "L_over_cm": 1006.7,
+  "n": 5,
+  "spread_muzzle_x": 271.9
+ },
+ "refs": [
+  {
+   "key": "tiger2__37376_0",
+   "s_cm_per_px": 1.7324,
+   "L_anchor_est": 738,
+   "H_top_cm": 324.0,
+   "H_wide_cm": 324.0,
+   "gun": {
+    "muzzle_x": 641.0,
+    "axis_h": 243.4,
+    "d": 20.8,
+    "d_end": 27.7,
+    "brake_len": 12.1,
+    "L_over_cm": 1010.0
+   },
+   "iou_loo_body": 0.853,
+   "iou_cons_body": 0.911
+  },
+  {
+   "key": "tiger2__37377_1",
+   "s_cm_per_px": 1.7698,
+   "L_anchor_est": 738,
+   "H_top_cm": 332.7,
+   "H_wide_cm": 325.6,
+   "gun": {
+    "muzzle_x": 661.0,
+    "axis_h": 235.4,
+    "d": 17.7,
+    "d_end": 24.8,
+    "brake_len": 31.9,
+    "L_over_cm": 1030.0
+   },
+   "iou_loo_body": 0.889,
+   "iou_cons_body": 0.918
+  },
+  {
+   "key": "tiger2__37378_2",
+   "s_cm_per_px": 1.8923,
+   "L_anchor_est": 738,
+   "H_top_cm": 308.4,
+   "H_wide_cm": 300.9,
+   "gun": {
+    "muzzle_x": 637.7,
+    "axis_h": 219.5,
+    "d": 20.8,
+    "d_end": 32.2,
+    "brake_len": 30.3,
+    "L_over_cm": 1006.7
+   },
+   "iou_loo_body": 0.872,
+   "iou_cons_body": 0.895
+  },
+  {
+   "key": "tiger2__37379_3",
+   "s_cm_per_px": 1.8313,
+   "L_anchor_est": 738,
+   "H_top_cm": 335.1,
+   "H_wide_cm": 326.0,
+   "gun": {
+    "muzzle_x": 389.1,
+    "axis_h": 254.5,
+    "d": 5.5,
+    "d_end": 5.5,
+    "brake_len": 0.0,
+    "L_over_cm": 758.1
+   },
+   "iou_loo_body": 0.88,
+   "iou_cons_body": 0.948
+  },
+  {
+   "key": "tiger2__37380_4",
+   "s_cm_per_px": 2.9055,
+   "L_anchor_est": 738,
+   "H_top_cm": 302.2,
+   "H_wide_cm": 302.2,
+   "gun": {
+    "muzzle_x": 630.5,
+    "axis_h": 241.2,
+    "d": 20.3,
+    "d_end": 26.1,
+    "brake_len": 8.7,
+    "L_over_cm": 999.5
+   },
+   "iou_loo_body": 0.912,
+   "iou_cons_body": 0.966
+  }
+ ]
+}

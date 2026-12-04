@@ -1,0 +1,67 @@
+{
+ "veh": "stug4",
+ "n_refs": 2,
+ "L_body_cm": 557.6,
+ "anchor": "H",
+ "L_anchor_spread": 0.019,
+ "H_wide_med_cm": 220.0,
+ "H_top_med_cm": 228.2,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 554,
+  "x_rear": -279,
+  "x_front": 275,
+  "H_cm": 219
+ },
+ "iou_loo_mean": 0.923,
+ "gun": {
+  "muzzle_x": 357.2,
+  "axis_h": 149.7,
+  "d": 13.3,
+  "d_end": 21.2,
+  "brake_len": 22.9,
+  "L_over_cm": 636.0,
+  "n": 2,
+  "spread_muzzle_x": 0.2
+ },
+ "refs": [
+  {
+   "key": "stug4__37386_0",
+   "s_cm_per_px": 1.169,
+   "L_anchor_est": 552.3,
+   "H_top_cm": 238.5,
+   "H_wide_cm": 222.1,
+   "gun": {
+    "muzzle_x": 357.1,
+    "axis_h": 150.2,
+    "d": 12.9,
+    "d_end": 22.8,
+    "brake_len": 16.4,
+    "L_over_cm": 635.9
+   },
+   "iou_loo_body": 0.923,
+   "iou_cons_body": 0.944
+  },
+  {
+   "key": "stug4__37388_1",
+   "s_cm_per_px": 1.9634,
+   "L_anchor_est": 562.9,
+   "H_top_cm": 217.9,
+   "H_wide_cm": 217.9,
+   "gun": {
+    "muzzle_x": 357.3,
+    "axis_h": 149.2,
+    "d": 13.7,
+    "d_end": 19.6,
+    "brake_len": 29.5,
+    "L_over_cm": 636.1
+   },
+   "iou_loo_body": 0.923,
+   "iou_cons_body": 0.976
+  }
+ ]
+}

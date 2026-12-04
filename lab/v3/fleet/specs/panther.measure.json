@@ -1,0 +1,67 @@
+{
+ "veh": "panther",
+ "n_refs": 2,
+ "L_body_cm": 687.0,
+ "anchor": "L_hull",
+ "L_anchor_spread": 0.0,
+ "H_wide_med_cm": 310.2,
+ "H_top_med_cm": 326.8,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 680,
+  "x_rear": -338,
+  "x_front": 342,
+  "H_cm": 314
+ },
+ "iou_loo_mean": 0.928,
+ "gun": {
+  "muzzle_x": 534.6,
+  "axis_h": 236.4,
+  "d": 16.2,
+  "d_end": 21.9,
+  "brake_len": 28.6,
+  "L_over_cm": 878.1,
+  "n": 2,
+  "spread_muzzle_x": 12.8
+ },
+ "refs": [
+  {
+   "key": "panther__37374_0",
+   "s_cm_per_px": 2.0569,
+   "L_anchor_est": 687,
+   "H_top_cm": 314.7,
+   "H_wide_cm": 304.4,
+   "gun": {
+    "muzzle_x": 541.0,
+    "axis_h": 235.5,
+    "d": 16.5,
+    "d_end": 19.5,
+    "brake_len": 32.9,
+    "L_over_cm": 884.5
+   },
+   "iou_loo_body": 0.928,
+   "iou_cons_body": 0.959
+  },
+  {
+   "key": "panther__37375_1",
+   "s_cm_per_px": 1.5267,
+   "L_anchor_est": 687,
+   "H_top_cm": 338.9,
+   "H_wide_cm": 316.0,
+   "gun": {
+    "muzzle_x": 528.2,
+    "axis_h": 237.4,
+    "d": 16.0,
+    "d_end": 24.4,
+    "brake_len": 24.4,
+    "L_over_cm": 871.7
+   },
+   "iou_loo_body": 0.928,
+   "iou_cons_body": 0.966
+  }
+ ]
+}

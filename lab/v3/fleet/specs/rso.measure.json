@@ -1,0 +1,32 @@
+{
+ "veh": "rso",
+ "n_refs": 1,
+ "L_body_cm": 442.5,
+ "anchor": "L_hull",
+ "L_anchor_spread": 0.0,
+ "H_wide_med_cm": 257.0,
+ "H_top_med_cm": 258.0,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 442,
+  "x_rear": -221,
+  "x_front": 221,
+  "H_cm": 259
+ },
+ "iou_loo_mean": null,
+ "gun": null,
+ "refs": [
+  {
+   "key": "rso__37407_0",
+   "s_cm_per_px": 1.0663,
+   "L_anchor_est": 442.5,
+   "H_top_cm": 258.0,
+   "H_wide_cm": 257.0,
+   "iou_cons_body": 1.0
+  }
+ ]
+}

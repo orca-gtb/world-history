@@ -1,0 +1,32 @@
+{
+ "veh": "grille",
+ "n_refs": 1,
+ "L_body_cm": 508.2,
+ "anchor": "H",
+ "L_anchor_spread": 0.0,
+ "H_wide_med_cm": 247.0,
+ "H_top_med_cm": 249.8,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 510,
+  "x_rear": -255,
+  "x_front": 255,
+  "H_cm": 251
+ },
+ "iou_loo_mean": null,
+ "gun": null,
+ "refs": [
+  {
+   "key": "grille__37390_1",
+   "s_cm_per_px": 2.8391,
+   "L_anchor_est": 508.2,
+   "H_top_cm": 249.8,
+   "H_wide_cm": 247.0,
+   "iou_cons_body": 1.0
+  }
+ ]
+}

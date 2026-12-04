@@ -1,0 +1,661 @@
+{
+ "time": "2026-12-04 18:37 UTC",
+ "overall": "WARN",
+ "thresholds": {
+  "iou_pass": 0.85,
+  "iou_warn": 0.8,
+  "loo_warn": 0.8,
+  "H_pass": 7.0,
+  "H_fail": 15.0,
+  "L_pass": 5.0,
+  "L_fail": 10.0,
+  "w32_min": 28,
+  "h32_min": 8,
+  "pair_warn": 0.9,
+  "spread_warn": 0.15
+ },
+ "checks": [
+  {
+   "scope": "repo",
+   "check": "hanya file lab fleet yang berubah",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "repo",
+   "check": "tidak ada gambar ref/mask/overlay di repo",
+   "level": "PASS",
+   "detail": "ok (hanya lembar render)"
+  },
+  {
+   "scope": "repo",
+   "check": "hash SVG out/tracks* sama dengan baseline",
+   "level": "PASS",
+   "detail": "identik"
+  },
+  {
+   "scope": "grille",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "grille",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.919"
+  },
+  {
+   "scope": "grille",
+   "check": "cek silang antar ref (LOO)",
+   "level": "WARN",
+   "detail": "hanya 1 ref: tidak ada cek independen"
+  },
+  {
+   "scope": "grille",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "251 vs 247 cm (+1.6%)"
+  },
+  {
+   "scope": "grille",
+   "check": "panjang badan vs sumber",
+   "level": "PASS",
+   "detail": "508.2 vs 495 cm (+2.7%)"
+  },
+  {
+   "scope": "grille",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x15 px"
+  },
+  {
+   "scope": "is2",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "is2",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.885"
+  },
+  {
+   "scope": "is2",
+   "check": "cek silang antar ref (LOO)",
+   "level": "WARN",
+   "detail": "0.768 (n=3)"
+  },
+  {
+   "scope": "is2",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "282 vs 273 cm (+3.3%)"
+  },
+  {
+   "scope": "is2",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "981 vs 990 cm (-0.9%)"
+  },
+  {
+   "scope": "is2",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "32x9 px"
+  },
+  {
+   "scope": "isu152",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "isu152",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.874"
+  },
+  {
+   "scope": "isu152",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.921 (n=4)"
+  },
+  {
+   "scope": "isu152",
+   "check": "konsistensi skala antar ref",
+   "level": "WARN",
+   "detail": "spread 0.22 > 0.15"
+  },
+  {
+   "scope": "isu152",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "243 vs 248 cm (-2.0%)"
+  },
+  {
+   "scope": "isu152",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "929 vs 909.0 cm (+2.2%)"
+  },
+  {
+   "scope": "isu152",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "32x8 px"
+  },
+  {
+   "scope": "jagdpz4",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "jagdpz4",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.925"
+  },
+  {
+   "scope": "jagdpz4",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.904 (n=3)"
+  },
+  {
+   "scope": "jagdpz4",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "193 vs 185 cm (+4.3%)"
+  },
+  {
+   "scope": "jagdpz4",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "664 vs 685 cm (-3.1%)"
+  },
+  {
+   "scope": "jagdpz4",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x9 px"
+  },
+  {
+   "scope": "kv1s",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "kv1s",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.900"
+  },
+  {
+   "scope": "kv1s",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.925 (n=2)"
+  },
+  {
+   "scope": "kv1s",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "266 vs 260 cm (+2.3%)"
+  },
+  {
+   "scope": "kv1s",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "31x12 px"
+  },
+  {
+   "scope": "kv85",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "kv85",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.907"
+  },
+  {
+   "scope": "kv85",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.913 (n=2)"
+  },
+  {
+   "scope": "kv85",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "287 vs 283.5 cm (+1.2%)"
+  },
+  {
+   "scope": "kv85",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "846 vs 849 cm (-0.4%)"
+  },
+  {
+   "scope": "kv85",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x10 px"
+  },
+  {
+   "scope": "nashorn",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "nashorn",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.954"
+  },
+  {
+   "scope": "nashorn",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.950 (n=3)"
+  },
+  {
+   "scope": "nashorn",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "279 vs 265 cm (+5.3%)"
+  },
+  {
+   "scope": "nashorn",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "843 vs 844 cm (-0.1%)"
+  },
+  {
+   "scope": "nashorn",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "31x10 px"
+  },
+  {
+   "scope": "panther",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "panther",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.929"
+  },
+  {
+   "scope": "panther",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.928 (n=2)"
+  },
+  {
+   "scope": "panther",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "314 vs 299 cm (+5.0%)"
+  },
+  {
+   "scope": "panther",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "870 vs 866 cm (+0.5%)"
+  },
+  {
+   "scope": "panther",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "31x11 px"
+  },
+  {
+   "scope": "puma",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "puma",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.934"
+  },
+  {
+   "scope": "puma",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.890 (n=2)"
+  },
+  {
+   "scope": "puma",
+   "check": "tinggi vs sumber",
+   "level": "WARN",
+   "detail": "250 vs 219.5 cm (+13.9%)"
+  },
+  {
+   "scope": "puma",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "679 vs 680 cm (-0.1%)"
+  },
+  {
+   "scope": "puma",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x11 px"
+  },
+  {
+   "scope": "rso",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "rso",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.959"
+  },
+  {
+   "scope": "rso",
+   "check": "cek silang antar ref (LOO)",
+   "level": "WARN",
+   "detail": "hanya 1 ref: tidak ada cek independen"
+  },
+  {
+   "scope": "rso",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "259 vs 256.5 cm (+1.0%)"
+  },
+  {
+   "scope": "rso",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x18 px"
+  },
+  {
+   "scope": "sdkfz250",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "sdkfz250",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.936"
+  },
+  {
+   "scope": "sdkfz250",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.904 (n=2)"
+  },
+  {
+   "scope": "sdkfz250",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "180 vs 182.0 cm (-1.1%)"
+  },
+  {
+   "scope": "sdkfz250",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "29x12 px"
+  },
+  {
+   "scope": "sdkfz251",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "sdkfz251",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.943"
+  },
+  {
+   "scope": "sdkfz251",
+   "check": "cek silang antar ref (LOO)",
+   "level": "WARN",
+   "detail": "0.738 (n=2)"
+  },
+  {
+   "scope": "sdkfz251",
+   "check": "tinggi vs sumber",
+   "level": "WARN",
+   "detail": "200 vs 175 cm (+14.3%)"
+  },
+  {
+   "scope": "sdkfz251",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x11 px"
+  },
+  {
+   "scope": "stug3g",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "stug3g",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.909"
+  },
+  {
+   "scope": "stug3g",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.808 (n=3)"
+  },
+  {
+   "scope": "stug3g",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "217 vs 216 cm (+0.5%)"
+  },
+  {
+   "scope": "stug3g",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "669 vs 681.0 cm (-1.8%)"
+  },
+  {
+   "scope": "stug3g",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x10 px"
+  },
+  {
+   "scope": "stug4",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "stug4",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.933"
+  },
+  {
+   "scope": "stug4",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.923 (n=2)"
+  },
+  {
+   "scope": "stug4",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "219 vs 220 cm (-0.5%)"
+  },
+  {
+   "scope": "stug4",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "WARN",
+   "detail": "634 vs 670 cm (-5.4%)"
+  },
+  {
+   "scope": "stug4",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x11 px"
+  },
+  {
+   "scope": "stuh42",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "stuh42",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.915"
+  },
+  {
+   "scope": "stuh42",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.881 (n=2)"
+  },
+  {
+   "scope": "stuh42",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "220 vs 216 cm (+1.9%)"
+  },
+  {
+   "scope": "stuh42",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x13 px"
+  },
+  {
+   "scope": "su152",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "su152",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.923"
+  },
+  {
+   "scope": "su152",
+   "check": "cek silang antar ref (LOO)",
+   "level": "WARN",
+   "detail": "hanya 1 ref: tidak ada cek independen"
+  },
+  {
+   "scope": "su152",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "261 vs 245 cm (+6.5%)"
+  },
+  {
+   "scope": "su152",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "921 vs 895 cm (+2.9%)"
+  },
+  {
+   "scope": "su152",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "31x9 px"
+  },
+  {
+   "scope": "tiger2",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "tiger2",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.953"
+  },
+  {
+   "scope": "tiger2",
+   "check": "cek silang antar ref (LOO)",
+   "level": "PASS",
+   "detail": "0.881 (n=5)"
+  },
+  {
+   "scope": "tiger2",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "325 vs 309 cm (+5.2%)"
+  },
+  {
+   "scope": "tiger2",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "1006 vs 1028.6 cm (-2.2%)"
+  },
+  {
+   "scope": "tiger2",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "31x10 px"
+  },
+  {
+   "scope": "valentine",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "valentine",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.913"
+  },
+  {
+   "scope": "valentine",
+   "check": "cek silang antar ref (LOO)",
+   "level": "WARN",
+   "detail": "hanya 1 ref: tidak ada cek independen"
+  },
+  {
+   "scope": "valentine",
+   "check": "tinggi vs sumber",
+   "level": "PASS",
+   "detail": "214 vs 227.3 cm (-5.9%)"
+  },
+  {
+   "scope": "valentine",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "29x11 px"
+  },
+  {
+   "scope": "jagdpz4/stug4",
+   "check": "beda siluet di 48 px",
+   "level": "WARN",
+   "detail": "IoU 0.917 >= 0.9: perlu ciri pembeda"
+  }
+ ]
+}

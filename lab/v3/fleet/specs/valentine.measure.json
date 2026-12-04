@@ -1,0 +1,49 @@
+{
+ "veh": "valentine",
+ "n_refs": 1,
+ "L_body_cm": 541.0,
+ "anchor": "L_hull",
+ "L_anchor_spread": 0.0,
+ "H_wide_med_cm": 198.5,
+ "H_top_med_cm": 214.4,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 540,
+  "x_rear": -270,
+  "x_front": 270,
+  "H_cm": 215
+ },
+ "iou_loo_mean": null,
+ "gun": {
+  "muzzle_x": 203.0,
+  "axis_h": 160.8,
+  "d": 9.9,
+  "d_end": 9.9,
+  "brake_len": 0.0,
+  "L_over_cm": 473.5,
+  "n": 1,
+  "spread_muzzle_x": 0.0
+ },
+ "refs": [
+  {
+   "key": "valentine__37364_0",
+   "s_cm_per_px": 0.9927,
+   "L_anchor_est": 541,
+   "H_top_cm": 214.4,
+   "H_wide_cm": 198.5,
+   "gun": {
+    "muzzle_x": 203.0,
+    "axis_h": 160.8,
+    "d": 9.9,
+    "d_end": 9.9,
+    "brake_len": 0.0,
+    "L_over_cm": 473.5
+   },
+   "iou_cons_body": 1.0
+  }
+ ]
+}

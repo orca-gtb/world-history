@@ -1,0 +1,21 @@
+{
+ "_note": "Parameter running gear per kendaraan (cm). n/r/drive dari jumlah roda yang terlihat di ref + ukuran umum (perkiraan, keyakinan C kecuali disebut). Posisi x diukur otomatis dari pita bawah konsensus oleh geom.py (lihat 'measured' di specs/<veh>.json). Override x eksplisit ditandai 'x_wheels'.",
+ "stuh42":   {"kind": "track", "n": 6, "r": 26, "wheel": "pz4", "drive": "front", "rd": 30, "hd": 72, "ri": 28, "hi": 62, "rollers": 3, "T": 8, "idler": "spoked"},
+ "stug3g":   {"kind": "track", "n": 6, "r": 26, "wheel": "pz4", "drive": "front", "rd": 30, "hd": 72, "ri": 28, "hi": 62, "rollers": 3, "T": 8, "idler": "spoked"},
+ "stug4":    {"kind": "track", "n": 8, "r": 23.5, "wheel": "pz4", "drive": "front", "rd": 30, "hd": 70, "ri": 28, "hi": 60, "rollers": 4, "T": 8, "idler": "spoked", "bogies": "pz4_leaf"},
+ "jagdpz4":  {"kind": "track", "n": 8, "r": 23.5, "wheel": "pz4", "drive": "front", "rd": 30, "hd": 70, "ri": 28, "hi": 60, "rollers": 4, "T": 8, "idler": "spoked", "bogies": "pz4_leaf"},
+ "nashorn":  {"kind": "track", "n": 8, "r": 23.5, "wheel": "pz4", "drive": "front", "rd": 30, "hd": 72, "ri": 28, "hi": 62, "rollers": 4, "T": 8, "idler": "spoked", "bogies": "pz4_leaf"},
+ "grille":   {"kind": "track", "n": 4, "r": 38, "wheel": "t34", "drive": "front", "rd": 28, "hd": 78, "ri": 26, "hi": 66, "rollers": 2, "T": 7, "idler": "spoked"},
+ "panther":  {"kind": "track", "n": 8, "r": 43, "wheel": "t34", "drive": "front", "rd": 38, "hd": 80, "ri": 36, "hi": 70, "rollers": 0, "T": 9, "idler": "spoked"},
+ "tiger2":   {"kind": "track", "n": 9, "r": 40, "wheel": "t34", "drive": "front", "rd": 38, "hd": 80, "ri": 36, "hi": 72, "rollers": 0, "T": 10, "idler": "spoked"},
+ "kv1s":     {"kind": "track", "n": 6, "r": 30, "wheel": "t34", "drive": "rear", "rd": 34, "hd": 78, "ri": 32, "hi": 70, "rollers": 3, "T": 9, "idler": "disc"},
+ "kv85":     {"kind": "track", "n": 6, "r": 30, "wheel": "t34", "drive": "rear", "rd": 34, "hd": 78, "ri": 32, "hi": 70, "rollers": 3, "T": 9, "idler": "disc"},
+ "su152":    {"kind": "track", "n": 6, "r": 30, "wheel": "t34", "drive": "rear", "rd": 34, "hd": 78, "ri": 32, "hi": 70, "rollers": 3, "T": 9, "idler": "disc"},
+ "isu152":   {"kind": "track", "n": 6, "r": 27.5, "wheel": "t34", "drive": "rear", "rd": 34, "hd": 76, "ri": 32, "hi": 68, "rollers": 3, "T": 9, "idler": "disc"},
+ "is2":      {"kind": "track", "n": 6, "r": 27.5, "wheel": "t34", "drive": "rear", "rd": 34, "hd": 76, "ri": 32, "hi": 68, "rollers": 3, "T": 9, "idler": "disc"},
+ "valentine":{"kind": "track", "n": 6, "r": 24, "r_ends": 30.5, "wheel": "sherman", "drive": "rear", "rd": 30, "hd": 72, "ri": 30.5, "hi": 40, "rollers": 3, "T": 8, "idler": "disc"},
+ "rso":      {"kind": "track", "n": 4, "r": 42, "wheel": "t34", "drive": "front", "rd": 30, "hd": 72, "ri": 30, "hi": 66, "rollers": 0, "T": 8, "idler": "disc"},
+ "sdkfz250": {"kind": "halftrack", "n": 4, "r": 30, "wheel": "t34", "drive": "front", "rd": 26, "hd": 56, "ri": 26, "hi": 50, "rollers": 0, "T": 6, "idler": "disc", "front_wheel_r": 38},
+ "sdkfz251": {"kind": "halftrack", "n": 6, "r": 30, "wheel": "t34", "drive": "front", "rd": 26, "hd": 58, "ri": 26, "hi": 52, "rollers": 0, "T": 6, "idler": "disc", "front_wheel_r": 40},
+ "puma":     {"kind": "wheels", "n": 4, "r": 47}
+}

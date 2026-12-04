@@ -1,0 +1,67 @@
+{
+ "veh": "kv1s",
+ "n_refs": 2,
+ "L_body_cm": 680.0,
+ "anchor": "L_hull",
+ "L_anchor_spread": 0.0,
+ "H_wide_med_cm": 261.0,
+ "H_top_med_cm": 267.5,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 679,
+  "x_rear": -339,
+  "x_front": 340,
+  "H_cm": 266
+ },
+ "iou_loo_mean": 0.925,
+ "gun": {
+  "muzzle_x": 343.6,
+  "axis_h": 219.0,
+  "d": 16.3,
+  "d_end": 16.3,
+  "brake_len": 0.0,
+  "L_over_cm": 683.5,
+  "n": 2,
+  "spread_muzzle_x": 7.1
+ },
+ "refs": [
+  {
+   "key": "kv1s__37369_0",
+   "s_cm_per_px": 1.1909,
+   "L_anchor_est": 680,
+   "H_top_cm": 265.6,
+   "H_wide_cm": 259.6,
+   "gun": {
+    "muzzle_x": 347.1,
+    "axis_h": 216.7,
+    "d": 14.3,
+    "d_end": 14.3,
+    "brake_len": 0.0,
+    "L_over_cm": 687.1
+   },
+   "iou_loo_body": 0.925,
+   "iou_cons_body": 0.989
+  },
+  {
+   "key": "kv1s__37370_1",
+   "s_cm_per_px": 2.2819,
+   "L_anchor_est": 680,
+   "H_top_cm": 269.3,
+   "H_wide_cm": 262.4,
+   "gun": {
+    "muzzle_x": 340.0,
+    "axis_h": 221.3,
+    "d": 18.3,
+    "d_end": 18.3,
+    "brake_len": 0.0,
+    "L_over_cm": 680.0
+   },
+   "iou_loo_body": 0.925,
+   "iou_cons_body": 0.934
+  }
+ ]
+}

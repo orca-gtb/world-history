@@ -1,0 +1,42 @@
+{
+ "veh": "sdkfz250",
+ "n_refs": 2,
+ "L_body_cm": 456.0,
+ "anchor": "L_hull",
+ "L_anchor_spread": 0.0,
+ "H_wide_med_cm": 183.1,
+ "H_top_med_cm": 184.8,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 456,
+  "x_rear": -228,
+  "x_front": 228,
+  "H_cm": 180
+ },
+ "iou_loo_mean": 0.904,
+ "gun": null,
+ "refs": [
+  {
+   "key": "sdkfz250__37401_1",
+   "s_cm_per_px": 1.5354,
+   "L_anchor_est": 456,
+   "H_top_cm": 179.6,
+   "H_wide_cm": 179.6,
+   "iou_loo_body": 0.904,
+   "iou_cons_body": 0.98
+  },
+  {
+   "key": "sdkfz250__37402_2",
+   "s_cm_per_px": 1.0857,
+   "L_anchor_est": 456,
+   "H_top_cm": 190.0,
+   "H_wide_cm": 186.7,
+   "iou_loo_body": 0.904,
+   "iou_cons_body": 0.921
+  }
+ ]
+}

@@ -1,0 +1,676 @@
+{
+ "_doc": "Registry referensi fleet (lab). Gambar referensi dikirim Nanda 5 Des 2026 (01.15 WIB); lisensi tidak diketahui/berlisensi, jadi HANYA disimpan di scratchpad (fleet/refs/<id>.jpg), TIDAK di-commit. File ini hanya metadata. facing = arah depan kendaraan di gambar. region = kotak (pecahan lebar/tinggi) tempat pusat siluet yang dipilih. use: mask = ikut konsensus siluet; gun = ukur meriam; skip = tidak dipakai (alasan di note). crop = potong gambar dulu (pecahan); thr = ambang jarak warna; merge = gabung komponen kecil di dalam kotak (gambar garis); rect = kotak awal GrabCut (foto).",
+ "vehicles": {
+  "stuh42": [
+   {
+    "id": "37358",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37359",
+    "facing": "right",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "MiniArt StuH 42 Ausf.G late",
+    "crop": [
+     0,
+     0.38,
+     1,
+     0.95
+    ]
+   }
+  ],
+  "stug3g": [
+   {
+    "id": "37381",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37382",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "gambar garis",
+    "merge": true
+   },
+   {
+    "id": "37383",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "lembar MiniArt, tampak samping atas",
+    "crop": [
+     0.05,
+     0.14,
+     0.86,
+     0.52
+    ],
+    "thr": 45
+   },
+   {
+    "id": "37384",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "pakai Schuerzen, siluet beda"
+   }
+  ],
+  "isu152": [
+   {
+    "id": "37360",
+    "facing": "left",
+    "use": [
+     "mask"
+    ],
+    "note": "laras panjang tipis: kemungkinan ISU-122, dipakai untuk hull saja"
+   },
+   {
+    "id": "37361",
+    "facing": "left",
+    "region": [
+     0,
+     0,
+     1,
+     0.5
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "thr": 18
+   },
+   {
+    "id": "37362",
+    "facing": "left",
+    "use": [
+     "mask"
+    ],
+    "note": "kemungkinan ISU-122, hull saja"
+   },
+   {
+    "id": "37363",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   }
+  ],
+  "su152": [
+   {
+    "id": "37361",
+    "facing": "left",
+    "region": [
+     0,
+     0.5,
+     1,
+     1
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ]
+   }
+  ],
+  "valentine": [
+   {
+    "id": "37364",
+    "facing": "right",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "gambar garis",
+    "merge": true
+   }
+  ],
+  "is2": [
+   {
+    "id": "37365",
+    "facing": "right",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37366",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37367",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "crop": [
+     0.02,
+     0.02,
+     0.98,
+     0.33
+    ]
+   }
+  ],
+  "kv1s": [
+   {
+    "id": "37369",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37370",
+    "facing": "left",
+    "region": [
+     0,
+     0,
+     1,
+     0.5
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "varian KV-1 tidak pasti"
+   },
+   {
+    "id": "37368",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "KV-1 turret las, bukan KV-1S"
+   }
+  ],
+  "kv85": [
+   {
+    "id": "37372",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37371",
+    "facing": "right",
+    "region": [
+     0,
+     0,
+     1,
+     0.5
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "gambar garis 3 tampak",
+    "merge": true
+   }
+  ],
+  "panther": [
+   {
+    "id": "37374",
+    "facing": "left",
+    "region": [
+     0,
+     0,
+     1,
+     0.4
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37375",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37373",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "foto, latar ramai"
+   }
+  ],
+  "tiger2": [
+   {
+    "id": "37376",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "merge": true
+   },
+   {
+    "id": "37377",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37378",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "merge": true
+   },
+   {
+    "id": "37379",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "foto model, ada figur di atas"
+   },
+   {
+    "id": "37380",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "crop": [
+     0,
+     0.22,
+     1,
+     0.62
+    ]
+   }
+  ],
+  "stug4": [
+   {
+    "id": "37386",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37388",
+    "facing": "left",
+    "region": [
+     0,
+     0.55,
+     0.65,
+     1
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37385",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "Schuerzen"
+   },
+   {
+    "id": "37387",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "Schuerzen"
+   }
+  ],
+  "grille": [
+   {
+    "id": "37392",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "foto Ausf. M, meriam terangkat; GrabCut gagal (hanya hull bawah yang tertangkap)",
+    "rect": [
+     0.01,
+     0.1,
+     0.99,
+     0.98
+    ]
+   },
+   {
+    "id": "37390",
+    "facing": "left",
+    "use": [
+     "mask"
+    ],
+    "note": "foto IWM kecil",
+    "crop": [
+     0,
+     0,
+     1,
+     0.79
+    ]
+   },
+   {
+    "id": "37391",
+    "facing": "right",
+    "use": [
+     "skip"
+    ],
+    "note": "Ausf. H (tata letak beda), latar foto"
+   },
+   {
+    "id": "37389",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "bukan Grille 38(t), kemungkinan Grille 17"
+   }
+  ],
+  "nashorn": [
+   {
+    "id": "37393",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37394",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37395",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   }
+  ],
+  "jagdpz4": [
+   {
+    "id": "37396",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37397",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "crop": [
+     0,
+     0.305,
+     0.7,
+     0.58
+    ],
+    "note": "lembar 3 tampak, tampak samping kedua (menghadap kiri)"
+   },
+   {
+    "id": "37398",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "render 3D"
+   },
+   {
+    "id": "37399",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "Thoma-Schuerzen"
+   },
+   {
+    "id": "37400",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "IV/70(A), superstruktur beda"
+   }
+  ],
+  "sdkfz250": [
+   {
+    "id": "37401",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "crop": [
+     0,
+     0.12,
+     0.66,
+     0.53
+    ],
+    "note": "crop ikut bingkai gambar (garis kotak) -> skip, dicek lewat overlay"
+   },
+   {
+    "id": "37401",
+    "facing": "right",
+    "use": [
+     "mask"
+    ],
+    "crop": [
+     0,
+     0.5,
+     0.66,
+     1
+    ]
+   },
+   {
+    "id": "37402",
+    "facing": "left",
+    "use": [
+     "mask"
+    ]
+   },
+   {
+    "id": "37403",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "render, ada figur, rangka antena dan bayangan dasar"
+   }
+  ],
+  "puma": [
+   {
+    "id": "37404",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ]
+   },
+   {
+    "id": "37405",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "foto, bayangan tanah menyatu dengan siluet"
+   },
+   {
+    "id": "37406",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "gambar garis",
+    "merge": true
+   }
+  ],
+  "rso": [
+   {
+    "id": "37407",
+    "facing": "left",
+    "use": [
+     "mask"
+    ]
+   },
+   {
+    "id": "37408",
+    "facing": "right",
+    "use": [
+     "skip"
+    ],
+    "crop": [
+     0.1,
+     0.25,
+     0.97,
+     0.47
+    ],
+    "note": "dua tampilan bertumpuk; crop memotong terpal/track -> skip (dicek lewat lembar debug)"
+   },
+   {
+    "id": "37408",
+    "facing": "right",
+    "use": [
+     "skip"
+    ],
+    "crop": [
+     0.1,
+     0.58,
+     0.97,
+     0.84
+    ],
+    "note": "dua tampilan bertumpuk; crop memotong terpal/track -> skip (dicek lewat lembar debug)"
+   },
+   {
+    "id": "37409",
+    "facing": "right",
+    "use": [
+     "skip"
+    ],
+    "note": "RSO/PaK 40, latar foto"
+   }
+  ],
+  "sdkfz251": [
+   {
+    "id": "37410",
+    "facing": "left",
+    "use": [
+     "mask"
+    ]
+   },
+   {
+    "id": "37411",
+    "facing": "left",
+    "use": [
+     "mask"
+    ]
+   },
+   {
+    "id": "37412",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "crop": [
+     0,
+     0,
+     0.7,
+     0.22
+    ],
+    "note": "lembar dengan blok teks yang menempel ke siluet"
+   },
+   {
+    "id": "37412",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "crop": [
+     0,
+     0.22,
+     0.7,
+     0.46
+    ],
+    "note": "lembar dengan blok teks yang menempel ke siluet"
+   },
+   {
+    "id": "37412",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "crop": [
+     0,
+     0.46,
+     0.7,
+     0.72
+    ],
+    "note": "lembar dengan blok teks yang menempel ke siluet"
+   },
+   {
+    "id": "37412",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "crop": [
+     0,
+     0.73,
+     0.7,
+     0.97
+    ],
+    "note": "lembar dengan blok teks yang menempel ke siluet"
+   },
+   {
+    "id": "37413",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "varian campur (251/10, ranting)"
+   }
+  ]
+ }
+}
