@@ -1,0 +1,141 @@
+{
+ "_meta": {
+  "purpose": "Entri registry yang DISIAPKAN (staging) untuk representasi T-34 obr. 1942 Varian A yang disetujui operator. BELUM digabung ke production/packs/ww2/assets.json.",
+  "approved_by": "Nanda (operator), 4 Des 2026, setelah kuis v2",
+  "target_pack": "ww2",
+  "merge_status": "staged — menunggu review operator; juga butuh renderer produksi (lihat merge_blockers)",
+  "merge_blockers": [
+   "Renderer belum ada di production/packs/ww2/components. Komponen masih di lab/v3/vehicles/core (solve-side.ts, render-side.tsx, glyph.tsx). Port ke pack = pekerjaan terpisah yang butuh persetujuan.",
+   "Persetujuan operator atas isi entri ini (need/evidence/kpi) sebelum merge."
+  ],
+  "excluded": [
+   {"what": "glif 32 px (dan ukuran < 48 px)", "status": "NOT APPROVED", "reason": "kuis v2 @32: arah samping 2/4, hull 3/8, meriam 3/8, identitas 1/12; T-34 dibaca Panzer IV 3/4"},
+   {"what": "atap hatch+cupola (kubah komandan)", "status": "ditunda", "reason": "belum ada sumber"},
+   {"what": "foto Q3 dan siluet telusurannya", "status": "dilarang di aset produksi", "reason": "CC BY-SA 3.0; hanya angka ukur yang dipakai"}
+  ],
+  "test_basis": "lab/v3/validation/quiz_v2/RESULTS.md — uji internal, 1 responden (operator, sudah mengenal aset), bukan validasi eksternal",
+  "schema_note": "Kolom wajib engine (registry.py ASSET_REQUIRED) + kolom tata kelola SMW: need, evidence, confidence, limitations, kpi."
+ },
+ "assets": [
+  {
+   "id": "t34_obr42_side",
+   "name": "T-34/76 obr. 1942 — profil samping (Varian A, a.3, atap 2 palka)",
+   "kind": "vehicle",
+   "faction": "soviet",
+   "designation": "T-34/76 obr. 1942, pabrik umum, atap turret 2 palka, tanpa kubah",
+   "renderer": "ww2.vehicle_v3_side",
+   "renderer_props": {"spec": "t34_obr42.spec.json", "roof": "2hatch"},
+   "size_cm": {"length": 662, "hull_length": 592, "length_note": "dari spec a.3 (overall_length, hull_length); tingkat keyakinan di confidence.json"},
+   "components": ["hull", "turret (P1T)", "mantlet group (Q3T)", "main gun", "road wheels (5)", "sprocket", "idler", "tracks", "2 roof hatches (rounded)"],
+   "profiles": ["static"],
+   "version": "3.0.0-a.3",
+   "status": "staged",
+   "approval": {"status": "APPROVED WITH LIMITATIONS", "by": "Nanda", "date": "2026-12-04"},
+   "provenance": {
+    "method": "procedural-svg (spec-driven solver)",
+    "source": "lab/v3/vehicles/packs/ww2/t34_obr42.ts + lab/v3/vehicles/core/solve-side.ts + render-side.tsx",
+    "spec": "lab/v3/vehicles/packs/ww2/t34_obr42.spec.json (spec_version a.3; riwayat was_rev1/was_rev2 per nilai)",
+    "references": ["spec sources R*/P1T/Q3T (lihat spec.sources)", "refs/p1_identity_trace.json", "refs/q3_outline_trace.json (angka ukur saja)"],
+    "audit_trail": ["f53a207 batch 2", "41793ed revisi identitas a.3", "5c2251a lisensi Q3 + confidence", "0478ed7 kuis v1", "0760892/5e5c77e/52a4435 kuis v2"]
+   },
+   "license": {"status": "owned", "note": "digambar dengan kode; tanpa foto pihak ketiga di aset. Atribusi Q3 (Denis Apel, CC BY-SA 3.0) dicatat bila angka ukurnya dikutip."},
+   "need": "Profil samping T-34 yang terbaca sebagai T-34 (bukan Sherman) untuk adegan sinematik/diagram episode Front Timur.",
+   "evidence": [
+    "Operator menilai v3a rev1 'terlihat seperti Sherman' (revisi identitas, commit 41793ed).",
+    "Ciri siluet a.3 vs Sherman v2: rasio tinggi/panjang 0,404 vs 0,442; puncak turret x 0,596 vs 0,444 (out/identity/identity_features.json).",
+    "Episode wh-001 (Minsk) menyebut penjepit tank Soviet (INTAKE_QG0 H5); QG0 belum disetujui, jadi pemakaian nyata belum ada."
+   ],
+   "confidence": {"file": "lab/v3/vehicles/packs/ww2/t34_obr42.confidence.json", "counts": {"A": 18, "B": 7, "C": 29, "D": 10}, "rule": "level C/D wajib tetap berlabel provisional/asumsi"},
+   "limitations": [
+    "Mewakili T-34 obr. 1942 pabrik umum, bukan semua varian/pabrik/batch.",
+    "29 nilai level C tetap provisional.",
+    "Tanpa kubah komandan.",
+    "Tidak untuk klaim dimensi presisi."
+   ],
+   "kpi": [
+    {"metric": "dipakai di episode yang lolos QG5", "baseline": 0, "target": ">= 1", "measured": "n/a"},
+    {"metric": "temuan QA 'salah identitas tank' per episode", "baseline": "n/a", "target": 0, "measured": "n/a"},
+    {"metric": "waktu menempatkan aset di scene (menit)", "baseline": "n/a", "target": "diukur di pemakaian pertama", "measured": "n/a"}
+   ]
+  },
+  {
+   "id": "t34_obr42_top_glyph",
+   "name": "T-34/76 obr. 1942 — glif tampak atas (bergaya)",
+   "kind": "glyph",
+   "faction": "soviet",
+   "designation": "glif bergaya tampak atas, hull + arah meriam independen",
+   "renderer": "ww2.glyph_v3_top",
+   "renderer_props": {"style": "t34_obr42.glyph-style.json"},
+   "components": ["hull", "tracks (ujung terlihat)", "turret heksagonal", "barrel (yaw independen)", "rear deck panel"],
+   "profiles": ["static"],
+   "version": "3.0.0-v3d",
+   "status": "staged",
+   "approval": {"status": "APPROVED WITH LIMITATIONS", "by": "Nanda", "date": "2026-12-04", "scope": "representasi bergaya saja"},
+   "size_px": {"min": 48},
+   "provenance": {
+    "method": "procedural-svg glyph",
+    "source": "lab/v3/vehicles/core/glyph.tsx (GlyphTop)",
+    "style": "lab/v3/vehicles/packs/ww2/t34_obr42.glyph-style.json (kind H-style)",
+    "audit_trail": ["f53a207 varian D", "0478ed7 kuis v1", "52a4435 kuis v2"]
+   },
+   "license": {"status": "owned", "note": "digambar dengan kode"},
+   "need": "Menunjukkan arah gerak hull dan arah meriam unit T-34 di peta.",
+   "evidence": [
+    "Kuis v2 @48 (uji internal): hull 16/16, meriam 16/16.",
+    "Kuis v1: klasifier otomatis gagal di arah meriam saat yaw != 0 (keterbatasan alat, bukan glif)."
+   ],
+   "confidence": {"level": "D (asumsi desain)", "detail": "lebar turret 170 cm dan dek mesin 190 cm = H-style, belum bersumber"},
+   "limitations": [
+    "Glif bergaya saja; bukan referensi dimensi.",
+    "Lebar turret 170 cm dan dek 190 cm berlabel asumsi.",
+    "Tidak untuk adegan yang membandingkan ukuran historis.",
+    "Ukuran minimum 48 px."
+   ],
+   "kpi": [
+    {"metric": "akurasi arah hull/meriam @48 (kuis)", "baseline": "16/16, 16/16 (internal, 1 responden)", "target": "pertahankan >= 14/16 dan >= 13/16 pada uji berikutnya", "measured": "16/16, 16/16"},
+    {"metric": "dipakai di peta episode yang lolos QG5", "baseline": 0, "target": ">= 1", "measured": "n/a"}
+   ]
+  },
+  {
+   "id": "t34_obr42_glyph48",
+   "name": "T-34/76 obr. 1942 — glif peta 48 px (samping + atas)",
+   "kind": "glyph",
+   "faction": "soviet",
+   "designation": "glif kecil, digambar natif per ukuran",
+   "renderer": "ww2.glyph_v3",
+   "renderer_props": {"style": "t34_obr42.glyph-style.json", "views": ["side", "top"]},
+   "components": ["siluet samping (GlyphSide)", "tampak atas (GlyphTop)"],
+   "profiles": ["static"],
+   "version": "3.0.0-v3d",
+   "status": "staged",
+   "approval": {"status": "APPROVED WITH LIMITATIONS", "by": "Nanda", "date": "2026-12-04", "scope": "penggunaan internal/terbatas"},
+   "size_px": {"min": 48, "rule": "render di bawah 48 px DILARANG; 32 px NOT APPROVED"},
+   "provenance": {
+    "method": "procedural-svg glyph, natif per ukuran (bukan model penuh diperkecil)",
+    "source": "lab/v3/vehicles/core/glyph.tsx",
+    "audit_trail": ["f53a207", "0478ed7 kuis v1 (tidak terverifikasi buta)", "0760892/5e5c77e/52a4435 kuis v2"]
+   },
+   "license": {"status": "owned", "note": "digambar dengan kode"},
+   "need": "Penanda unit T-34 di peta yang arah dan jenisnya terbaca di ukuran kecil.",
+   "evidence": [
+    "Kuis v2 @48 (uji internal, 1 responden yang sudah mengenal aset): samping 8/8, hull 16/16, meriam 16/16, T-34 4/4, Sherman 4/4, T-34 tertukar 0.",
+    "Panzer IV @48: 0/4 (semua 'tidak dikenali').",
+    "Kuis v2 @32: gagal (identitas 1/12; T-34 dibaca Panzer IV 3/4) -> dasar batas minimum 48 px."
+   ],
+   "confidence": {"level": "uji internal", "detail": "n=1 responden, 4 soal identitas per jenis; IK 95% untuk 4/4 = 40–100%, 16/16 = 79–100%"},
+   "limitations": [
+    "Ukuran minimum 48 px; 32 px dan lebih kecil tidak boleh dipakai.",
+    "Penggunaan internal/terbatas; tidak ada klaim terbaca oleh penonton umum.",
+    "Diuji oleh satu responden yang sudah mengenal aset; bukan validasi eksternal.",
+    "Pembeda jenis hanya terbukti T-34 vs Sherman v2; Panzer IV tidak pernah dikenali (0/8).",
+    "Pengecoh adalah model v2 yang belum diaudit."
+   ],
+   "kpi": [
+    {"metric": "akurasi arah @48 (samping/hull/meriam)", "baseline": "8/8, 16/16, 16/16 (internal)", "target": ">= 7/8, >= 14/16, >= 13/16", "measured": "8/8, 16/16, 16/16"},
+    {"metric": "identitas T-34 @48, salah tukar", "baseline": "4/4, 0", "target": "4/4, 0", "measured": "4/4, 0"},
+    {"metric": "pemakaian di bawah 48 px", "baseline": 0, "target": 0, "measured": 0},
+    {"metric": "dipakai di peta episode yang lolos QG5", "baseline": 0, "target": ">= 1", "measured": "n/a"}
+   ]
+  }
+ ]
+}

@@ -257,4 +257,17 @@ Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 - Hasil: `validation/quiz_v2/RESULTS.md`, detail per soal `scored.json`.
 - 48 px: arah samping 8/8, hull 16/16, meriam 16/16; identitas T-34 4/4, Sherman 4/4, Panzer IV 0/4 (semua "tidak dikenali"). Semua ambang pra-registrasi lulus.
 - 32 px: arah 2/4, 3/8, 3/8; identitas 1/12; T-34 dibaca Panzer IV 3/4. Tidak layak.
-- Klasifikasi: uji internal (satu responden, operator). Bukan blind test terverifikasi. Status glif 48 px menunggu keputusan operator.
+- Klasifikasi: uji internal (satu responden, operator yang sudah mengenal aset). Bukan blind test terverifikasi, bukan validasi eksternal.
+
+### Status final Varian A (Nanda, 4 Des 2026)
+| Representasi | Status | Batas utama |
+|---|---|---|
+| Profil samping a.3, 2 palka | APPROVED WITH LIMITATIONS | level C provisional, tanpa kubah, pabrik umum |
+| Profil atas | APPROVED WITH LIMITATIONS | bergaya saja, turret 170/dek 190 asumsi |
+| Glif 48 px | APPROVED WITH LIMITATIONS | internal/terbatas, minimum 48 px, hanya T-34 vs Sherman terbukti |
+| Glif 32 px | NOT APPROVED | tidak masuk registry |
+
+- Panzer IV tidak pernah dikenali (0/8); keterbatasan ini ikut dikutip di setiap pemakaian hasil kuis.
+- Registry: entri **staging** di `registry/variant_a.staging.json`, cek `audit/registry_staging_check.py`. Belum digabung ke `production/packs/ww2/assets.json` (renderer v3 belum di-port).
+- Detail: `validation/VARIANT_A_DECISION.md` §9.
+

@@ -135,3 +135,36 @@ Rincian: `quiz_v2/RESULTS.md`. Ringkas:
 - 32 px tidak layak: T-34 dibaca Panzer IV 3/4.
 - Klasifikasi: uji internal, satu responden, kerahasiaan kunci prosedural.
 
+## 9. Keputusan operator final (Nanda, 4 Des 2026, setelah kuis v2)
+
+| Representasi | Status | Batas penggunaan |
+|---|---|---|
+| Profil samping a.3, atap 2 palka | **APPROVED WITH LIMITATIONS** | T-34 obr. 1942 pabrik umum. 29 nilai level C tetap provisional. Tanpa kubah komandan. Tidak mewakili semua varian/batch. Tidak untuk klaim dimensi presisi. |
+| Profil atas | **APPROVED WITH LIMITATIONS** | Representasi bergaya saja. Turret 170 cm dan dek 190 cm berlabel asumsi. Tidak untuk perbandingan dimensi historis. Minimum 48 px. |
+| Glif 48 px | **APPROVED WITH LIMITATIONS** | Penggunaan internal/terbatas. **Minimum 48 px.** Pembeda jenis hanya terbukti T-34 vs Sherman v2. Tanpa klaim terbaca penonton umum. |
+| Glif 32 px | **NOT APPROVED** | Tidak boleh masuk registry produksi. |
+
+### Dasar keputusan: kuis v2 (uji internal)
+
+| Ukuran | Samping | Hull | Meriam | T-34 | Sherman | Panzer IV |
+|---|---|---|---|---|---|---|
+| 48 px | 8/8 | 16/16 | 16/16 | 4/4 | 4/4 | 0/4 |
+| 32 px | 2/4 | 3/8 | 3/8 | 0/4 | 1/4 | 0/4 |
+
+### Keterbatasan yang wajib ikut dikutip bersama hasil
+
+- **Satu responden, yaitu operator yang sudah mengenal aset.** Ini uji internal, **bukan validasi eksternal** dan bukan blind test terverifikasi.
+- Kerahasiaan kunci hanya prosedural (Claude punya akses root dan melihat lembar soal untuk cek render).
+- Sampel kecil: 4 soal identitas per jenis per ukuran. IK 95% untuk 4/4 = 40–100%, untuk 16/16 = 79–100%.
+- **Panzer IV gagal dikenali di semua ukuran (0/8)**: 48 px semua "tidak dikenali", 32 px 1 dibaca Sherman, 1 "tidak dikenali", 2 kosong. Penyebab tidak bisa dipisahkan antara model Panzer IV v2 (belum diaudit) dan keakraban responden. Akibatnya, pembeda jenis hanya terbukti untuk T-34 vs Sherman v2.
+- Di 32 px, T-34 dibaca Panzer IV 3 dari 4 kali. Ini dasar larangan 32 px.
+- Bagian identitas dikerjakan 32 px dulu, jadi ada kemungkinan efek belajar di 48 px.
+
+Hasil kuis tidak diubah. Rincian: `quiz_v2/RESULTS.md`, `quiz_v2/scored.json`.
+
+### Registry
+
+Entri disiapkan (staging) di `../registry/variant_a.staging.json`: `t34_obr42_side`, `t34_obr42_top_glyph`, `t34_obr42_glyph48`. Tiap entri berisi need, evidence, confidence, limitations, KPI. Glif punya `size_px.min = 48`. Tidak ada entri 32 px.
+
+**Belum digabung ke `production/packs/ww2/assets.json`.** Penghalang: renderer v3 masih di `lab/v3/vehicles/core` dan belum di-port ke pack produksi; port itu pekerjaan terpisah yang menunggu persetujuan. Cek skema di memori (tanpa menulis ke produksi): `python3 -I lab/v3/audit/registry_staging_check.py`.
+
