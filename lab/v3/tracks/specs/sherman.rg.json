@@ -1,0 +1,30 @@
+{
+  "id": "m4_vvss_rg", "frame": "cm, frame v2 (x maju, h ke atas, tanah 0, hull -294..294)",
+  "values": {
+    "T":              { "value": 5,     "kind": "D", "level": "D", "src": "-", "note": "tebal blok karet; tidak ditemukan" },
+    "pitch":          { "value": 15.24, "kind": "S", "level": "A", "src": "R-TM9-731A", "note": "6 in; juga R-TM9-759 (primer, OCR)" },
+    "links":          { "value": 79,    "kind": "S", "level": "A", "src": "R-TM9-731A", "note": "79 blok/track (OCR); dikuatkan R-M4-RU" },
+    "belt_length":    { "value": 1204,  "kind": "F", "level": "A", "src": "R-TM9-731A", "note": "79 x 15,24 cm; batasan mekanis untuk skala G2" },
+    "wheel_n":        { "value": 6,     "kind": "S", "level": "A", "src": "R-M4-RU", "note": "3 bogie x 2 roda" },
+    "roller_n":       { "value": 3,     "kind": "S", "level": "A", "src": "R-M4-RU", "note": "1 roller balik per bogie" },
+    "g1_wheels_x":    { "value": [123, 71, 5, -47, -119, -171], "kind": "D", "level": "D", "src": "V2", "note": "G1: posisi roda v2 dipertahankan" },
+    "wheel_r":        { "value": 28,    "kind": "D", "level": "D", "src": "V2", "note": "r v2; dalam rentang foto 0,185-0,23 P" },
+    "g1_sprocket_x":  { "value": 252,   "kind": "D", "level": "D", "src": "V2", "note": "" },
+    "g1_idler_x":     { "value": -258,  "kind": "D", "level": "D", "src": "V2", "note": "" },
+    "rollers_x_v2":   { "value": [100, -24, -148], "kind": "D", "level": "D", "src": "V2", "note": "di tengah bogie" },
+    "pair_ratio_dP":  { "value": 0.60,  "kind": "F", "level": "C", "src": "P-NYSMM", "note": "jarak roda dalam bogie / jarak antar bogie; fit proyektif rms 3,5 px (v2: 0,43)" },
+    "idler_behind_P": { "value": 0.43,  "kind": "F", "level": "C", "src": "P-NYSMM", "note": "hub idler di belakang hub roda paling belakang (v2: 0,72 P)" },
+    "sprocket_ahead_P": { "value": 0.319, "kind": "F", "level": "C", "src": "P-NYSMM", "note": "hub sproket di depan hub roda paling depan (v2: 1,07 P)" },
+    "sprocket_r":     { "value": 30,    "kind": "D", "level": "D", "src": "V2", "note": "r kontak; foto: ujung gigi ~0,26 P" },
+    "idler_r":        { "value": 27,    "kind": "D", "level": "D", "src": "V2", "note": "foto ~0,19 P" },
+    "sprocket_hub_above_rw_hub_P": { "value": 0.32, "kind": "F", "level": "C", "src": "P-NYSMM", "note": "" },
+    "idler_hub_above_rw_hub_P":    { "value": 0.31, "kind": "F", "level": "C", "src": "P-NYSMM", "note": "" },
+    "upper_run_above_rw_hub_P":    { "value": 0.53, "kind": "F", "level": "C", "src": "P-NYSMM", "note": "permukaan dalam run atas; roller ditempatkan menyentuh run ini" },
+    "g1_roller_hub_h": { "value": 72,   "kind": "D", "level": "D", "src": "V2", "note": "G1 memakai tinggi roller v2" },
+    "roller_r":       { "value": 8.5,   "kind": "D", "level": "D", "src": "V2", "note": "" },
+    "idler_rear_clear": { "value": 6,   "kind": "D", "level": "D", "src": "P-NYSMM", "note": "G2: tepi belakang idler 6 cm di depan ujung hull (foto: idler hampir di ujung belakang)" },
+    "sag_per_span":   { "value": 0.02,  "kind": "D", "level": "D", "src": "-", "note": "" },
+    "sag_max":        { "value": 3,     "kind": "D", "level": "D", "src": "-", "note": "" },
+    "grousers":       { "value": "plain", "kind": "S", "level": "A", "src": "R-TM9-731A", "note": "'Rubber block' (track karet halus); foto P-NYSMM memakai track baja bergrouser = varian lain" }
+  }
+}

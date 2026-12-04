@@ -1,0 +1,14 @@
+{
+  "id": "t34_obr42_rg", "frame": "cm, frame lab T-34 a.3 (x maju, h ke atas, tanah 0)",
+  "values": {
+    "positions":      { "value": "SideGeo a.3", "kind": "S", "level": "-", "src": "T34-A3", "note": "x/h roda, sproket, idler, T diambil apa adanya dari solveSide(t34Input) - tidak diubah" },
+    "wheel_r":        { "value": 41.5,  "kind": "S", "level": "A", "src": "R-T34-RU", "note": "Ø830 mm (verbatim)" },
+    "rollers":        { "value": 0,     "kind": "S", "level": "A", "src": "R-T34-EN", "note": "tanpa roller balik: run atas bertumpu di puncak roda jalan" },
+    "links":          { "value": 72,    "kind": "S", "level": "A", "src": "R-T34-RU", "note": "model kemudian 500 mm/72; spec a.3 juga 72" },
+    "pitch":          { "value": "derived", "kind": "F", "level": "C", "src": "T34-A3", "note": "= panjang sabuk tengah / 72 (tidak ada sumber pitch)" },
+    "drive_rollers":  { "value": 6,     "kind": "S", "level": "A", "src": "R-T34-RU", "note": "6 roller di antara bibir sproket" },
+    "sag_per_span":   { "value": 0.06,  "kind": "D", "level": "D", "src": "-", "note": "kendur run atas di antara roda besar; belum diukur dari foto" },
+    "sag_max":        { "value": 5,     "kind": "D", "level": "D", "src": "-", "note": "" },
+    "grousers":       { "value": "waffle", "kind": "D", "level": "D", "src": "-", "note": "permukaan luar track baja bertonjolan; pola tidak bersumber" }
+  }
+}

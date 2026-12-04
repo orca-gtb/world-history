@@ -1,0 +1,30 @@
+{
+  "id": "pz4_ausf_h_rg", "frame": "cm, frame v2 (x maju, h ke atas, tanah 0, hull -294..294)",
+  "values": {
+    "T":              { "value": 3.5,  "kind": "D", "level": "D", "src": "-", "note": "tebal pelat track; tidak ditemukan di sumber" },
+    "pitch":          { "value": 12,   "kind": "S", "level": "A", "src": "R-PZ4-RU", "note": "120 mm, ringkasan [S] dgn catatan kaki [47]; tersier" },
+    "links_ref":      { "value": 99,   "kind": "S", "level": "A", "src": "R-PZ4-RU", "note": "99 link sejak Ausf. F (101 sebelumnya), ringkasan [S]; dipakai sebagai UJI panjang sabuk, bukan input" },
+    "wheel_r":        { "value": 23.5, "kind": "S", "level": "A", "src": "R-PZ4-RU", "note": "Ø470 mm, ringkasan [S], catatan kaki [47]" },
+    "wheel_n":        { "value": 8,    "kind": "S", "level": "A", "src": "R-PZ4-EN", "note": "8 per sisi" },
+    "bogie_pairs":    { "value": [[1,2],[3,4],[5,6],[7,8]], "kind": "S", "level": "A", "src": "R-PZ4-EN", "note": "bogie ganda pegas daun -> 4 bogie x 2 roda; nomor roda dari depan" },
+    "wheel_spacing_uniform": { "value": "ya", "kind": "F", "level": "C", "src": "P-THUN", "note": "fit proyektif 8 hub: jarak seragam rms 1,2 px; hipotesis berpasangan d/P terbaik 0,50 (= seragam)" },
+    "wheel_pitch":    { "value": 52,   "kind": "F", "level": "C", "src": "P-THUN", "tol": 3, "note": "celah ban/jarak hub 0,09-0,10 -> D/p 0,90 -> p = 47/0,90; rentang 50-54" },
+    "rw1_from_fender_rear_p": { "value": 9.47, "kind": "F", "level": "C", "src": "P-THUN", "note": "ujung fender belakang di 9,47 p di belakang R1 (fit proyektif)" },
+    "fender_rear_x":  { "value": -294, "kind": "D", "level": "D", "src": "V2", "note": "jangkar: ujung belakang hull v2 dianggap = ujung fender di foto" },
+    "sprocket_ahead_p": { "value": 1.069, "kind": "F", "level": "C", "src": "P-THUN", "note": "hub sproket 1,07 p di depan hub R1" },
+    "sprocket_tip_r": { "value": 34,   "kind": "F", "level": "C", "src": "P-THUN", "tol": 2, "note": "Ø ujung gigi 65-70 cm (arah horizontal 65,5, vertikal ~70)" },
+    "sprocket_hub_above_rw_hub": { "value": 36, "kind": "F", "level": "C", "src": "P-THUN", "tol": 5, "note": "115 px di atas garis hub roda, skala vertikal lokal" },
+    "idler_behind_p": { "value": 1.256, "kind": "F", "level": "C", "src": "P-THUN", "note": "hub idler 1,26 p di belakang R8" },
+    "idler_r":        { "value": 31,   "kind": "F", "level": "C", "src": "P-THUN", "tol": 5, "note": "Ø 57-73 tergantung sumbu ukur (tidak konsisten); nilai tengah" },
+    "idler_hub_above_rw_hub": { "value": 36, "kind": "F", "level": "C", "src": "P-THUN", "tol": 5, "note": "" },
+    "idler_spokes":   { "value": 8,    "kind": "F", "level": "C", "src": "P-THUN", "note": "hitungan jari-jari di foto" },
+    "rollers_p":      { "value": [0.614, 2.426, 4.522, 6.397], "kind": "F", "level": "C", "src": "P-THUN", "note": "posisi 4 roller balik dari R1 (satuan p); ~di atas tengah tiap bogie" },
+    "roller_n":       { "value": 4,    "kind": "S", "level": "A", "src": "R-PZ4-RU", "note": "4 roller (sebagian Ausf. J: 3)" },
+    "roller_r":       { "value": 10,   "kind": "F", "level": "C", "src": "P-THUN", "tol": 2, "note": "Ø ~20 cm" },
+    "roller_hub_above_rw_hub": { "value": 64, "kind": "F", "level": "C", "src": "P-THUN", "tol": 5, "note": "-> run atas ~50 cm di atas puncak roda" },
+    "bogie_top_above_hub": { "value": 34, "kind": "H", "level": "D", "src": "P-THUN", "note": "bentuk braket bogie disederhanakan (trapesium); tinggi dari kesan foto, tidak diukur" },
+    "sag_per_span":   { "value": 0.015, "kind": "D", "level": "D", "src": "-", "note": "run atas hampir lurus di foto" },
+    "sag_max":        { "value": 2.5,  "kind": "D", "level": "D", "src": "-", "note": "" },
+    "grousers":       { "value": "cleat", "kind": "D", "level": "D", "src": "-", "note": "tonjolan luar per link; bentuk disederhanakan" }
+  }
+}

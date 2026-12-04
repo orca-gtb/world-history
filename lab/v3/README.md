@@ -271,3 +271,9 @@ Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 - Registry: entri **staging** di `registry/variant_a.staging.json`, cek `audit/registry_staging_check.py`. Belum digabung ke `production/packs/ww2/assets.json` (renderer v3 belum di-port).
 - Detail: `validation/VARIANT_A_DECISION.md` §9.
 
+
+## Track System Refinement (4 Des 2026, lab saja)
+- Kode: `lab/v3/tracks/` (solver sabuk, renderer running gear, salinan bodi v2/a.3 yang dicek identik, spec ber-sumber `specs/*.rg.json`).
+- Render/metrik: `lab/v3/audit/tracks_render.mjs`, `lab/v3/audit/tracks_metrics.py`.
+- Laporan + contact sheet: `lab/v3/validation/tracks/REPORT.md`.
+- Rekomendasi sementara: Panzer IV B, T-34 A, Sherman G2-B. Menunggu review visual; belum ada port/merge.
