@@ -249,4 +249,4 @@ Laporan lengkap: `validation/VARIANT_A_DECISION.md`. Data: `validation/quiz_huma
 
 Kuis manusia: 12/12 glif, 17/17 item. Status: **tidak terverifikasi buta**, karena kunci sempat tercetak di log sesi dan kuis bias 6/7 "kiri". Klasifier otomatis: 9/12, semua kesalahan di arah meriam tampak atas.
 
-Commit: `f53a207` → `41793ed` → `5c2251a` → (validasi ini).
+Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).

@@ -12,7 +12,7 @@ Commit terkait:
 | `41793ed` | revisi identitas a.3 |
 | `5c2251a` | lisensi Q3, level keyakinan, ciri siluet |
 
-Commit validasi ini dicatat di README.
+Commit validasi ini: `0478ed7`.
 
 ## 1. Kuis manusia
 
