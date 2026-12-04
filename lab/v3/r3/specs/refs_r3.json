@@ -1,0 +1,686 @@
+{
+ "_doc": "R3 (4 Des 2026). Nilai piksel (hub_x, hub_y, D_px, front/rear, ground_y, upper_top_y) DISALIN APA ADANYA dari refs_r2.json (bacaan ulang read2); measure_r3.py memastikan kesamaannya. Yang baru di R3: identifikasi varian per kelompok, jenis gambar, komponen terlihat, izin pakai per besaran (use), sumber skala. Data r2 tidak diubah.",
+ "access_date": "2026-12-04",
+ "provided_by": "Nanda (unggahan chat), URL asli n/a",
+ "scale": {
+  "panzer4": "unit = jarak roda p terukur di gambar yang sama (rata-rata 7 celah). cm = rasio x p aset (52 cm, level C dari P-THUN). Cek silang: D 47 cm (R-PZ4-RU, tersier).",
+  "t34": "unit = L, rata-rata jarak hub R1-R5 / 4. cm = rasio x L aset a.3 (91,25 cm). Cek silang: D 83 cm (R-T34-RU, tersier).",
+  "sherman": "unit = P, jarak antar-pusat bogie. cm = rasio x P model G2 (145,65 cm, diturunkan dari sabuk 79 x 6 in). Ini ESTIMASI skala model, bukan ukuran fisik terverifikasi."
+ },
+ "refs": {
+  "T1": {
+   "tank": "t34",
+   "vehicle": "T-34-76",
+   "variant_group": "t34_cast1941_42",
+   "variant_id": "T-34-76 turret cor membulat (gaya 1941/42), roda bersalut karet",
+   "variant_confidence": "sedang: turret saja; pabrik/tahun tidak terkonfirmasi",
+   "image_type": "photograph (cut-out, background removed)",
+   "visible": [
+    "5 roda Christie",
+    "idler depan",
+    "sproket belakang (roller)",
+    "run atas di atas roda",
+    "run bawah"
+   ],
+   "use": {
+    "spacing": true,
+    "ends": true,
+    "radii": true,
+    "heights": true,
+    "slopes": true,
+    "upper": true,
+    "hull": false
+   },
+   "excl_note": "Kelompok terpisah dari obr. 1942/43 (turret beda). Running gear Christie 5 roda satu keluarga, tetapi kesamaan geometri ujung belum terbukti.",
+   "origin": "watermark alamy, ID 2JA86NM",
+   "license": "stok berlisensi (rights-managed/royalty); tidak boleh dipakai sebagai aset; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "tampak hampir ortografis; lensa/jarak tidak diketahui, potongan latar bisa memotong tepi track",
+   "warn_r2": null,
+   "px": {
+    "facing": "kanan",
+    "D_px": 64,
+    "D_sig": 1.5,
+    "hub_x": [
+     433.1,
+     353.8,
+     267.0,
+     192.8,
+     118.3
+    ],
+    "hub_y": 178.4,
+    "front": {
+     "kind": "idler",
+     "x": 502,
+     "y": 170,
+     "r": 22
+    },
+    "rear": {
+     "kind": "sprocket",
+     "x": 55.5,
+     "y": 168,
+     "r": 25
+    },
+    "ground_y": 220,
+    "upper_top_y": 142,
+    "ncc_min": 0.827,
+    "band": {
+     "min_x": 0,
+     "max_x": 587,
+     "clip_min": true,
+     "clip_max": true,
+     "bg": 128.0,
+     "W": 588,
+     "sig_px": 2,
+     "valid": false,
+     "note": "latar cut-out abu-abu + tepi terpotong -> tidak valid"
+    }
+   }
+  },
+  "T2": {
+   "tank": "t34",
+   "vehicle": "T-34-76",
+   "variant_group": "t34_obr42_43",
+   "variant_id": "T-34-76 obr. 1942/43 (turret heksagonal)",
+   "variant_confidence": "sedang: ciri turret; ilustrator tak dikenal",
+   "image_type": "illustration (vector)",
+   "visible": [
+    "5 roda",
+    "idler depan",
+    "sproket belakang",
+    "run atas",
+    "run bawah"
+   ],
+   "use": {
+    "spacing": true,
+    "ends": true,
+    "radii": true,
+    "heights": true,
+    "slopes": true,
+    "upper": true,
+    "hull": false
+   },
+   "excl_note": "",
+   "origin": "watermark shutterstock 1149176045",
+   "license": "stok berlisensi; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "ilustrasi ortografis, akurasi gambar tidak terverifikasi",
+   "warn_r2": null,
+   "px": {
+    "facing": "kiri",
+    "D_px": 79,
+    "D_sig": 3,
+    "hub_x": [
+     151.2,
+     237.0,
+     327.0,
+     403.6,
+     481.0
+    ],
+    "hub_y": 162.0,
+    "front": {
+     "kind": "idler",
+     "x": 83,
+     "y": 148,
+     "r": 23
+    },
+    "rear": {
+     "kind": "sprocket",
+     "x": 548,
+     "y": 152,
+     "r": 25
+    },
+    "ground_y": 207,
+    "upper_top_y": 122.8,
+    "ncc_min": 0.849,
+    "band": {
+     "min_x": 3,
+     "max_x": 581,
+     "clip_min": false,
+     "clip_max": false,
+     "bg": 255.0,
+     "W": 588,
+     "sig_px": 2,
+     "valid": false,
+     "note": "kolom paling kiri gambar (tepi abu-abu) dan ujung laras terbaca di pita -> tidak valid"
+    }
+   }
+  },
+  "T3": {
+   "tank": "t34",
+   "vehicle": "T-34-76",
+   "variant_group": "t34_obr42_43",
+   "variant_id": "T-34-76 obr. 1942/43 (turret heksagonal, nomor 20)",
+   "variant_confidence": "sedang",
+   "image_type": "illustration",
+   "visible": [
+    "5 roda",
+    "idler depan (bayangan gelap)",
+    "sproket belakang (bayangan gelap)",
+    "run bawah"
+   ],
+   "use": {
+    "spacing": true,
+    "ends": "rendah keyakinan",
+    "radii": "rendah keyakinan",
+    "heights": "rendah keyakinan",
+    "slopes": "rendah keyakinan",
+    "upper": false,
+    "hull": false
+   },
+   "excl_note": "Hub-ke-tanah < D/2 (tidak mungkin secara fisik): hub_above_ground DIKELUARKAN. Ujung di bayangan gelap -> rendah keyakinan.",
+   "origin": "tanpa watermark terbaca (gaya profil ensiklopedia)",
+   "license": "tidak diketahui; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "ilustrasi; bayangan gelap menyulitkan tepi sproket/idler",
+   "warn_r2": "NCC min 0,29 (1 roda tidak cocok template); ground-ke-hub < D/2 -> hub_y atau ground meragukan",
+   "px": {
+    "facing": "kiri",
+    "D_px": 63,
+    "D_sig": 2,
+    "hub_x": [
+     214.0,
+     290.8,
+     366.0,
+     432.1,
+     497.0
+    ],
+    "hub_y": 153.0,
+    "front": {
+     "kind": "idler",
+     "x": 155,
+     "y": 131,
+     "r": 19
+    },
+    "rear": {
+     "kind": "sprocket",
+     "x": 556,
+     "y": 145,
+     "r": 25
+    },
+    "ground_y": 184,
+    "upper_top_y": null,
+    "ncc_min": 0.286,
+    "band": {
+     "min_x": 4,
+     "max_x": 581,
+     "clip_min": false,
+     "clip_max": false,
+     "bg": 255.0,
+     "W": 588,
+     "sig_px": 2,
+     "valid": false,
+     "note": "laras meriam masuk ke pita (roda T-34 besar, pita naik sampai turret) -> tidak valid"
+    }
+   }
+  },
+  "S1": {
+   "tank": "sherman",
+   "vehicle": "M4 Sherman",
+   "variant_group": "sherman_firefly",
+   "variant_id": "Sherman Firefly (17-pdr), VVSS",
+   "variant_confidence": "sedang (meriam 17-pdr jelas)",
+   "image_type": "illustration",
+   "visible": [
+    "6 roda jalan",
+    "3 bogie VVSS",
+    "sproket",
+    "idler",
+    "run atas (sebagian tertutup sponson)"
+   ],
+   "use": {
+    "spacing": "terpisah",
+    "ends": "terpisah",
+    "radii": "terpisah",
+    "heights": "terpisah",
+    "slopes": "terpisah",
+    "upper": "terpisah",
+    "hull": "terpisah"
+   },
+   "excl_note": "DIKELUARKAN dari rata-rata M4 (R3). Firefly dibangun di atas beberapa hull Sherman; hull dasar ilustrasi ini tidak teridentifikasi, jadi kesamaan jarak bogie dengan M4 aset tidak bisa diasumsikan. Angka ditampilkan terpisah.",
+   "origin": "watermark shutterstock 27739834",
+   "license": "stok berlisensi; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "ilustrasi ortografis",
+   "warn_r2": "run atas sebagian tertutup sponson; nilai upper_top rendah keyakinan",
+   "px": {
+    "facing": "kiri",
+    "D_px": 38,
+    "D_sig": 2,
+    "hub_x": [
+     198.2,
+     256.3,
+     300.0,
+     358.8,
+     402.9,
+     462.0
+    ],
+    "hub_y": 211.3,
+    "front": {
+     "kind": "sprocket",
+     "x": 159,
+     "y": 193,
+     "r": 18
+    },
+    "rear": {
+     "kind": "idler",
+     "x": 505.5,
+     "y": 186,
+     "r": 16
+    },
+    "ground_y": null,
+    "upper_top_y": 172.5,
+    "ncc_min": 0.361,
+    "band": {
+     "min_x": 126,
+     "max_x": 571,
+     "clip_min": false,
+     "clip_max": false,
+     "bg": 255.0,
+     "W": 578,
+     "sig_px": 2,
+     "valid": true,
+     "note": "latar putih"
+    }
+   }
+  },
+  "S2": {
+   "tank": "sherman",
+   "vehicle": "M4 Sherman",
+   "variant_group": "sherman_M4_vvss",
+   "variant_id": "M4 75 mm awal, VVSS, roda berjari",
+   "variant_confidence": "sedang: ciri visual",
+   "image_type": "illustration",
+   "visible": [
+    "6 roda jalan",
+    "3 bogie VVSS + roller di atas bogie",
+    "sproket depan",
+    "idler belakang",
+    "run atas",
+    "run bawah"
+   ],
+   "use": {
+    "spacing": true,
+    "ends": true,
+    "radii": true,
+    "heights": true,
+    "slopes": true,
+    "upper": true,
+    "hull": true
+   },
+   "excl_note": "",
+   "origin": "watermark shutterstock 27739831",
+   "license": "stok berlisensi; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "ilustrasi ortografis",
+   "warn_r2": null,
+   "px": {
+    "facing": "kiri",
+    "D_px": 36.5,
+    "D_sig": 1.5,
+    "hub_x": [
+     88.8,
+     143.2,
+     184.0,
+     239.0,
+     280.1,
+     334.9
+    ],
+    "hub_y": 221.0,
+    "front": {
+     "kind": "sprocket",
+     "x": 54,
+     "y": 182,
+     "r": 19
+    },
+    "rear": {
+     "kind": "idler",
+     "x": 379,
+     "y": 184,
+     "r": 17
+    },
+    "ground_y": 240,
+    "upper_top_y": 160,
+    "ncc_min": 0.706,
+    "band": {
+     "min_x": 30,
+     "max_x": 423,
+     "clip_min": false,
+     "clip_max": false,
+     "bg": 255.0,
+     "W": 450,
+     "sig_px": 2,
+     "valid": true,
+     "note": "latar putih; ujung depan = rumah diferensial/sproket; ujung belakang = pelat belakang hull"
+    }
+   }
+  },
+  "S3": {
+   "tank": "sherman",
+   "vehicle": "M4 Sherman",
+   "variant_group": "sherman_M4_vvss",
+   "variant_id": "M4 75 mm, VVSS",
+   "variant_confidence": "rendah-sedang: ciri visual; tipe bogie tidak bisa dibedakan pada resolusi ini",
+   "image_type": "illustration",
+   "visible": [
+    "6 roda jalan",
+    "3 bogie VVSS",
+    "idler belakang",
+    "run atas",
+    "run bawah",
+    "sproket TERPOTONG tepi gambar"
+   ],
+   "use": {
+    "spacing": true,
+    "ends": "belakang saja",
+    "radii": "belakang saja",
+    "heights": "belakang saja",
+    "slopes": "belakang saja",
+    "upper": true,
+    "hull": false
+   },
+   "excl_note": "D/P (0,284) jauh di bawah S2 (0,381): ukuran roda tidak konsisten antar ilustrator.",
+   "origin": "tanpa watermark (gaya profil ensiklopedia), marking U.S.A. 3033434",
+   "license": "tidak diketahui; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "ilustrasi",
+   "warn_r2": "sproket terpotong tepi gambar -> n/a; D/P jauh lebih kecil dari S1/S2",
+   "px": {
+    "facing": "kiri",
+    "D_px": 34,
+    "D_sig": 1.5,
+    "hub_x": [
+     71.9,
+     138.9,
+     192.9,
+     259.2,
+     311.9,
+     378.2
+    ],
+    "hub_y": 225.0,
+    "front": null,
+    "rear": {
+     "kind": "idler",
+     "x": 442,
+     "y": 200,
+     "r": 20
+    },
+    "ground_y": 247.5,
+    "upper_top_y": 162.5,
+    "ncc_min": 0.468,
+    "band": {
+     "min_x": 0,
+     "max_x": 471,
+     "clip_min": true,
+     "clip_max": true,
+     "bg": 255.0,
+     "W": 472,
+     "sig_px": 2,
+     "valid": true,
+     "note": "latar putih"
+    }
+   }
+  },
+  "P1": {
+   "tank": "panzer4",
+   "vehicle": "Panzer IV",
+   "variant_group": "pz4_F2G",
+   "variant_id": "Ausf. F2/G (laras panjang, tanpa Schürzen)",
+   "variant_confidence": "sedang: ciri visual saja (laras panjang + tanpa Schürzen); F2 vs G tidak dibedakan",
+   "image_type": "illustration",
+   "visible": [
+    "8 roda jalan",
+    "4 bogie pegas daun",
+    "sproket depan",
+    "idler belakang berjari",
+    "4 roller balik",
+    "run atas",
+    "run bawah"
+   ],
+   "use": {
+    "spacing": true,
+    "ends": true,
+    "radii": true,
+    "heights": true,
+    "slopes": true,
+    "upper": true,
+    "hull": true
+   },
+   "excl_note": "Bukan varian aset (aset = Ausf. H). Dipakai hanya sebagai kelompok F2/G terpisah; tidak dirata-rata dengan P3 tanpa bukti bahwa geometri running gear F2/G = H.",
+   "origin": "tanpa watermark (gaya profil ensiklopedia), nomor 412",
+   "license": "tidak diketahui; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "ilustrasi ortografis",
+   "warn_r2": null,
+   "px": {
+    "facing": "kiri",
+    "D_px": 38.5,
+    "D_sig": 1.5,
+    "hub_x": [
+     132.0,
+     173.1,
+     215.1,
+     256.1,
+     297.1,
+     337.9,
+     378.7,
+     419.9
+    ],
+    "hub_y": 193.6,
+    "front": {
+     "kind": "sprocket",
+     "x": 82,
+     "y": 158,
+     "r": 28
+    },
+    "rear": {
+     "kind": "idler",
+     "x": 479,
+     "y": 166,
+     "r": 28
+    },
+    "ground_y": 215,
+    "upper_top_y": 133,
+    "ncc_min": 0.526,
+    "band": {
+     "min_x": 44,
+     "max_x": 520,
+     "clip_min": false,
+     "clip_max": true,
+     "bg": 255.0,
+     "W": 521,
+     "sig_px": 2,
+     "valid": true,
+     "note": "latar putih; ujung depan = ujung fender (F2/G tanpa Schürzen); ujung belakang terpotong tepi gambar"
+    }
+   }
+  },
+  "P2": {
+   "tank": "panzer4",
+   "vehicle": "Panzer IV",
+   "variant_group": "pz4_HJ_archival",
+   "variant_id": "Ausf. H/J (Schürzen); Ausf. tidak bisa dipastikan",
+   "variant_confidence": "rendah",
+   "image_type": "archival photograph",
+   "visible": [
+    "roda jalan (miring)",
+    "Schürzen"
+   ],
+   "use": {
+    "spacing": "pola saja",
+    "ends": false,
+    "radii": false,
+    "heights": false,
+    "slopes": false,
+    "upper": false,
+    "hull": false
+   },
+   "excl_note": "Perspektif miring kuat: hanya uji pola keseragaman jarak roda (tanpa angka cm).",
+   "origin": "watermark World War Photos",
+   "license": "tidak diketahui; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "MIRING KUAT (kendaraan menjauh ke kanan); hanya uji kualitatif keseragaman jarak",
+   "warn_r2": null,
+   "px": {
+    "facing": "kiri",
+    "D_px": null,
+    "D_sig": null,
+    "hub_x_left_to_right": [
+     226.5,
+     266,
+     305,
+     340,
+     375,
+     412,
+     447
+    ],
+    "front": null,
+    "rear": null,
+    "ground_y": null,
+    "upper_top_y": null
+   }
+  },
+  "P3": {
+   "tank": "panzer4",
+   "vehicle": "Panzer IV",
+   "variant_group": "pz4_H",
+   "variant_id": "Ausf. H (Schürzen, nomor 824)",
+   "variant_confidence": "sedang: ilustrasi berlabel penerbit, bukan dokumen teknis",
+   "image_type": "illustration",
+   "visible": [
+    "8 roda jalan",
+    "sproket depan (sebagian di belakang sudut Schürzen)",
+    "idler belakang berjari",
+    "run bawah"
+   ],
+   "use": {
+    "spacing": true,
+    "ends": true,
+    "radii": true,
+    "heights": true,
+    "slopes": true,
+    "upper": false,
+    "hull": true
+   },
+   "excl_note": "Run atas dan roller balik tertutup Schürzen -> n/a.",
+   "origin": "(c) 2013 Tanks Encyclopedia (tertulis di gambar)",
+   "license": "hak cipta Tanks Encyclopedia; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "ilustrasi ortografis",
+   "warn_r2": null,
+   "px": {
+    "facing": "kiri",
+    "D_px": 40,
+    "D_sig": 2,
+    "hub_x": [
+     183.9,
+     226.2,
+     269.3,
+     312.0,
+     354.7,
+     396.9,
+     439.9,
+     483.0
+    ],
+    "hub_y": 201.9,
+    "front": {
+     "kind": "sprocket",
+     "x": 131,
+     "y": 167,
+     "r": 28
+    },
+    "rear": {
+     "kind": "idler",
+     "x": 544,
+     "y": 175,
+     "r": 27
+    },
+    "ground_y": 222.5,
+    "upper_top_y": null,
+    "ncc_min": 0.346,
+    "band": {
+     "min_x": 89,
+     "max_x": 587,
+     "clip_min": false,
+     "clip_max": true,
+     "bg": 255.0,
+     "W": 588,
+     "sig_px": 2,
+     "valid": true,
+     "note": "latar putih; ujung depan = sudut Schürzen/hidung; ujung belakang terpotong tepi gambar"
+    }
+   }
+  },
+  "P4": {
+   "tank": "panzer4",
+   "vehicle": "Panzer IV",
+   "variant_group": "pz4_HJ_model",
+   "variant_id": "Ausf. H/J (miniatur, nomor 412)",
+   "variant_confidence": "rendah",
+   "image_type": "model render",
+   "visible": [
+    "8 roda jalan",
+    "sproket",
+    "idler",
+    "run bawah"
+   ],
+   "use": {
+    "spacing": true,
+    "ends": false,
+    "radii": false,
+    "heights": false,
+    "slopes": false,
+    "upper": false,
+    "hull": false
+   },
+   "excl_note": "DIKELUARKAN dari ujung/r/tinggi/kemiringan (R3): miniatur memperbesar sproket/idler (r terukur bersama lilitan track), kamera sedikit dari atas. Tetap dipakai untuk keseragaman jarak roda dan D/p.",
+   "origin": "tanpa watermark; gaya miniatur wargame",
+   "license": "tidak diketahui; hanya ukur",
+   "url": "n/a (diunggah Nanda)",
+   "perspective": "foto model, sudut sedikit dari atas",
+   "warn_r2": "render miniatur: r sproket/idler terukur bersama lilitan track (47/45 cm > ilustrasi lain) -> r dan sudut kemiringan P4 tidak andal",
+   "px": {
+    "facing": "kiri",
+    "D_px": 28,
+    "D_sig": 1.5,
+    "hub_x": [
+     142.4,
+     174.0,
+     204.8,
+     236.0,
+     267.0,
+     298.7,
+     330.3,
+     361.0
+    ],
+    "hub_y": 157.8,
+    "front": {
+     "kind": "sprocket",
+     "x": 104,
+     "y": 134,
+     "r": 28
+    },
+    "rear": {
+     "kind": "idler",
+     "x": 401,
+     "y": 146,
+     "r": 27
+    },
+    "ground_y": null,
+    "upper_top_y": null,
+    "ncc_min": 0.308,
+    "band": {
+     "min_x": 71,
+     "max_x": 449,
+     "clip_min": false,
+     "clip_max": false,
+     "bg": 255.0,
+     "W": 456,
+     "sig_px": 2,
+     "valid": true,
+     "note": "latar putih"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "_doc": "Diturunkan otomatis oleh measure_r3.py. Hanya besaran dengan status DEVIASI yang diusulkan diubah; lainnya tetap nilai lab r2.",
+ "panzer4": {
+  "R3H": {
+   "source_ref": "P3",
+   "group": "pz4_H",
+   "role": "kandidat utama (varian aset H)",
+   "status": "KANDIDAT UJI VISUAL: tidak ada parameter > 2σ terhadap satu ref",
+   "overrides": {
+    "sprocket_ahead_p": 1.238,
+    "idler_behind_p": 1.428,
+    "sprocket_hub_above_rw_hub": 42.5,
+    "idler_hub_above_rw_hub": 32.7
+   },
+   "z_lab_vs_ref": {
+    "sprocket_ahead_p": -1.76,
+    "idler_behind_p": -1.79,
+    "sprocket_hub_above_rw_hub": -1.3,
+    "idler_hub_above_rw_hub": 0.65
+   },
+   "why": {
+    "sprocket_ahead_p": "P3 front_ahead = 1.238±0.096 p; lab r2 1.069 p; selisih -1.8σ (≤2σ: TIDAK signifikan sendirian)",
+    "idler_behind_p": "P3 rear_behind = 1.428±0.096 p; lab r2 1.256 p; selisih -1.8σ (≤2σ: TIDAK signifikan sendirian)",
+    "sprocket_hub_above_rw_hub": "P3 front_h = 0.817±0.096 p; lab r2 0.692 p; selisih -1.3σ (≤2σ: TIDAK signifikan sendirian)",
+    "idler_hub_above_rw_hub": "P3 rear_h = 0.630±0.096 p; lab r2 0.692 p; selisih +0.7σ (≤2σ: TIDAK signifikan sendirian)",
+    "sprocket_tip_r": "TETAP: selisih -0.0σ",
+    "idler_r": "TETAP: selisih -0.5σ"
+   }
+  },
+  "R3FG": {
+   "source_ref": "P1",
+   "group": "pz4_F2G",
+   "role": "sensitivitas (F2/G, BUKAN varian aset)",
+   "status": "KANDIDAT UJI VISUAL: tidak ada parameter > 2σ terhadap satu ref",
+   "overrides": {
+    "sprocket_ahead_p": 1.216,
+    "idler_behind_p": 1.437,
+    "sprocket_hub_above_rw_hub": 45.0,
+    "idler_hub_above_rw_hub": 34.9
+   },
+   "z_lab_vs_ref": {
+    "sprocket_ahead_p": -1.45,
+    "idler_behind_p": -1.82,
+    "sprocket_hub_above_rw_hub": -1.71,
+    "idler_hub_above_rw_hub": 0.21
+   },
+   "why": {
+    "sprocket_ahead_p": "P1 front_ahead = 1.216±0.101 p; lab r2 1.069 p; selisih -1.5σ (≤2σ: TIDAK signifikan sendirian)",
+    "idler_behind_p": "P1 rear_behind = 1.437±0.100 p; lab r2 1.256 p; selisih -1.8σ (≤2σ: TIDAK signifikan sendirian)",
+    "sprocket_hub_above_rw_hub": "P1 front_h = 0.866±0.101 p; lab r2 0.692 p; selisih -1.7σ (≤2σ: TIDAK signifikan sendirian)",
+    "idler_hub_above_rw_hub": "P1 rear_h = 0.671±0.101 p; lab r2 0.692 p; selisih +0.2σ (≤2σ: TIDAK signifikan sendirian)",
+    "sprocket_tip_r": "TETAP: selisih -0.4σ",
+    "idler_r": "TETAP: selisih -1.2σ"
+   }
+  },
+  "R3Hp": {
+   "source_ref": "P3 + D 47 cm (R-PZ4-RU, tersier)",
+   "group": "pz4_H",
+   "role": "uji hipotesis: proporsi P3 penuh, skala dari D bersumber",
+   "status": "KANDIDAT UJI: mengubah jarak roda 52 -> 50.21 cm (selisih D/p P3 vs lab = +0.7σ, tidak signifikan)",
+   "overrides": {
+    "sprocket_ahead_p": 1.238,
+    "idler_behind_p": 1.428,
+    "sprocket_hub_above_rw_hub": 41.0,
+    "idler_hub_above_rw_hub": 31.6,
+    "wheel_pitch": 50.21
+   },
+   "why": {
+    "wheel_pitch": "47 / D/p(P3 0.936) ; lab r2 p = 52 dari P-THUN (D/p 0,904)",
+    "rw1_from_fender_rear_p": "TETAP 9,47 p (jangkar ujung belakang hull v2, level D) -> seluruh gear bergeser"
+   }
+  },
+  "_conditional_P1_P3": {
+   "assumption": "geometri running gear F2/G = H (TIDAK terverifikasi; P1 mencatat desain sproket H berbeda)",
+   "per_param": {
+    "front_ahead": {
+     "mean_p": 1.227,
+     "sig_p": 0.069,
+     "z_lab": -2.28,
+     "P1_minus_P3_sigma": -0.16
+    },
+    "rear_behind": {
+     "mean_p": 1.432,
+     "sig_p": 0.069,
+     "z_lab": -2.55,
+     "P1_minus_P3_sigma": 0.07
+    },
+    "front_h": {
+     "mean_p": 0.84,
+     "sig_p": 0.07,
+     "z_lab": -2.12,
+     "P1_minus_P3_sigma": 0.35
+    },
+    "rear_h": {
+     "mean_p": 0.649,
+     "sig_p": 0.07,
+     "z_lab": 0.62,
+     "P1_minus_P3_sigma": 0.3
+    }
+   }
+  }
+ },
+ "sherman": {
+  "R3d": {
+   "source_ref": "S2,S3",
+   "group": "sherman_M4_vvss",
+   "role": "kandidat: satu-satunya besaran Sherman dengan status DEVIASI ASET (n=2)",
+   "status": "DEVIASI ASET pada d/P (S2, S3 sepakat dalam 1,4σ)",
+   "overrides": {
+    "pair_ratio_dP": 0.563
+   },
+   "why": {
+    "pair_ratio_dP": "S2/S3 rata-rata 0.563 (keluarga M4 VVSS sama, asumsi dicatat); lab 0,600: DEVIASI ASET",
+    "sprocket_ahead_P": "TETAP (konsisten (1 ref))",
+    "idler_behind_P": "TETAP (dalam variasi ref)",
+    "sprocket_hub_above_rw_hub_P": "TETAP (DEVIASI (1 ref)): hanya 1 ref (S2); S1 Firefly (dikecualikan) menunjuk arah berlawanan -> PERTANYAAN TERBUKA",
+    "idler_hub_above_rw_hub_P": "TETAP (dalam variasi ref; variasi ref dominan)"
+   }
+  }
+ },
+ "t34": {
+  "_none": "Tidak ada usulan: semua besaran T-34 berstatus konsisten/dalam variasi, atau deviasinya dijelaskan oleh tebal track (run atas) atau keterbatasan ukur. Lihat MEASURE_R3.md."
+ }
+}

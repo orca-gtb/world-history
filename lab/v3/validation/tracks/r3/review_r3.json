@@ -1,0 +1,890 @@
+{
+ "_doc": "lab/v3 Track R3 - review paket: varian vs referensi, uji mekanis sabuk, keterbacaan 48/32 px, lembar banding (4 Des 2026).\n  node lab/v3/r3/render_r3.mjs && python3 lab/v3/r3/review_r3.py [scratch_dir]\nInput : lab/v3/out/tracks_r3/{meta_r3.json, *.png}, lab/v3/validation/tracks/r3/measure_r3.json, lab/v3/r3/specs/refs_r3.json\nOutput (commit): lab/v3/validation/tracks/r3/{review_r3.json, VARIANTS_R3.md, <tank>_beforeafter_r3.png, <tank>_schematic_r3.png, <tank>_readability_r3.png}\nOutput (scratch, TIDAK commit, berisi gambar berlisensi): <scratch>/r3/{<tank>_overlay_<ref>.png, <tank>_refsheet_r3.png}\nSemua besaran aset diukur dengan definisi yang sama dengan referensi (satuan = jarak roda aset itu sendiri).\n",
+ "r2_identity": {
+  "panzer4:B": {
+   "32": true,
+   "48": true,
+   "L": true
+  },
+  "sherman:G2B": {
+   "32": true,
+   "48": true,
+   "L": true
+  },
+  "panzer4:v2": {
+   "32": true,
+   "48": true,
+   "L": true
+  },
+  "sherman:v2": {
+   "32": true,
+   "48": true,
+   "L": true
+  }
+ },
+ "tanks": {
+  "panzer4": {
+   "v2": {
+    "label": "SEBELUM: v2 (produksi)",
+    "overrides": {},
+    "q": {
+     "U_cm": 48.57,
+     "D": 0.9882,
+     "front_ahead": 2.8618,
+     "front_h": 0.1235,
+     "front_r": 0.5971,
+     "rear_behind": 1.05,
+     "rear_h": 0.0,
+     "rear_r": 0.4941,
+     "hub_ground": 0.4941,
+     "upper": 0.9985,
+     "front_slope_deg": 0.4121,
+     "rear_slope_deg": 0.0,
+     "nose_gap": 0.6465,
+     "tail_gap": 0.5746,
+     "overall": 12.1328,
+     "band_cm": [
+      -295.9,
+      293.4
+     ]
+    },
+    "status": {
+     "front_slope_deg": "DEVIASI [1 ref, -5.5σ]",
+     "rear_slope_deg": "DEVIASI [1 ref, -4.0σ]",
+     "D": "konsisten [1 ref, +1.1σ]",
+     "front_ahead": "DEVIASI [1 ref, +17.0σ]",
+     "front_h": "DEVIASI [1 ref, -7.2σ]",
+     "front_r": "konsisten [1 ref, -0.8σ]",
+     "rear_behind": "DEVIASI [1 ref, -3.9σ]",
+     "rear_h": "DEVIASI [1 ref, -6.6σ]",
+     "rear_r": "konsisten [1 ref, -1.9σ]",
+     "hub_ground": "konsisten [1 ref, +0.2σ]",
+     "upper": "n/a",
+     "nose_gap": "DEVIASI [1 ref, -3.2σ]",
+     "tail_gap": "DEVIASI (batas bawah) [1 ref, -4.1σ]",
+     "overall": "konsisten (batas bawah) [1 ref, +5.5σ]"
+    },
+    "z": {
+     "front_slope_deg": -5.477833560245064,
+     "rear_slope_deg": -3.952752752752753,
+     "D": 1.1180257510729597,
+     "front_ahead": 16.967607105538143,
+     "front_h": -7.229405630865485,
+     "front_r": -0.8326180257510734,
+     "rear_behind": -3.925155925155925,
+     "rear_h": -6.572025052192068,
+     "rear_r": -1.9192200557103067,
+     "hub_ground": 0.16666666666666682,
+     "nose_gap": -3.231508165225745,
+     "tail_gap": -4.147934678194044,
+     "overall": 5.542923433874713
+    },
+    "n_dev": 8,
+    "n_tested": 13,
+    "belt": null,
+    "hull_fit": null,
+    "read": {
+     "L": {
+      "wheel_face_hits": 2,
+      "gap_hits": 3,
+      "true_wheels": 8,
+      "hf_energy": 0.0577,
+      "fragments_band": 1,
+      "iou_v2": 1.0,
+      "iou_r2rec": 0.84,
+      "front_lift_px": 0,
+      "vis_front_slope_deg": 0.0,
+      "vis_rear_slope_deg": 0.0
+     },
+     "48": {
+      "wheel_face_hits": 0,
+      "gap_hits": 3,
+      "true_wheels": 8,
+      "hf_energy": 0.3281,
+      "fragments_band": 6,
+      "iou_v2": 1.0,
+      "iou_r2rec": 0.852,
+      "front_lift_px": 0,
+      "vis_front_slope_deg": 0.0,
+      "vis_rear_slope_deg": 0.0
+     },
+     "32": {
+      "wheel_face_hits": 1,
+      "gap_hits": 3,
+      "true_wheels": 8,
+      "hf_energy": 0.3189,
+      "fragments_band": 5,
+      "iou_v2": 1.0,
+      "iou_r2rec": 0.879,
+      "front_lift_px": -1,
+      "vis_front_slope_deg": -9.5,
+      "vis_rear_slope_deg": 0.0
+     }
+    }
+   },
+   "B": {
+    "label": "R2-B (rekomendasi r2, geometri lab G2)",
+    "overrides": {},
+    "q": {
+     "U_cm": 52.0,
+     "D": 0.9038,
+     "front_ahead": 1.0698,
+     "front_h": 0.6923,
+     "front_r": 0.6538,
+     "rear_behind": 1.2552,
+     "rear_h": 0.6923,
+     "rear_r": 0.5962,
+     "hub_ground": 0.5192,
+     "upper": 1.4904,
+     "front_slope_deg": 23.7914,
+     "rear_slope_deg": 23.1038,
+     "nose_gap": 0.7572,
+     "tail_gap": 1.2507,
+     "overall": 11.3329,
+     "band_cm": [
+      -295.9,
+      293.4
+     ]
+    },
+    "status": {
+     "front_slope_deg": "konsisten [1 ref, -0.5σ]",
+     "rear_slope_deg": "konsisten [1 ref, +1.2σ]",
+     "D": "konsisten [1 ref, -0.7σ]",
+     "front_ahead": "konsisten [1 ref, -1.8σ]",
+     "front_h": "konsisten [1 ref, -1.3σ]",
+     "front_r": "konsisten [1 ref, -0.0σ]",
+     "rear_behind": "konsisten [1 ref, -1.8σ]",
+     "rear_h": "konsisten [1 ref, +0.7σ]",
+     "rear_r": "konsisten [1 ref, -0.5σ]",
+     "hub_ground": "konsisten [1 ref, +0.5σ]",
+     "upper": "n/a",
+     "nose_gap": "DEVIASI [1 ref, -2.2σ]",
+     "tail_gap": "konsisten (batas bawah) [1 ref, +2.3σ]",
+     "overall": "DEVIASI (batas bawah) [1 ref, -3.7σ]"
+    },
+    "z": {
+     "front_slope_deg": -0.5043609598366233,
+     "rear_slope_deg": 1.1865643421198975,
+     "D": -0.6931330472103003,
+     "front_ahead": -1.7575757575757567,
+     "front_h": -1.2982273201251298,
+     "front_r": -0.02145922746781038,
+     "rear_behind": -1.792099792099791,
+     "rear_h": 0.6544885177453025,
+     "rear_r": -0.4972144846796666,
+     "hub_ground": 0.5152777777777782,
+     "nose_gap": -2.1681075888568686,
+     "tail_gap": 2.3467819404418826,
+     "overall": -3.736658932714605
+    },
+    "n_dev": 2,
+    "n_tested": 13,
+    "belt": {
+     "links": 99.4,
+     "ref": 99,
+     "pct": 0.4
+    },
+    "hull_fit": {
+     "sprocket_front_edge_x": 288,
+     "idler_rear_edge_x": -261.9,
+     "hull": [
+      -294,
+      294
+     ]
+    },
+    "read": {
+     "L": {
+      "wheel_face_hits": 0,
+      "gap_hits": 7,
+      "true_wheels": 8,
+      "hf_energy": 0.0587,
+      "fragments_band": 1,
+      "iou_v2": 0.84,
+      "iou_r2rec": 1.0,
+      "front_lift_px": 34,
+      "vis_front_slope_deg": 22.5,
+      "vis_rear_slope_deg": 21.4
+     },
+     "48": {
+      "wheel_face_hits": 7,
+      "gap_hits": 0,
+      "true_wheels": 8,
+      "hf_energy": 0.2487,
+      "fragments_band": 2,
+      "iou_v2": 0.852,
+      "iou_r2rec": 1.0,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 33.7,
+      "vis_rear_slope_deg": 26.6
+     },
+     "32": {
+      "wheel_face_hits": 1,
+      "gap_hits": 0,
+      "true_wheels": 8,
+      "hf_energy": 0.288,
+      "fragments_band": 1,
+      "iou_v2": 0.879,
+      "iou_r2rec": 1.0,
+      "front_lift_px": 1,
+      "vis_front_slope_deg": 26.6,
+      "vis_rear_slope_deg": 18.4
+     }
+    }
+   },
+   "R3H_B": {
+    "label": "R3-H: ujung dari P3 (Ausf. H), LOD B",
+    "overrides": {
+     "sprocket_ahead_p": 1.238,
+     "idler_behind_p": 1.428,
+     "sprocket_hub_above_rw_hub": 42.5,
+     "idler_hub_above_rw_hub": 32.7
+    },
+    "q": {
+     "U_cm": 52.0,
+     "D": 0.9038,
+     "front_ahead": 1.2388,
+     "front_h": 0.8173,
+     "front_r": 0.6538,
+     "rear_behind": 1.4272,
+     "rear_h": 0.6288,
+     "rear_r": 0.5962,
+     "hub_ground": 0.5192,
+     "upper": 1.4904,
+     "front_slope_deg": 25.596,
+     "rear_slope_deg": 18.4724,
+     "nose_gap": 0.7046,
+     "tail_gap": 1.0787,
+     "overall": 11.4493,
+     "band_cm": [
+      -295.9,
+      299.5
+     ]
+    },
+    "status": {
+     "front_slope_deg": "konsisten [1 ref, -0.1σ]",
+     "rear_slope_deg": "konsisten [1 ref, +0.2σ]",
+     "D": "konsisten [1 ref, -0.7σ]",
+     "front_ahead": "konsisten [1 ref, +0.0σ]",
+     "front_h": "konsisten [1 ref, +0.0σ]",
+     "front_r": "konsisten [1 ref, -0.0σ]",
+     "rear_behind": "konsisten [1 ref, -0.0σ]",
+     "rear_h": "konsisten [1 ref, -0.0σ]",
+     "rear_r": "konsisten [1 ref, -0.5σ]",
+     "hub_ground": "konsisten [1 ref, +0.5σ]",
+     "upper": "n/a",
+     "nose_gap": "DEVIASI [1 ref, -2.7σ]",
+     "tail_gap": "konsisten (batas bawah) [1 ref, +0.7σ]",
+     "overall": "DEVIASI (batas bawah) [1 ref, -2.4σ]"
+    },
+    "z": {
+     "front_slope_deg": -0.12046885636487369,
+     "rear_slope_deg": 0.15633411188966742,
+     "D": -0.6931330472103003,
+     "front_ahead": 0.008359456635317784,
+     "front_h": 0.0052137643378525125,
+     "front_r": -0.02145922746781038,
+     "rear_behind": -0.0041580041580037,
+     "rear_h": -0.008350730688935522,
+     "rear_r": -0.4972144846796666,
+     "hub_ground": 0.5152777777777782,
+     "nose_gap": -2.6733909702209413,
+     "tail_gap": 0.6945244956772337,
+     "overall": -2.3863109048723925
+    },
+    "n_dev": 2,
+    "n_tested": 13,
+    "belt": {
+     "links": 102.3,
+     "ref": 99,
+     "pct": 3.4
+    },
+    "hull_fit": {
+     "sprocket_front_edge_x": 296.8,
+     "idler_rear_edge_x": -270.8,
+     "hull": [
+      -294,
+      294
+     ]
+    },
+    "read": {
+     "L": {
+      "wheel_face_hits": 0,
+      "gap_hits": 7,
+      "true_wheels": 8,
+      "hf_energy": 0.0594,
+      "fragments_band": 1,
+      "iou_v2": 0.839,
+      "iou_r2rec": 0.981,
+      "front_lift_px": 44,
+      "vis_front_slope_deg": 24.6,
+      "vis_rear_slope_deg": 18.0
+     },
+     "48": {
+      "wheel_face_hits": 7,
+      "gap_hits": 0,
+      "true_wheels": 8,
+      "hf_energy": 0.2805,
+      "fragments_band": 2,
+      "iou_v2": 0.861,
+      "iou_r2rec": 0.986,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 26.6,
+      "vis_rear_slope_deg": 21.8
+     },
+     "32": {
+      "wheel_face_hits": 1,
+      "gap_hits": 0,
+      "true_wheels": 8,
+      "hf_energy": 0.3127,
+      "fragments_band": 1,
+      "iou_v2": 0.874,
+      "iou_r2rec": 0.995,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 33.7,
+      "vis_rear_slope_deg": 18.4
+     }
+    }
+   },
+   "R3Hp_B": {
+    "label": "R3-Hp: proporsi P3 penuh, p = 50.21 cm, LOD B",
+    "overrides": {
+     "sprocket_ahead_p": 1.238,
+     "idler_behind_p": 1.428,
+     "sprocket_hub_above_rw_hub": 41,
+     "idler_hub_above_rw_hub": 31.6,
+     "wheel_pitch": 50.21
+    },
+    "q": {
+     "U_cm": 50.21,
+     "D": 0.936,
+     "front_ahead": 1.2377,
+     "front_h": 0.8165,
+     "front_r": 0.6771,
+     "rear_behind": 1.4275,
+     "rear_h": 0.6293,
+     "rear_r": 0.6174,
+     "hub_ground": 0.5377,
+     "upper": 1.5434,
+     "front_slope_deg": 25.306,
+     "rear_slope_deg": 18.296,
+     "nose_gap": 0.9908,
+     "tail_gap": 1.0799,
+     "overall": 11.7359,
+     "band_cm": [
+      -295.9,
+      293.4
+     ]
+    },
+    "status": {
+     "front_slope_deg": "konsisten [1 ref, -0.2σ]",
+     "rear_slope_deg": "konsisten [1 ref, +0.1σ]",
+     "D": "konsisten [1 ref, -0.0σ]",
+     "front_ahead": "konsisten [1 ref, -0.0σ]",
+     "front_h": "konsisten [1 ref, -0.0σ]",
+     "front_r": "konsisten [1 ref, +0.3σ]",
+     "rear_behind": "konsisten [1 ref, -0.0σ]",
+     "rear_h": "konsisten [1 ref, -0.0σ]",
+     "rear_r": "konsisten [1 ref, -0.2σ]",
+     "hub_ground": "konsisten [1 ref, +0.8σ]",
+     "upper": "n/a",
+     "nose_gap": "konsisten [1 ref, +0.1σ]",
+     "tail_gap": "konsisten (batas bawah) [1 ref, +0.7σ]",
+     "overall": "konsisten (batas bawah) [1 ref, +0.9σ]"
+    },
+    "z": {
+     "front_slope_deg": -0.1821604833219872,
+     "rear_slope_deg": 0.11709487265042796,
+     "D": -0.0021459227467808795,
+     "front_ahead": -0.003134796238244169,
+     "front_h": -0.0031282586027108128,
+     "front_r": 0.3118741058655228,
+     "rear_behind": -0.001039501039500925,
+     "rear_h": -0.003131524008351545,
+     "rear_r": -0.20194986072423493,
+     "hub_ground": 0.772222222222222,
+     "nose_gap": 0.07588856868395791,
+     "tail_gap": 0.7060518731988484,
+     "overall": 0.9385150812065143
+    },
+    "n_dev": 0,
+    "n_tested": 13,
+    "belt": {
+     "links": 99.4,
+     "ref": 99,
+     "pct": 0.4
+    },
+    "hull_fit": {
+     "sprocket_front_edge_x": 277.6,
+     "idler_rear_edge_x": -272.7,
+     "hull": [
+      -294,
+      294
+     ]
+    },
+    "read": {
+     "L": {
+      "wheel_face_hits": 0,
+      "gap_hits": 7,
+      "true_wheels": 8,
+      "hf_energy": 0.0588,
+      "fragments_band": 1,
+      "iou_v2": 0.852,
+      "iou_r2rec": 0.928,
+      "front_lift_px": 41,
+      "vis_front_slope_deg": 24.0,
+      "vis_rear_slope_deg": 16.8
+     },
+     "48": {
+      "wheel_face_hits": 7,
+      "gap_hits": 0,
+      "true_wheels": 8,
+      "hf_energy": 0.2672,
+      "fragments_band": 1,
+      "iou_v2": 0.861,
+      "iou_r2rec": 0.977,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 26.6,
+      "vis_rear_slope_deg": 11.3
+     },
+     "32": {
+      "wheel_face_hits": 2,
+      "gap_hits": 0,
+      "true_wheels": 8,
+      "hf_energy": 0.2795,
+      "fragments_band": 1,
+      "iou_v2": 0.878,
+      "iou_r2rec": 0.978,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 33.7,
+      "vis_rear_slope_deg": 18.4
+     }
+    }
+   },
+   "R3FG_B": {
+    "label": "R3-FG: ujung dari P1 (F2/G, sensitivitas), LOD B",
+    "overrides": {
+     "sprocket_ahead_p": 1.216,
+     "idler_behind_p": 1.437,
+     "sprocket_hub_above_rw_hub": 45,
+     "idler_hub_above_rw_hub": 34.9
+    },
+    "q": {
+     "U_cm": 52.0,
+     "D": 0.9038,
+     "front_ahead": 1.2168,
+     "front_h": 0.8654,
+     "front_r": 0.6538,
+     "rear_behind": 1.4362,
+     "rear_h": 0.6712,
+     "rear_r": 0.5962,
+     "hub_ground": 0.5192,
+     "upper": 1.4904,
+     "front_slope_deg": 27.6488,
+     "rear_slope_deg": 19.8268,
+     "nose_gap": 0.7007,
+     "tail_gap": 1.0697,
+     "overall": 11.4234,
+     "band_cm": [
+      -295.9,
+      298.1
+     ]
+    },
+    "status": {
+     "front_slope_deg": "konsisten [1 ref, +0.3σ]",
+     "rear_slope_deg": "konsisten [1 ref, +0.5σ]",
+     "D": "konsisten [1 ref, -0.7σ]",
+     "front_ahead": "konsisten [1 ref, -0.2σ]",
+     "front_h": "konsisten [1 ref, +0.5σ]",
+     "front_r": "konsisten [1 ref, -0.0σ]",
+     "rear_behind": "konsisten [1 ref, +0.1σ]",
+     "rear_h": "konsisten [1 ref, +0.4σ]",
+     "rear_r": "konsisten [1 ref, -0.5σ]",
+     "hub_ground": "konsisten [1 ref, +0.5σ]",
+     "upper": "n/a",
+     "nose_gap": "DEVIASI [1 ref, -2.7σ]",
+     "tail_gap": "konsisten (batas bawah) [1 ref, +0.6σ]",
+     "overall": "DEVIASI (batas bawah) [1 ref, -2.7σ]"
+    },
+    "z": {
+     "front_slope_deg": 0.31622277059224024,
+     "rear_slope_deg": 0.45761316872427943,
+     "D": -0.6931330472103003,
+     "front_ahead": -0.2215256008359445,
+     "front_h": 0.5067778936392072,
+     "front_r": -0.02145922746781038,
+     "rear_behind": 0.08939708939708879,
+     "rear_h": 0.43423799582463435,
+     "rear_r": -0.4972144846796666,
+     "hub_ground": 0.5152777777777782,
+     "nose_gap": -2.7108549471661867,
+     "tail_gap": 0.608069164265131,
+     "overall": -2.686774941995342
+    },
+    "n_dev": 2,
+    "n_tested": 13,
+    "belt": {
+     "links": 102.4,
+     "ref": 99,
+     "pct": 3.4
+    },
+    "hull_fit": {
+     "sprocket_front_edge_x": 295.7,
+     "idler_rear_edge_x": -271.3,
+     "hull": [
+      -294,
+      294
+     ]
+    },
+    "read": {
+     "L": {
+      "wheel_face_hits": 0,
+      "gap_hits": 7,
+      "true_wheels": 8,
+      "hf_energy": 0.059,
+      "fragments_band": 2,
+      "iou_v2": 0.837,
+      "iou_r2rec": 0.981,
+      "front_lift_px": 45,
+      "vis_front_slope_deg": 25.6,
+      "vis_rear_slope_deg": 19.4
+     },
+     "48": {
+      "wheel_face_hits": 7,
+      "gap_hits": 0,
+      "true_wheels": 8,
+      "hf_energy": 0.2785,
+      "fragments_band": 2,
+      "iou_v2": 0.858,
+      "iou_r2rec": 0.984,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 26.6,
+      "vis_rear_slope_deg": 21.8
+     },
+     "32": {
+      "wheel_face_hits": 1,
+      "gap_hits": 0,
+      "true_wheels": 8,
+      "hf_energy": 0.3086,
+      "fragments_band": 1,
+      "iou_v2": 0.874,
+      "iou_r2rec": 0.995,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 33.7,
+      "vis_rear_slope_deg": 18.4
+     }
+    }
+   }
+  },
+  "sherman": {
+   "v2": {
+    "label": "SEBELUM: v2 (produksi)",
+    "overrides": {},
+    "q": {
+     "U_cm": 121.0,
+     "D": 0.4628,
+     "d": 0.4298,
+     "front_ahead": 1.0661,
+     "front_h": 0.0331,
+     "front_r": 0.2479,
+     "rear_behind": 0.719,
+     "rear_h": 0.0083,
+     "rear_r": 0.2231,
+     "hub_ground": 0.2397,
+     "upper": 0.4669,
+     "front_slope_deg": 0.8881,
+     "rear_slope_deg": 1.3171,
+     "nose_gap": 0.3436,
+     "tail_gap": 0.349,
+     "overall": 4.9075,
+     "band_cm": [
+      -300.2,
+      293.6
+     ]
+    },
+    "status": {
+     "front_slope_deg": "DEVIASI [1 ref, -8.3σ]",
+     "rear_slope_deg": "DEVIASI ASET [2 ref]",
+     "D": "DEVIASI ASET [2 ref]",
+     "d": "DEVIASI ASET [2 ref]",
+     "front_ahead": "DEVIASI [1 ref, +16.0σ]",
+     "front_h": "DEVIASI [1 ref, -8.6σ]",
+     "front_r": "konsisten [1 ref, +1.6σ]",
+     "rear_behind": "DEVIASI ASET [2 ref]",
+     "rear_h": "DEVIASI ASET [2 ref]",
+     "rear_r": "dalam variasi ref [2 ref]",
+     "hub_ground": "konsisten [1 ref, +1.2σ]",
+     "upper": "DEVIASI ASET [2 ref]",
+     "nose_gap": "konsisten [1 ref, +2.0σ]",
+     "tail_gap": "DEVIASI [1 ref, -2.3σ]",
+     "overall": "DEVIASI [1 ref, +22.6σ]"
+    },
+    "z": {
+     "front_slope_deg": -8.28297387714428,
+     "front_ahead": 16.04337899543379,
+     "front_h": -8.602298850574712,
+     "front_r": 1.601941747572816,
+     "hub_ground": 1.2477341389728098,
+     "nose_gap": 1.9723991507431005,
+     "tail_gap": -2.336152219873151,
+     "overall": 22.558988764044937
+    },
+    "n_dev": 11,
+    "n_tested": 15,
+    "belt": null,
+    "hull_fit": null,
+    "read": {
+     "L": {
+      "wheel_face_hits": 2,
+      "gap_hits": 2,
+      "true_wheels": 6,
+      "hf_energy": 0.0411,
+      "fragments_band": 1,
+      "iou_v2": 1.0,
+      "iou_r2rec": 0.832,
+      "front_lift_px": 0,
+      "vis_front_slope_deg": 0.0,
+      "vis_rear_slope_deg": 0.0
+     },
+     "48": {
+      "wheel_face_hits": 0,
+      "gap_hits": 2,
+      "true_wheels": 6,
+      "hf_energy": 0.3589,
+      "fragments_band": 1,
+      "iou_v2": 1.0,
+      "iou_r2rec": 0.865,
+      "front_lift_px": 1,
+      "vis_front_slope_deg": 6.3,
+      "vis_rear_slope_deg": 9.5
+     },
+     "32": {
+      "wheel_face_hits": 0,
+      "gap_hits": 2,
+      "true_wheels": 6,
+      "hf_energy": 0.451,
+      "fragments_band": 3,
+      "iou_v2": 1.0,
+      "iou_r2rec": 0.848,
+      "front_lift_px": 0,
+      "vis_front_slope_deg": 0.0,
+      "vis_rear_slope_deg": 0.0
+     }
+    }
+   },
+   "G2B": {
+    "label": "R2-G2B (rekomendasi r2)",
+    "overrides": {},
+    "q": {
+     "U_cm": 145.65,
+     "D": 0.3845,
+     "d": 0.6001,
+     "front_ahead": 0.3192,
+     "front_h": 0.32,
+     "front_r": 0.206,
+     "rear_behind": 0.4298,
+     "rear_h": 0.31,
+     "rear_r": 0.1854,
+     "hub_ground": 0.2266,
+     "upper": 0.5643,
+     "front_slope_deg": 43.3315,
+     "rear_slope_deg": 36.5446,
+     "nose_gap": 0.4585,
+     "tail_gap": 0.2693,
+     "overall": 4.0769,
+     "band_cm": [
+      -300.2,
+      293.6
+     ]
+    },
+    "status": {
+     "front_slope_deg": "konsisten [1 ref, -0.7σ]",
+     "rear_slope_deg": "dalam variasi ref [2 ref]",
+     "D": "dalam variasi ref [2 ref]",
+     "d": "DEVIASI ASET [2 ref]",
+     "front_ahead": "konsisten [1 ref, -1.0σ]",
+     "front_h": "DEVIASI [1 ref, -2.0σ]",
+     "front_r": "konsisten [1 ref, +0.2σ]",
+     "rear_behind": "dalam variasi ref [2 ref]",
+     "rear_h": "dalam variasi ref [2 ref]",
+     "rear_r": "dalam variasi ref [2 ref]",
+     "hub_ground": "konsisten [1 ref, +0.9σ]",
+     "upper": "dalam variasi ref [2 ref]",
+     "nose_gap": "DEVIASI [1 ref, +4.4σ]",
+     "tail_gap": "DEVIASI [1 ref, -4.0σ]",
+     "overall": "konsisten [1 ref, -0.8σ]"
+    },
+    "z": {
+     "front_slope_deg": -0.7302299096021069,
+     "front_ahead": -1.0091324200913245,
+     "front_h": -2.0068965517241377,
+     "front_r": 0.24595469255663416,
+     "hub_ground": 0.8519637462235651,
+     "nose_gap": 4.411889596602973,
+     "tail_gap": -4.0211416490486265,
+     "overall": -0.7724719101123556
+    },
+    "n_dev": 4,
+    "n_tested": 15,
+    "belt": {
+     "links": 79,
+     "ref": 79,
+     "pct": 0
+    },
+    "hull_fit": {
+     "sprocket_front_edge_x": 256.8,
+     "idler_rear_edge_x": -288,
+     "hull": [
+      -294,
+      294
+     ]
+    },
+    "read": {
+     "L": {
+      "wheel_face_hits": 0,
+      "gap_hits": 5,
+      "true_wheels": 6,
+      "hf_energy": 0.0406,
+      "fragments_band": 1,
+      "iou_v2": 0.832,
+      "iou_r2rec": 1.0,
+      "front_lift_px": 53,
+      "vis_front_slope_deg": 34.9,
+      "vis_rear_slope_deg": 31.5
+     },
+     "48": {
+      "wheel_face_hits": 6,
+      "gap_hits": 0,
+      "true_wheels": 6,
+      "hf_energy": 0.259,
+      "fragments_band": 1,
+      "iou_v2": 0.865,
+      "iou_r2rec": 1.0,
+      "front_lift_px": 3,
+      "vis_front_slope_deg": 45.0,
+      "vis_rear_slope_deg": 26.6
+     },
+     "32": {
+      "wheel_face_hits": 6,
+      "gap_hits": 0,
+      "true_wheels": 6,
+      "hf_energy": 0.2676,
+      "fragments_band": 2,
+      "iou_v2": 0.848,
+      "iou_r2rec": 1.0,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 33.7,
+      "vis_rear_slope_deg": 33.7
+     }
+    }
+   },
+   "R3d_B": {
+    "label": "R3-d: d/P 0,600 -> 0.563 (S2+S3), LOD B",
+    "overrides": {
+     "pair_ratio_dP": 0.563
+    },
+    "q": {
+     "U_cm": 147.2,
+     "D": 0.3804,
+     "d": 0.5632,
+     "front_ahead": 0.3193,
+     "front_h": 0.32,
+     "front_r": 0.2038,
+     "rear_behind": 0.43,
+     "rear_h": 0.31,
+     "rear_r": 0.1834,
+     "hub_ground": 0.2242,
+     "upper": 0.564,
+     "front_slope_deg": 43.3465,
+     "rear_slope_deg": 36.5255,
+     "nose_gap": 0.455,
+     "tail_gap": 0.2665,
+     "overall": 4.034,
+     "band_cm": [
+      -300.2,
+      293.6
+     ]
+    },
+    "status": {
+     "front_slope_deg": "konsisten [1 ref, -0.7σ]",
+     "rear_slope_deg": "dalam variasi ref [2 ref]",
+     "D": "dalam variasi ref [2 ref]",
+     "d": "dalam variasi ref [2 ref]",
+     "front_ahead": "konsisten [1 ref, -1.0σ]",
+     "front_h": "DEVIASI [1 ref, -2.0σ]",
+     "front_r": "konsisten [1 ref, +0.2σ]",
+     "rear_behind": "dalam variasi ref [2 ref]",
+     "rear_h": "dalam variasi ref [2 ref]",
+     "rear_r": "dalam variasi ref [2 ref]",
+     "hub_ground": "konsisten [1 ref, +0.8σ]",
+     "upper": "dalam variasi ref [2 ref]",
+     "nose_gap": "DEVIASI [1 ref, +4.3σ]",
+     "tail_gap": "DEVIASI [1 ref, -4.1σ]",
+     "overall": "konsisten [1 ref, -2.0σ]"
+    },
+    "z": {
+     "front_slope_deg": -0.7275606804754786,
+     "front_ahead": -1.0068493150684938,
+     "front_h": -2.0068965517241377,
+     "front_r": 0.17475728155339856,
+     "hub_ground": 0.7794561933534749,
+     "nose_gap": 4.337579617834395,
+     "tail_gap": -4.080338266384778,
+     "overall": -1.9775280898876473
+    },
+    "n_dev": 3,
+    "n_tested": 15,
+    "belt": {
+     "links": 79,
+     "ref": 79,
+     "pct": 0
+    },
+    "hull_fit": {
+     "sprocket_front_edge_x": 256.6,
+     "idler_rear_edge_x": -288,
+     "hull": [
+      -294,
+      294
+     ]
+    },
+    "read": {
+     "L": {
+      "wheel_face_hits": 0,
+      "gap_hits": 5,
+      "true_wheels": 6,
+      "hf_energy": 0.0404,
+      "fragments_band": 1,
+      "iou_v2": 0.836,
+      "iou_r2rec": 0.984,
+      "front_lift_px": 53,
+      "vis_front_slope_deg": 34.5,
+      "vis_rear_slope_deg": 31.6
+     },
+     "48": {
+      "wheel_face_hits": 6,
+      "gap_hits": 0,
+      "true_wheels": 6,
+      "hf_energy": 0.2615,
+      "fragments_band": 1,
+      "iou_v2": 0.867,
+      "iou_r2rec": 0.998,
+      "front_lift_px": 3,
+      "vis_front_slope_deg": 45.0,
+      "vis_rear_slope_deg": 26.6
+     },
+     "32": {
+      "wheel_face_hits": 6,
+      "gap_hits": 0,
+      "true_wheels": 6,
+      "hf_energy": 0.2691,
+      "fragments_band": 2,
+      "iou_v2": 0.848,
+      "iou_r2rec": 1.0,
+      "front_lift_px": 2,
+      "vis_front_slope_deg": 33.7,
+      "vis_rear_slope_deg": 33.7
+     }
+    }
+   }
+  }
+ }
+}

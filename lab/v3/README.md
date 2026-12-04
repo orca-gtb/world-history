@@ -284,3 +284,10 @@ Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 - Ukur referensi: `audit/tracks_refmeasure_r2.py` + `tracks/specs/refs_r2.json`. Gambar referensi tidak di-commit (berlisensi).
 - Ujung sproket/idler sempat salah baca (crop sempit). Dikoreksi setelah markup Nanda, dan bacaan lama disimpan sebagai superseded.
 - Laporan: `validation/tracks/r2/REVIEW_R2.md`, `HULL_IMPACT_NOTE.md`. Geometri tidak diubah. r1 dan v2 tetap utuh.
+
+### Track r3: validasi geometri berbasis referensi (4 Des 2026, lab saja)
+- Dataset referensi terkoreksi: `r3/specs/refs_r3.json` (varian, jenis gambar, komponen terlihat, izin pakai, skala, bacaan siluet). Gambar referensi tidak di-commit.
+- Ukur: `r3/measure_r3.py` (satuan = jarak roda di gambar yang sama, σ Monte Carlo per ref, kelompok varian terpisah), `r3/read_band_r3.py`.
+- Render varian: `r3/render_r3.tsx` + `render_r3.mjs` ke `out/tracks_r3/` (spec r2 + override `r3/specs/proposals_r3.json`). Render r2 identik byte.
+- Review: `r3/review_r3.py` ke `validation/tracks/r3/` (`REVIEW_R3.md`, `MEASURE_R3.md`, `VARIANTS_R3.md`, before/after, skema, keterbacaan 48/32).
+- Kandidat: Panzer IV R3-Hp (keyakinan C, provisional; B tetap rollback), Sherman R3-d (C-rendah), T-34 tetap A. Menunggu keputusan operator; belum ada port/merge.
