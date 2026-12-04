@@ -17,7 +17,7 @@ Hash SVG `out/tracks*` dicek watchdog terhadap baseline (identik).
 | Kendaraan | Ref | Anchor | IoU vs ref | LOO | H render / sumber (cm) | Panjang total (cm) | 48 px | 32 px |
 |---|---|---|---|---|---|---|---|---|
 | grille | 1 | H | 0.919 | n/a | 251 / 247 (+1.6%) | 512 | 46×23 | 30×15 |
-| is2 | 3 | H | 0.885 | 0.768 | 282 / 273 (+3.3%) | 981 | 47×14 | 32×9 |
+| is2 | 3 | H | 0.914 | 0.85 | 277 / 273 (+1.5%) | 990 | 47×13 | 30×9 |
 | isu152 | 4 | H | 0.874 | 0.921 | 243 / 248 (-2.0%) | 929 | 46×12 | 32×8 |
 | jagdpz4 | 3 | H | 0.925 | 0.904 | 193 / 185 (+4.3%) | 664 | 46×14 | 30×9 |
 | kv1s | 2 | L_hull | 0.900 | 0.925 | 266 / 260 (+2.3%) | 685 | 45×18 | 31×12 |
@@ -49,6 +49,8 @@ Watchdog terakhir: **WARN** (PASS 96, WARN 11, FAIL 0). Rincian di `STATUS.md`.
 | KV-1S, Valentine tanpa laras | laras pendek terbuang sebagai "benda tipis" | deteksi laras pendek |
 | Laras panjang hilang di 32 px (Tiger II lebar 23 px) | review keterbacaan | LOD laras tebal ≥1,1 px → 31 px |
 | Roda RSO hampir bersentuhan | banding sisi ref vs render | r 42 → 37 cm (4 roda/sisi, Wikipedia) |
+| IS-2 37367: LOO 0,768 | garis skala di bawah gambar ikut masuk mask, tanah turun | crop bawah 0,33 → 0,315; LOO 0,768 → 0,85, panjang total 990 = sumber |
+| ISU-152 37361: spread skala 0,22 | halo latar tipis (thr 18) menggemukkan siluet | thr 18 → 30; spread 0,22 → 0,18 (masih WARN, lihat caveat) |
 
 ## Caveat (jujur)
 
@@ -60,6 +62,8 @@ Watchdog terakhir: **WARN** (PASS 96, WARN 11, FAIL 0). Rincian di `STATUS.md`.
 6. **Poligon badan kasar** (eps 0,6% L): detail kecil (kubah, rak, ban serep) hilang atau bergerigi.
 7. **Mirip di 48 px:** Jagdpanzer IV vs StuG IV (IoU 0,917), ISU-152 vs SU-152 (0,876). Di dunia nyata memang mirip; kalau dipakai di video yang sama perlu ciri pembeda (warna, label, posisi).
 8. Gambar ref, mask, overlay, dan lembar banding sisi **tetap di scratch** (berlisensi), tidak di-commit. Yang di-commit: angka ukur, poligon sederhana, kode, lembar render saja.
+
+**Catatan 5 Des 04:40 WIB:** sisa spread ISU-152 bukan cacat mask. Dua ref (37360/37362, kemungkinan ISU-122) memberi rasio H/L ≈760 cm, dua ref ISU-152 (37361/37363) ≈630–650 cm. Butuh sumber panjang hull ISU-152 untuk memilih; median 704 cm tetap dipakai, panjang total 929 vs sumber 900–918 cm (+1–3%).
 
 ## Rekomendasi
 

@@ -3,7 +3,7 @@
  "n_refs": 4,
  "L_body_cm": 704.1,
  "anchor": "H",
- "L_anchor_spread": 0.222,
+ "L_anchor_spread": 0.18,
  "H_wide_med_cm": 249.6,
  "H_top_med_cm": 261.6,
  "grid": {
@@ -17,13 +17,13 @@
   "x_front": 352,
   "H_cm": 242
  },
- "iou_loo_mean": 0.921,
+ "iou_loo_mean": 0.92,
  "gun": {
   "muzzle_x": 573.8,
   "axis_h": 191.9,
   "d": 30.5,
-  "d_end": 30.5,
-  "brake_len": 8.0,
+  "d_end": 29.4,
+  "brake_len": 0.0,
   "L_over_cm": 925.8,
   "n": 2,
   "spread_muzzle_x": 66.9
@@ -35,25 +35,25 @@
    "L_anchor_est": 760.0,
    "H_top_cm": 241.6,
    "H_wide_cm": 229.8,
-   "iou_loo_body": 0.954,
+   "iou_loo_body": 0.955,
    "iou_cons_body": 0.988
   },
   {
    "key": "isu152__37361_1",
    "s_cm_per_px": 2.2786,
-   "L_anchor_est": 603.4,
+   "L_anchor_est": 633.3,
    "H_top_cm": 289.4,
-   "H_wide_cm": 289.4,
+   "H_wide_cm": 275.7,
    "gun": {
     "muzzle_x": 607.2,
     "axis_h": 206.2,
     "d": 31.9,
-    "d_end": 31.9,
-    "brake_len": 16.0,
+    "d_end": 29.6,
+    "brake_len": 0.0,
     "L_over_cm": 959.3
    },
-   "iou_loo_body": 0.807,
-   "iou_cons_body": 0.809
+   "iou_loo_body": 0.803,
+   "iou_cons_body": 0.806
   },
   {
    "key": "isu152__37362_2",
