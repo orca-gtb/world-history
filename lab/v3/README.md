@@ -291,3 +291,9 @@ Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 - Render varian: `r3/render_r3.tsx` + `render_r3.mjs` ke `out/tracks_r3/` (spec r2 + override `r3/specs/proposals_r3.json`). Render r2 identik byte.
 - Review: `r3/review_r3.py` ke `validation/tracks/r3/` (`REVIEW_R3.md`, `MEASURE_R3.md`, `VARIANTS_R3.md`, before/after, skema, keterbacaan 48/32).
 - Kandidat: Panzer IV R3-Hp (keyakinan C, provisional; B tetap rollback), Sherman R3-d (C-rendah), T-34 tetap A. Menunggu keputusan operator; belum ada port/merge.
+
+### Track r4: turret, kubah, selongsong, Schürzen Panzer IV (4 Des 2026, lab saja)
+- Ukur siluet: `r4/TURRET_HULL_R4.md`, `r4/profile.py`, `r4/sil.py`, `r4/feat_pz4.py`.
+- Spec titik terukur: `r4/specs/pz4_r4.json`. Bodi lab: `r4/body_r4.tsx` (hull v2 tidak diubah, opsi per bagian). Render: `r4/render_r4.tsx` + `.mjs` ke `out/tracks_r4/`.
+- Review: `r4/review_r4.py` ke `validation/tracks/r4/` (`REVIEW_R4.md`, before/after, keterbacaan). Baseline identik piksel dengan R3-Hp_B.
+- Kandidat: R4-ALL (keyakinan C). Hidung hull dan laras belum diubah. Menunggu koreksi Nanda.
