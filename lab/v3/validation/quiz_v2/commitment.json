@@ -1,0 +1,8 @@
+{
+ "created": "2026-12-04",
+ "sha256_key_json": "0f1d80b85faef8603432d649985e596841f98c9521066f3318c9d15d11698ca1",
+ "sha256_seed": "59fa7d8412a5f81cd9202dc7d6a20d556edf3005fe96b795914e9854f49a3958",
+ "n_A": 36,
+ "n_B": 24,
+ "sealed_dir": "/root/.wh_quiz_v2_sealed"
+}

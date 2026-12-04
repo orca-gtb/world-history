@@ -241,7 +241,7 @@ Keputusan Nanda untuk a.3:
 
 Laporan lengkap: `validation/VARIANT_A_DECISION.md`. Data: `validation/quiz_human_submission.json`, `quiz_human_scored.json`, `v3d_quiz_key.json`.
 
-| Representasi | Status (rekomendasi, menunggu persetujuan Nanda) |
+| Representasi | Status (ditetapkan operator Nanda, order Validation V2) |
 |---|---|
 | Profil samping, 2hatch | APPROVED WITH LIMITATIONS |
 | Profil atas | APPROVED WITH LIMITATIONS (glif bergaya saja) |
@@ -250,3 +250,9 @@ Laporan lengkap: `validation/VARIANT_A_DECISION.md`. Data: `validation/quiz_huma
 Kuis manusia: 12/12 glif, 17/17 item. Status: **tidak terverifikasi buta**, karena kunci sempat tercetak di log sesi dan kuis bias 6/7 "kiri". Klasifier otomatis: 9/12, semua kesalahan di arah meriam tampak atas.
 
 Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
+
+### Kuis v2 (sedang berjalan)
+- Lembar soal: `validation/quiz_v2/sheet_A_arah.png` (36 soal arah) dan `sheet_B_identitas.png` (24 soal identitas).
+- Metode: `validation/quiz_v2/METHOD.md`.
+- Kunci tersegel di luar repo. Hash kunci tercatat di `validation/quiz_v2/commitment.json`.
+- Klasifikasi: uji internal (satu responden).

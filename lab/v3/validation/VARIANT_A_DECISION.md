@@ -111,3 +111,13 @@ Lihat `vehicles/packs/ww2/t34_obr42.confidence.json`.
 4. **Sumber kubah komandan** sebelum varian `hatch+cupola` dibuka.
 5. **Registry produksi:** entri baru wajib punya `need`, `evidence`, `kpi`. Pintu masuknya lewat mesin produksi, tidak dari lab.
 6. **Q3 (CC BY-SA 3.0):** foto dan siluet telusurannya tidak boleh masuk aset produksi. Atribusi dicatat bila angka ukurnya dikutip.
+
+## 7. Keputusan operator (Nanda, order "Validation V2", 4 Des 2026)
+
+| Representasi | Status ditetapkan | Batasan |
+|---|---|---|
+| A. Profil samping a.3, atap 2 palka | **APPROVED WITH LIMITATIONS** | Kandidat final profil samping. Nilai level C tetap provisional. Tanpa kubah komandan. Tidak mewakili semua varian/batch. **Bukan izin masuk registry produksi.** |
+| B. Profil atas | **APPROVED WITH LIMITATIONS** | Glif bergaya saja. Turret 170 cm dan dek 190 cm berlabel asumsi. Tidak untuk perbandingan dimensi historis. |
+| C. Glif 48 px | **NOT APPROVED** | Tidak masuk registry. Menunggu validasi arah dan identitas yang layak (kuis v2). Status tidak berubah hanya karena skor otomatis. |
+
+Kuis v2: `quiz_v2/METHOD.md` (metode, distribusi, integritas, rencana evaluasi, ambang yang ditetapkan sebelum hasil).
