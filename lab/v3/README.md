@@ -212,3 +212,27 @@ IoU siluet dihitung terhadap referensi Q3T dan terhadap Sherman v2. Ini metrik p
 | glif v3d (natif) | 0,865 / 0,748 | 0,870 / 0,742 | 0,844 / 0,699 |
 
 Catatan: a.3 sedikit lebih rendah dari rev1 terhadap referensi pada 900/240 px. Penyebab utamanya adalah atap hull referensi yang lebih tinggi (temuan 1). Kerah rev1 yang berwarna badan kebetulan mengisi area itu. Jadi ini tidak membuktikan rev1 lebih mirip T-34. Sherman v2 sendiri mendapat 0,716 terhadap referensi.
+
+## Validasi pra-pembekuan a.3 (4 Des 2026)
+
+Keputusan Nanda untuk a.3:
+- Atap hull tetap. Jarak roda tetap.
+- Kubah komandan ditunda (tidak diisi tanpa sumber).
+- Q3 tidak masuk aset produksi.
+
+**Lisensi Q3 (dicek lewat Commons API):** CC BY-SA 3.0, Denis Apel, karya sendiri, 24 Mar 2008. Atribusi wajib, ShareAlike berlaku untuk adaptasi.
+- Foto tetap tidak di-commit.
+- Siluet `identity/ref_q3` adalah telusuran foto, jadi hanya untuk audit lab, **bukan aset**.
+
+**Keyakinan historis per nilai:** `t34_obr42.confidence.json`, dihasilkan oleh `audit/confidence.py` dengan aturan eksplisit.
+
+| Level | Arti | Contoh |
+|---|---|---|
+| A | Tertulis (S/M) | panjang hull 592, panjang total 662, sudut glacis, 5 roda r 41,5, lebar 300. Umumnya satu sumber sekunder (ruwiki → Baryatinsky), belum dicek silang antarbuku. |
+| B | ≥2 sumber, selisih ≤5% | tinggi 240 (S + Q3 mentah 239,2), tinggi atap/dasar turret, puncak palka, sumbu laras, naik sproket/idler |
+| C | 1 foto / estimasi | jarak roda absolut, atap hull, fender, hidung/ekor, posisi-x turret, mantel, kubah, inset |
+| D | Asumsi desain | tebal track, gun_overhang (D), acuan tinggi = puncak palka, kubah komandan, lebar turret tampak atas 170 (H-style) |
+
+**Ciri siluet:** `out/identity/identity_features.json` (`audit/identity_features.py`). Diukur dari mask, bukan IoU.
+
+**Uji manusia:** kuis 12 glif (`out/v3d_quiz.png`). Hasil Nanda dicatat di sini setelah dijawab.

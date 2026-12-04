@@ -45,7 +45,7 @@ p1c = {"turret_side_height": p1["turret_side_height"], "turret_rear_inset": p1["
  "cradle_front_x": p1["mantlet_front_x"], "gun_elev_deg_apparent": p1["monument_gun_elevation_deg"]}
 cmp = {kk: {"q3": q[kk], "p1t": p1c[kk], "diff_pct": round(100 * (q[kk] - p1c[kk]) / abs(p1c[kk]), 1)} for kk in q}
 d = {
- "id": "Q3T", "photo": "Berlin-Sowjetisches_Ehrenmal_Tiergarten_Panzer_T-34-76_Denis_Apel.JPG (Wikimedia Commons, 1280x853; tank monumen yang sama, nomor 300). LISENSI BELUM DICEK: foto tidak di-commit, hanya titik ukur.",
+ "id": "Q3T", "photo": "File:Berlin-Sowjetisches_Ehrenmal_Tiergarten_Panzer_T-34-76_Denis_Apel.JPG (Wikimedia Commons, 1280x853), Denis Apel, own work, 2008-03-24, CC BY-SA 3.0, atribusi wajib. Foto tidak di-commit; hanya titik ukur.",
  "kind": "F", "picked_by": "manual dari crop bergrid 3x (scratchpad); presisi titik ~±2 px = ±1,5 cm, tepi bulat/bayangan lebih buruk",
  "mapping": {"roll_deg": round(math.degrees(th), 2), "cm_per_px": round(k, 4), "scale_anchor": "hub sproket->idler = 512 cm (spec sprocket_x..idler, F dari P1)", "height_zero": "garis regresi hub R1-R5",
   "svg": {"mx": mx, "my": my, "theta_deg": math.degrees(th), "S_rot_x": S[0], "k": k}},

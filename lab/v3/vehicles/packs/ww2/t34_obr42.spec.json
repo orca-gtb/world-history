@@ -29,7 +29,7 @@
   "R2": "Tactical and Technical Trends No. 5, US War Dept 1942 (intelijen; terbukti memuat angka salah)",
   "P1T": "Telusuran ulang P1 untuk identitas turret/mantel/palka: refs/p1_identity_trace.json (px manual + koreksi miring + elevasi laras monumen); dihasilkan oleh audit/p1_trace.py",
   "R9": "en.wikipedia 'M4 Sherman', infobox (unduhan 4 Des 2026): panjang 5,84-6,27 m, tinggi 2,74-2,97 m tergantung varian",
-  "Q3T": "Telusuran foto kedua (Commons 'Berlin-Sowjetisches_Ehrenmal_Tiergarten_Panzer_T-34-76_Denis_Apel.JPG', tank monumen yang sama, hampir ortogonal; lisensi belum dicek, foto tidak di-commit): refs/q3_outline_trace.json, dihasilkan audit/q3_trace.py. Grup mantel ditambatkan ke P1T (asumsi geser x konstan)."
+  "Q3T": "Telusuran foto kedua: Commons 'File:Berlin-Sowjetisches_Ehrenmal_Tiergarten_Panzer_T-34-76_Denis_Apel.JPG', karya sendiri Denis Apel, 24 Mar 2008, CC BY-SA 3.0 (dicek via Commons API 4 Des 2026; atribusi wajib, ShareAlike untuk adaptasi). Tank monumen yang sama dengan P1, hampir ortogonal. Foto TIDAK di-commit dan TIDAK boleh masuk aset produksi. Yang dipakai hanya angka ukur (refs/q3_outline_trace.json, audit/q3_trace.py); siluet referensi hasil telusuran (identity/ref_q3) hanya untuk audit lab, bukan aset. Grup mantel ditambatkan ke P1T (asumsi geser x konstan)."
  },
  "values": {
   "hull_length": {

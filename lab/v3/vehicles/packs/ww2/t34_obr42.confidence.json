@@ -1,0 +1,459 @@
+{
+ "levels": {
+  "A": "Terukur dari sumber tertulis (S/M)",
+  "B": "Didukung beberapa sumber (2 foto selisih <=5 %, atau S + foto)",
+  "C": "Terukur 1 sumber foto / estimasi (selisih antarfoto >5 % atau belum dicek silang)",
+  "D": "Asumsi desain (H, H-style, D turunan, gap)"
+ },
+ "rule": "S/M -> A (B bila foto juga sepakat); F -> B bila cek silang <=5 %, selain itu C; H/H-style/D/gap -> D",
+ "values": {
+  "hull_length": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "overall_length": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "gun_overhang": {
+   "level": "D",
+   "kind": "D",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "width": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "ground_clearance": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "road_wheel_r": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "road_wheel_count": {
+   "level": "A",
+   "kind": "M",
+   "src": "R1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "track_thickness": {
+   "level": "D",
+   "kind": "H",
+   "src": "V2",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "track_width": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "track_links": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "sprocket_x": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "urutan/proporsi cocok P1 & Q3; skala absolut tergantung jangkar 512 cm",
+   "diff_pct": null
+  },
+  "gap_sprocket_r1": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "urutan/proporsi cocok P1 & Q3; skala absolut tergantung jangkar 512 cm",
+   "diff_pct": null
+  },
+  "gap_r1_r2": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "urutan/proporsi cocok P1 & Q3; skala absolut tergantung jangkar 512 cm",
+   "diff_pct": null
+  },
+  "gap_r2_r3": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "urutan/proporsi cocok P1 & Q3; skala absolut tergantung jangkar 512 cm",
+   "diff_pct": null
+  },
+  "gap_r3_r4": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "urutan/proporsi cocok P1 & Q3; skala absolut tergantung jangkar 512 cm",
+   "diff_pct": null
+  },
+  "gap_r4_r5": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "urutan/proporsi cocok P1 & Q3; skala absolut tergantung jangkar 512 cm",
+   "diff_pct": null
+  },
+  "gap_r5_idler": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "urutan/proporsi cocok P1 & Q3; skala absolut tergantung jangkar 512 cm",
+   "diff_pct": null
+  },
+  "sprocket_r": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "idler_r": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "sprocket_raise": {
+   "level": "B",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "hub S Q3 15,6 vs 16",
+   "diff_pct": -2.5
+  },
+  "idler_raise": {
+   "level": "B",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": "hub I Q3 10,7 vs 11",
+   "diff_pct": -2.7
+  },
+  "height_target_no_cupola": {
+   "level": "B",
+   "kind": "S",
+   "src": "R3/R7",
+   "cross_check": "Q3 mentah 239,2 (puncak palka) vs 240",
+   "diff_pct": -0.3
+  },
+  "height_max_with_cupola": {
+   "level": "C",
+   "kind": "I",
+   "src": "R2",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "photo_vertical_ratio": {
+   "level": "B",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": "turret_top_above_hub",
+   "diff_pct": 2.3
+  },
+  "fender_above_hub": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "roof_above_hub": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": "Q3 tepi siluet 113-118 vs 101,6",
+   "diff_pct": 15.0
+  },
+  "turret_base_above_hub": {
+   "level": "B",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": "turret_side_height",
+   "diff_pct": 3.3
+  },
+  "gun_axis_above_hub": {
+   "level": "B",
+   "kind": "F",
+   "src": "Q3T",
+   "cross_check": "P1T 140,2 vs Q3T 138,7",
+   "diff_pct": -1.1
+  },
+  "nose_above_hub": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "tail_above_hub": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "glacis_upper_from_h": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "glacis_lower_from_h": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "rear_upper_from_h": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "rear_lower_from_h": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "turret_ring_d": {
+   "level": "A",
+   "kind": "S",
+   "src": "R7",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "turret_centre_x": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "turret_base_len": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "turret_rear_inset": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": "turret_rear_inset",
+   "diff_pct": 6.6
+  },
+  "turret_front_inset": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "hatch_centre_x": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "hatch_d": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "hatch_h": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": "hatch_hump_over_roof",
+   "diff_pct": 9.7
+  },
+  "cupola_d": {
+   "level": "D",
+   "kind": "H",
+   "src": "-",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "cupola_h": {
+   "level": "D",
+   "kind": "H",
+   "src": "V2",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "mantlet_front_x": {
+   "level": "C",
+   "kind": "F",
+   "src": "Q3T",
+   "cross_check": "P1T 197,1 vs Q3T 177,1 (sebelum tambat)",
+   "diff_pct": -10.1
+  },
+  "mantlet_half_h": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "barrel_length": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "barrel_d": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "gun_elev_min": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "gun_elev_max": {
+   "level": "A",
+   "kind": "S",
+   "src": "R3",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "recoil_len": {
+   "level": "D",
+   "kind": "gap",
+   "src": "-",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "sprocket_x_rear": {
+   "level": "A",
+   "kind": "M",
+   "src": "R1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "idler_x_front": {
+   "level": "A",
+   "kind": "M",
+   "src": "R1",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "turret_collar_shape": {
+   "level": "D",
+   "kind": "gap",
+   "src": "-",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "hatch_top_above_hub": {
+   "level": "B",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": "hatch_top_above_hub",
+   "diff_pct": 3.0
+  },
+  "hatch_top_inset": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "mantlet_dome_x": {
+   "level": "C",
+   "kind": "F",
+   "src": "Q3T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "mantlet_dome_r": {
+   "level": "C",
+   "kind": "F",
+   "src": "Q3T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "mantlet_cradle": {
+   "level": "C",
+   "kind": "F",
+   "src": "Q3T",
+   "cross_check": "panjang 47,0 vs 42,7",
+   "diff_pct": -9.1
+  },
+  "collar_band": {
+   "level": "C",
+   "kind": "F",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "height_ref": {
+   "level": "D",
+   "kind": "H",
+   "src": "P1T",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "glyph_top.turret_top_width": {
+   "level": "D",
+   "kind": "H-style",
+   "src": "glyph-style",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "glyph_top.track_ends_visible": {
+   "level": "D",
+   "kind": "H-style",
+   "src": "glyph-style",
+   "cross_check": null,
+   "diff_pct": null
+  },
+  "glyph_top.rear_deck_len": {
+   "level": "D",
+   "kind": "H-style",
+   "src": "glyph-style",
+   "cross_check": null,
+   "diff_pct": null
+  }
+ }
+}
