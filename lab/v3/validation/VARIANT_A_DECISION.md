@@ -121,3 +121,17 @@ Lihat `vehicles/packs/ww2/t34_obr42.confidence.json`.
 | C. Glif 48 px | **NOT APPROVED** | Tidak masuk registry. Menunggu validasi arah dan identitas yang layak (kuis v2). Status tidak berubah hanya karena skor otomatis. |
 
 Kuis v2: `quiz_v2/METHOD.md` (metode, distribusi, integritas, rencana evaluasi, ambang yang ditetapkan sebelum hasil).
+
+## 8. Hasil kuis v2 (4 Des 2026)
+
+Rincian: `quiz_v2/RESULTS.md`. Ringkas:
+
+| Ukuran | Samping | Hull | Meriam | T-34 | Sherman | Panzer IV |
+|---|---|---|---|---|---|---|
+| 48 px | 8/8 | 16/16 | 16/16 | 4/4 | 4/4 | 0/4 (abstain) |
+| 32 px | 2/4 | 3/8 | 3/8 | 0/4 | 1/4 | 0/4 |
+
+- Semua ambang pra-registrasi @48 lulus. Status C **belum diubah**; usulan naik ke "APPROVED WITH LIMITATIONS (uji internal), minimum 48 px" menunggu keputusan operator.
+- 32 px tidak layak: T-34 dibaca Panzer IV 3/4.
+- Klasifikasi: uji internal, satu responden, kerahasiaan kunci prosedural.
+

@@ -251,8 +251,10 @@ Kuis manusia: 12/12 glif, 17/17 item. Status: **tidak terverifikasi buta**, kare
 
 Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 
-### Kuis v2 (sedang berjalan)
-- Lembar soal: `validation/quiz_v2/sheet_A_arah.png` (36 soal arah) dan `sheet_B_identitas.png` (24 soal identitas).
-- Metode: `validation/quiz_v2/METHOD.md`.
-- Kunci tersegel di luar repo. Hash kunci tercatat di `validation/quiz_v2/commitment.json`.
-- Klasifikasi: uji internal (satu responden).
+### Kuis v2 (selesai, uji internal)
+- Lembar soal: `validation/quiz_v2/sheet_A_arah.png` (36 soal arah) dan `sheet_B_identitas.png` (24 soal identitas). Metode: `validation/quiz_v2/METHOD.md`.
+- Kunci tersegel di luar repo; hash di `commitment.json` (`0760892`). Jawaban dikomit sebelum kunci dibuka (`5e5c77e`).
+- Hasil: `validation/quiz_v2/RESULTS.md`, detail per soal `scored.json`.
+- 48 px: arah samping 8/8, hull 16/16, meriam 16/16; identitas T-34 4/4, Sherman 4/4, Panzer IV 0/4 (semua "tidak dikenali"). Semua ambang pra-registrasi lulus.
+- 32 px: arah 2/4, 3/8, 3/8; identitas 1/12; T-34 dibaca Panzer IV 3/4. Tidak layak.
+- Klasifikasi: uji internal (satu responden, operator). Bukan blind test terverifikasi. Status glif 48 px menunggu keputusan operator.

@@ -1,0 +1,1052 @@
+{
+ "submission_commit": "5e5c77e",
+ "seed_revealed_after_scoring": "6aaed9af4f4cb77472aaabcc907aae3e",
+ "aggregate": {
+  "arah_hull@32": {
+   "correct": 3,
+   "of": 8
+  },
+  "arah_hull@48": {
+   "correct": 16,
+   "of": 16
+  },
+  "arah_meriam@32": {
+   "correct": 3,
+   "of": 8
+  },
+  "arah_meriam@48": {
+   "correct": 16,
+   "of": 16
+  },
+  "arah_samping@32": {
+   "correct": 2,
+   "of": 4
+  },
+  "arah_samping@48": {
+   "correct": 8,
+   "of": 8
+  },
+  "identitas_Panzer IV@32": {
+   "correct": 0,
+   "of": 4
+  },
+  "identitas_Panzer IV@48": {
+   "correct": 0,
+   "of": 4
+  },
+  "identitas_Sherman@32": {
+   "correct": 1,
+   "of": 4
+  },
+  "identitas_Sherman@48": {
+   "correct": 4,
+   "of": 4
+  },
+  "identitas_T-34@32": {
+   "correct": 0,
+   "of": 4
+  },
+  "identitas_T-34@48": {
+   "correct": 4,
+   "of": 4
+  }
+ },
+ "confusion_identity": {
+  "32": {
+   "Sherman": {
+    "T-34": 1,
+    "Sherman": 1,
+    "Tidak dikenali": 1,
+    "null": 1
+   },
+   "T-34": {
+    "Panzer IV": 3,
+    "Tidak dikenali": 1
+   },
+   "Panzer IV": {
+    "Tidak dikenali": 1,
+    "Sherman": 1,
+    "null": 2
+   }
+  },
+  "48": {
+   "Panzer IV": {
+    "Tidak dikenali": 4
+   },
+   "T-34": {
+    "T-34": 4
+   },
+   "Sherman": {
+    "Sherman": 4
+   }
+  }
+ },
+ "rows": [
+  {
+   "part": "A",
+   "n": 1,
+   "size": 48,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kanan",
+     "answer": "kanan",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 2,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "W",
+     "answer": "W",
+     "ok": true
+    },
+    "hull": {
+     "truth": "N",
+     "answer": "N",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 3,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "NE",
+     "answer": "NE",
+     "ok": true
+    },
+    "hull": {
+     "truth": "NW",
+     "answer": "NW",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 4,
+   "size": 48,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kanan",
+     "answer": "kanan",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 5,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "NW",
+     "answer": "NW",
+     "ok": true
+    },
+    "hull": {
+     "truth": "W",
+     "answer": "W",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 6,
+   "size": 48,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kanan",
+     "answer": "kanan",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 7,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "S",
+     "answer": "S",
+     "ok": true
+    },
+    "hull": {
+     "truth": "SE",
+     "answer": "SE",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 8,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "NW",
+     "answer": "NW",
+     "ok": true
+    },
+    "hull": {
+     "truth": "S",
+     "answer": "S",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 9,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "SE",
+     "answer": "SE",
+     "ok": true
+    },
+    "hull": {
+     "truth": "E",
+     "answer": "E",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 10,
+   "size": 48,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "answer": "kiri",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 11,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "E",
+     "answer": "E",
+     "ok": true
+    },
+    "hull": {
+     "truth": "NW",
+     "answer": "NW",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 12,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "SE",
+     "answer": "SE",
+     "ok": true
+    },
+    "hull": {
+     "truth": "N",
+     "answer": "N",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 13,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "NE",
+     "answer": "NE",
+     "ok": true
+    },
+    "hull": {
+     "truth": "SE",
+     "answer": "SE",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 14,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "SW",
+     "answer": "SW",
+     "ok": true
+    },
+    "hull": {
+     "truth": "E",
+     "answer": "E",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 15,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "S",
+     "answer": "S",
+     "ok": true
+    },
+    "hull": {
+     "truth": "W",
+     "answer": "W",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 16,
+   "size": 48,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "answer": "kiri",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 17,
+   "size": 48,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kanan",
+     "answer": "kanan",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 18,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "W",
+     "answer": "W",
+     "ok": true
+    },
+    "hull": {
+     "truth": "NE",
+     "answer": "NE",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 19,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "N",
+     "answer": "N",
+     "ok": true
+    },
+    "hull": {
+     "truth": "SW",
+     "answer": "SW",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 20,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "E",
+     "answer": "E",
+     "ok": true
+    },
+    "hull": {
+     "truth": "SW",
+     "answer": "SW",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 21,
+   "size": 48,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "answer": "kiri",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 22,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "SW",
+     "answer": "SW",
+     "ok": true
+    },
+    "hull": {
+     "truth": "NE",
+     "answer": "NE",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 23,
+   "size": 48,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "N",
+     "answer": "N",
+     "ok": true
+    },
+    "hull": {
+     "truth": "S",
+     "answer": "S",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 24,
+   "size": 48,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "answer": "kiri",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 25,
+   "size": 32,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "answer": "kiri",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 26,
+   "size": 32,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "SE",
+     "answer": "SE",
+     "ok": true
+    },
+    "hull": {
+     "truth": "NW",
+     "answer": "NW",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 27,
+   "size": 32,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "S",
+     "answer": "S",
+     "ok": true
+    },
+    "hull": {
+     "truth": "N",
+     "answer": "N",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 28,
+   "size": 32,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "NW",
+     "answer": "NW",
+     "ok": true
+    },
+    "hull": {
+     "truth": "NE",
+     "answer": "NE",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 29,
+   "size": 32,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kanan",
+     "answer": "kanan",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "A",
+   "n": 30,
+   "size": 32,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "NE",
+     "answer": "E",
+     "ok": false,
+     "err_deg": 45
+    },
+    "hull": {
+     "truth": "W",
+     "answer": "SW",
+     "ok": false,
+     "err_deg": 45
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "A",
+   "n": 31,
+   "size": 32,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "N",
+     "answer": "SW",
+     "ok": false,
+     "err_deg": 135
+    },
+    "hull": {
+     "truth": "E",
+     "answer": "SE",
+     "ok": false,
+     "err_deg": 45
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "A",
+   "n": 32,
+   "size": 32,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kanan",
+     "answer": "kiri",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "A",
+   "n": 33,
+   "size": 32,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "E",
+     "answer": "W",
+     "ok": false,
+     "err_deg": 180
+    },
+    "hull": {
+     "truth": "SW",
+     "answer": "S",
+     "ok": false,
+     "err_deg": 45
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "A",
+   "n": 34,
+   "size": 32,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "SW",
+     "answer": null,
+     "ok": false
+    },
+    "hull": {
+     "truth": "SE",
+     "answer": null,
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "A",
+   "n": 35,
+   "size": 32,
+   "view": "side",
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "answer": null,
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "A",
+   "n": 36,
+   "size": 32,
+   "view": "top",
+   "items": {
+    "gun": {
+     "truth": "W",
+     "answer": null,
+     "ok": false
+    },
+    "hull": {
+     "truth": "S",
+     "answer": null,
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 1,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Sherman",
+     "answer": "T-34",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 2,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "T-34",
+     "answer": "Panzer IV",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 3,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "T-34",
+     "answer": "Panzer IV",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 4,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Panzer IV",
+     "answer": "Tidak dikenali",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 5,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "T-34",
+     "answer": "Panzer IV",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 6,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Sherman",
+     "answer": "Sherman",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "B",
+   "n": 7,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "T-34",
+     "answer": "Tidak dikenali",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 8,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Panzer IV",
+     "answer": "Sherman",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 9,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Sherman",
+     "answer": "Tidak dikenali",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 10,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Panzer IV",
+     "answer": null,
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 11,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Sherman",
+     "answer": null,
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 12,
+   "size": 32,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Panzer IV",
+     "answer": null,
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 13,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Panzer IV",
+     "answer": "Tidak dikenali",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 14,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Panzer IV",
+     "answer": "Tidak dikenali",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 15,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "T-34",
+     "answer": "T-34",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "B",
+   "n": 16,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Sherman",
+     "answer": "Sherman",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "B",
+   "n": 17,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Sherman",
+     "answer": "Sherman",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "B",
+   "n": 18,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "T-34",
+     "answer": "T-34",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "B",
+   "n": 19,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Panzer IV",
+     "answer": "Tidak dikenali",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 20,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "T-34",
+     "answer": "T-34",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "B",
+   "n": 21,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Sherman",
+     "answer": "Sherman",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "B",
+   "n": 22,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "T-34",
+     "answer": "T-34",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  },
+  {
+   "part": "B",
+   "n": 23,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Panzer IV",
+     "answer": "Tidak dikenali",
+     "ok": false
+    }
+   },
+   "full_ok": false
+  },
+  {
+   "part": "B",
+   "n": 24,
+   "size": 48,
+   "view": "id",
+   "items": {
+    "type": {
+     "truth": "Sherman",
+     "answer": "Sherman",
+     "ok": true
+    }
+   },
+   "full_ok": true
+  }
+ ]
+}
