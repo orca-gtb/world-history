@@ -1,0 +1,26 @@
+{
+ "_doc": "R6 Sherman (lab). Keputusan Nanda 4 Des 2026: hull dipendekkan ke panjang TM, laras dipendekkan, glacis ikut gambar (R5, ±42°). Ukuran dari overlay S2/S3 R5 (skala panjang hull TM, hidung di x = 294). Overlay di scratchpad, tidak di-commit.",
+ "hull": {
+  "nose_x": 294,
+  "L_cm": 563.9,
+  "rear_x": -269.9,
+  "trim_rear_cm": 24.1,
+  "src": "TM 9-731A 18 ft 6 in (lihat r5/specs/sherman_r5.json)"
+ },
+ "gun": {
+  "muzzle_x_v2": 352,
+  "muzzle_x_r6": 290,
+  "shorten_cm": 62,
+  "S2_muzzle_x": 272.5,
+  "S3_muzzle_x_min": 297.5,
+  "note": "S2: moncong 21 cm di belakang hidung. S3: >= 297,5 (terpotong tepi gambar 301,7). R6 memakai 290 (antara keduanya, ±10 cm). Panjang total resmi belum ditemukan; afvdatabase mencatat panjang tanpa laras 230 in untuk M4 (varian beda)."
+ },
+ "gear_shift": {
+  "dx_cm": 25,
+  "S2_xcorr_cm": 34.2,
+  "S3_xcorr_cm": 15.8,
+  "evidence_S2": "pita bawah 0-60 cm: ujung depan sabuk ref 248-286 vs aset 213-245; ujung belakang ref -196..-250 vs aset -236..-277",
+  "note": "Jarak roda TIDAK berubah, seluruh gear R3-d hanya digeser maju relatif ke hull. S3 lebih lemah (tepi belakang gambar terpotong di -279). Varian terpisah untuk keputusan Nanda.",
+  "dx_rule": "rata-rata S2 (34,2) dan S3 (15,8) = 25. Uji visual: dx 34 (S2 saja) membuat sproket keluar melewati hidung (ujung depan 295,4); dx 25 membuat idler hampir rata dengan ujung belakang hull TM (-269,9)."
+ }
+}

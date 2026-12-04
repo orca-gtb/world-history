@@ -1,0 +1,95 @@
+{
+ "R6_S": {
+  "label": "R6-S: hull 563,9 cm (TM), gear R3-d",
+  "len_all_cm": 645.1,
+  "len_at_150cm": 491.2,
+  "front_x": 351.6,
+  "top_cm": 303.5,
+  "roof@60": 266.2,
+  "roof@-20_turret": 271.1,
+  "deck@-200": 178.9,
+  "glacis@210": 233.3,
+  "ratios_x_L": {
+   "len_all_cm": 1.144,
+   "len_at_150cm": 0.871,
+   "front_x": 0.624,
+   "top_cm": 0.538,
+   "roof@60": 0.472,
+   "roof@-20_turret": 0.481,
+   "deck@-200": 0.317,
+   "glacis@210": 0.414
+  },
+  "px48": {
+   "height_px": 21,
+   "width_px": 46
+  },
+  "px32": {
+   "height_px": 14,
+   "width_px": 32
+  },
+  "iou_S2": 0.818,
+  "iou_S3": 0.84
+ },
+ "R6_SG": {
+  "label": "R6-SG: hull TM + laras -62 cm, gear R3-d",
+  "len_all_cm": 587.1,
+  "len_at_150cm": 491.2,
+  "front_x": 293.6,
+  "top_cm": 303.5,
+  "roof@60": 266.2,
+  "roof@-20_turret": 271.1,
+  "deck@-200": 178.9,
+  "glacis@210": 233.3,
+  "ratios_x_L": {
+   "len_all_cm": 1.041,
+   "len_at_150cm": 0.871,
+   "front_x": 0.521,
+   "top_cm": 0.538,
+   "roof@60": 0.472,
+   "roof@-20_turret": 0.481,
+   "deck@-200": 0.317,
+   "glacis@210": 0.414
+  },
+  "px48": {
+   "height_px": 21,
+   "width_px": 42
+  },
+  "px32": {
+   "height_px": 14,
+   "width_px": 29
+  },
+  "iou_S2": 0.82,
+  "iou_S3": 0.841
+ },
+ "R6_SGX": {
+  "label": "R6-SGX: R6-SG + gear R3-d digeser maju 25 cm",
+  "len_all_cm": 570.0,
+  "len_at_150cm": 491.2,
+  "front_x": 293.6,
+  "top_cm": 303.5,
+  "roof@60": 266.2,
+  "roof@-20_turret": 271.1,
+  "deck@-200": 178.9,
+  "glacis@210": 233.3,
+  "ratios_x_L": {
+   "len_all_cm": 1.011,
+   "len_at_150cm": 0.871,
+   "front_x": 0.521,
+   "top_cm": 0.538,
+   "roof@60": 0.472,
+   "roof@-20_turret": 0.481,
+   "deck@-200": 0.317,
+   "glacis@210": 0.414
+  },
+  "px48": {
+   "height_px": 21,
+   "width_px": 41
+  },
+  "px32": {
+   "height_px": 14,
+   "width_px": 28
+  },
+  "iou_S2": 0.838,
+  "iou_S3": 0.843
+ }
+}

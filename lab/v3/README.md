@@ -303,3 +303,9 @@ Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 - Bodi lab: `r5/body_r5.tsx` (`hull=false` = salinan ShermanLab; turret v2 hanya digeser vertikal). Render: `r5/render_r5.tsx` + `.mjs` ke `out/tracks_r5/`.
 - Review: `r5/review_r5.py` ke `validation/tracks/r5/` (`REVIEW_R5.md`, before/after, keterbacaan). Baseline identik piksel dengan R3d_B.
 - Kandidat: R5-H (keyakinan C). Panjang hull, laras, dan sudut glacis belum diputuskan. Menunggu koreksi Nanda.
+
+### Track r6: Sherman hull TM, laras pendek, gear digeser (4 Des 2026, lab saja)
+- Keputusan Nanda: hull dipendekkan ke 563,9 cm, laras dipendekkan, glacis ikut gambar. Spec: `r6/specs/sherman_r6.json`.
+- Bodi lab: `r6/body_r6.tsx`. Render: `r6/render_r6.tsx` + `.mjs` ke `out/tracks_r6/`. Baseline identik piksel dengan R5_H.
+- Review: `r6/review_r6.py` ke `validation/tracks/r6/` (`REVIEW_R6.md`, before/after, keterbacaan).
+- Kandidat: R6-SGX (gear R3-d digeser maju 25 cm, jarak roda sama). Keyakinan C. Menunggu koreksi Nanda.
