@@ -1,0 +1,277 @@
+{
+ "participant": "Nanda (operator), 1 responden",
+ "received": "2026-12-04",
+ "normalisation_rules": {
+  "Depan kiri/kanan": "front = kiri/kanan",
+  "Hull X, meriam Y": "hull = X, gun = Y",
+  "Belum dijawab": "tidak ada jawaban (dinilai salah, dilaporkan terpisah sebagai kosong)",
+  "Tidak dikenali": "dicatat apa adanya (dinilai salah, dilaporkan terpisah sebagai abstain)"
+ },
+ "verbatim": {
+  "A": {
+   "1": "Depan kanan",
+   "2": "Hull N, meriam W",
+   "3": "Hull NW, meriam NE",
+   "4": "Depan kanan",
+   "5": "Hull W, meriam NW",
+   "6": "Depan kanan",
+   "7": "Hull SE, meriam S",
+   "8": "Hull S, meriam NW",
+   "9": "Hull E, meriam SE",
+   "10": "Depan kiri",
+   "11": "Hull NW, meriam E",
+   "12": "Hull N, meriam SE",
+   "13": "Hull SE, meriam NE",
+   "14": "Hull E, meriam SW",
+   "15": "Hull W, meriam S",
+   "16": "Depan kiri",
+   "17": "Depan kanan",
+   "18": "Hull NE, meriam W",
+   "19": "Hull SW, meriam N",
+   "20": "Hull SW, meriam E",
+   "21": "Depan kiri",
+   "22": "Hull NE, meriam SW",
+   "23": "Hull S, meriam N",
+   "24": "Depan kiri",
+   "25": "Depan kiri",
+   "26": "Hull NW, meriam SE",
+   "27": "Hull N, meriam S",
+   "28": "Hull NE, meriam NW",
+   "29": "Depan kanan",
+   "30": "Hull SW, meriam E",
+   "31": "Hull SE, meriam SW",
+   "32": "Depan kiri",
+   "33": "Hull S, meriam W",
+   "34": "Belum dijawab",
+   "35": "Belum dijawab",
+   "36": "Belum dijawab"
+  },
+  "B": {
+   "1": "T-34",
+   "2": "Panzer IV",
+   "3": "Panzer IV",
+   "4": "Tidak dikenali",
+   "5": "Panzer IV",
+   "6": "Sherman",
+   "7": "Tidak dikenali",
+   "8": "Sherman",
+   "9": "Tidak dikenali",
+   "10": "Belum dijawab",
+   "11": "Belum dijawab",
+   "12": "Belum dijawab",
+   "13": "Tidak dikenali",
+   "14": "Tidak dikenali",
+   "15": "T-34",
+   "16": "Sherman",
+   "17": "Sherman",
+   "18": "T-34",
+   "19": "Tidak dikenali",
+   "20": "T-34",
+   "21": "Sherman",
+   "22": "T-34",
+   "23": "Tidak dikenali",
+   "24": "Sherman"
+  }
+ },
+ "participant_notes": [
+  "Jawaban diberikan berdasarkan pengamatan visual pribadi.",
+  "\"Tidak dikenali\" berarti saya tidak yakin dapat mengidentifikasi jenis kendaraan dari siluet yang ditampilkan.",
+  "Jawaban tidak sengaja dikosongkan untuk menghindari tebakan yang tidak meyakinkan."
+ ],
+ "answers": {
+  "A": {
+   "1": {
+    "front": "kanan"
+   },
+   "2": {
+    "hull": "N",
+    "gun": "W"
+   },
+   "3": {
+    "hull": "NW",
+    "gun": "NE"
+   },
+   "4": {
+    "front": "kanan"
+   },
+   "5": {
+    "hull": "W",
+    "gun": "NW"
+   },
+   "6": {
+    "front": "kanan"
+   },
+   "7": {
+    "hull": "SE",
+    "gun": "S"
+   },
+   "8": {
+    "hull": "S",
+    "gun": "NW"
+   },
+   "9": {
+    "hull": "E",
+    "gun": "SE"
+   },
+   "10": {
+    "front": "kiri"
+   },
+   "11": {
+    "hull": "NW",
+    "gun": "E"
+   },
+   "12": {
+    "hull": "N",
+    "gun": "SE"
+   },
+   "13": {
+    "hull": "SE",
+    "gun": "NE"
+   },
+   "14": {
+    "hull": "E",
+    "gun": "SW"
+   },
+   "15": {
+    "hull": "W",
+    "gun": "S"
+   },
+   "16": {
+    "front": "kiri"
+   },
+   "17": {
+    "front": "kanan"
+   },
+   "18": {
+    "hull": "NE",
+    "gun": "W"
+   },
+   "19": {
+    "hull": "SW",
+    "gun": "N"
+   },
+   "20": {
+    "hull": "SW",
+    "gun": "E"
+   },
+   "21": {
+    "front": "kiri"
+   },
+   "22": {
+    "hull": "NE",
+    "gun": "SW"
+   },
+   "23": {
+    "hull": "S",
+    "gun": "N"
+   },
+   "24": {
+    "front": "kiri"
+   },
+   "25": {
+    "front": "kiri"
+   },
+   "26": {
+    "hull": "NW",
+    "gun": "SE"
+   },
+   "27": {
+    "hull": "N",
+    "gun": "S"
+   },
+   "28": {
+    "hull": "NE",
+    "gun": "NW"
+   },
+   "29": {
+    "front": "kanan"
+   },
+   "30": {
+    "hull": "SW",
+    "gun": "E"
+   },
+   "31": {
+    "hull": "SE",
+    "gun": "SW"
+   },
+   "32": {
+    "front": "kiri"
+   },
+   "33": {
+    "hull": "S",
+    "gun": "W"
+   },
+   "34": {},
+   "35": {},
+   "36": {}
+  },
+  "B": {
+   "1": {
+    "type": "T-34"
+   },
+   "2": {
+    "type": "Panzer IV"
+   },
+   "3": {
+    "type": "Panzer IV"
+   },
+   "4": {
+    "type": "Tidak dikenali"
+   },
+   "5": {
+    "type": "Panzer IV"
+   },
+   "6": {
+    "type": "Sherman"
+   },
+   "7": {
+    "type": "Tidak dikenali"
+   },
+   "8": {
+    "type": "Sherman"
+   },
+   "9": {
+    "type": "Tidak dikenali"
+   },
+   "10": {},
+   "11": {},
+   "12": {},
+   "13": {
+    "type": "Tidak dikenali"
+   },
+   "14": {
+    "type": "Tidak dikenali"
+   },
+   "15": {
+    "type": "T-34"
+   },
+   "16": {
+    "type": "Sherman"
+   },
+   "17": {
+    "type": "Sherman"
+   },
+   "18": {
+    "type": "T-34"
+   },
+   "19": {
+    "type": "Tidak dikenali"
+   },
+   "20": {
+    "type": "T-34"
+   },
+   "21": {
+    "type": "Sherman"
+   },
+   "22": {
+    "type": "T-34"
+   },
+   "23": {
+    "type": "Tidak dikenali"
+   },
+   "24": {
+    "type": "Sherman"
+   }
+  }
+ }
+}
