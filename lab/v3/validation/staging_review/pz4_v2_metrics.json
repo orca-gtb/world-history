@@ -1,0 +1,124 @@
+{
+ "method": "siluet identik dgn kuis v2 (quiz_v2_sheets.id_tile); metrik dari mask alpha>=128 kecuali disebut lain",
+ "models": {
+  "t34": {
+   "bbox_cm": [
+    663.1,
+    238.3
+   ],
+   "ratio_h_l": 0.359,
+   "peak_x_frac": 0.53,
+   "@48": {
+    "tile_px": [
+     48,
+     17
+    ],
+    "px_per_m": 7.24,
+    "solid_px": 504,
+    "partial_px": 37,
+    "partial_share": 0.068
+   },
+   "@32": {
+    "tile_px": [
+     32,
+     12
+    ],
+    "px_per_m": 4.83,
+    "solid_px": 233,
+    "partial_px": 29,
+    "partial_share": 0.111
+   }
+  },
+  "sherman": {
+   "bbox_cm": [
+    652.5,
+    263.1
+   ],
+   "ratio_h_l": 0.403,
+   "peak_x_frac": 0.404,
+   "@48": {
+    "tile_px": [
+     48,
+     19
+    ],
+    "px_per_m": 7.36,
+    "solid_px": 469,
+    "partial_px": 70,
+    "partial_share": 0.13
+   },
+   "@32": {
+    "tile_px": [
+     32,
+     13
+    ],
+    "px_per_m": 4.9,
+    "solid_px": 203,
+    "partial_px": 63,
+    "partial_share": 0.237
+   }
+  },
+  "panzer4": {
+   "bbox_cm": [
+    720.6,
+    269.4
+   ],
+   "ratio_h_l": 0.374,
+   "peak_x_frac": 0.382,
+   "@48": {
+    "tile_px": [
+     48,
+     18
+    ],
+    "px_per_m": 6.66,
+    "solid_px": 406,
+    "partial_px": 112,
+    "partial_share": 0.216
+   },
+   "@32": {
+    "tile_px": [
+     32,
+     12
+    ],
+    "px_per_m": 4.44,
+    "solid_px": 187,
+    "partial_px": 52,
+    "partial_share": 0.218
+   }
+  }
+ },
+ "iou_equal_width": {
+  "48": {
+   "t34~panzer4": 0.676,
+   "t34~sherman": 0.759,
+   "sherman~panzer4": 0.676
+  },
+  "32": {
+   "t34~panzer4": 0.687,
+   "t34~sherman": 0.751,
+   "sherman~panzer4": 0.718
+  }
+ },
+ "panzer4_code_cm": {
+  "hull_x": [
+   -294,
+   294
+  ],
+  "hull_length": 588,
+  "muzzle_x": 424,
+  "overall_length": 718,
+  "gun_overhang": 130,
+  "turret_roof_h": 230,
+  "cupola_top_h": 250,
+  "periscope_T_top_h": 266,
+  "superstructure_top_h": 164,
+  "road_wheels": 8,
+  "road_wheel_d": 48,
+  "return_rollers": 4,
+  "sprocket": "depan (x=262, r=29)",
+  "idler": "belakang (x=-268, r=24)",
+  "schurzen_hull_plates": "8 slot, 1 sengaja hilang (i=3), tinggi 58-152",
+  "turret_schurzen": "4 pelat di sisi turret",
+  "muzzle_brake": "kotak 46x24 + 3 garis sekat",
+  "VEH_INFO_lenCm": 700
+ }
+}
