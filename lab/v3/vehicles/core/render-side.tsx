@@ -41,12 +41,20 @@ export const SideBody: React.FC<{ g: SideGeo; pose: SidePose; tone?: Tone; links
       {g.wheels.map((w, i) => <Disc key={w.id} c={w} deg={pose.wheelDeg[i]} kind="road" tone={tone} />)}
       {g.hullUpper.length > 2 && <path d={P(g.hullUpper)} fill={tone.side} />}
       <path d={svgPath([g.hull[2], g.hull[3]], false)} stroke={tone.hi} strokeWidth={1.2} opacity={0.6} fill="none" />
-      {g.collar.length > 0 && <path d={P(g.collar)} fill={tone.body} />}
+      {/* pita di bawah turret: P1 menunjukkan bayangan/celah gelap, bukan bidang berwarna badan (rev2) */}
+      {g.collar.length > 0 && <path d={P(g.collar)} fill={tone.gear} />}
       <path d={P(g.turret)} fill={tone.side} />
       <path d={svgPath([g.turret[1], g.turret[2]], false)} stroke={tone.hi} strokeWidth={1.2} opacity={0.6} fill="none" />
       {g.roofParts.map((p, i) => <path key={i} d={P(p)} fill={tone.side} />)}
+      {g.mantletDome.length > 0 && <path d={P(g.barrel)} fill={tone.body} />}
+      {g.mantletDome.length > 0 && <g><path d={P(g.mantletDome)} fill={tone.side} />
+        <path d={svgPath(g.mantletDome.slice(4, 20), false)} stroke={tone.hi} strokeWidth={1.4} opacity={0.55} fill="none" /></g>}
       <path d={P(g.mantlet)} fill={tone.body} />
-      <path d={P(g.barrel)} fill={tone.body} />
+      {g.mantletDome.length > 0 && g.mantlet.length === 4 && [0.25, 0.75].map((f) => {
+        const a = g.mantlet[0], b = g.mantlet[3], c = g.mantlet[1], d = g.mantlet[2];
+        const top: Pt = [a[0] + (c[0] - a[0]) * f, a[1] + (c[1] - a[1]) * f - 4], bot: Pt = [b[0] + (d[0] - b[0]) * f, b[1] + (d[1] - b[1]) * f + 4];
+        return <g key={f}><circle cx={F(top[0])} cy={F(-top[1])} r={1.6} fill={tone.gear} /><circle cx={F(bot[0])} cy={F(-bot[1])} r={1.6} fill={tone.gear} /></g>; })}
+      {g.mantletDome.length === 0 && <path d={P(g.barrel)} fill={tone.body} />}
       {flash && <g transform={`translate(${F(g.muzzle[0])},${F(-g.muzzle[1])})`}><circle r={18} fill="#ffcf73" opacity={0.35} /><path d="M0,0 L36,-12 L18,-2 L54,0 L18,2 L36,12 Z" fill="#fff0c0" /></g>}
     </g>
   );

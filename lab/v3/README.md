@@ -159,3 +159,56 @@ Klasifier buta ini otomatis dan kasar. Hasil 9/12 **bukan** bukti glif terbaca m
 - Kuis 12 glif oleh Nanda (±5 menit).
 - Review lembar A + D.
 - Keputusan integrasi: daftarkan ID di pack, slot glif di MapLayer (usulan B2-06 §6). Batch terpisah, setelah disetujui.
+
+## Revisi identitas (spec a.2 → a.3, 4 Des 2026): T-34 vs kesan Sherman
+
+Masih lab. Belum dibekukan, belum masuk mesin produksi. v2 tidak diubah.
+
+### Sumber baru
+- **P1T**: telusuran ulang foto P1 (`refs/p1_identity_trace.json`, `audit/p1_trace.py`).
+- **Q3T**: foto kedua, tank monumen yang sama, hampir ortogonal (`refs/q3_outline_trace.json`, `audit/q3_trace.py`).
+  - Lisensi foto belum dicek, jadi foto tidak di-commit. Yang di-commit hanya titik ukur.
+- **R9**: amplop Sherman M4 (en.wikipedia infobox).
+
+### Perubahan bentuk, sumber, dan jenis nilai
+F = terukur dari foto, H = asumsi/hipotesis. Nilai lama tersimpan di `was_rev1` / `was_rev2`.
+
+| Bagian | rev1 | a.3 | Sumber · jenis |
+|---|---|---|---|
+| Tinggi sisi turret | 63,9 | 54,8 | P1T · F (Q3T 56,6, selisih 3%) |
+| Inset depan / belakang turret | 23 / – | 29,3 / 18,3 | P1T · F (Q3T belakang 19,5) |
+| Tonjolan palka di atas atap | 3 (H) | 17,6, bahu membulat | P1T · F (Q3T 18,5) |
+| Kerah di bawah turret | warna badan | pita gelap 10 cm | P1T · F (bentuk asli: gap) |
+| Mantel | baji generik | kubah cor r 30 + kotak dudukan berbaut | Q3T · F, x ditambatkan ke P1T (asumsi H: geser x konstan) |
+| Sumbu laras | 140,8 | 138,7 | Q3T · F (P1T 140,2) |
+| Acuan tinggi 240 cm | tepi atap turret | puncak palka | H (P1 mentah 233,7; Q3 mentah 239,2) |
+
+Koreksi dari rev2: elevasi laras monumen 7,7° yang terbaca di P1 adalah efek perspektif foto oblik. Q3 ortogonal hanya menunjukkan 3,7°. Akibatnya kotak dudukan rev2 ikut miring, dan di a.3 sudah diganti dengan bentuk dari Q3.
+
+### Tidak diubah
+- Hull (glacis 30°/37° S, hidung, transisi atas/bawah) tetap sama.
+- Running gear tetap sama: pitch 17,21, drift 0,32 cm, roda/sproket belakang/idler depan.
+
+### Temuan terbuka (keputusan Nanda)
+1. **Atap hull.** P1T terbaca 101,6 cm di atas hub. Tepi siluet di Q3 ada di sekitar 113–118, dengan garis tepi pelat di sekitar 100. Kemungkinan selisihnya berasal dari perlengkapan dek mesin atau perspektif. Belum dimodelkan.
+2. **Skala bidang roda.** Jika Q3 dipetakan dengan sproket→idler 512 cm (F dari P1), hasilnya:
+   - panjang belakang→moncong hanya 619 cm, sedangkan S 662;
+   - roda terlihat sekitar 4% lebih renggang relatif terhadap diameternya.
+   Ini indikasi jarak roda F bisa kurang sekitar 5%. Belum diubah, karena perubahan ini akan menyentuh posisi roda.
+3. **Posisi-x fitur turret.** Q3 dan P1 berbeda 8–20 cm (Q3 lebih ke belakang). Toleransi dinaikkan ke 10.
+4. **Bentuk heksagonal.** Heksagon adalah fitur tampak atas. Di profil samping ortogonal, bentuk itu terbaca sebagai trapesium miring plus faset pipi di belakang kubah. Penanda samping yang dipakai: atap rendah dan datar, tonjolan palka, kubah dengan kotak dudukan, dan overhang belakang.
+5. **Kubah komandan (hatch+cupola).** Dimensinya masih H dan tertutup tonjolan palka. Butuh sumber.
+
+### Uji identitas
+Skrip: `audit/identity.mjs` lalu `audit/identity.py`. Hasil di `out/identity/` (`v3a_identity_compare.png`, `v3a_multires.png`, `identity_iou.json`).
+
+IoU siluet dihitung terhadap referensi Q3T dan terhadap Sherman v2. Ini metrik piksel dengan normalisasi bbox (lebar sama), **bukan** uji pengenalan manusia.
+
+| Model | 900 px ref / Sherman | 240 px | 48 px |
+|---|---|---|---|
+| T-34 v2 | 0,624 / 0,631 | 0,626 / 0,631 | 0,653 / 0,642 |
+| v3a rev1 | 0,849 / 0,693 | 0,849 / 0,699 | 0,857 / 0,691 |
+| v3a a.3 | 0,821 / 0,722 | 0,820 / 0,724 | 0,861 / 0,713 |
+| glif v3d (natif) | 0,865 / 0,748 | 0,870 / 0,742 | 0,844 / 0,699 |
+
+Catatan: a.3 sedikit lebih rendah dari rev1 terhadap referensi pada 900/240 px. Penyebab utamanya adalah atap hull referensi yang lebih tinggi (temuan 1). Kerah rev1 yang berwarna badan kebetulan mengisi area itu. Jadi ini tidak membuktikan rev1 lebih mirip T-34. Sherman v2 sendiri mendapat 0,716 terhadap referensi.

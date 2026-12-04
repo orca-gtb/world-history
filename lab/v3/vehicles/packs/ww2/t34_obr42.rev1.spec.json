@@ -1,0 +1,419 @@
+{
+ "id": "t34_obr42",
+ "label": "T-34/76 obr. 1942 (turret heksagonal), konteks produksi 1943",
+ "spec_version": "0.1.0-lab",
+ "frame": {
+  "units": "cm",
+  "origin": "ground, hull length centre",
+  "forward": "+x",
+  "up": "-y (SVG)"
+ },
+ "kinds": {
+  "M": "dokumen primer",
+  "S": "sekunder bersitasi",
+  "I": "intelijen sezaman",
+  "F": "estimasi foto (provisional)",
+  "D": "turunan hitung",
+  "H": "asumsi/placeholder tanpa sumber historis",
+  "H-style": "stilisasi keterbacaan, bukan klaim sejarah"
+ },
+ "sources": {
+  "R1": "T-34 Tank Service Manual, NKO 1942 (terj. Inggris, allworldwars.com)",
+  "R3": "ru.wikipedia 'T-34' (unduhan 4 Des 2026), kolom obr. 1943 -> Baryatinsky [51]; L1663 track",
+  "R6": "en.wikipedia 'T-34 variants'",
+  "R7": "en.wikipedia 'T-34'",
+  "R8": "Perintah NKTP #338ss 9 Jun 1943 / dekret GKO #3531ss (transkripsi Tank Archives 2015/2020/2022)",
+  "P1": "Foto 'A T-34 Model 1942 monument in Berlin', Wikimedia Commons, CC BY 2.0 (1 tank monumen; hanya ukur)",
+  "V2": "nilai kode src/ww2/v2/Vehicles2.tsx (bukan sumber sejarah)",
+  "B2": "production/docs/phase2/t34/batch2 (turunan)",
+  "R2": "Tactical and Technical Trends No. 5, US War Dept 1942 (intelijen; terbukti memuat angka salah)"
+ },
+ "values": {
+  "hull_length": {
+   "value": 592,
+   "kind": "S",
+   "src": "R3",
+   "tol": 6
+  },
+  "overall_length": {
+   "value": 662,
+   "kind": "S",
+   "src": "R3",
+   "tol": 6
+  },
+  "gun_overhang": {
+   "value": 70,
+   "kind": "D",
+   "src": "R3",
+   "note": "662 - 592"
+  },
+  "width": {
+   "value": 300,
+   "kind": "S",
+   "src": "R3"
+  },
+  "ground_clearance": {
+   "value": 40,
+   "kind": "S",
+   "src": "R3",
+   "note": "R2 (intelijen 1942): 38"
+  },
+  "road_wheel_r": {
+   "value": 41.5,
+   "kind": "S",
+   "src": "R3",
+   "note": "830 mm"
+  },
+  "road_wheel_count": {
+   "value": 5,
+   "kind": "M",
+   "src": "R1",
+   "note": "tanpa roller balik"
+  },
+  "track_thickness": {
+   "value": 8,
+   "kind": "H",
+   "src": "V2",
+   "note": "tebal stroke track v2; belum ada sumber"
+  },
+  "track_width": {
+   "value": 50,
+   "kind": "S",
+   "src": "R3",
+   "note": "1943: 500 mm (awal 550 mm)"
+  },
+  "track_links": {
+   "value": 72,
+   "kind": "S",
+   "src": "R3",
+   "note": "track waffle 1943; R1 74 = produksi awal"
+  },
+  "sprocket_x": {
+   "value": -265,
+   "kind": "F",
+   "src": "P1",
+   "tol": 10
+  },
+  "gap_sprocket_r1": {
+   "value": 70,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 8
+  },
+  "gap_r1_r2": {
+   "value": 87,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 8
+  },
+  "gap_r2_r3": {
+   "value": 87,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 8
+  },
+  "gap_r3_r4": {
+   "value": 99,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 8,
+   "note": "celah ke-2/3 dari depan lebih lebar (H1 -> F)"
+  },
+  "gap_r4_r5": {
+   "value": 92,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 8
+  },
+  "gap_r5_idler": {
+   "value": 77,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 8
+  },
+  "sprocket_r": {
+   "value": 30.5,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 10,
+   "note": "diameter cakram terlihat 75 px, skala lokal roda R1"
+  },
+  "idler_r": {
+   "value": 27,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 10
+  },
+  "sprocket_raise": {
+   "value": 16,
+   "kind": "F",
+   "src": "P1",
+   "tol": 5,
+   "note": "hub di atas garis hub roda jalan"
+  },
+  "idler_raise": {
+   "value": 11,
+   "kind": "F",
+   "src": "P1",
+   "tol": 5
+  },
+  "height_target_no_cupola": {
+   "value": 240,
+   "kind": "S",
+   "src": "R3/R7",
+   "note": "batas bawah rentang antarsumber 240-252; foto mentah P1 memberi 220 (tepi atas turret)"
+  },
+  "height_max_with_cupola": {
+   "value": 259,
+   "kind": "I",
+   "src": "R2",
+   "note": "angka tertinggi antarsumber dipakai sebagai batas atas"
+  },
+  "photo_vertical_ratio": {
+   "value": 170.4,
+   "kind": "F",
+   "src": "P1",
+   "note": "tinggi tepi atas turret di atas hub roda (cm, skala lokal R3); semua tinggi F dikalibrasi: h = hub + f * (H_target - hub)/170.4"
+  },
+  "fender_above_hub": {
+   "value": 59.0,
+   "kind": "F",
+   "src": "P1"
+  },
+  "roof_above_hub": {
+   "value": 95.9,
+   "kind": "F",
+   "src": "P1"
+  },
+  "turret_base_above_hub": {
+   "value": 106.5,
+   "kind": "F",
+   "src": "P1",
+   "note": "Di foto tepi bawah turret 10 cm di atas tepi atap. Penyebab (bibir turret / pelat atap / perspektif) belum diketahui: zona ini digambar sebagai 'collar' tertutup dan ditandai gap bentuk."
+  },
+  "gun_axis_above_hub": {
+   "value": 140.8,
+   "kind": "F",
+   "src": "P1"
+  },
+  "nose_above_hub": {
+   "value": 38,
+   "kind": "F",
+   "src": "P1",
+   "tol": 8
+  },
+  "tail_above_hub": {
+   "value": 46,
+   "kind": "F",
+   "src": "P1",
+   "tol": 8
+  },
+  "glacis_upper_from_h": {
+   "value": 30,
+   "kind": "S",
+   "src": "R3",
+   "note": "60 deg dari vertikal; angka umum, bukan khusus 1943"
+  },
+  "glacis_lower_from_h": {
+   "value": 37,
+   "kind": "S",
+   "src": "R3",
+   "note": "53 deg dari vertikal"
+  },
+  "rear_upper_from_h": {
+   "value": 43,
+   "kind": "S",
+   "src": "R3",
+   "note": "47 deg dari vertikal"
+  },
+  "rear_lower_from_h": {
+   "value": 45,
+   "kind": "S",
+   "src": "R3",
+   "note": "45 deg dari vertikal"
+  },
+  "turret_ring_d": {
+   "value": 142.5,
+   "kind": "S",
+   "src": "R7"
+  },
+  "turret_centre_x": {
+   "value": 47,
+   "kind": "F",
+   "src": "P1",
+   "tol": 15
+  },
+  "turret_base_len": {
+   "value": 190,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 12
+  },
+  "turret_rear_inset": {
+   "value": 14,
+   "kind": "F",
+   "src": "P1",
+   "tol": 8
+  },
+  "turret_front_inset": {
+   "value": 23,
+   "kind": "F",
+   "src": "P1",
+   "tol": 8
+  },
+  "hatch_centre_x": {
+   "value": 53,
+   "kind": "F",
+   "src": "P1",
+   "tol": 15,
+   "note": "dua palka berdampingan kiri-kanan -> satu posisi x di tampak samping"
+  },
+  "hatch_d": {
+   "value": 55,
+   "kind": "F",
+   "src": "P1",
+   "tol_pct": 15
+  },
+  "hatch_h": {
+   "value": 3,
+   "kind": "H",
+   "src": "-",
+   "note": "tonjolan tutup palka; tanpa sumber"
+  },
+  "cupola_d": {
+   "value": 55,
+   "kind": "H",
+   "src": "-",
+   "note": "diasumsikan = diameter palka yang digantikan (R8: kubah menggantikan palka komandan)"
+  },
+  "cupola_h": {
+   "value": 18,
+   "kind": "H",
+   "src": "V2"
+  },
+  "mantlet_front_x": {
+   "value": 199,
+   "kind": "F",
+   "src": "P1",
+   "tol": 12
+  },
+  "mantlet_half_h": {
+   "value": 16,
+   "kind": "F",
+   "src": "P1",
+   "tol": 5
+  },
+  "barrel_length": {
+   "value": 316.2,
+   "kind": "S",
+   "src": "R3",
+   "note": "F-34, 41,5 kal"
+  },
+  "barrel_d": {
+   "value": 7.6,
+   "kind": "H",
+   "src": "V2"
+  },
+  "gun_elev_min": {
+   "value": -5,
+   "kind": "S",
+   "src": "R3"
+  },
+  "gun_elev_max": {
+   "value": 25,
+   "kind": "S",
+   "src": "R3"
+  },
+  "recoil_len": {
+   "value": null,
+   "kind": "gap",
+   "src": "-",
+   "note": "manual F-34 belum ditemukan; A tidak menganimasikan recoil"
+  },
+  "sprocket_x_rear": {
+   "value": "rear",
+   "kind": "M",
+   "src": "R1"
+  },
+  "idler_x_front": {
+   "value": "front",
+   "kind": "M",
+   "src": "R1"
+  },
+  "turret_collar_shape": {
+   "value": null,
+   "kind": "gap",
+   "src": "-",
+   "note": "bentuk zona atap-dasar turret di tampak samping belum bersumber"
+  }
+ },
+ "roof": {
+  "options": [
+   "2hatch",
+   "hatch+cupola"
+  ],
+  "forbidden": [
+   "2hatch+cupola"
+  ],
+  "rule": {
+   "kind": "M",
+   "src": "R8",
+   "text": "kubah dipasang menggantikan palka komandan pada turret dua-palka"
+  },
+  "default": null,
+  "default_note": "Sengaja tidak ada default universal (keputusan K1). Dipilih per adegan via contexts."
+ },
+ "contexts": [
+  {
+   "id": "pre_jun1943",
+   "date_to": "1943-06-06",
+   "roof_allowed": [
+    "2hatch"
+   ],
+   "basis": "R8: dekret kubah 7 Jun 1943",
+   "confidence": "tinggi"
+  },
+  {
+   "id": "kursk_jul1943",
+   "date": "1943-07-05",
+   "roof_allowed": [
+    "2hatch",
+    "hatch+cupola"
+   ],
+   "roof_suggested": "2hatch",
+   "basis": "R8: produksi berkubah baru mulai Jun-Jul 1943 (rencana 60/350 di #183); tank di unit umumnya produksi sebelumnya",
+   "confidence": "sedang"
+  },
+  {
+   "id": "late1943",
+   "date_from": "1943-08-01",
+   "date_to": "1943-12-31",
+   "roof_allowed": [
+    "2hatch",
+    "hatch+cupola"
+   ],
+   "roof_suggested": null,
+   "basis": "R8 (#183 wajib semua mulai 1 Agu 1943, #112 mulai 1 Sep); laporan lapangan Des 1943 sudah mengeluhkan kubah",
+   "confidence": "sedang"
+  },
+  {
+   "id": "bagration_jun1944",
+   "date": "1944-06-22",
+   "roof_allowed": [
+    "2hatch",
+    "hatch+cupola"
+   ],
+   "roof_suggested": null,
+   "basis": "R8 jadwal 1943 + R6 (T-34-85 diproduksi sejak Feb-Mar 1944)",
+   "factory_uncertainty": "TINGGI: pabrik asal tank di adegan tidak diketahui. #183 dan #112 menurut rencana sudah 100% berkubah sejak Agu/Sep 1943; Kirov/Uralmash/#174 tanggal 100% n/a; realisasi produksi n/a; tank produksi 1942-awal 1943 (2hatch) masih bisa beroperasi. Kedua konfigurasi sah; pilihan wajib dicatat di jurnal episode beserta alasan.",
+   "confidence": "rendah untuk satu konfigurasi; tinggi bahwa keduanya mungkin"
+  }
+ ],
+ "omitted_in_A": [
+  "tangki BBM luar (beda per pabrik, varian E)",
+  "kotak perkakas",
+  "pegangan/rel desant",
+  "detail roda per pabrik",
+  "lengan Christie (gap gambar pabrik)"
+ ]
+}

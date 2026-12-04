@@ -1,7 +1,7 @@
 {
  "id": "t34_obr42",
  "label": "T-34/76 obr. 1942 (turret heksagonal), konteks produksi 1943",
- "spec_version": "0.1.0-lab",
+ "spec_version": "a.3 (revisi identitas + cek silang foto Q3, 4 Des 2026)",
  "frame": {
   "units": "cm",
   "origin": "ground, hull length centre",
@@ -26,7 +26,10 @@
   "P1": "Foto 'A T-34 Model 1942 monument in Berlin', Wikimedia Commons, CC BY 2.0 (1 tank monumen; hanya ukur)",
   "V2": "nilai kode src/ww2/v2/Vehicles2.tsx (bukan sumber sejarah)",
   "B2": "production/docs/phase2/t34/batch2 (turunan)",
-  "R2": "Tactical and Technical Trends No. 5, US War Dept 1942 (intelijen; terbukti memuat angka salah)"
+  "R2": "Tactical and Technical Trends No. 5, US War Dept 1942 (intelijen; terbukti memuat angka salah)",
+  "P1T": "Telusuran ulang P1 untuk identitas turret/mantel/palka: refs/p1_identity_trace.json (px manual + koreksi miring + elevasi laras monumen); dihasilkan oleh audit/p1_trace.py",
+  "R9": "en.wikipedia 'M4 Sherman', infobox (unduhan 4 Des 2026): panjang 5,84-6,27 m, tinggi 2,74-2,97 m tergantung varian",
+  "Q3T": "Telusuran foto kedua (Commons 'Berlin-Sowjetisches_Ehrenmal_Tiergarten_Panzer_T-34-76_Denis_Apel.JPG', tank monumen yang sama, hampir ortogonal; lisensi belum dicek, foto tidak di-commit): refs/q3_outline_trace.json, dihasilkan audit/q3_trace.py. Grup mantel ditambatkan ke P1T (asumsi geser x konstan)."
  },
  "values": {
   "hull_length": {
@@ -161,7 +164,7 @@
    "value": 240,
    "kind": "S",
    "src": "R3/R7",
-   "note": "batas bawah rentang antarsumber 240-252; foto mentah P1 memberi 220 (tepi atas turret)"
+   "note": "240 (S). Titik ukur tidak didefinisikan sumber; lihat height_ref."
   },
   "height_max_with_cupola": {
    "value": 259,
@@ -170,10 +173,13 @@
    "note": "angka tertinggi antarsumber dipakai sebagai batas atas"
   },
   "photo_vertical_ratio": {
-   "value": 170.4,
+   "value": 166.6,
    "kind": "F",
-   "src": "P1",
-   "note": "tinggi tepi atas turret di atas hub roda (cm, skala lokal R3); semua tinggi F dikalibrasi: h = hub + f * (H_target - hub)/170.4"
+   "src": "P1T",
+   "tol": 5,
+   "note": "tepi atas pelat sisi turret di atas hub (unit mentah). rev1 170,4 = titik belakang tanpa koreksi miring.",
+   "was_rev1": 170.4,
+   "was_kind_rev1": "F"
   },
   "fender_above_hub": {
    "value": 59.0,
@@ -181,20 +187,33 @@
    "src": "P1"
   },
   "roof_above_hub": {
-   "value": 95.9,
+   "value": 101.6,
    "kind": "F",
-   "src": "P1"
+   "src": "P1T",
+   "tol": 5,
+   "note": "rata-rata 4 titik setelah koreksi miring (sebaran 100-103). rev1 95,9 terbaca di bagian depan tanpa koreksi miring.",
+   "was_rev1": 95.9,
+   "was_kind_rev1": "F"
   },
   "turret_base_above_hub": {
-   "value": 106.5,
+   "value": 111.8,
    "kind": "F",
-   "src": "P1",
-   "note": "Di foto tepi bawah turret 10 cm di atas tepi atap. Penyebab (bibir turret / pelat atap / perspektif) belum diketahui: zona ini digambar sebagai 'collar' tertutup dan ditandai gap bentuk."
+   "src": "P1T",
+   "tol": 5,
+   "note": "tepi bawah pelat sisi turret, 3 titik setelah koreksi miring",
+   "was_rev1": 106.5,
+   "was_kind_rev1": "F"
   },
   "gun_axis_above_hub": {
-   "value": 140.8,
+   "value": 138.7,
    "kind": "F",
-   "src": "P1"
+   "src": "Q3T",
+   "tol": 5,
+   "note": "sumbu laras di pusat kubah (trunnion); Q3 138,7 vs P1T 140,2 (selisih 1%)",
+   "was_rev1": 140.8,
+   "was_kind_rev1": "F",
+   "was_rev2": 140.2,
+   "was_src_rev2": "P1T"
   },
   "nose_above_hub": {
    "value": 38,
@@ -238,47 +257,65 @@
    "src": "R7"
   },
   "turret_centre_x": {
-   "value": 47,
+   "value": 39.0,
    "kind": "F",
-   "src": "P1",
-   "tol": 15
+   "src": "P1T",
+   "tol": 10,
+   "note": "titik tengah pelat sisi turret (rev1 47 ikut menghitung kubah mantel)",
+   "was_rev1": 47,
+   "was_kind_rev1": "F"
   },
   "turret_base_len": {
-   "value": 190,
+   "value": 182.4,
    "kind": "F",
-   "src": "P1",
-   "tol_pct": 12
+   "src": "P1T",
+   "tol_pct": 8,
+   "was_rev1": 190,
+   "was_kind_rev1": "F"
   },
   "turret_rear_inset": {
-   "value": 14,
+   "value": 18.3,
    "kind": "F",
-   "src": "P1",
-   "tol": 8
+   "src": "P1T",
+   "tol": 5,
+   "note": "muka belakang turret condong ke depan",
+   "was_rev1": 14,
+   "was_kind_rev1": "F"
   },
   "turret_front_inset": {
-   "value": 23,
+   "value": 29.3,
    "kind": "F",
-   "src": "P1",
-   "tol": 8
+   "src": "P1T",
+   "tol": 5,
+   "note": "muka depan pelat sisi condong ke belakang; inilah kemiringan khas turret heksagonal di tampak samping",
+   "was_rev1": 23,
+   "was_kind_rev1": "F"
   },
   "hatch_centre_x": {
-   "value": 53,
+   "value": 51.2,
    "kind": "F",
-   "src": "P1",
-   "tol": 15,
-   "note": "dua palka berdampingan kiri-kanan -> satu posisi x di tampak samping"
+   "src": "P1T",
+   "tol": 10,
+   "was_rev1": 53,
+   "was_kind_rev1": "F"
   },
   "hatch_d": {
-   "value": 55,
+   "value": 64.8,
    "kind": "F",
-   "src": "P1",
-   "tol_pct": 15
+   "src": "P1T",
+   "tol_pct": 12,
+   "note": "panjang dasar tonjolan palka",
+   "was_rev1": 55,
+   "was_kind_rev1": "F"
   },
   "hatch_h": {
-   "value": 3,
-   "kind": "H",
-   "src": "-",
-   "note": "tonjolan tutup palka; tanpa sumber"
+   "value": 17.6,
+   "kind": "F",
+   "src": "P1T",
+   "tol": 6,
+   "note": "tinggi tonjolan di atas tepi atas pelat sisi (termasuk tebal atap). rev1 3 = asumsi H.",
+   "was_rev1": 3,
+   "was_kind_rev1": "H"
   },
   "cupola_d": {
    "value": 55,
@@ -292,16 +329,21 @@
    "src": "V2"
   },
   "mantlet_front_x": {
-   "value": 199,
+   "value": 180.0,
    "kind": "F",
-   "src": "P1",
-   "tol": 12
+   "src": "Q3T",
+   "tol": 10,
+   "was_rev1": 199,
+   "was_kind_rev1": "F",
+   "was_rev2": 197.1,
+   "was_src_rev2": "P1T"
   },
   "mantlet_half_h": {
    "value": 16,
    "kind": "F",
    "src": "P1",
-   "tol": 5
+   "tol": 5,
+   "note": "dipakai hanya bila spec tidak punya mantlet_cradle (rev1)"
   },
   "barrel_length": {
    "value": 316.2,
@@ -310,9 +352,13 @@
    "note": "F-34, 41,5 kal"
   },
   "barrel_d": {
-   "value": 7.6,
-   "kind": "H",
-   "src": "V2"
+   "value": 7.3,
+   "kind": "F",
+   "src": "P1T",
+   "tol_pct": 25,
+   "note": "tebal laras di tengah panjang ±10 px; rev1 7,6 = nilai V2 (H). Sekarang terkonfirmasi kasar oleh foto.",
+   "was_rev1": 7.6,
+   "was_kind_rev1": "H"
   },
   "gun_elev_min": {
    "value": -5,
@@ -344,7 +390,92 @@
    "value": null,
    "kind": "gap",
    "src": "-",
-   "note": "bentuk zona atap-dasar turret di tampak samping belum bersumber"
+   "note": "bentuk 3D tetap belum bersumber; di tampak samping P1 terlihat sebagai pita gelap 10 cm (lihat collar_band)"
+  },
+  "hatch_top_above_hub": {
+   "value": 184.2,
+   "kind": "F",
+   "src": "P1T",
+   "tol": 6,
+   "note": "puncak tonjolan palka (2 palka menumpuk di tampak samping)"
+  },
+  "hatch_top_inset": {
+   "value": 4.5,
+   "kind": "F",
+   "src": "P1T",
+   "tol": 4
+  },
+  "mantlet_dome_x": {
+   "value": 113.3,
+   "kind": "F",
+   "src": "Q3T",
+   "tol": 8,
+   "note": "kubah cor bulat; lingkaran 3 titik dari Q3 (tepi lunak, r ±5 cm), x ditambatkan ke sudut depan atap turret P1T",
+   "was_rev2": 129.2,
+   "was_src_rev2": "P1T"
+  },
+  "mantlet_dome_r": {
+   "value": 30.0,
+   "kind": "F",
+   "src": "Q3T",
+   "tol_pct": 15,
+   "was_rev2": 23.1,
+   "was_src_rev2": "P1T"
+  },
+  "mantlet_cradle": {
+   "value": [
+    [
+     139.8,
+     150.6
+    ],
+    [
+     179.3,
+     147.6
+    ],
+    [
+     180.0,
+     111.6
+    ],
+    [
+     134.8,
+     115.3
+    ]
+   ],
+   "kind": "F",
+   "src": "Q3T",
+   "tol": 6,
+   "note": "kotak dudukan berbaut [x,h] belakang-atas, depan-atas, depan-bawah, belakang-bawah. Dari Q3 (ortogonal), dikembalikan dari elevasi semu 3,7 deg. Rev2 memakai P1 yang di-unrotasi 7,7 deg: elevasi itu terbukti efek perspektif foto oblik.",
+   "was_rev2": [
+    [
+     150.1,
+     153.5
+    ],
+    [
+     187.3,
+     150.1
+    ],
+    [
+     197.1,
+     113.9
+    ],
+    [
+     147.8,
+     118.7
+    ]
+   ],
+   "was_src_rev2": "P1T"
+  },
+  "collar_band": {
+   "value": 10.0,
+   "kind": "F",
+   "src": "P1T",
+   "note": "pita gelap di bawah turret (bayangan/celah ke atap hull), digambar warna bayangan, bukan warna badan"
+  },
+  "height_ref": {
+   "value": "hatch_top",
+   "kind": "H",
+   "src": "P1T",
+   "note": "HIPOTESIS (kind H, bukan I/intelijen): tinggi S 2400-2405 mm diukur ke titik tertinggi (puncak palka), bukan atap turret. Dasar: foto mentah memberi puncak palka 233,7 cm (selisih 2,6% dari 240) vs atap turret 216 cm (selisih 10%). ru.wiki infobox 2405 mm tanpa definisi titik ukur. Mode 'turret_top' tetap tersedia."
   }
  },
  "roof": {

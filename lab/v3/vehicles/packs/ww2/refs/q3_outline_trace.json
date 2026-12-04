@@ -1,0 +1,396 @@
+{
+ "id": "Q3T",
+ "photo": "Berlin-Sowjetisches_Ehrenmal_Tiergarten_Panzer_T-34-76_Denis_Apel.JPG (Wikimedia Commons, 1280x853; tank monumen yang sama, nomor 300). LISENSI BELUM DICEK: foto tidak di-commit, hanya titik ukur.",
+ "kind": "F",
+ "picked_by": "manual dari crop bergrid 3x (scratchpad); presisi titik ~±2 px = ±1,5 cm, tepi bulat/bayangan lebih buruk",
+ "mapping": {
+  "roll_deg": -2.97,
+  "cm_per_px": 0.7185,
+  "scale_anchor": "hub sproket->idler = 512 cm (spec sprocket_x..idler, F dari P1)",
+  "height_zero": "garis regresi hub R1-R5",
+  "svg": {
+   "mx": 714.6,
+   "my": 439.8,
+   "theta_deg": -2.969247291742761,
+   "S_rot_x": -345.9378432845,
+   "k": 0.7184975399716385
+  }
+ },
+ "warning": "Bidang sisi turret lebih jauh dari kamera daripada bidang roda; perspektif tidak dikoreksi. Gunakan sebagai pembanding silang P1T, bukan ganti nilai spec kecuali kedua foto sepakat.",
+ "px": {
+  "hull_rear_low": [
+   340,
+   375
+  ],
+  "hull_rear_plate_mid": [
+   355,
+   350
+  ],
+  "hull_rear_upper_corner": [
+   405,
+   320
+  ],
+  "engine_deck_rear": [
+   510,
+   293
+  ],
+  "turret_rear_bottom": [
+   637,
+   280
+  ],
+  "turret_rear_mid": [
+   648,
+   240
+  ],
+  "turret_roof_rear": [
+   660,
+   200
+  ],
+  "hatch_base_rear": [
+   710,
+   199
+  ],
+  "hatch_top_rear": [
+   719,
+   173
+  ],
+  "hatch_top_front": [
+   803,
+   173
+  ],
+  "hatch_base_front": [
+   812,
+   198
+  ],
+  "turret_roof_front": [
+   860,
+   200
+  ],
+  "dome_top": [
+   870,
+   201
+  ],
+  "cradle_top_rear": [
+   913,
+   211
+  ],
+  "cradle_top_front": [
+   968,
+   209
+  ],
+  "cradle_bot_front": [
+   975,
+   260
+  ],
+  "cradle_bot_rear": [
+   912,
+   262
+  ],
+  "dome_front": [
+   920,
+   232
+  ],
+  "dome_bottom": [
+   903,
+   276
+  ],
+  "turret_front_bottom": [
+   880,
+   288
+  ],
+  "hull_roof_front": [
+   960,
+   296
+  ],
+  "hull_front_low": [
+   1010,
+   330
+  ],
+  "fender_front_tip": [
+   1110,
+   362
+  ]
+ },
+ "barrel_px": {
+  "root_axis": [
+   975,
+   221
+  ],
+  "muzzle_axis": [
+   1180,
+   197
+  ],
+  "diam_px": 11
+ },
+ "hubs_px": {
+  "S": [
+   368,
+   436
+  ],
+  "R1": [
+   470,
+   453
+  ],
+  "R2": [
+   587,
+   446
+  ],
+  "R3": [
+   705,
+   440
+  ],
+  "R4": [
+   843,
+   433
+  ],
+  "R5": [
+   968,
+   427
+  ],
+  "I": [
+   1080,
+   406
+  ]
+ },
+ "cm": {
+  "hull_rear_low": [
+   -282.8,
+   60.4
+  ],
+  "hull_rear_plate_mid": [
+   -271.1,
+   77.8
+  ],
+  "hull_rear_upper_corner": [
+   -234.1,
+   97.5
+  ],
+  "engine_deck_rear": [
+   -157.8,
+   112.9
+  ],
+  "turret_rear_bottom": [
+   -66.2,
+   117.5
+  ],
+  "turret_rear_mid": [
+   -56.8,
+   145.8
+  ],
+  "turret_roof_rear": [
+   -46.7,
+   174.1
+  ],
+  "hatch_base_rear": [
+   -10.8,
+   173.0
+  ],
+  "hatch_top_rear": [
+   -3.4,
+   191.3
+  ],
+  "hatch_top_front": [
+   56.9,
+   188.1
+  ],
+  "hatch_base_front": [
+   62.4,
+   169.9
+  ],
+  "turret_roof_front": [
+   96.8,
+   166.7
+  ],
+  "dome_top": [
+   103.9,
+   165.6
+  ],
+  "cradle_top_rear": [
+   134.4,
+   156.8
+  ],
+  "cradle_top_front": [
+   174.0,
+   156.2
+  ],
+  "cradle_bot_front": [
+   177.1,
+   119.3
+  ],
+  "cradle_bot_rear": [
+   131.8,
+   120.2
+  ],
+  "dome_front": [
+   138.7,
+   141.5
+  ],
+  "dome_bottom": [
+   124.8,
+   110.5
+  ],
+  "turret_front_bottom": [
+   107.9,
+   102.8
+  ],
+  "hull_roof_front": [
+   165.0,
+   94.0
+  ],
+  "hull_front_low": [
+   199.6,
+   67.8
+  ],
+  "fender_front_tip": [
+   270.2,
+   41.1
+  ]
+ },
+ "barrel_cm": {
+  "root_axis": [
+   178.5,
+   147.3
+  ],
+  "muzzle_axis": [
+   326.5,
+   156.9
+  ],
+  "d": 7.9
+ },
+ "hubs_cm": {
+  "S": [
+   -265.0,
+   15.6
+  ],
+  "R1": [
+   -192.4,
+   -0.4
+  ],
+  "R2": [
+   -108.2,
+   0.3
+  ],
+  "R3": [
+   -23.3,
+   0.2
+  ],
+  "R4": [
+   75.9,
+   0.1
+  ],
+  "R5": [
+   165.9,
+   -0.2
+  ],
+  "I": [
+   247.0,
+   10.7
+  ]
+ },
+ "cross_check_vs_p1t": {
+  "turret_side_height": {
+   "q3": 56.6,
+   "p1t": 54.8,
+   "diff_pct": 3.3
+  },
+  "turret_rear_inset": {
+   "q3": 19.5,
+   "p1t": 18.3,
+   "diff_pct": 6.6
+  },
+  "hatch_hump_over_roof": {
+   "q3": 19.3,
+   "p1t": 17.6,
+   "diff_pct": 9.7
+  },
+  "hatch_top_above_hub": {
+   "q3": 189.7,
+   "p1t": 184.2,
+   "diff_pct": 3.0
+  },
+  "turret_top_above_hub": {
+   "q3": 170.4,
+   "p1t": 166.6,
+   "diff_pct": 2.3
+  },
+  "hull_roof_front_above_hub": {
+   "q3": 94.0,
+   "p1t": 101.6,
+   "diff_pct": -7.5
+  },
+  "turret_roof_len": {
+   "q3": 143.5,
+   "p1t": 134.8,
+   "diff_pct": 6.5
+  },
+  "cradle_len": {
+   "q3": 42.7,
+   "p1t": 47.0,
+   "diff_pct": -9.1
+  },
+  "cradle_front_x": {
+   "q3": 177.1,
+   "p1t": 197.1,
+   "diff_pct": -10.1
+  },
+  "gun_elev_deg_apparent": {
+   "q3": 3.7,
+   "p1t": 7.7,
+   "diff_pct": -51.9
+  }
+ },
+ "outline_order": [
+  "hull_rear_low",
+  "hull_rear_plate_mid",
+  "hull_rear_upper_corner",
+  "engine_deck_rear",
+  "turret_rear_bottom",
+  "turret_rear_mid",
+  "turret_roof_rear",
+  "hatch_base_rear",
+  "hatch_top_rear",
+  "hatch_top_front",
+  "hatch_base_front",
+  "turret_roof_front",
+  "dome_top",
+  "cradle_top_rear",
+  "cradle_top_front",
+  "cradle_bot_front",
+  "cradle_bot_rear",
+  "dome_front",
+  "dome_bottom",
+  "hull_roof_front",
+  "hull_front_low",
+  "fender_front_tip"
+ ],
+ "mantlet_q3_anchored_to_p1t": {
+  "dx_cm": 4.1,
+  "h_scale": 0.971,
+  "basis": "dx = P1T turret_top_x1 - Q3T turret_roof_front; h_scale = P1T hatch_top / Q3T hatch_top",
+  "dome_cx": 113.3,
+  "dome_ch": 132.2,
+  "dome_r": 30.0,
+  "cradle": [
+   [
+    139.8,
+    150.6
+   ],
+   [
+    179.3,
+    147.6
+   ],
+   [
+    180.0,
+    111.6
+   ],
+   [
+    134.8,
+    115.3
+   ]
+  ],
+  "gun_elev_unrotated_deg": 3.7,
+  "gun_axis_at_dome_centre": 138.7,
+  "mantlet_front_x": 180.0,
+  "barrel_d": 7.9
+ }
+}

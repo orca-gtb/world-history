@@ -1,7 +1,7 @@
 // lab/v3 core — solver profil samping kendaraan berantai (generik). Input angka sudah diresolusi oleh adapter pack.
 import { belt, beltAt, beltPoly, clipAbove, rad, type Belt, type Circle, type Pt } from "./geom";
 
-export type RoofPart = { kind: "hatch" | "cupola"; x: number; d: number; h: number };
+export type RoofPart = { kind: "hatch" | "cupola"; x: number; d: number; h: number; topInset?: number; rounded?: boolean };
 export type TrackedSideInput = {
   hullLength: number; groundClearance: number;
   roofH: number; fenderH: number; noseH: number; tailH: number;
@@ -12,13 +12,13 @@ export type TrackedSideInput = {
   trackT: number; trackLinks: number;
   turret: { baseH: number; roofH: number; topH: number; baseX0: number; baseX1: number; topX0: number; topX1: number; ringD: number };
   roof: RoofPart[];
-  mantlet: { x0: number; x1: number; axisH: number; halfH: number };
+  mantlet: { x0: number; x1: number; axisH: number; halfH: number; dome?: { x: number; h: number; rx: number; rh: number }; cradle?: Pt[] };
   barrel: { muzzleX: number; length: number; d: number; axisH: number; elevDeg: number };
 };
 
 export type SideGeo = {
   input: TrackedSideInput;
-  hull: Pt[]; hullUpper: Pt[]; turret: Pt[]; collar: Pt[]; roofParts: Pt[][]; mantlet: Pt[]; barrel: Pt[]; trunnion: Pt; muzzle: Pt;
+  hull: Pt[]; hullUpper: Pt[]; turret: Pt[]; collar: Pt[]; roofParts: Pt[][]; mantlet: Pt[]; mantletDome: Pt[]; barrel: Pt[]; trunnion: Pt; muzzle: Pt;
   wheels: Circle[]; drive: Circle; idler: Circle;
   beltOuter: Belt; beltInner: Belt; beltMid: Belt; outerPoly: Pt[]; innerPoly: Pt[]; linkPitch: number;
   marks: Record<string, number>;
@@ -40,13 +40,22 @@ export function solveSide(I: TrackedSideInput): SideGeo {
   // muka turret pada tinggi sumbu laras (mantel menempel ke sini)
   const faceX = (h: number) => T.baseX1 + (T.topX1 - T.baseX1) * ((h - T.baseH) / (T.topH - T.baseH));
   const roofParts = I.roof.map((p) => {
-    const x0 = p.x - p.d / 2, x1 = p.x + p.d / 2, k = p.kind === "cupola" ? 0.08 : 0.25;
-    return [[x0, T.topH], [x0 + p.d * k * 0.3, T.topH + p.h], [x1 - p.d * k * 0.3, T.topH + p.h], [x1, T.topH]] as Pt[];
+    const x0 = p.x - p.d / 2, x1 = p.x + p.d / 2, ins = p.topInset ?? p.d * (p.kind === "cupola" ? 0.024 : 0.075);
+    if (p.rounded) { // bahu membulat (tutup palka bundar, terbaca di foto P1/Q3); jari-jari = min(tinggi, d/4), sisi luar miring = ins
+      const r = Math.min(p.h, p.d * 0.25), b = T.topH + p.h - r, cl = x0 + ins + r, cr = x1 - ins - r;
+      const sh = (cx: number, a0: number, a1: number): Pt[] => Array.from({ length: 7 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / 6; return [cx + r * Math.cos(a), b + r * Math.sin(a)] as Pt; });
+      return [[x0, T.topH] as Pt, ...sh(cl, Math.PI, Math.PI / 2), ...sh(cr, Math.PI / 2, 0), [x1, T.topH] as Pt];
+    }
+    return [[x0, T.topH], [x0 + ins, T.topH + p.h], [x1 - ins, T.topH + p.h], [x1, T.topH]] as Pt[];
   });
-  const M = I.mantlet, mx0 = Math.min(M.x0, faceX(M.axisH) - 3), mantlet: Pt[] = [[mx0, M.axisH - M.halfH], [mx0, M.axisH + M.halfH], [M.x1, M.axisH + M.halfH * 0.8], [M.x1, M.axisH - M.halfH * 0.8]];
+  const M = I.mantlet, mx0 = Math.min(M.x0, faceX(M.axisH) - 3);
+  // mantel: kotak dudukan dari spec (bila ada) atau baji generik (rev1); kubah cor sebagai elips (rx, rh beda karena kalibrasi tinggi)
+  const mantlet: Pt[] = M.cradle && M.cradle.length > 2 ? M.cradle
+    : [[mx0, M.axisH - M.halfH], [mx0, M.axisH + M.halfH], [M.x1, M.axisH + M.halfH * 0.8], [M.x1, M.axisH - M.halfH * 0.8]];
+  const D = M.dome, mantletDome: Pt[] = D ? Array.from({ length: 48 }, (_, i) => [D.x + D.rx * Math.cos((i / 48) * 2 * Math.PI), D.h + D.rh * Math.sin((i / 48) * 2 * Math.PI)] as Pt) : [];
   // laras: ujung (muzzle) tetap di muzzleX; pangkal = muzzle − panjang (bisa di dalam turret); elevasi di trunnion = muka mantel
-  const B = I.barrel, e = rad(B.elevDeg), trunnion: Pt = [M.x1, B.axisH];
-  const vis = B.muzzleX - M.x1, muzzle: Pt = [trunnion[0] + vis * Math.cos(e), trunnion[1] + vis * Math.sin(e)];
+  const B = I.barrel, e = rad(B.elevDeg), trunnion: Pt = [D ? D.x : M.x1, B.axisH]; // rev2: laras keluar dari kubah (trunnion = pusat kubah), digambar di bawah kotak dudukan
+  const vis = B.muzzleX - trunnion[0], muzzle: Pt = [trunnion[0] + vis * Math.cos(e), trunnion[1] + vis * Math.sin(e)];
   const nx = -Math.sin(e) * B.d / 2, nh = Math.cos(e) * B.d / 2;
   const barrel: Pt[] = [[trunnion[0] + nx, trunnion[1] + nh], [muzzle[0] + nx, muzzle[1] + nh], [muzzle[0] - nx, muzzle[1] - nh], [trunnion[0] - nx, trunnion[1] - nh]];
 
@@ -59,7 +68,7 @@ export function solveSide(I: TrackedSideInput): SideGeo {
   const loop: Circle[] = [rearC, ...ordered, frontC, ...[...ordered].reverse()];
   const beltOuter = belt(loop, I.trackT), beltInner = belt(loop, 0), beltMid = belt(loop, I.trackT / 2);
   return {
-    input: I, hull, hullUpper, turret, collar, roofParts, mantlet, barrel, trunnion, muzzle, wheels, drive, idler,
+    input: I, hull, hullUpper, turret, collar, roofParts, mantlet, mantletDome, barrel, trunnion, muzzle, wheels, drive, idler,
     beltOuter, beltInner, beltMid, outerPoly: beltPoly(beltOuter), innerPoly: beltPoly(beltInner), linkPitch: beltMid.length / I.trackLinks,
     marks: { xRoofRear, xGlacis, xBellyFront, xBellyRear },
   };

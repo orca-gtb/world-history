@@ -9,7 +9,7 @@ export const GLYPH_TONE: GlyphTone = { fill: "#4f5a3a", edge: "#141810", turret:
 
 /** Siluet samping: panjang total (ujung belakang track/hull s.d. moncong) = sizePx. */
 export function sideExtent(g: SideGeo) {
-  const pts: Pt[] = [...g.outerPoly, ...g.hull, ...g.turret, ...g.barrel, ...g.roofParts.flat()];
+  const pts: Pt[] = [...g.outerPoly, ...g.hull, ...g.turret, ...g.barrel, ...g.roofParts.flat(), ...g.mantletDome];
   const b = bbox(pts); return { x0: b[0], x1: b[2], h1: b[3] };
 }
 export const GlyphSide: React.FC<{ g: SideGeo; sizePx: number; flip?: boolean; style: GlyphStyle; tone?: GlyphTone; cx?: number; cy?: number }> = ({ g, sizePx, flip, style, tone = GLYPH_TONE, cx = 0, cy = 0 }) => {
@@ -22,7 +22,7 @@ export const GlyphSide: React.FC<{ g: SideGeo; sizePx: number; flip?: boolean; s
   return (
     <g transform={`translate(${cx},${cy + (e.h1 * s) / 2}) scale(${flip ? -s : s},${s}) translate(${-mid},0)`}>
       <g stroke={tone.edge} strokeWidth={ed * 2} strokeLinejoin="round">
-        <path d={P(g.outerPoly)} /><path d={P(g.hull)} />{g.collar.length > 0 && <path d={P(g.collar)} />}<path d={P(g.turret)} />{roofs.map((r, i) => <path key={i} d={P(r)} />)}<path d={P(g.mantlet)} /><path d={P(barrel)} />
+        <path d={P(g.outerPoly)} /><path d={P(g.hull)} />{g.collar.length > 0 && <path d={P(g.collar)} />}<path d={P(g.turret)} />{roofs.map((r, i) => <path key={i} d={P(r)} />)}{g.mantletDome.length > 0 && <path d={P(g.mantletDome)} />}<path d={P(g.mantlet)} /><path d={P(barrel)} />
       </g>
       {/* urutan seperti benda aslinya: hull bawah di belakang track; sponson (di atas fender) di depan */}
       <path d={P(g.hull)} fill={tone.fill} />
@@ -32,7 +32,7 @@ export const GlyphSide: React.FC<{ g: SideGeo; sizePx: number; flip?: boolean; s
       <path d={svgPath([g.hull[2], g.hull[3], [g.hull[3][0], g.hull[3][1] - 1], [g.hull[2][0], g.hull[2][1] - 1]])} fill={tone.front} />
       {g.collar.length > 0 && <path d={P(g.collar)} fill={tone.fill} />}
       <path d={P(g.turret)} fill={tone.turret} />{roofs.map((r, i) => <path key={i} d={P(r)} fill={tone.turret} />)}
-      <path d={P(g.mantlet)} fill={tone.turret} /><path d={P(barrel)} fill={tone.turret} />
+      {g.mantletDome.length > 0 && <path d={P(g.mantletDome)} fill={tone.turret} />}<path d={P(g.mantlet)} fill={tone.turret} /><path d={P(barrel)} fill={tone.turret} />
     </g>
   );
 };

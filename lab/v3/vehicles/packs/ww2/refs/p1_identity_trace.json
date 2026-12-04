@@ -1,0 +1,286 @@
+{
+ "id": "p1_identity_trace",
+ "photo": "P1 = 'A T-34 Model 1942 monument in Berlin', Wikimedia Commons, CC BY 2.0, thumb 960x720. Foto TIDAK disimpan di repo; hanya koordinat piksel yang dipilih manual + konversinya.",
+ "kind": "F",
+ "picked_by": "Claude, manual pada crop ber-grid 10 px (zoom 2x/4x), 4 Des 2026",
+ "warning": "Foto bukan ortografis: kamera rendah, dari depan-kanan. Konversi cm memakai skala lokal roda (lihat mapping). Ketidakpastian titik ±3 px (±2,5 cm) ditambah galat perspektif; perlakukan sebagai provisional ±8%.",
+ "mapping": {
+  "x": "x_cm = -265 + (px - 112.5) * 512 / 631.5   (hub sproket px 112.5 -> -265 cm, hub idler px 744 -> 247 cm; sama dengan B2 b2_photo_measurements)",
+  "hub_line": "y_hub(px) = 537.5 + (px - 192.5) * (515 - 537.5) / (641 - 192.5)   (pusat hub R1 (192.5,537.5), R5 (641,515))",
+  "local_scale": "cm_per_px(px) = 68.5 / rim(px), rim(px) = 79.5 + (px - 192.5) * (90 - 79.5) / (641 - 192.5)   (pelek R1 79,5 px, R5 90 px; pelek = 0,825 x ban 830 mm = 68,5 cm, B2)",
+  "h_raw": "h_above_hub_raw = (y_hub(px) - y) * cm_per_px(px)   (unit sama dengan nilai *_above_hub di spec)"
+ },
+ "px": {
+  "turret_side_rear_bottom": [
+   375,
+   385
+  ],
+  "turret_side_rear_top": [
+   397.5,
+   315
+  ],
+  "turret_side_front_top": [
+   563.75,
+   310.5
+  ],
+  "turret_side_front_bottom": [
+   600,
+   378.75
+  ],
+  "turret_base_mid": [
+   490,
+   381
+  ],
+  "mantlet_dome_centre": [
+   598.75,
+   342.5
+  ],
+  "mantlet_dome_radius_px": 30,
+  "cradle_rear_top": [
+   622,
+   321
+  ],
+  "cradle_front_top": [
+   668,
+   317.5
+  ],
+  "cradle_front_bottom": [
+   686,
+   363
+  ],
+  "cradle_rear_bottom": [
+   625,
+   366.5
+  ],
+  "barrel_axis_at_cradle": [
+   690,
+   327
+  ],
+  "barrel_thickness_px_midlength": 10,
+  "hatch_base_rear": [
+   462.5,
+   302
+  ],
+  "hatch_top_rear": [
+   470,
+   289
+  ],
+  "hatch_top_front": [
+   538.75,
+   290
+  ],
+  "hatch_base_front": [
+   542.5,
+   302
+  ],
+  "collar_shadow_top_mid": [
+   490,
+   380
+  ],
+  "collar_shadow_bottom_mid": [
+   490,
+   392.5
+  ],
+  "hull_roof_rear_corner": [
+   202.5,
+   402.5
+  ],
+  "hull_roof_mid": [
+   300,
+   398
+  ],
+  "hull_roof_front": [
+   605,
+   392.5
+  ],
+  "sponson_rear_bottom": [
+   125,
+   452.5
+  ],
+  "fender_rear_tip": [
+   67.5,
+   487.5
+  ],
+  "glacis_top_visible": [
+   705,
+   430
+  ],
+  "glacis_bottom_visible": [
+   770,
+   452.5
+  ],
+  "front_mudguard_tip": [
+   800,
+   465
+  ]
+ },
+ "notes": {
+  "mantlet": "Kubah bulat cor (mantel) + kotak dudukan meriam berbaut. Kotak menggantung di BAWAH sumbu laras (pusat kotak ±9 cm di bawah sumbu).",
+  "collar": "Di bawah tepi bawah turret ada pita gelap ±10 cm (bayangan/celah ke atap hull), bukan bidang berwarna badan.",
+  "hatch": "Tonjolan palka terlihat di atas tepi atas turret. Pada konfigurasi 2hatch dua palka berdampingan kiri-kanan menumpuk di tampak samping.",
+  "glacis": "Glacis gelap di foto (menghadap menjauhi cahaya); titik glacis hanya kasar, tidak dipakai untuk mengubah sudut S."
+ },
+ "cm": {
+  "turret_side_rear_bottom": [
+   -52.2,
+   111.0
+  ],
+  "turret_side_rear_top": [
+   -33.9,
+   167.4
+  ],
+  "turret_side_front_top": [
+   100.9,
+   165.8
+  ],
+  "turret_side_front_bottom": [
+   130.2,
+   112.3
+  ],
+  "turret_base_mid": [
+   41.1,
+   112.2
+  ],
+  "mantlet_dome_centre": [
+   129.2,
+   140.2
+  ],
+  "cradle_rear_top": [
+   148.1,
+   156.2
+  ],
+  "cradle_front_top": [
+   185.4,
+   157.8
+  ],
+  "cradle_front_bottom": [
+   200.0,
+   123.2
+  ],
+  "cradle_rear_bottom": [
+   150.5,
+   121.4
+  ],
+  "barrel_axis_at_cradle": [
+   203.2,
+   150.2
+  ],
+  "hatch_base_rear": [
+   18.8,
+   175.7
+  ],
+  "hatch_top_rear": [
+   24.8,
+   185.8
+  ],
+  "hatch_top_front": [
+   80.6,
+   182.5
+  ],
+  "hatch_base_front": [
+   83.6,
+   173.0
+  ],
+  "collar_shadow_top_mid": [
+   41.1,
+   113.0
+  ],
+  "collar_shadow_bottom_mid": [
+   41.1,
+   103.0
+  ],
+  "hull_roof_rear_corner": [
+   -192.0,
+   100.0
+  ],
+  "hull_roof_mid": [
+   -113.0,
+   101.8
+  ],
+  "hull_roof_front": [
+   134.3,
+   101.7
+  ],
+  "sponson_rear_bottom": [
+   -254.9,
+   58.1
+  ],
+  "fender_rear_tip": [
+   -301.5,
+   27.6
+  ],
+  "glacis_top_visible": [
+   215.4,
+   72.8
+  ],
+  "glacis_bottom_visible": [
+   268.1,
+   56.4
+  ],
+  "front_mudguard_tip": [
+   292.4,
+   47.4
+  ]
+ },
+ "derived": {
+  "detilt_slope_cm_per_cm": -0.0664,
+  "detilt_slopes_each": [
+   -0.0613,
+   -0.0786,
+   -0.0592
+  ],
+  "detilt_xref": 41.1,
+  "monument_gun_elevation_deg": 7.7,
+  "hull_roof_above_hub": 101.6,
+  "hull_roof_spread": [
+   100.0,
+   101.8,
+   101.7,
+   103.0
+  ],
+  "turret_side_x0": -52.2,
+  "turret_side_x1": 130.2,
+  "turret_top_x0": -33.9,
+  "turret_top_x1": 100.9,
+  "turret_rear_inset": 18.3,
+  "turret_front_inset": 29.3,
+  "turret_top_above_hub": 166.6,
+  "turret_base_above_hub": 111.8,
+  "dome_cx": 129.2,
+  "dome_ch_above_hub": 140.2,
+  "dome_r": 23.1,
+  "cradle_elev0": [
+   [
+    150.1,
+    153.5
+   ],
+   [
+    187.3,
+    150.1
+   ],
+   [
+    197.1,
+    113.9
+   ],
+   [
+    147.8,
+    118.7
+   ]
+  ],
+  "gun_axis_above_hub": 140.2,
+  "barrel_d": 7.3,
+  "hatch_x0": 18.8,
+  "hatch_x1": 83.6,
+  "hatch_top_x0": 24.8,
+  "hatch_top_x1": 80.6,
+  "hatch_top_above_hub": 184.2,
+  "collar_band": 10.0,
+  "fender_rear_above_hub": 58.1,
+  "turret_base_len": 182.4,
+  "turret_centre_x": 39.0,
+  "turret_side_height": 54.8,
+  "hatch_d": 64.8,
+  "hatch_h_over_turret_top": 17.6,
+  "mantlet_front_x": 197.1
+ }
+}
