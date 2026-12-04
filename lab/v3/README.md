@@ -309,3 +309,9 @@ Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 - Bodi lab: `r6/body_r6.tsx`. Render: `r6/render_r6.tsx` + `.mjs` ke `out/tracks_r6/`. Baseline identik piksel dengan R5_H.
 - Review: `r6/review_r6.py` ke `validation/tracks/r6/` (`REVIEW_R6.md`, before/after, keterbacaan).
 - Kandidat: R6-SGX (gear R3-d digeser maju 25 cm, jarak roda sama). Keyakinan C. Menunggu koreksi Nanda.
+
+### Fleet lab: 18 kendaraan dari ref Nanda (4–5 Des 2026, lab saja)
+- Pipeline `fleet/` (masks → measure → geom → render → review → watchdog). Jalan: `bash lab/v3/fleet/run_all.sh SCR`.
+- Dimensi bersumber di `fleet/dims.json`, parameter gear di `fleet/gear.json`, spec per kendaraan di `fleet/specs/`.
+- Render ke `out/fleet/` (tidak di-commit). Review + status watchdog di `validation/fleet/` (`REVIEW_FLEET.md`, `STATUS.md`, lembar render).
+- Ref, mask, overlay tetap di scratch. Keyakinan C. Menunggu koreksi Nanda.

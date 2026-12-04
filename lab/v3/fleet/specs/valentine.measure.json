@@ -41,7 +41,8 @@
     "d": 9.9,
     "d_end": 9.9,
     "brake_len": 0.0,
-    "L_over_cm": 473.5
+    "L_over_cm": 473.5,
+    "short": true
    },
    "iou_cons_body": 1.0
   }

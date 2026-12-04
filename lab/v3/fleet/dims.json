@@ -187,5 +187,19 @@
    "https://en.wikipedia.org/wiki/Sd.Kfz._251",
    "https://www.hitechcreations.com/wiki/index.php/SdKfz_251"
   ]
+ },
+ "_verified": {
+  "date": "2026-12-04",
+  "by": "baca infobox Wikipedia (web-fetch)",
+  "values": {
+   "isu152": "L 9,18 m, H 2,48 m, 6 roda/sisi",
+   "su152": "L 8,95 m, H 2,45 m, 6 roda/sisi (diameter 600 mm)",
+   "sdkfz251": "L 5,80 m, H 1,75 m",
+   "puma": "L 6,02 m, H 2,10 m",
+   "valentine": "L hull 5,41 m, H 2,273 m; 2 unit/sisi x (1 roda 0,61 m + 2 roda 0,50 m)",
+   "stug4": "L 6,7 m, H 2,20 m",
+   "is2": "L 9,90 m, H 2,73 m (Model 1944)",
+   "rso": "L 4,425 m, H 2,53 m, 4 roda/sisi"
+  }
  }
 }

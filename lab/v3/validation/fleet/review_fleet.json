@@ -187,9 +187,9 @@
    ]
   },
   "rso": {
-   "iou_vs_majority": 0.959,
+   "iou_vs_majority": 0.955,
    "iou_vs_refs": [
-    0.959
+    0.955
    ],
    "H_render_cm": 259,
    "L_over_render_cm": 441,

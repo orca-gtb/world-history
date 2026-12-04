@@ -41,7 +41,8 @@
     "d": 14.3,
     "d_end": 14.3,
     "brake_len": 0.0,
-    "L_over_cm": 687.1
+    "L_over_cm": 687.1,
+    "short": true
    },
    "iou_loo_body": 0.925,
    "iou_cons_body": 0.989
@@ -58,7 +59,8 @@
     "d": 18.3,
     "d_end": 18.3,
     "brake_len": 0.0,
-    "L_over_cm": 680.0
+    "L_over_cm": 680.0,
+    "short": true
    },
    "iou_loo_body": 0.925,
    "iou_cons_body": 0.934
