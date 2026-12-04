@@ -1,0 +1,858 @@
+{
+ "_doc": "lab/v3 Track Refinement r2 - pengukuran referensi side-profile vs v2 vs lab (4 Des 2026).\nInput : lab/v3/tracks/specs/refs_r2.json (angka saja), lab/v3/out/tracks/meta.json (geometri v2 + lab).\nOutput (commit): lab/v3/validation/tracks/r2/{ref_measure.json, ref_measure.md, <tank>_schematic_r2.png}\nOutput (TIDAK commit, berisi gambar stok berlisensi): <scratch>/r2_refs/{<id>_annot.png, <tank>_compare.png, <tank>_ends.png}\n  python3 lab/v3/audit/tracks_refmeasure_r2.py [scratch_dir]\nKonvensi: s = jarak ke belakang dari hub roda paling depan (cm), h = tinggi di atas hub roda jalan (cm).\nSkala px->cm: T-34 & Panzer IV lewat diameter roda bersumber (83 / 47 cm, tersier); Sherman lewat jarak bogie P = P model G2\n(diturunkan dari panjang sabuk primer 79 x 6 in) -> 'skala model', bukan ukuran independen.\n",
+ "refs": {
+  "T1": {
+   "scale": "D = 83 cm (Ø830 mm, R-T34-RU (tersier))",
+   "cm_per_px": 1.2969,
+   "D": 83.0,
+   "s_wheels": [
+    -0.0,
+    102.8,
+    215.4,
+    311.6,
+    408.3
+   ],
+   "gaps": [
+    102.8,
+    112.6,
+    96.2,
+    96.6
+   ],
+   "hub_above_ground": 53.9,
+   "upper_above_hub": 47.2,
+   "sig_rel_scale": 0.023,
+   "front_ahead": 89.4,
+   "front_h": 10.9,
+   "front_r": 28.5,
+   "rear_behind": 81.4,
+   "rear_h": 13.5,
+   "rear_r": 32.4,
+   "front_slope_deg": 15.3,
+   "rear_slope_deg": 15.7
+  },
+  "T2": {
+   "scale": "D = 83 cm (Ø830 mm, R-T34-RU (tersier))",
+   "cm_per_px": 1.0506,
+   "D": 83.0,
+   "s_wheels": [
+    0.0,
+    90.1,
+    184.7,
+    265.2,
+    346.5
+   ],
+   "gaps": [
+    90.1,
+    94.6,
+    80.5,
+    81.3
+   ],
+   "hub_above_ground": 47.3,
+   "upper_above_hub": 41.2,
+   "sig_rel_scale": 0.038,
+   "front_ahead": 71.7,
+   "front_h": 14.7,
+   "front_r": 24.2,
+   "rear_behind": 70.4,
+   "rear_h": 10.5,
+   "rear_r": 26.3,
+   "front_slope_deg": 25.3,
+   "rear_slope_deg": 20.8
+  },
+  "T3": {
+   "scale": "D = 83 cm (Ø830 mm, R-T34-RU (tersier))",
+   "cm_per_px": 1.3175,
+   "D": 83.0,
+   "s_wheels": [
+    0.0,
+    101.2,
+    200.3,
+    287.3,
+    372.8
+   ],
+   "gaps": [
+    101.2,
+    99.1,
+    87.1,
+    85.5
+   ],
+   "hub_above_ground": 40.8,
+   "upper_above_hub": null,
+   "sig_rel_scale": 0.032,
+   "front_ahead": 77.7,
+   "front_h": 29.0,
+   "front_r": 25.0,
+   "rear_behind": 77.7,
+   "rear_h": 10.5,
+   "rear_r": 32.9,
+   "front_slope_deg": 31.9,
+   "rear_slope_deg": 14.0
+  },
+  "S1": {
+   "scale": "P = 145.65 cm (skala model G2)",
+   "cm_per_px": 1.4196,
+   "D": 53.9,
+   "s_wheels": [
+    0.0,
+    82.5,
+    144.5,
+    228.0,
+    290.6,
+    374.5
+   ],
+   "gaps": [
+    82.5,
+    62.0,
+    83.5,
+    62.6,
+    83.9
+   ],
+   "hub_above_ground": null,
+   "upper_above_hub": 55.1,
+   "sig_rel_scale": 0.01,
+   "front_ahead": 55.6,
+   "front_h": 26.0,
+   "front_r": 25.6,
+   "rear_behind": 61.8,
+   "rear_h": 35.9,
+   "rear_r": 22.7,
+   "front_slope_deg": 26.3,
+   "rear_slope_deg": 33.6,
+   "P": 145.65,
+   "d_over_P": 0.572,
+   "D_over_P": 0.37
+  },
+  "S2": {
+   "scale": "P = 145.65 cm (skala model G2)",
+   "cm_per_px": 1.5212,
+   "D": 55.5,
+   "s_wheels": [
+    0.0,
+    82.8,
+    144.8,
+    228.5,
+    291.0,
+    374.4
+   ],
+   "gaps": [
+    82.8,
+    62.1,
+    83.7,
+    62.5,
+    83.4
+   ],
+   "hub_above_ground": 28.9,
+   "upper_above_hub": 92.8,
+   "sig_rel_scale": 0.01,
+   "front_ahead": 52.9,
+   "front_h": 59.3,
+   "front_r": 28.9,
+   "rear_behind": 67.1,
+   "rear_h": 56.3,
+   "rear_r": 25.9,
+   "front_slope_deg": 47.4,
+   "rear_slope_deg": 41.2,
+   "P": 145.65,
+   "d_over_P": 0.572,
+   "D_over_P": 0.381
+  },
+  "S3": {
+   "scale": "P = 145.65 cm (skala model G2)",
+   "cm_per_px": 1.2155,
+   "D": 41.3,
+   "s_wheels": [
+    0.0,
+    81.4,
+    147.1,
+    227.7,
+    291.7,
+    372.3
+   ],
+   "gaps": [
+    81.4,
+    65.6,
+    80.6,
+    64.1,
+    80.6
+   ],
+   "hub_above_ground": 27.3,
+   "upper_above_hub": 76.0,
+   "sig_rel_scale": 0.01,
+   "front_ahead": null,
+   "front_h": null,
+   "front_r": null,
+   "rear_behind": 77.6,
+   "rear_h": 30.4,
+   "rear_r": 24.3,
+   "front_slope_deg": null,
+   "rear_slope_deg": 18.9,
+   "P": 145.65,
+   "d_over_P": 0.555,
+   "D_over_P": 0.284
+  },
+  "P1": {
+   "scale": "D = 47 cm (Ø470 mm, R-PZ4-RU (tersier))",
+   "cm_per_px": 1.2208,
+   "D": 47.0,
+   "s_wheels": [
+    0.0,
+    50.2,
+    101.4,
+    151.5,
+    201.6,
+    251.4,
+    301.2,
+    351.5
+   ],
+   "gaps": [
+    50.2,
+    51.3,
+    50.1,
+    50.1,
+    49.8,
+    49.8,
+    50.3
+   ],
+   "hub_above_ground": 26.1,
+   "upper_above_hub": 74.0,
+   "sig_rel_scale": 0.039,
+   "front_ahead": 61.0,
+   "front_h": 43.5,
+   "front_r": 34.2,
+   "rear_behind": 72.1,
+   "rear_h": 33.7,
+   "rear_r": 34.2,
+   "front_slope_deg": 27.3,
+   "rear_slope_deg": 17.3,
+   "pitch_mean": 50.2,
+   "pitch_cv": 0.009,
+   "D_over_p": 0.936
+  },
+  "P2": {
+   "gaps_px": [
+    39.5,
+    39.0,
+    35.0,
+    35.0,
+    37.0,
+    35.0
+   ],
+   "odd_even_ratio": 1.023,
+   "v2_pair_ratio": 0.5,
+   "note": "foto miring: hanya uji pola; jarak mengecil monoton (perspektif), tanpa selang-seling berpasangan"
+  },
+  "P3": {
+   "scale": "D = 47 cm (Ø470 mm, R-PZ4-RU (tersier))",
+   "cm_per_px": 1.175,
+   "D": 47.0,
+   "s_wheels": [
+    0.0,
+    49.7,
+    100.3,
+    150.5,
+    200.7,
+    250.3,
+    300.8,
+    351.4
+   ],
+   "gaps": [
+    49.7,
+    50.6,
+    50.2,
+    50.2,
+    49.6,
+    50.5,
+    50.6
+   ],
+   "hub_above_ground": 24.2,
+   "upper_above_hub": null,
+   "sig_rel_scale": 0.05,
+   "front_ahead": 62.2,
+   "front_h": 41.0,
+   "front_r": 32.9,
+   "rear_behind": 71.7,
+   "rear_h": 31.6,
+   "rear_r": 31.7,
+   "front_slope_deg": 26.1,
+   "rear_slope_deg": 17.8,
+   "pitch_mean": 50.2,
+   "pitch_cv": 0.008,
+   "D_over_p": 0.936
+  },
+  "P4": {
+   "scale": "D = 47 cm (Ø470 mm, R-PZ4-RU (tersier))",
+   "cm_per_px": 1.6786,
+   "D": 47.0,
+   "s_wheels": [
+    0.0,
+    53.0,
+    104.7,
+    157.1,
+    209.2,
+    262.4,
+    315.4,
+    366.9
+   ],
+   "gaps": [
+    53.0,
+    51.7,
+    52.4,
+    52.0,
+    53.2,
+    53.0,
+    51.5
+   ],
+   "hub_above_ground": null,
+   "upper_above_hub": null,
+   "sig_rel_scale": 0.054,
+   "front_ahead": 64.5,
+   "front_h": 40.0,
+   "front_r": 47.0,
+   "rear_behind": 67.1,
+   "rear_h": 19.8,
+   "rear_r": 45.3,
+   "front_slope_deg": 13.8,
+   "rear_slope_deg": -1.7,
+   "pitch_mean": 52.4,
+   "pitch_cv": 0.012,
+   "D_over_p": 0.897
+  }
+ },
+ "assets": {
+  "panzer4": {
+   "v2": {
+    "D": 48,
+    "s_wheels": [
+     0,
+     34,
+     102,
+     136,
+     204,
+     238,
+     306,
+     340
+    ],
+    "gaps": [
+     34,
+     68,
+     34,
+     68,
+     34,
+     68,
+     34
+    ],
+    "front_ahead": 139,
+    "front_h": 6,
+    "front_r": 29,
+    "rear_behind": 51,
+    "rear_h": 0,
+    "rear_r": 24,
+    "hub_above_ground": 24,
+    "upper_above_hub": 48.5,
+    "front_slope_deg": 0.4,
+    "rear_slope_deg": 0.0,
+    "pitch_mean": 48.6,
+    "pitch_cv": 0.346,
+    "D_over_p": 0.988
+   },
+   "lab": {
+    "D": 47.0,
+    "s_wheels": [
+     0.0,
+     52.0,
+     104.0,
+     156.0,
+     208.0,
+     260.0,
+     312.0,
+     364.0
+    ],
+    "gaps": [
+     52.0,
+     52.0,
+     52.0,
+     52.0,
+     52.0,
+     52.0,
+     52.0
+    ],
+    "front_ahead": 55.6,
+    "front_h": 36,
+    "front_r": 34.0,
+    "rear_behind": 65.3,
+    "rear_h": 36,
+    "rear_r": 31,
+    "hub_above_ground": 27,
+    "upper_above_hub": 77.5,
+    "front_slope_deg": 23.8,
+    "rear_slope_deg": 23.1,
+    "pitch_mean": 52.0,
+    "pitch_cv": 0.0,
+    "D_over_p": 0.904
+   }
+  },
+  "sherman": {
+   "v2": {
+    "D": 56,
+    "s_wheels": [
+     0,
+     52,
+     118,
+     170,
+     242,
+     294
+    ],
+    "gaps": [
+     52,
+     66,
+     52,
+     72,
+     52
+    ],
+    "front_ahead": 129,
+    "front_h": 4,
+    "front_r": 30,
+    "rear_behind": 87,
+    "rear_h": 1,
+    "rear_r": 27,
+    "hub_above_ground": 29,
+    "upper_above_hub": 56.5,
+    "P": 121.0,
+    "d_over_P": 0.43,
+    "D_over_P": 0.463,
+    "front_slope_deg": 0.9,
+    "rear_slope_deg": 1.3
+   },
+   "lab": {
+    "D": 56.0,
+    "s_wheels": [
+     0.0,
+     87.4,
+     145.6,
+     233.0,
+     291.3,
+     378.7
+    ],
+    "gaps": [
+     87.4,
+     58.2,
+     87.4,
+     58.3,
+     87.4
+    ],
+    "front_ahead": 46.5,
+    "front_h": 46.6,
+    "front_r": 30,
+    "rear_behind": 62.6,
+    "rear_h": 45.2,
+    "rear_r": 27,
+    "hub_above_ground": 33,
+    "upper_above_hub": 82.2,
+    "P": 145.65,
+    "d_over_P": 0.6,
+    "D_over_P": 0.384,
+    "front_slope_deg": 43.3,
+    "rear_slope_deg": 36.6
+   }
+  },
+  "t34": {
+   "a3": {
+    "D": 83.0,
+    "s_wheels": [
+     0,
+     92,
+     191,
+     278,
+     365
+    ],
+    "gaps": [
+     92,
+     99,
+     87,
+     87
+    ],
+    "front_ahead": 77,
+    "front_h": 11.0,
+    "front_r": 27,
+    "rear_behind": 70,
+    "rear_h": 16.0,
+    "rear_r": 30.5,
+    "hub_above_ground": 49.5,
+    "upper_above_hub": 49.5,
+    "front_slope_deg": 18.9,
+    "rear_slope_deg": 21.7
+   }
+  }
+ },
+ "compare": {
+  "panzer4": {
+   "front_slope_deg": {
+    "v2": {
+     "asset": 0.4,
+     "ref_mean": 22.4,
+     "dev": "-22.0°"
+    },
+    "lab": {
+     "asset": 23.8,
+     "ref_mean": 22.4,
+     "dev": "+1.4°"
+    }
+   },
+   "rear_slope_deg": {
+    "v2": {
+     "asset": 0.0,
+     "ref_mean": 11.1,
+     "dev": "-11.1°"
+    },
+    "lab": {
+     "asset": 23.1,
+     "ref_mean": 11.1,
+     "dev": "+12.0°"
+    }
+   },
+   "pitch_mean": {
+    "v2": {
+     "asset": 48.6,
+     "ref_mean": 50.9,
+     "dev": "-2.3 cm (-5%) **>2σ**"
+    },
+    "lab": {
+     "asset": 52.0,
+     "ref_mean": 50.9,
+     "dev": "+1.1 cm (+2%) **>2σ**"
+    }
+   },
+   "pitch_cv": {
+    "v2": {
+     "asset": 0.346,
+     "ref_mean": 0.01,
+     "dev": "+0.336 (absolut)"
+    },
+    "lab": {
+     "asset": 0.0,
+     "ref_mean": 0.01,
+     "dev": "-0.010 (absolut)"
+    }
+   },
+   "D_over_p": {
+    "v2": {
+     "asset": 0.988,
+     "ref_mean": 0.923,
+     "dev": "+0.065 (+7%)"
+    },
+    "lab": {
+     "asset": 0.904,
+     "ref_mean": 0.923,
+     "dev": "-0.019 (-2%)"
+    }
+   },
+   "front_ahead": {
+    "v2": {
+     "asset": 139,
+     "ref_mean": 62.6,
+     "dev": "+76.4 cm (+122%) **>2σ**"
+    },
+    "lab": {
+     "asset": 55.6,
+     "ref_mean": 62.6,
+     "dev": "-7.0 cm (-11%) **>2σ**"
+    }
+   },
+   "front_h": {
+    "v2": {
+     "asset": 6,
+     "ref_mean": 41.5,
+     "dev": "-35.5 cm (-86%) **>2σ**"
+    },
+    "lab": {
+     "asset": 36,
+     "ref_mean": 41.5,
+     "dev": "-5.5 cm (-13%) (≤2σ)"
+    }
+   },
+   "front_r": {
+    "v2": {
+     "asset": 29,
+     "ref_mean": 38.0,
+     "dev": "-9.0 cm (-24%) **>2σ**"
+    },
+    "lab": {
+     "asset": 34.0,
+     "ref_mean": 38.0,
+     "dev": "-4.0 cm (-11%) (≤2σ)"
+    }
+   },
+   "rear_behind": {
+    "v2": {
+     "asset": 51,
+     "ref_mean": 70.3,
+     "dev": "-19.3 cm (-27%) **>2σ**"
+    },
+    "lab": {
+     "asset": 65.3,
+     "ref_mean": 70.3,
+     "dev": "-5.0 cm (-7%) (≤2σ)"
+    }
+   },
+   "rear_h": {
+    "v2": {
+     "asset": 0,
+     "ref_mean": 28.4,
+     "dev": "-28.4 cm (-100%) **>2σ**"
+    },
+    "lab": {
+     "asset": 36,
+     "ref_mean": 28.4,
+     "dev": "+7.6 cm (+27%) **>2σ**"
+    }
+   },
+   "rear_r": {
+    "v2": {
+     "asset": 24,
+     "ref_mean": 37.1,
+     "dev": "-13.1 cm (-35%) **>2σ**"
+    },
+    "lab": {
+     "asset": 31,
+     "ref_mean": 37.1,
+     "dev": "-6.1 cm (-16%) **>2σ**"
+    }
+   },
+   "hub_above_ground": {
+    "v2": {
+     "asset": 24,
+     "ref_mean": 25.1,
+     "dev": "-1.1 cm (-4%) (≤2σ)"
+    },
+    "lab": {
+     "asset": 27,
+     "ref_mean": 25.1,
+     "dev": "+1.9 cm (+8%) (≤2σ)"
+    }
+   },
+   "upper_above_hub": {
+    "v2": {
+     "asset": 48.5,
+     "ref_mean": 74.0,
+     "dev": "-25.5 cm (-34%) **>2σ**"
+    },
+    "lab": {
+     "asset": 77.5,
+     "ref_mean": 74.0,
+     "dev": "+3.5 cm (+5%) (≤2σ)"
+    }
+   }
+  },
+  "sherman": {
+   "front_slope_deg": {
+    "v2": {
+     "asset": 0.9,
+     "ref_mean": 36.9,
+     "dev": "-36.0°"
+    },
+    "lab": {
+     "asset": 43.3,
+     "ref_mean": 36.9,
+     "dev": "+6.4°"
+    }
+   },
+   "rear_slope_deg": {
+    "v2": {
+     "asset": 1.3,
+     "ref_mean": 31.2,
+     "dev": "-29.9°"
+    },
+    "lab": {
+     "asset": 36.6,
+     "ref_mean": 31.2,
+     "dev": "+5.4°"
+    }
+   },
+   "d_over_P": {
+    "v2": {
+     "asset": 0.43,
+     "ref_mean": 0.566,
+     "dev": "-0.136 (-24%)"
+    },
+    "lab": {
+     "asset": 0.6,
+     "ref_mean": 0.566,
+     "dev": "+0.034 (+6%)"
+    }
+   },
+   "D_over_P": {
+    "v2": {
+     "asset": 0.463,
+     "ref_mean": 0.345,
+     "dev": "+0.118 (+34%)"
+    },
+    "lab": {
+     "asset": 0.384,
+     "ref_mean": 0.345,
+     "dev": "+0.039 (+11%)"
+    }
+   },
+   "front_ahead": {
+    "v2": {
+     "asset": 129,
+     "ref_mean": 54.2,
+     "dev": "+74.8 cm (+138%) **>2σ**"
+    },
+    "lab": {
+     "asset": 46.5,
+     "ref_mean": 54.2,
+     "dev": "-7.7 cm (-14%) (≤2σ)"
+    }
+   },
+   "front_h": {
+    "v2": {
+     "asset": 4,
+     "ref_mean": 42.6,
+     "dev": "-38.6 cm (-91%) **>2σ**"
+    },
+    "lab": {
+     "asset": 46.6,
+     "ref_mean": 42.6,
+     "dev": "+4.0 cm (+9%) (≤2σ)"
+    }
+   },
+   "rear_behind": {
+    "v2": {
+     "asset": 87,
+     "ref_mean": 68.8,
+     "dev": "+18.2 cm (+26%) **>2σ**"
+    },
+    "lab": {
+     "asset": 62.6,
+     "ref_mean": 68.8,
+     "dev": "-6.2 cm (-9%) (≤2σ)"
+    }
+   },
+   "rear_h": {
+    "v2": {
+     "asset": 1,
+     "ref_mean": 40.9,
+     "dev": "-39.9 cm (-98%) **>2σ**"
+    },
+    "lab": {
+     "asset": 45.2,
+     "ref_mean": 40.9,
+     "dev": "+4.3 cm (+11%) (≤2σ)"
+    }
+   },
+   "hub_above_ground": {
+    "v2": {
+     "asset": 29,
+     "ref_mean": 28.1,
+     "dev": "+0.9 cm (+3%) (≤2σ)"
+    },
+    "lab": {
+     "asset": 33,
+     "ref_mean": 28.1,
+     "dev": "+4.9 cm (+17%) (≤2σ)"
+    }
+   },
+   "upper_above_hub": {
+    "v2": {
+     "asset": 56.5,
+     "ref_mean": 74.6,
+     "dev": "-18.1 cm (-24%) **>2σ**"
+    },
+    "lab": {
+     "asset": 82.2,
+     "ref_mean": 74.6,
+     "dev": "+7.6 cm (+10%) **>2σ**"
+    }
+   }
+  },
+  "t34": {
+   "front_slope_deg": {
+    "a3": {
+     "asset": 18.9,
+     "ref_mean": 24.2,
+     "dev": "-5.3°"
+    }
+   },
+   "rear_slope_deg": {
+    "a3": {
+     "asset": 21.7,
+     "ref_mean": 16.8,
+     "dev": "+4.9°"
+    }
+   },
+   "gaps": {
+    "a3": {
+     "asset": [
+      92,
+      99,
+      87,
+      87
+     ],
+     "ref_mean": [
+      98.0,
+      102.1,
+      87.9,
+      87.8
+     ],
+     "dev": "-6/-3.1/-0.9/-0.8 (-6%/-3%/-1%/-1%)"
+    }
+   },
+   "front_ahead": {
+    "a3": {
+     "asset": 77,
+     "ref_mean": 79.6,
+     "dev": "-2.6 cm (-3%) (≤2σ)"
+    }
+   },
+   "front_h": {
+    "a3": {
+     "asset": 11.0,
+     "ref_mean": 18.2,
+     "dev": "-7.2 cm (-40%) **>2σ**"
+    }
+   },
+   "front_r": {
+    "a3": {
+     "asset": 27,
+     "ref_mean": 25.9,
+     "dev": "+1.1 cm (+4%) (≤2σ)"
+    }
+   },
+   "rear_behind": {
+    "a3": {
+     "asset": 70,
+     "ref_mean": 76.5,
+     "dev": "-6.5 cm (-8%) **>2σ**"
+    }
+   },
+   "rear_h": {
+    "a3": {
+     "asset": 16.0,
+     "ref_mean": 11.5,
+     "dev": "+4.5 cm (+39%) (≤2σ)"
+    }
+   },
+   "rear_r": {
+    "a3": {
+     "asset": 30.5,
+     "ref_mean": 30.5,
+     "dev": "+0.0 cm (+0%) (≤2σ)"
+    }
+   },
+   "hub_above_ground": {
+    "a3": {
+     "asset": 49.5,
+     "ref_mean": 47.3,
+     "dev": "+2.2 cm (+5%) (≤2σ)"
+    }
+   },
+   "upper_above_hub": {
+    "a3": {
+     "asset": 49.5,
+     "ref_mean": 44.2,
+     "dev": "+5.3 cm (+12%) **>2σ**"
+    }
+   }
+  }
+ }
+}

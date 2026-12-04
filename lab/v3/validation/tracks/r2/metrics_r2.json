@@ -1,0 +1,297 @@
+{
+ "_doc": "lab/v3 Track Refinement - REVIEW r2 (4 Des 2026).\nKoreksi: rekomendasi + label varian dibaca dari lab/v3/out/tracks/meta.json (sumber: RECOMMENDED di tracks_render.tsx), bukan hardcode.\nTiap tile diberi sidik sha256 SVG yang benar-benar dirender. Hasil r1 (validation/tracks/*.png, metrics.json) TIDAK ditimpa.\nKeluaran: lab/v3/validation/tracks/r2/{render_config.json, metrics_r2.json, compare_r1.md, *_contact_r2.png, overview_r2.png}\nJalankan setelah: node lab/v3/audit/tracks_render.mjs\n",
+ "per_variant": {
+  "panzer4": {
+   "v2": {
+    "48": {
+     "true_wheels": 8,
+     "wheel_face_hits": 0,
+     "gap_hits": 3,
+     "hf_energy": 0.3281,
+     "fragments_band": 6,
+     "iou_before": 1.0
+    },
+    "32": {
+     "true_wheels": 8,
+     "wheel_face_hits": 1,
+     "gap_hits": 3,
+     "hf_energy": 0.3189,
+     "fragments_band": 5,
+     "iou_before": 1.0
+    }
+   },
+   "A": {
+    "48": {
+     "true_wheels": 8,
+     "wheel_face_hits": 0,
+     "gap_hits": 3,
+     "hf_energy": 0.3025,
+     "fragments_band": 4,
+     "iou_before": 0.828
+    },
+    "32": {
+     "true_wheels": 8,
+     "wheel_face_hits": 1,
+     "gap_hits": 3,
+     "hf_energy": 0.3135,
+     "fragments_band": 1,
+     "iou_before": 0.855
+    }
+   },
+   "B": {
+    "48": {
+     "true_wheels": 8,
+     "wheel_face_hits": 7,
+     "gap_hits": 0,
+     "hf_energy": 0.2487,
+     "fragments_band": 2,
+     "iou_before": 0.852
+    },
+    "32": {
+     "true_wheels": 8,
+     "wheel_face_hits": 1,
+     "gap_hits": 0,
+     "hf_energy": 0.288,
+     "fragments_band": 1,
+     "iou_before": 0.879
+    }
+   },
+   "C": {
+    "48": {
+     "true_wheels": 8,
+     "wheel_face_hits": 5,
+     "gap_hits": 0,
+     "hf_energy": 0.2951,
+     "fragments_band": 2,
+     "iou_before": 0.851
+    },
+    "32": {
+     "true_wheels": 8,
+     "wheel_face_hits": 1,
+     "gap_hits": 2,
+     "hf_energy": 0.3206,
+     "fragments_band": 1,
+     "iou_before": 0.879
+    }
+   }
+  },
+  "sherman": {
+   "v2": {
+    "48": {
+     "true_wheels": 6,
+     "wheel_face_hits": 0,
+     "gap_hits": 2,
+     "hf_energy": 0.3589,
+     "fragments_band": 1,
+     "iou_before": 1.0
+    },
+    "32": {
+     "true_wheels": 6,
+     "wheel_face_hits": 0,
+     "gap_hits": 2,
+     "hf_energy": 0.451,
+     "fragments_band": 3,
+     "iou_before": 1.0
+    }
+   },
+   "G1A": {
+    "48": {
+     "true_wheels": 6,
+     "wheel_face_hits": 4,
+     "gap_hits": 1,
+     "hf_energy": 0.3182,
+     "fragments_band": 1,
+     "iou_before": 0.916
+    },
+    "32": {
+     "true_wheels": 6,
+     "wheel_face_hits": 1,
+     "gap_hits": 0,
+     "hf_energy": 0.3358,
+     "fragments_band": 3,
+     "iou_before": 0.937
+    }
+   },
+   "G2A": {
+    "48": {
+     "true_wheels": 6,
+     "wheel_face_hits": 0,
+     "gap_hits": 3,
+     "hf_energy": 0.317,
+     "fragments_band": 1,
+     "iou_before": 0.835
+    },
+    "32": {
+     "true_wheels": 6,
+     "wheel_face_hits": 0,
+     "gap_hits": 3,
+     "hf_energy": 0.3347,
+     "fragments_band": 1,
+     "iou_before": 0.813
+    }
+   },
+   "G2B": {
+    "48": {
+     "true_wheels": 6,
+     "wheel_face_hits": 6,
+     "gap_hits": 0,
+     "hf_energy": 0.259,
+     "fragments_band": 1,
+     "iou_before": 0.865
+    },
+    "32": {
+     "true_wheels": 6,
+     "wheel_face_hits": 6,
+     "gap_hits": 0,
+     "hf_energy": 0.2676,
+     "fragments_band": 2,
+     "iou_before": 0.848
+    }
+   },
+   "G2C": {
+    "48": {
+     "true_wheels": 6,
+     "wheel_face_hits": 1,
+     "gap_hits": 2,
+     "hf_energy": 0.3329,
+     "fragments_band": 1,
+     "iou_before": 0.83
+    },
+    "32": {
+     "true_wheels": 6,
+     "wheel_face_hits": 0,
+     "gap_hits": 3,
+     "hf_energy": 0.3645,
+     "fragments_band": 2,
+     "iou_before": 0.82
+    }
+   }
+  },
+  "t34": {
+   "a3": {
+    "48": {
+     "true_wheels": 5,
+     "wheel_face_hits": 1,
+     "gap_hits": 0,
+     "hf_energy": 0.2793,
+     "fragments_band": 1,
+     "iou_before": 1.0
+    },
+    "32": {
+     "true_wheels": 5,
+     "wheel_face_hits": 3,
+     "gap_hits": 0,
+     "hf_energy": 0.3094,
+     "fragments_band": 1,
+     "iou_before": 1.0
+    }
+   },
+   "A": {
+    "48": {
+     "true_wheels": 5,
+     "wheel_face_hits": 5,
+     "gap_hits": 0,
+     "hf_energy": 0.2614,
+     "fragments_band": 1,
+     "iou_before": 0.998
+    },
+    "32": {
+     "true_wheels": 5,
+     "wheel_face_hits": 3,
+     "gap_hits": 0,
+     "hf_energy": 0.2872,
+     "fragments_band": 1,
+     "iou_before": 0.995
+    }
+   },
+   "B": {
+    "48": {
+     "true_wheels": 5,
+     "wheel_face_hits": 5,
+     "gap_hits": 0,
+     "hf_energy": 0.255,
+     "fragments_band": 1,
+     "iou_before": 0.948
+    },
+    "32": {
+     "true_wheels": 5,
+     "wheel_face_hits": 3,
+     "gap_hits": 0,
+     "hf_energy": 0.3214,
+     "fragments_band": 1,
+     "iou_before": 0.934
+    }
+   },
+   "C": {
+    "48": {
+     "true_wheels": 5,
+     "wheel_face_hits": 5,
+     "gap_hits": 0,
+     "hf_energy": 0.293,
+     "fragments_band": 1,
+     "iou_before": 0.964
+    },
+    "32": {
+     "true_wheels": 5,
+     "wheel_face_hits": 3,
+     "gap_hits": 0,
+     "hf_energy": 0.3391,
+     "fragments_band": 1,
+     "iou_before": 0.943
+    }
+   }
+  }
+ },
+ "cross_tank_iou": {
+  "sebelum_48": {
+   "panzer4~sherman": 0.634,
+   "panzer4~t34": 0.618,
+   "sherman~t34": 0.692
+  },
+  "sebelum_32": {
+   "panzer4~sherman": 0.657,
+   "panzer4~t34": 0.598,
+   "sherman~t34": 0.684
+  },
+  "alt_A_48": {
+   "panzer4~sherman": 0.686,
+   "panzer4~t34": 0.625,
+   "sherman~t34": 0.755
+  },
+  "alt_A_32": {
+   "panzer4~sherman": 0.727,
+   "panzer4~t34": 0.643,
+   "sherman~t34": 0.715
+  },
+  "alt_B_48": {
+   "panzer4~sherman": 0.748,
+   "panzer4~t34": 0.683,
+   "sherman~t34": 0.796
+  },
+  "alt_B_32": {
+   "panzer4~sherman": 0.772,
+   "panzer4~t34": 0.675,
+   "sherman~t34": 0.787
+  },
+  "alt_C_48": {
+   "panzer4~sherman": 0.707,
+   "panzer4~t34": 0.661,
+   "sherman~t34": 0.756
+  },
+  "alt_C_32": {
+   "panzer4~sherman": 0.754,
+   "panzer4~t34": 0.674,
+   "sherman~t34": 0.77
+  },
+  "rekomendasi_48": {
+   "panzer4~sherman": 0.748,
+   "panzer4~t34": 0.672,
+   "sherman~t34": 0.778
+  },
+  "rekomendasi_32": {
+   "panzer4~sherman": 0.772,
+   "panzer4~t34": 0.654,
+   "sherman~t34": 0.768
+  }
+ }
+}

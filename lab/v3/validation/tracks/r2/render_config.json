@@ -1,0 +1,211 @@
+{
+ "recommended": {
+  "panzer4": "B",
+  "sherman": "G2B",
+  "t34": "A"
+ },
+ "before": {
+  "panzer4": "v2",
+  "sherman": "v2",
+  "t34": "a3"
+ },
+ "variants": {
+  "panzer4": {
+   "v2": {
+    "label": "SEBELUM: v2 (produksi)",
+    "cfg": {
+     "gear": "none (bodi asli)",
+     "lod": null
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "bb657342cedeefb133a3e8d2da042be7f2a94bfedac1195606360cb4b0c95ebc",
+     "48": "4998e497102a94242e4308592a6112147b6fd63cdfbaff9cae2fee889779f594",
+     "L": "90b78a7bcb74c465f39f34960e9a8d8533f2f2a9b7c7eaecfb9b3171e4565b7f"
+    }
+   },
+   "A": {
+    "label": "A: mekanis penuh",
+    "cfg": {
+     "gear": "pz4Gear() G2",
+     "lod": "A"
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "3ec807fd4de15a9d9b8e3f5aa7db01fbcde378d5c4213184286c47df7a0fa6ce",
+     "48": "564516731a01e61346c6a836f2cba5e216ce262f5758caf7235770999d47cb1c",
+     "L": "c31fbbb2558285b7fccdd379cb1e320240017eb6f0d71251fa53043557c6596e"
+    }
+   },
+   "B": {
+    "label": "B: LOD, celah ditutup saat kecil",
+    "cfg": {
+     "gear": "pz4Gear() G2",
+     "lod": "B"
+    },
+    "recommended": true,
+    "svg_sha256": {
+     "32": "1e22b0c9ab93679609f0959bd9fce3a62c03ca2fbc07f0f9541cabe5538c0f9a",
+     "48": "0b1edee0cc6f74b7b6d47f0a8b86fcbe35737a7741fdbb5f2ea50bb11e5a8b47",
+     "L": "c31fbbb2558285b7fccdd379cb1e320240017eb6f0d71251fa53043557c6596e"
+    }
+   },
+   "C": {
+    "label": "C: LOD, celah terbuka",
+    "cfg": {
+     "gear": "pz4Gear() G2",
+     "lod": "C"
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "74169cd20e622f4e39f8193e8ad6d52e09d7810cd61f5b4a079fe3eed60d5bb6",
+     "48": "6b9949e6472c5b1a04d611dbf731d2dcb475a0198fc9a821fc1790581a025587",
+     "L": "c31fbbb2558285b7fccdd379cb1e320240017eb6f0d71251fa53043557c6596e"
+    }
+   },
+   "v2_noskirt": {
+    "label": "v2 tanpa Schürzen (cek mekanis)",
+    "cfg": {
+     "gear": "none (bodi asli)",
+     "lod": null
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "L": "4842b01324322838261462cc9b4a647a2f004525a466ead1ef26a1458390d021"
+    }
+   },
+   "A_noskirt": {
+    "label": "A tanpa Schürzen (cek mekanis)",
+    "cfg": {
+     "gear": "pz4Gear() G2",
+     "lod": "A"
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "L": "6419773599bba7865e65c805de51f88d14632f17bc21a517aad423cb23a45ca5"
+    }
+   }
+  },
+  "sherman": {
+   "v2": {
+    "label": "SEBELUM: v2 (produksi)",
+    "cfg": {
+     "gear": "none (bodi asli)",
+     "lod": null
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "c33174eaaaa20e13f5c13678d5283ca8edaed44d926d94285f367f5040c3e162",
+     "48": "ec75754d817bd2693f17ee0666f9615cfdd1354846cab73bfe29efba0f18a1a1",
+     "L": "6266525489c90773c89eae964d8a1910272dbb636e00cf084437efed805550a0"
+    }
+   },
+   "G1A": {
+    "label": "G1-A: posisi x v2, mekanis penuh",
+    "cfg": {
+     "gear": "shermanGear(G1)",
+     "lod": "A"
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "6a69eace9d57c169539277cb8d603e8c27eb296b62ae02b06045947fe18bc4e9",
+     "48": "858cc7adfc4dfb37a84af3515bd331524389283224f0d219ea51775b00031baa",
+     "L": "e5b745cb31f8086e16f2c1fa9a4da9ca3b1203ce0b7ed508ecd5b146b2ad7387"
+    }
+   },
+   "G2A": {
+    "label": "G2-A: rasio foto + sabuk 79x6 in, mekanis penuh",
+    "cfg": {
+     "gear": "shermanGear(G2)",
+     "lod": "A"
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "34796803a288ab3b2d74e7e2213fdde005cdce1e06db4f8b2a2ea48821a68db3",
+     "48": "546c289c49ef8f80f3316f268858d01567f8a56dc2f2cba9bb16ea9df8050e32",
+     "L": "d715507070f7fecf7ec925d1512b93e41da320461abdcd75c98ce972a863992e"
+    }
+   },
+   "G2B": {
+    "label": "G2-B: LOD, celah ditutup saat kecil",
+    "cfg": {
+     "gear": "shermanGear(G2)",
+     "lod": "B"
+    },
+    "recommended": true,
+    "svg_sha256": {
+     "32": "08ef76ff80de109d4ce98f87f23585dfeb97e4c5d6bd859fade67082a89c85c1",
+     "48": "eff71c86167865eb7342155d1cca5b09963d9f30b0a2c42155917a7e450c09d0",
+     "L": "d715507070f7fecf7ec925d1512b93e41da320461abdcd75c98ce972a863992e"
+    }
+   },
+   "G2C": {
+    "label": "G2-C: LOD, celah terbuka",
+    "cfg": {
+     "gear": "shermanGear(G2)",
+     "lod": "C"
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "9068361e407952c675e7a7bfadcb6b9250abc6d7bb5911ebb352a77124418a0e",
+     "48": "c74ba722d09f6e478403233657491ac3031e9eebbaacc4a52c70e99784f3bde8",
+     "L": "d715507070f7fecf7ec925d1512b93e41da320461abdcd75c98ce972a863992e"
+    }
+   }
+  },
+  "t34": {
+   "a3": {
+    "label": "SEBELUM: Varian A a.3 (lab, disetujui)",
+    "cfg": {
+     "gear": "none (bodi asli)",
+     "lod": null
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "116bf18b6d3748c056b547fe468bca703e89dd7d91140b5d36a6008116a3db74",
+     "48": "5ce451c0bbf31725633c478625ecd9d20d30e0e8b618fbf40da2aeaafe243f28",
+     "L": "fdacb49127d7656967aa6dfdd7f88c4dcb9e31d47827b8dbc66d621633141755"
+    }
+   },
+   "A": {
+    "label": "A: mekanis penuh (posisi roda tetap)",
+    "cfg": {
+     "gear": "t34Gear(a3 geo)",
+     "lod": "A"
+    },
+    "recommended": true,
+    "svg_sha256": {
+     "32": "0a97784e1680bf39269eaaa343fa84ecc5d3413fd00e7143fe1d7f057bcf7d11",
+     "48": "3daaec10030f2706a8de0c14e29e6eb50e0c2f8c44959a5a026b350fc82023d9",
+     "L": "33b742b2068f1564ec34e37a09c84c70c02e3637fb96b6c1a8eb89df6ef2e635"
+    }
+   },
+   "B": {
+    "label": "B: LOD, celah ditutup saat kecil",
+    "cfg": {
+     "gear": "t34Gear(a3 geo)",
+     "lod": "B"
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "def280ab63d3358d4116fe7f2038720404e272fb7afce582aac49319e6ecb0df",
+     "48": "d6bc1614d69df061b0a78f82895e5834463cc5658064682c41bf5797b99f7b07",
+     "L": "33b742b2068f1564ec34e37a09c84c70c02e3637fb96b6c1a8eb89df6ef2e635"
+    }
+   },
+   "C": {
+    "label": "C: LOD, celah terbuka",
+    "cfg": {
+     "gear": "t34Gear(a3 geo)",
+     "lod": "C"
+    },
+    "recommended": false,
+    "svg_sha256": {
+     "32": "69096dbb2e6cbaa3b5072c86220fa06e78590ce6f60af7ae62b970cfc1efe957",
+     "48": "6d3c7cc56fc3170407638ca0acb2b9caf52380bf5ba113405dd17cef2c4f3c81",
+     "L": "33b742b2068f1564ec34e37a09c84c70c02e3637fb96b6c1a8eb89df6ef2e635"
+    }
+   }
+  }
+ }
+}

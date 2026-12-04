@@ -277,3 +277,10 @@ Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 - Render/metrik: `lab/v3/audit/tracks_render.mjs`, `lab/v3/audit/tracks_metrics.py`.
 - Laporan + contact sheet: `lab/v3/validation/tracks/REPORT.md`.
 - Rekomendasi sementara: Panzer IV B, T-34 A, Sherman G2-B. Menunggu review visual; belum ada port/merge.
+
+### Track r2: verifikasi T-34 dan bukti referensi (4 Des 2026, lab saja)
+- Penyebab label T-34 tertukar: `tracks_metrics.py` meng-hardcode rekomendasi dan pasangan before/after. Sekarang sumber tunggalnya `RECOMMENDED` di `audit/tracks_render.tsx`, ditulis ke `meta.json` beserta cfg dan sha256 tiap SVG. 42 SVG identik byte dengan versi sebelumnya.
+- Review r2: `audit/tracks_review_r2.py` menghasilkan `validation/tracks/r2/` (contact sheet, `render_config.json`, `compare_r1.md` dengan 0/130 angka berbeda).
+- Ukur referensi: `audit/tracks_refmeasure_r2.py` + `tracks/specs/refs_r2.json`. Gambar referensi tidak di-commit (berlisensi).
+- Ujung sproket/idler sempat salah baca (crop sempit). Dikoreksi setelah markup Nanda, dan bacaan lama disimpan sebagai superseded.
+- Laporan: `validation/tracks/r2/REVIEW_R2.md`, `HULL_IMPACT_NOTE.md`. Geometri tidak diubah. r1 dan v2 tetap utuh.

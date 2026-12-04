@@ -41,7 +41,10 @@ const geo = solveSide(t34Input(spec, "2hatch")), pose = poseSide(geo, 0);
 
 // ---------- 2. varian ----------
 const pz = pz4Gear(), shG1 = shermanGear("G1"), shG2 = shermanGear("G2"), t3 = t34Gear(geo);
-type Var = { id: string; label: string; draw: (px: number) => React.ReactElement; sizes?: ("L" | "48" | "32")[] };
+type Var = { id: string; label: string; draw: (px: number) => React.ReactElement; sizes?: ("L" | "48" | "32")[]; cfg?: { gear: string; lod: Lod | null } };
+// SATU sumber kebenaran rekomendasi (review 4 Des 2026: T-34 = A). Skrip metrik/contact sheet membaca ini dari meta.json, tidak hardcode.
+export const RECOMMENDED: Record<string, string> = { panzer4: "B", sherman: "G2B", t34: "A" };
+export const BEFORE_ID: Record<string, string> = { panzer4: "v2", sherman: "v2", t34: "a3" };
 const gearEl = (G: typeof pz, tone: GearTone, px: number, lod: Lod, shadowTop?: number) => <RunningGearView g={G.g} st={G.st} tone={tone} px={px} lod={lod} shadowTop={shadowTop} />;
 const pzC = vtone("panzer4"), shC = vtone("sherman");
 const t34Wrap = (gear?: string) => <T34BodyLab g={geo} pose={pose} tone={T} gearSvg={gear} renderStatic={RS} />;
@@ -74,17 +77,22 @@ const TANKS: Record<string, { vb: [number, number, number, number]; vars: Var[] 
   TANKS.t34.vb = [Math.floor(x0), -Math.ceil(top), Math.ceil(x1 - x0), Math.ceil(top) + 6];
 }
 
-const meta: Record<string, any> = { checks, tanks: {} };
+const cfgOf = (tank: string, id: string) => {
+  if (id === BEFORE_ID[tank] || id === "v2_noskirt") return { gear: "none (bodi asli)", lod: null };
+  const gear = tank === "panzer4" ? "pz4Gear() G2" : tank === "sherman" ? (id.startsWith("G1") ? "shermanGear(G1)" : "shermanGear(G2)") : "t34Gear(a3 geo)";
+  return { gear, lod: id.replace("_noskirt", "").slice(-1) as Lod };
+};
+const meta: Record<string, any> = { checks, tanks: {}, recommended: RECOMMENDED, before: BEFORE_ID };
 const SIZES: Record<"L" | "48" | "32", number> = { L: 1100, "48": 48, "32": 32 };
 for (const [tank, def] of Object.entries(TANKS)) {
   const [vx, vy, vw, vh] = def.vb; meta.tanks[tank] = { vb: def.vb, vars: {} };
   for (const v of def.vars) {
-    meta.tanks[tank].vars[v.id] = { label: v.label, files: {} };
+    meta.tanks[tank].vars[v.id] = { label: v.label, cfg: cfgOf(tank, v.id), recommended: RECOMMENDED[tank] === v.id, files: {} };
     for (const sz of v.sizes ?? (["L", "48", "32"] as const)) {
       const W = SIZES[sz], px = W / vw, H = Math.max(1, Math.round(vh * px));
       const body = RS(v.draw(px));
       writeFileSync(`${O}/${tank}_${v.id}_${sz}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${vx} ${vy} ${vw} ${vh}" shape-rendering="geometricPrecision">${body}</svg>`);
-      meta.tanks[tank].vars[v.id].files[sz] = { file: `${tank}_${v.id}_${sz}.svg`, W, H, px_per_cm: px, ground_y_px: (0 - vy) * px };
+      meta.tanks[tank].vars[v.id].files[sz] = { sha256: require("crypto").createHash("sha256").update(readFileSync(`${O}/${tank}_${v.id}_${sz}.svg`)).digest("hex"), file: `${tank}_${v.id}_${sz}.svg`, W, H, px_per_cm: px, ground_y_px: (0 - vy) * px };
     }
   }
 }

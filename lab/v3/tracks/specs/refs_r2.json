@@ -1,0 +1,461 @@
+{
+ "_doc": "Pengukuran side-profile dari referensi yang diberikan Nanda (4 Des 2026). HANYA angka; gambar tidak di-commit (stok berlisensi/berwatermark, disimpan di scratchpad). Koordinat = px gambar asli, y ke bawah. hub_x roda diurutkan DEPAN->BELAKANG. Pusat roda: NCC + simetri kiri-kanan (sigma ~1 px). D roda: overlay lingkaran dicek visual. Sproket/idler/ground/run atas: dibaca manual dari crop bergrid 4x (sigma 3 px). Semua referensi berstatus PROVISIONAL (varian tidak terkonfirmasi lewat keterangan/arsip). KOREKSI 4 Des 2026 (setelah markup Nanda pada P3): bacaan pertama sproket/idler memakai crop terlalu sempit sehingga pusat terbaca terlalu rendah/terpotong (P3 idler meleset 9 px x, 10 px y). Semua ujung dibaca ulang dari crop lebar 4x (jendela 2,9 D, tinggi 2,9 D); bacaan lama disimpan sebagai *_read1_superseded. sigma ujung dinaikkan ke 4 px.",
+ "access_date": "2026-12-04",
+ "provided_by": "Nanda (unggahan chat), URL asli n/a",
+ "refs": {
+  "T1": {
+   "tank": "t34",
+   "type": "foto (cut-out, latar dihapus)",
+   "origin": "watermark alamy, ID 2JA86NM",
+   "license": "stok berlisensi (rights-managed/royalty); tidak boleh dipakai sebagai aset; hanya ukur",
+   "facing": "kanan",
+   "variant_seen": "T-34-76, turret cor membulat (gaya 1941/42), roda bersalut karet",
+   "variant_match": "parsial: running gear 5 roda Christie sama keluarga; turret beda dgn aset (hex 1942/43)",
+   "perspective": "tampak hampir ortografis; lensa/jarak tidak diketahui, potongan latar bisa memotong tepi track",
+   "D_px": 64,
+   "D_sig": 1.5,
+   "hub_x": [
+    433.1,
+    353.8,
+    267.0,
+    192.8,
+    118.3
+   ],
+   "hub_y": 178.4,
+   "front": {
+    "kind": "idler",
+    "x": 502,
+    "y": 170,
+    "r": 22
+   },
+   "rear": {
+    "kind": "sprocket",
+    "x": 55.5,
+    "y": 168,
+    "r": 25
+   },
+   "ground_y": 220,
+   "upper_top_y": 142,
+   "ncc_min": 0.827,
+   "front_read1_superseded": {
+    "kind": "idler",
+    "x": 509,
+    "y": 172,
+    "r": 23
+   },
+   "rear_read1_superseded": {
+    "kind": "sprocket",
+    "x": 55,
+    "y": 171,
+    "r": 27
+   }
+  },
+  "T2": {
+   "tank": "t34",
+   "type": "ilustrasi vektor",
+   "origin": "watermark shutterstock 1149176045",
+   "license": "stok berlisensi; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "turret heksagonal (obr. 1942/43)",
+   "variant_match": "sesuai keluarga obr. 1942/43; ilustrator tak dikenal",
+   "perspective": "ilustrasi ortografis, akurasi gambar tidak terverifikasi",
+   "D_px": 79,
+   "D_sig": 3,
+   "hub_x": [
+    151.2,
+    237.0,
+    327.0,
+    403.6,
+    481.0
+   ],
+   "hub_y": 162.0,
+   "front": {
+    "kind": "idler",
+    "x": 83,
+    "y": 148,
+    "r": 23
+   },
+   "rear": {
+    "kind": "sprocket",
+    "x": 548,
+    "y": 152,
+    "r": 25
+   },
+   "ground_y": 207,
+   "upper_top_y": 122.8,
+   "ncc_min": 0.849,
+   "front_read1_superseded": {
+    "kind": "idler",
+    "x": 82.5,
+    "y": 149.6,
+    "r": 23.6
+   },
+   "rear_read1_superseded": {
+    "kind": "sprocket",
+    "x": 547.5,
+    "y": 152,
+    "r": 25.6
+   }
+  },
+  "T3": {
+   "tank": "t34",
+   "type": "ilustrasi",
+   "origin": "tanpa watermark terbaca (gaya profil ensiklopedia)",
+   "license": "tidak diketahui; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "turret heksagonal, nomor 20",
+   "variant_match": "keluarga obr. 1942/43",
+   "perspective": "ilustrasi; bayangan gelap menyulitkan tepi sproket/idler",
+   "D_px": 63,
+   "D_sig": 2,
+   "hub_x": [
+    214.0,
+    290.8,
+    366.0,
+    432.1,
+    497.0
+   ],
+   "hub_y": 153.0,
+   "front": {
+    "kind": "idler",
+    "x": 155,
+    "y": 131,
+    "r": 19
+   },
+   "rear": {
+    "kind": "sprocket",
+    "x": 556,
+    "y": 145,
+    "r": 25
+   },
+   "ground_y": 184,
+   "upper_top_y": null,
+   "ncc_min": 0.286,
+   "warn": "NCC min 0,29 (1 roda tidak cocok template); ground-ke-hub < D/2 -> hub_y atau ground meragukan",
+   "front_read1_superseded": {
+    "kind": "idler",
+    "x": 156,
+    "y": 139,
+    "r": 20
+   },
+   "rear_read1_superseded": {
+    "kind": "sprocket",
+    "x": 556,
+    "y": 143,
+    "r": 26
+   }
+  },
+  "S1": {
+   "tank": "sherman",
+   "type": "ilustrasi",
+   "origin": "watermark shutterstock 27739834",
+   "license": "stok berlisensi; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "Sherman Firefly (meriam 17-pdr), VVSS",
+   "variant_match": "running gear VVSS sama; hull/turret BEDA dengan aset M4",
+   "perspective": "ilustrasi ortografis",
+   "D_px": 38,
+   "D_sig": 2,
+   "hub_x": [
+    198.2,
+    256.3,
+    300.0,
+    358.8,
+    402.9,
+    462.0
+   ],
+   "hub_y": 211.3,
+   "front": {
+    "kind": "sprocket",
+    "x": 159,
+    "y": 193,
+    "r": 18
+   },
+   "rear": {
+    "kind": "idler",
+    "x": 505.5,
+    "y": 186,
+    "r": 16
+   },
+   "ground_y": null,
+   "upper_top_y": 172.5,
+   "ncc_min": 0.361,
+   "warn": "run atas sebagian tertutup sponson; nilai upper_top rendah keyakinan",
+   "front_read1_superseded": {
+    "kind": "sprocket",
+    "x": 155,
+    "y": 195,
+    "r": 20
+   },
+   "rear_read1_superseded": {
+    "kind": "idler",
+    "x": 498,
+    "y": 191,
+    "r": 21
+   }
+  },
+  "S2": {
+   "tank": "sherman",
+   "type": "ilustrasi",
+   "origin": "watermark shutterstock 27739831",
+   "license": "stok berlisensi; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "M4 75 mm awal, VVSS, roda berjari",
+   "variant_match": "keluarga sama dengan aset (M4 VVSS)",
+   "perspective": "ilustrasi ortografis",
+   "D_px": 36.5,
+   "D_sig": 1.5,
+   "hub_x": [
+    88.8,
+    143.2,
+    184.0,
+    239.0,
+    280.1,
+    334.9
+   ],
+   "hub_y": 221.0,
+   "front": {
+    "kind": "sprocket",
+    "x": 54,
+    "y": 182,
+    "r": 19
+   },
+   "rear": {
+    "kind": "idler",
+    "x": 379,
+    "y": 184,
+    "r": 17
+   },
+   "ground_y": 240,
+   "upper_top_y": 160,
+   "ncc_min": 0.706,
+   "front_read1_superseded": {
+    "kind": "sprocket",
+    "x": 52,
+    "y": 193,
+    "r": 22
+   },
+   "rear_read1_superseded": {
+    "kind": "idler",
+    "x": 382,
+    "y": 190,
+    "r": 21
+   }
+  },
+  "S3": {
+   "tank": "sherman",
+   "type": "ilustrasi",
+   "origin": "tanpa watermark (gaya profil ensiklopedia), marking U.S.A. 3033434",
+   "license": "tidak diketahui; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "M4 75 mm, VVSS",
+   "variant_match": "keluarga sama dengan aset",
+   "perspective": "ilustrasi",
+   "D_px": 34,
+   "D_sig": 1.5,
+   "hub_x": [
+    71.9,
+    138.9,
+    192.9,
+    259.2,
+    311.9,
+    378.2
+   ],
+   "hub_y": 225.0,
+   "front": null,
+   "rear": {
+    "kind": "idler",
+    "x": 442,
+    "y": 200,
+    "r": 20
+   },
+   "ground_y": 247.5,
+   "upper_top_y": 162.5,
+   "ncc_min": 0.468,
+   "warn": "sproket terpotong tepi gambar -> n/a; D/P jauh lebih kecil dari S1/S2",
+   "rear_read1_superseded": {
+    "kind": "idler",
+    "x": 447,
+    "y": 197,
+    "r": 22
+   }
+  },
+  "P1": {
+   "tank": "panzer4",
+   "type": "ilustrasi",
+   "origin": "tanpa watermark (gaya profil ensiklopedia), nomor 412",
+   "license": "tidak diketahui; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "Ausf. F2/G (laras panjang, TANPA Schürzen)",
+   "variant_match": "BUKAN Ausf. H; suspensi 8 roda/4 bogie sama keluarga; sproket H berbeda desain",
+   "perspective": "ilustrasi ortografis",
+   "D_px": 38.5,
+   "D_sig": 1.5,
+   "hub_x": [
+    132.0,
+    173.1,
+    215.1,
+    256.1,
+    297.1,
+    337.9,
+    378.7,
+    419.9
+   ],
+   "hub_y": 193.6,
+   "front": {
+    "kind": "sprocket",
+    "x": 82,
+    "y": 158,
+    "r": 28
+   },
+   "rear": {
+    "kind": "idler",
+    "x": 479,
+    "y": 166,
+    "r": 28
+   },
+   "ground_y": 215,
+   "upper_top_y": 133,
+   "ncc_min": 0.526,
+   "front_read1_superseded": {
+    "kind": "sprocket",
+    "x": 82,
+    "y": 160,
+    "r": 27
+   },
+   "rear_read1_superseded": {
+    "kind": "idler",
+    "x": 478,
+    "y": 170,
+    "r": 27
+   }
+  },
+  "P2": {
+   "tank": "panzer4",
+   "type": "foto arsip",
+   "origin": "watermark World War Photos",
+   "license": "tidak diketahui; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "Ausf. H/J dengan Schürzen",
+   "variant_match": "keluarga sesuai; Ausf. pasti tidak bisa dibedakan dari foto ini",
+   "perspective": "MIRING KUAT (kendaraan menjauh ke kanan); hanya uji kualitatif keseragaman jarak",
+   "D_px": null,
+   "D_sig": null,
+   "hub_x_left_to_right": [
+    226.5,
+    266,
+    305,
+    340,
+    375,
+    412,
+    447
+   ],
+   "hub_sig": 3,
+   "front": null,
+   "rear": null,
+   "ground_y": null,
+   "upper_top_y": null
+  },
+  "P3": {
+   "tank": "panzer4",
+   "type": "ilustrasi",
+   "origin": "(c) 2013 Tanks Encyclopedia (tertulis di gambar)",
+   "license": "hak cipta Tanks Encyclopedia; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "Ausf. H dengan Schürzen, nomor 824",
+   "variant_match": "sesuai Ausf. H (ilustrasi, bukan dokumen teknis)",
+   "perspective": "ilustrasi ortografis",
+   "D_px": 40,
+   "D_sig": 2,
+   "hub_x": [
+    183.9,
+    226.2,
+    269.3,
+    312.0,
+    354.7,
+    396.9,
+    439.9,
+    483.0
+   ],
+   "hub_y": 201.9,
+   "front": {
+    "kind": "sprocket",
+    "x": 131,
+    "y": 167,
+    "r": 28
+   },
+   "rear": {
+    "kind": "idler",
+    "x": 544,
+    "y": 175,
+    "r": 27
+   },
+   "ground_y": 222.5,
+   "upper_top_y": null,
+   "ncc_min": 0.346,
+   "front_read1_superseded": {
+    "kind": "sprocket",
+    "x": 125,
+    "y": 172,
+    "r": 26
+   },
+   "rear_read1_superseded": {
+    "kind": "idler",
+    "x": 535,
+    "y": 185,
+    "r": 25
+   }
+  },
+  "P4": {
+   "tank": "panzer4",
+   "type": "render model/miniatur",
+   "origin": "tanpa watermark; gaya miniatur wargame",
+   "license": "tidak diketahui; hanya ukur",
+   "facing": "kiri",
+   "variant_seen": "Ausf. H/J dengan Schürzen, nomor 412",
+   "variant_match": "keluarga sesuai; miniatur bisa menyederhanakan proporsi",
+   "perspective": "foto model, sudut sedikit dari atas",
+   "D_px": 28,
+   "D_sig": 1.5,
+   "hub_x": [
+    142.4,
+    174.0,
+    204.8,
+    236.0,
+    267.0,
+    298.7,
+    330.3,
+    361.0
+   ],
+   "hub_y": 157.8,
+   "front": {
+    "kind": "sprocket",
+    "x": 104,
+    "y": 134,
+    "r": 28
+   },
+   "rear": {
+    "kind": "idler",
+    "x": 401,
+    "y": 146,
+    "r": 27
+   },
+   "ground_y": null,
+   "upper_top_y": null,
+   "ncc_min": 0.308,
+   "front_read1_superseded": {
+    "kind": "sprocket",
+    "x": 105,
+    "y": 140,
+    "r": 22
+   },
+   "rear_read1_superseded": {
+    "kind": "idler",
+    "x": 400,
+    "y": 145,
+    "r": 22
+   },
+   "warn": "render miniatur: r sproket/idler terukur bersama lilitan track (47/45 cm > ilustrasi lain) -> r dan sudut kemiringan P4 tidak andal"
+  }
+ }
+}
