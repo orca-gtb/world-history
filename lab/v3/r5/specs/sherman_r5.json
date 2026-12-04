@@ -1,0 +1,93 @@
+{
+ "_doc": "R5 Sherman (lab). Diukur dari grid 0,25 P di S2/S3 (scratchpad, tidak di-commit), dinormalisasi dengan panjang hull di gambar yang sama (S2 3,93 P, S3 3,82 P). cm = rasio x 563,9 cm (TM 9-731A M4/M4A1, panjang 18 ft 6 in; label baris OCR rusak, diturunkan dari urutan yang sama dengan TM 9-759 yang berlabel: lebar 103 in cocok dengan 8 ft 7 in). Hidung hull aset tetap di x = 294. Galat baca \u00b10,01 L (\u00b16 cm).",
+ "L_cm": 563.9,
+ "S2": {
+  "Lp": 3.93,
+  "roof": 0.349,
+  "rear_top": 0.305,
+  "roof_front_from_nose": 0.219,
+  "glacis_low_from_nose": 0.099,
+  "glacis_low_h": 0.232,
+  "turret_roof": 0.478,
+  "hatch": 0.519,
+  "gun_axis": 0.41,
+  "turret_rear_from_nose": 0.684,
+  "turret_front_from_nose": 0.333,
+  "deck_slope_start_from_nose": 0.674,
+  "nose_h": 0.214
+ },
+ "S3": {
+  "Lp": 3.82,
+  "roof": 0.33,
+  "rear_top": 0.288,
+  "roof_front_from_nose": 0.207,
+  "glacis_low_from_nose": 0.071,
+  "glacis_low_h": 0.22,
+  "turret_roof": 0.479,
+  "hatch": 0.497,
+  "gun_axis": 0.39,
+  "turret_rear_from_nose": 0.694,
+  "turret_front_from_nose": 0.338,
+  "deck_slope_start_from_nose": 0.798,
+  "nose_h": 0.196
+ },
+ "mean": {
+  "roof": 0.3395,
+  "rear_top": 0.2965,
+  "roof_front_from_nose": 0.213,
+  "glacis_low_from_nose": 0.085,
+  "glacis_low_h": 0.226,
+  "turret_roof": 0.4785,
+  "hatch": 0.508,
+  "gun_axis": 0.4,
+  "turret_rear_from_nose": 0.689,
+  "turret_front_from_nose": 0.3355,
+  "deck_slope_start_from_nose": 0.736,
+  "nose_h": 0.205
+ },
+ "cm": {
+  "roof_y": -191.4,
+  "rear_top_y": -167.2,
+  "roof_front_x": 173.9,
+  "glacis_low": [
+   246.1,
+   -127.4
+  ],
+  "deck_slope_start_x": -121.0,
+  "nose_top_y": -115.6,
+  "turret_roof_y": -269.8,
+  "hatch_y": -286.5,
+  "gun_axis_y": -225.6,
+  "turret_rear_x": -94.5,
+  "turret_front_x": 104.8,
+  "turret_shift_y": -41.4
+ },
+ "checks": {
+  "TM9-731A_height_cm": 266.7,
+  "turret_roof_from_refs_cm": 269.8,
+  "TM9-759_M4A3_height_cm": 283.2,
+  "TM9-759_M4A3_length_cm": 590.6,
+  "v2": {
+   "roof": 150,
+   "turret_roof": 232,
+   "hatch": 244,
+   "gun_axis": 186,
+   "glacis_deg": 24.8
+  }
+ },
+ "sponson_edge": {
+  "src": "S2 0,84 P / 3,93 = 0,214 L; S3 0,755 P / 3,82 = 0,198 L; rata-rata 0,206 L",
+  "y": -116.2
+ },
+ "ref_extent_P": {
+  "S2": {
+   "nose_u": 0.56,
+   "rear_u": -3.37
+  },
+  "S3": {
+   "nose_u": 0.55,
+   "rear_u": -3.27,
+   "note": "hidung hampir di tepi gambar (0,60)"
+  }
+ }
+}

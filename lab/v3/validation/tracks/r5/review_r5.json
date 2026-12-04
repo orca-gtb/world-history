@@ -1,0 +1,77 @@
+{
+ "R5_base_ext": {
+  "label": "SEBELUM: hull v2 + gear R3-d",
+  "top_cm": 262.0,
+  "roof@60": 224.7,
+  "roof@-20_turret": 229.6,
+  "deck@-200": 135.5,
+  "glacis@210": 192.3,
+  "ratios_x_L": {
+   "top_cm": 0.465,
+   "roof@60": 0.398,
+   "roof@-20_turret": 0.407,
+   "deck@-200": 0.24,
+   "glacis@210": 0.341
+  },
+  "px48": {
+   "height_px": 18,
+   "width_px": 46
+  },
+  "px32": {
+   "height_px": 13,
+   "width_px": 32
+  },
+  "iou_S2": 0.621,
+  "iou_S3": 0.668
+ },
+ "R5_H": {
+  "label": "R5-H: hull atas S2/S3 + TM, turret ikut naik, gear R3-d",
+  "top_cm": 303.5,
+  "roof@60": 266.2,
+  "roof@-20_turret": 271.1,
+  "deck@-200": 180.7,
+  "glacis@210": 233.3,
+  "ratios_x_L": {
+   "top_cm": 0.538,
+   "roof@60": 0.472,
+   "roof@-20_turret": 0.481,
+   "deck@-200": 0.32,
+   "glacis@210": 0.414
+  },
+  "px48": {
+   "height_px": 21,
+   "width_px": 46
+  },
+  "px32": {
+   "height_px": 14,
+   "width_px": 32
+  },
+  "iou_S2": 0.812,
+  "iou_S3": 0.837
+ },
+ "R5_H_onG2B": {
+  "label": "R5-H di atas gear r2-G2B",
+  "top_cm": 303.5,
+  "roof@60": 266.2,
+  "roof@-20_turret": 271.1,
+  "deck@-200": 180.7,
+  "glacis@210": 233.3,
+  "ratios_x_L": {
+   "top_cm": 0.538,
+   "roof@60": 0.472,
+   "roof@-20_turret": 0.481,
+   "deck@-200": 0.32,
+   "glacis@210": 0.414
+  },
+  "px48": {
+   "height_px": 21,
+   "width_px": 46
+  },
+  "px32": {
+   "height_px": 14,
+   "width_px": 32
+  },
+  "iou_S2": 0.814,
+  "iou_S3": 0.839
+ }
+}

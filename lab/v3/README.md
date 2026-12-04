@@ -297,3 +297,9 @@ Commit: `f53a207` → `41793ed` → `5c2251a` → `0478ed7` (validasi ini).
 - Spec titik terukur: `r4/specs/pz4_r4.json`. Bodi lab: `r4/body_r4.tsx` (hull v2 tidak diubah, opsi per bagian). Render: `r4/render_r4.tsx` + `.mjs` ke `out/tracks_r4/`.
 - Review: `r4/review_r4.py` ke `validation/tracks/r4/` (`REVIEW_R4.md`, before/after, keterbacaan). Baseline identik piksel dengan R3-Hp_B.
 - Kandidat: R4-ALL (keyakinan C). Hidung hull dan laras belum diubah. Menunggu koreksi Nanda.
+
+### Track r5: hull atas Sherman (4 Des 2026, lab saja)
+- Spec dinormalkan ke panjang hull TM 563,9 cm: `r5/specs/sherman_r5.json` (S2, S3, cek TM 9-731A / 9-759).
+- Bodi lab: `r5/body_r5.tsx` (`hull=false` = salinan ShermanLab; turret v2 hanya digeser vertikal). Render: `r5/render_r5.tsx` + `.mjs` ke `out/tracks_r5/`.
+- Review: `r5/review_r5.py` ke `validation/tracks/r5/` (`REVIEW_R5.md`, before/after, keterbacaan). Baseline identik piksel dengan R3d_B.
+- Kandidat: R5-H (keyakinan C). Panjang hull, laras, dan sudut glacis belum diputuskan. Menunggu koreksi Nanda.
