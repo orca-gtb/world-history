@@ -236,3 +236,17 @@ Keputusan Nanda untuk a.3:
 **Ciri siluet:** `out/identity/identity_features.json` (`audit/identity_features.py`). Diukur dari mask, bukan IoU.
 
 **Uji manusia:** kuis 12 glif (`out/v3d_quiz.png`). Hasil Nanda dicatat di sini setelah dijawab.
+
+## Status Varian A (validasi 4 Des 2026)
+
+Laporan lengkap: `validation/VARIANT_A_DECISION.md`. Data: `validation/quiz_human_submission.json`, `quiz_human_scored.json`, `v3d_quiz_key.json`.
+
+| Representasi | Status (rekomendasi, menunggu persetujuan Nanda) |
+|---|---|
+| Profil samping, 2hatch | APPROVED WITH LIMITATIONS |
+| Profil atas | APPROVED WITH LIMITATIONS (glif bergaya saja) |
+| Glif 48 px ke registry produksi | NOT APPROVED (uji manusia belum sah, perlu kuis v2) |
+
+Kuis manusia: 12/12 glif, 17/17 item. Status: **tidak terverifikasi buta**, karena kunci sempat tercetak di log sesi dan kuis bias 6/7 "kiri". Klasifier otomatis: 9/12, semua kesalahan di arah meriam tampak atas.
+
+Commit: `f53a207` → `41793ed` → `5c2251a` → (validasi ini).

@@ -1,0 +1,292 @@
+{
+ "rows": [
+  {
+   "n": 1,
+   "view": "side",
+   "params": {
+    "flip": true,
+    "roof": "hatch+cupola"
+   },
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "human": "kiri",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "front": "kiri"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 2,
+   "view": "top",
+   "params": {
+    "heading": 315,
+    "yaw": 180
+   },
+   "items": {
+    "hull": {
+     "truth": "SE",
+     "human": "SE",
+     "ok": true
+    },
+    "gun": {
+     "truth": "NW",
+     "human": "NW",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "hull": "SE",
+    "gun": "NW"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 3,
+   "view": "side",
+   "params": {
+    "flip": true,
+    "roof": "2hatch"
+   },
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "human": "kiri",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "front": "kiri"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 4,
+   "view": "top",
+   "params": {
+    "heading": 90,
+    "yaw": 315
+   },
+   "items": {
+    "hull": {
+     "truth": "N",
+     "human": "N",
+     "ok": true
+    },
+    "gun": {
+     "truth": "NE",
+     "human": "NE",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "hull": "N",
+    "gun": "NE"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 5,
+   "view": "side",
+   "params": {
+    "flip": false,
+    "roof": "2hatch"
+   },
+   "items": {
+    "front": {
+     "truth": "kanan",
+     "human": "kanan",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "front": "kanan"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 6,
+   "view": "side",
+   "params": {
+    "flip": true,
+    "roof": "hatch+cupola"
+   },
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "human": "kiri",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "front": "kiri"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 7,
+   "view": "top",
+   "params": {
+    "heading": 315,
+    "yaw": 315
+   },
+   "items": {
+    "hull": {
+     "truth": "SE",
+     "human": "SE",
+     "ok": true
+    },
+    "gun": {
+     "truth": "S",
+     "human": "S",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "hull": "SE",
+    "gun": "W"
+   },
+   "auto_full": false
+  },
+  {
+   "n": 8,
+   "view": "side",
+   "params": {
+    "flip": true,
+    "roof": "hatch+cupola"
+   },
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "human": "kiri",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "front": "kiri"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 9,
+   "view": "side",
+   "params": {
+    "flip": true,
+    "roof": "2hatch"
+   },
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "human": "kiri",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "front": "kiri"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 10,
+   "view": "side",
+   "params": {
+    "flip": true,
+    "roof": "2hatch"
+   },
+   "items": {
+    "front": {
+     "truth": "kiri",
+     "human": "kiri",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "front": "kiri"
+   },
+   "auto_full": true
+  },
+  {
+   "n": 11,
+   "view": "top",
+   "params": {
+    "heading": 315,
+    "yaw": 45
+   },
+   "items": {
+    "hull": {
+     "truth": "SE",
+     "human": "SE",
+     "ok": true
+    },
+    "gun": {
+     "truth": "E",
+     "human": "E",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "hull": "SE",
+    "gun": "NW"
+   },
+   "auto_full": false
+  },
+  {
+   "n": 12,
+   "view": "top",
+   "params": {
+    "heading": 225,
+    "yaw": 90
+   },
+   "items": {
+    "hull": {
+     "truth": "SW",
+     "human": "SW",
+     "ok": true
+    },
+    "gun": {
+     "truth": "SE",
+     "human": "SE",
+     "ok": true
+    }
+   },
+   "human_full": true,
+   "auto_answer": {
+    "hull": "SW",
+    "gun": "E"
+   },
+   "auto_full": false
+  }
+ ],
+ "by_component": {
+  "front": {
+   "correct": 7,
+   "of": 7
+  },
+  "hull": {
+   "correct": 5,
+   "of": 5
+  },
+  "gun": {
+   "correct": 5,
+   "of": 5
+  }
+ },
+ "glyphs_fully_correct": 12,
+ "of_glyphs": 12,
+ "items_correct": 17,
+ "of_items": 17
+}

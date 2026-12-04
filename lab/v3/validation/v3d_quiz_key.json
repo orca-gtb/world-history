@@ -1,0 +1,115 @@
+[
+ {
+  "n": 1,
+  "view": "side",
+  "flip": true,
+  "roof": "hatch+cupola",
+  "answer": {
+   "front": "kiri"
+  }
+ },
+ {
+  "n": 2,
+  "view": "top",
+  "heading": 315,
+  "yaw": 180,
+  "answer": {
+   "hull": "SE",
+   "gun": "NW"
+  }
+ },
+ {
+  "n": 3,
+  "view": "side",
+  "flip": true,
+  "roof": "2hatch",
+  "answer": {
+   "front": "kiri"
+  }
+ },
+ {
+  "n": 4,
+  "view": "top",
+  "heading": 90,
+  "yaw": 315,
+  "answer": {
+   "hull": "N",
+   "gun": "NE"
+  }
+ },
+ {
+  "n": 5,
+  "view": "side",
+  "flip": false,
+  "roof": "2hatch",
+  "answer": {
+   "front": "kanan"
+  }
+ },
+ {
+  "n": 6,
+  "view": "side",
+  "flip": true,
+  "roof": "hatch+cupola",
+  "answer": {
+   "front": "kiri"
+  }
+ },
+ {
+  "n": 7,
+  "view": "top",
+  "heading": 315,
+  "yaw": 315,
+  "answer": {
+   "hull": "SE",
+   "gun": "S"
+  }
+ },
+ {
+  "n": 8,
+  "view": "side",
+  "flip": true,
+  "roof": "hatch+cupola",
+  "answer": {
+   "front": "kiri"
+  }
+ },
+ {
+  "n": 9,
+  "view": "side",
+  "flip": true,
+  "roof": "2hatch",
+  "answer": {
+   "front": "kiri"
+  }
+ },
+ {
+  "n": 10,
+  "view": "side",
+  "flip": true,
+  "roof": "2hatch",
+  "answer": {
+   "front": "kiri"
+  }
+ },
+ {
+  "n": 11,
+  "view": "top",
+  "heading": 315,
+  "yaw": 45,
+  "answer": {
+   "hull": "SE",
+   "gun": "E"
+  }
+ },
+ {
+  "n": 12,
+  "view": "top",
+  "heading": 225,
+  "yaw": 90,
+  "answer": {
+   "hull": "SW",
+   "gun": "SE"
+  }
+ }
+]
