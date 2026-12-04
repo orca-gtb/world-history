@@ -1,0 +1,161 @@
+# lab/v3 — Batch 2 Implementasi: T-34/76 obr. 1942 (Varian A + Varian D)
+
+Status: **LAB. Belum diintegrasikan ke engine produksi.** Menunggu review pemilik + arsitektur.
+
+## 0. Aturan isolasi
+
+- Tidak ada file di luar `lab/v3/` yang diubah. v1, v2, `t34`, `t34_43`, `assets.json`, `wh.py`, governance, episode, dan render lama tetap utuh.
+- Kode produksi (`src/`, `production/`) **tidak boleh** mengimpor apa pun dari `lab/`. Arah impor hanya sebaliknya: lab mengimpor v2 `Vehicle` read-only untuk pembanding.
+- Tanpa layanan berbayar, tanpa API eksternal, tanpa kredit ElevenLabs.
+- Foto referensi (Berlin, CC BY 2.0) tetap di scratchpad sesi dan tidak di-commit. Yang di-commit hanya angka ukur di spec (kind F).
+
+Cara jalan:
+
+```
+node lab/v3/audit/render-v3.mjs lab/v3/out        # bundle (esbuild) -> SVG + t34_v3_metrics.json -> PNG (Playwright)
+python3 -I lab/v3/audit/glyph_recog.py lab/v3/out  # uji raster glif T1–T4 + klasifier buta kuis 12 glif
+npx tsc --noEmit -p .                              # 0 error di lab/ (3 error lama di luar lab tidak berubah)
+```
+
+## 1. Inventaris
+
+| ID aset (lab) | Isi | Status |
+|---|---|---|
+| `t34_obr42_v3a` | profil samping varian A, atap modular `2hatch` / `hatch+cupola` | lab, TIDAK di `assets.json` |
+| `t34_obr42_glyph_v3d` | glif side + top (turret/meriam berputar bebas) | lab, TIDAK di `assets.json` |
+
+| File | Fungsi |
+|---|---|
+| `vehicles/core/spec.ts` | tipe spec + validator provenance (M/S/I/F/D/H/H-style/gap, sumber wajib terdaftar) |
+| `vehicles/core/geom.ts` | geometri: sabuk track (tangen luar + busur), poligon, clip |
+| `vehicles/core/solve-side.ts` | spec → hull, turret, collar, mantel, laras, roda, track; `poseSide` (gerak tanpa slip) |
+| `vehicles/core/render-side.tsx` | renderer SVG profil samping |
+| `vehicles/core/glyph.tsx` | glif side + top (aturan ukuran kecil) |
+| `vehicles/core/metrics.ts` | metrik geometri, kontak, gerak, slip |
+| `vehicles/packs/ww2/t34_obr42.spec.json` | **satu sumber kebenaran**: 54 nilai, tiap angka punya kind + sumber |
+| `vehicles/packs/ww2/t34_obr42.glyph-style.json` | aturan stilisasi glif (H-style) |
+| `vehicles/packs/ww2/t34_obr42.ts` | adapter spec → input solver; `roofForContext` (aturan atap per konteks) |
+| `audit/t34-v3.tsx`, `audit/render-v3.mjs`, `audit/glyph_recog.py` | lembar bukti, render, uji |
+| `out/` | semua PNG/SVG, tile uji (77), metrik JSON, kunci kuis, hasil uji iterasi 1–3 |
+
+Arsitektur K3 (hibrida) yang terpasang: spec JSON → (a) solver samping, (b) glif = turunan + `glyph-style.json`. Representasi 3/4 sinematik belum dibuat (di luar Batch 2).
+
+## 2. Provenance spec
+
+Validator: `ok = true`. Hitungan kind: S 16 · F 26 · H 5 · M 3 · D 1 · I 1 · gap 2.
+
+- **26 nilai F berasal dari SATU foto monumen Berlin.** Statusnya **provisional**, toleransi ±8%, bukan dimensi historis terverifikasi.
+- **H (asumsi tanpa sumber):** tebal track 8 cm, diameter laras 7,6 cm, tinggi palka 3 cm, diameter kubah 55 cm, tinggi kubah 18 cm.
+- **gap (sengaja kosong):** panjang recoil, bentuk collar turret.
+
+## 3. Atap modular (K1)
+
+`roof.default = null`, jadi tidak ada default historis universal. `2hatch+cupola` dilarang.
+
+| Konteks | Diizinkan | Saran |
+|---|---|---|
+| `pre_jun1943` | 2hatch saja | — |
+| `kursk_jul1943` | 2hatch, hatch+cupola | 2hatch |
+| `late1943` | keduanya | dipilih per bukti adegan |
+| `bagration_jun1944` | keduanya | **ketidakpastian pabrik TINGGI**. Pilih per foto/unit; kalau tidak ada bukti, tulis asumsi di jurnal episode |
+
+Sumber aturan kubah: order NKTP #338ss / GKO #3531ss (Jun 1943), detail di `production/docs/phase2/t34/batch2/B2_02`.
+
+## 4. Metrik geometri (v3a, cm)
+
+| Metrik | 2hatch | hatch+cupola | photo-raw | Target / ref |
+|---|---|---|---|---|
+| panjang hull | 592 | 592 | 592 | 592 [S] |
+| panjang total | 669,5 | 669,5 | 669,5 | 662 [S]; selisih +7,5 = track di sproket menonjol 7,5 di belakang hull (−265 − 30,5 − 8 = −303,5 vs −296) |
+| laras menjorok dari hidung | 70 | 70 | 70 | 70 [D] |
+| tinggi atap turret | 240 | 240 | 219,9 | 240 [S] |
+| tinggi total | 243 | 258 | 222,9 | ≤ 259 dengan kubah [I] |
+| glacis atas / bawah (dari horizontal) | 30° / 37°* | sama | sama | 30° / 37° [S] |
+| buritan atas / bawah | 43° / 45°* | sama | sama | 43° / 45° [S] |
+| hub x: sproket / R1–R5 / idler | −265 / −195, −108, −21, 78, 170 / 247 | sama | sama | F (foto) |
+| celah antar ban roda | 4, 4, 16, 9 | sama | sama | > 0 |
+| dasar luar track | 0 | 0 | 0 | 0 (tepat di tanah) |
+| roda ↔ permukaan dalam track (run bawah) | 0 ×5 | sama | sama | 0 |
+| celah run atas di atas roda R1–R5 | 4,2 / 3,2 / 2,2 / 1,06 / 0 | sama | sama | lihat §8 |
+| panjang sabuk (mid) | 1239,2 | sama | sama | — |
+| pitch link turunan (72 link) | **17,21** | sama | sama | lihat §5 |
+| pangkal laras x | 49,8 | sama | sama | ≈ pusat turret 47 (cek silang) |
+
+\* Metrik mencetak 143° dan 135° untuk pelat bawah, yaitu sudut arah vektor. Dari horizontal hasilnya 180 − 143 = 37° dan 180 − 135 = 45°.
+
+## 5. Metrik gerak (tanah datar, s = 0…400 cm, 81 sampel)
+
+| Metrik | Hasil |
+|---|---|
+| drift dunia link run bawah (23 link dilacak) | maks **0,32 cm** (diskretisasi sampel) |
+| link tembus tanah | 0 |
+| link terendah melayang | 0 |
+| slip roda jalan R1–R5 | 0 / 0 / 0 / 0 / 0 % |
+| slip sproket / idler | 0 / 0 % |
+| bump / pitch | mati (varian B) |
+
+**Bug yang ditemukan dan diperbaiki di batch ini.** Di versi awal, sabuk membungkus penuh roda R1 karena belokan cekung terbaca sebagai busur ±360°. Dampaknya:
+- drift link tercatat 396,65 cm;
+- panjang sabuk +286 cm;
+- pitch link turunan 21,18 cm.
+
+Perbaikannya: lingkaran yang tidak tersentuh sabuk cembung dibuang (`geom.ts`). Setelah itu:
+- pitch turunan = 17,21 cm. Ini dekat dengan pitch T-34 yang sering dikutip, ±172 mm. Tapi angka 172 mm **belum ada di register sumber**, jadi ini cek silang yang belum terverifikasi.
+- Metrik `belt_contact_circles` dan `top_run_gap_over_wheel_cm` ditambahkan supaya kasus serupa ketahuan otomatis.
+
+## 6. Uji glif (iterasi 3, desain = iterasi 2)
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| T1 arah depan siluet samping, 48 & 64 px | **8/8 lulus** | asimetri 0,19–0,214 (ambang 0,15) |
+| T1 di 32 px (hanya dilaporkan) | **0/4** | asimetri 0,162–0,187, tapi aturan kolom tipis gagal |
+| T2 arah meriam tampak atas | 5/5 | galat sudut: yaw 0 → 1,7°, 45 → 2,4°, 90 → 1,3°, 135 → 0,1°, 180 → 1,7° |
+| T3 laras keluar siluet | 2/2 (yaw 0: 20 px, yaw 90: 55 px) | yaw 180 secara fisik tidak bisa: ujung laras −272 masih di atas hull (−296) |
+| T4 beda siluet vs Sherman v2 / Panzer IV v2 (XOR/union) | 0,381 / 0,351 (ambang 0,15) | vs T-34 v2: 0,204 (info) |
+| **Kuis 12 glif, klasifier buta** | **9/12 glif benar penuh, 14/17 item** | gagal: #7, #11, #12, semua arah MERIAM tampak atas (hull benar) |
+| **Kuis 12 glif, manusia (Nanda)** | **BELUM DIUJI** | `out/v3d_quiz.png`, kunci `out/v3d_quiz_key.json` |
+
+Riwayat iterasi:
+- **Iterasi 1:** T1 6/12, T2/T3 4/5, kuis 3/12. Penyebab: laras 1,6 px pecah di dua baris piksel pada yaw 180, dan aturan ambang absolut ≤ 3 px.
+- **Iterasi 2:** `minBarrelPx` 2,2, aturan relatif, eksklusi pita depan. Kuis 9/12.
+- **Iterasi 3:** klasifier piksel terjauh. Tetap 9/12, dengan salah jawab yang berbeda. Tuning dihentikan supaya tidak overfit.
+
+Klasifier buta ini otomatis dan kasar. Hasil 9/12 **bukan** bukti glif terbaca manusia, dan juga bukan bukti tidak terbaca. Gerbang B2-06 "Nanda 12/12" masih terbuka.
+
+## 7. Perbandingan eksplisit vs v2 (`src/ww2/v2/Vehicles2.tsx` T34M)
+
+| Aspek | v2 (produksi) | v3a (lab) | Arah perbaikan |
+|---|---|---|---|
+| sproket / idler | roda besar r37 di DEPAN, r31 di belakang | sproket BELAKANG, idler DEPAN [M R1] | salah → benar |
+| roda jalan | 6 cakram, pitch rata 94 | 5 roda + sproket + idler, jarak dari foto 87/87/99/92 [F] | struktur benar, jarak provisional |
+| panjang hull | 616 | 592 [S] | −24 |
+| glacis atas | 20,4° | 30° [S] | lebih curam |
+| hidung bawah | 77,5° (hampir vertikal) | 37° [S] | koreksi besar |
+| laras menjorok | 100 | 70 [D] | −30 |
+| tinggi atap turret / total | 206 / 222 (dengan kubah) | 240 / 243 (2hatch), 258 (kubah) | +34 (kalibrasi ke S) |
+| atap | kubah tetap + palka (kombinasi yang dilarang) | modular per konteks, `2hatch+cupola` diblokir | benar |
+| track di tanah saat diam | tembus 2 cm, maks 4,67 saat jalan | 0 / 0 | benar |
+| slip sproket / idler | 18,8% / 16,9% (rate 0,9 & 1,1 hardcode) | 0 / 0 (ω = s/r) | benar |
+| track | garis putus statis | 72 link diskret, pitch turunan 17,21 | baru |
+| provenance | angka di poligon | tiap angka di spec ber-kind | baru |
+| glif peta | tidak ada (model penuh diperkecil) | glif side + top, turret berputar | baru |
+
+## 8. Celah yang tersisa dan asumsi yang belum terselesaikan
+
+1. **Satu foto.** Semua nilai F (jarak roda, tinggi fender/atap/turret, posisi turret, mantel) dari satu tank monumen yang mungkin sudah dimodifikasi. Butuh foto ortogonal kedua (Bundesarchiv, gagal karena rate limit) sebelum dibekukan.
+2. **Kalibrasi tinggi.** Proporsi foto mentah memberi atap turret 220. Angka itu diskalakan ke 240 (S). Selisih 9% ini bisa berasal dari perspektif foto atau dari sumber S-nya; belum diketahui mana.
+3. **Turret tampak tinggi/kotak** di profil. Ini wajar untuk turret heksagonal dilihat dari samping, tapi perlu dicek ke foto ortogonal.
+4. **Collar** (pita 10 cm antara atap hull dan dasar turret): bentuknya `gap`, digambar sebagai isian polos.
+5. **Run atas track lurus.** Lintasan dari sproket ke R5 melayang 1–4 cm di atas R1–R4. T-34 asli melendut menempel ke roda. Lendutan = varian B/C.
+6. Nilai H: tebal track, diameter laras, dimensi kubah/palka, proporsi top-view glif (lebar turret, dek belakang).
+7. Tidak ada: recoil, tangki bahan bakar luar, kotak peti, pegangan, lampu, nomor taktis.
+8. Panjang total 669,5 vs ref 662 (+1,1%). Penyebab: track di sproket menonjol 7,5 cm di belakang hull. Apakah ref 662 mengukur hull atau track, belum dicek di sumber.
+9. Glif 32 px gagal T1. Pakai minimal 48 px di peta.
+10. Kuis manusia belum dilakukan. Klasifier buta 9/12.
+11. Tidak ada bump/pitch medan (varian B), tidak ada gerak mundur atau `fireTimes` (varian C).
+
+## 9. Langkah berikut (butuh keputusan pemilik, tidak dikerjakan)
+
+- Kuis 12 glif oleh Nanda (±5 menit).
+- Review lembar A + D.
+- Keputusan integrasi: daftarkan ID di pack, slot glif di MapLayer (usulan B2-06 §6). Batch terpisah, setelah disetujui.

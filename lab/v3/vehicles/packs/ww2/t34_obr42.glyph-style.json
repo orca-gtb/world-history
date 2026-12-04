@@ -1,0 +1,29 @@
+{
+ "kind": "H-style",
+ "note": "Aturan stilisasi keterbacaan ukuran kecil. Bukan klaim sejarah. Lihat B2-05 §3.",
+ "style": {
+  "minBarrelPx": 2.2,
+  "edgePx": 0.6,
+  "wheelDotMinPx": 4.5,
+  "roofMinPx": 1.2
+ },
+ "top": {
+  "turret_top_width": {
+   "value": 170,
+   "kind": "H-style",
+   "note": "lebar turret tampak atas belum bersumber; dipilih agar heksagon terbaca"
+  },
+  "track_ends_visible": {
+   "value": true,
+   "kind": "H-style"
+  },
+  "rear_deck_len": {
+   "value": 190,
+   "kind": "H-style",
+   "note": "panel gelap dek mesin sebagai isyarat 'belakang'"
+  }
+ },
+ "iteration_log": [
+  "iter1: minBarrelPx 1.6 -> laras di atas dek (yaw 180) kontras hilang (piksel terbelah dua baris); T2/T3 4/5. iter2: minBarrelPx 2.2."
+ ]
+}
