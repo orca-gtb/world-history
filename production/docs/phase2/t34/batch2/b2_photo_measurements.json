@@ -1,0 +1,66 @@
+{
+ "photo": "p1 = 'A T-34 Model 1942 monument in Berlin' (Wikimedia Commons, CC BY 2.0), 960x720 thumb",
+ "kind": "F",
+ "note": "rear=left, front=right; low camera, yaw not zero; values are fractions of sprocket-idler hub span",
+ "fractions_photo": {
+  "S": 0.0,
+  "R1": 0.127,
+  "R2": 0.287,
+  "R3": 0.454,
+  "R4": 0.649,
+  "R5": 0.837,
+  "I": 1.0
+ },
+ "fractions_v2": {
+  "S": 0.0,
+  "R1": 0.129,
+  "R2": 0.308,
+  "R3": 0.487,
+  "R4": 0.665,
+  "R5": 0.844,
+  "I": 1.0
+ },
+ "road_wheel_gaps": [
+  {
+   "pair": "R1-R2",
+   "px": 101.5,
+   "in_rim_diam": 1.265,
+   "v2_cm": 94
+  },
+  {
+   "pair": "R2-R3",
+   "px": 105,
+   "in_rim_diam": 1.269,
+   "v2_cm": 94
+  },
+  {
+   "pair": "R3-R4",
+   "px": 123.5,
+   "in_rim_diam": 1.449,
+   "v2_cm": 94
+  },
+  {
+   "pair": "R4-R5",
+   "px": 118.5,
+   "in_rim_diam": 1.347,
+   "v2_cm": 94
+  }
+ ],
+ "turret_body_centre_fraction_photo": 0.608,
+ "turret_body_centre_fraction_v2": 0.582,
+ "uncertainty": "\u00b18% on gap ratios (rim width varies 79.5\u219290 px rear\u2192front = perspective), \u00b10.03 on turret fraction (edge picking)",
+ "tyre_calibration": {
+  "method": "R5 rim vertical 471-560.6 px (89.6), tyre bottom edge ~570 px => tyre thickness ~9-10 px => rim/tyre ~0.825 (kind F, \u00b15%); tyre D 830 mm (S, ru.wiki)",
+  "rim_over_tyre": 0.825
+ },
+ "spacing_cm_estimate": {
+  "S-R1": 70,
+  "R1-R2": 87,
+  "R2-R3": 87,
+  "R3-R4": 99,
+  "R4-R5": 92,
+  "R5-I": 77
+ },
+ "S_to_I_cm_estimate": 512,
+ "cross_check": "hull-edge method (hull 592 cm S, hull ends picked at x~75/~800 px) gives S-I ~516 cm; tyre method gives 512 cm"
+}
