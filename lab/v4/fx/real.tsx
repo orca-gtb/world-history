@@ -6,6 +6,7 @@
 import React from "react";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 import { W, H } from "./cine";
+import { AAUnit, AAKind } from "./aa";
 
 const F = (n: number) => Math.round(n * 10) / 10;
 export type RCam = { cx: number; cy: number; S: number; hz: number; f?: number };
@@ -124,7 +125,7 @@ export function Foreground({ c, z = 0.5, dens = 1 }: { c: RCam; z?: number; dens
 export const Shadow = ({ x, y, w, k }: { x: number; y: number; w: number; k: number }) =>
   <ellipse cx={F(x - w * 0.08 * k)} cy={F(y + 0.05 * k)} rx={F(w * 0.55 * k)} ry={F(0.32 * k)} fill="#14120c" opacity={0.45} filter="url(#rl-shadow)" />;
 
-type V = { kind: "opel" | "zis5" | "t34" | "flak38" | "k61" | "dshk"; dead?: number; aim?: number; wheel?: number };
+type V = { kind: "opel" | "zis5" | "t34" | AAKind; dead?: number; aim?: number; wheel?: number; fire?: number };
 /** kendaraan/senjata tampak samping, satuan meter (bungkus scale px/m), menghadap kanan, origin = titik tanah tengah. */
 export function Vehicle({ v, t, uid }: { v: V; t: number; uid: string }) {
   const dead = v.dead != null && t >= v.dead, burnt = (c: string) => dead ? mixHex(c, "#1d1a16", 0.82) : c, o: React.ReactNode[] = [];
@@ -162,13 +163,6 @@ export function Vehicle({ v, t, uid }: { v: V; t: number; uid: string }) {
     if (!dead) o.push(<text key="no" x={-0.55} y={-1.85} fontSize={0.32} fill="#d9d6c6" fontFamily="DejaVu Sans" opacity={0.85}>{"214"}</text>);
     o.push(<path key="rim" d={tur} fill="none" stroke="url(#rl-rim)" strokeWidth={0.06} />, <rect key="mud" x={-3.1} y={-0.9} width={6.2} height={0.9} fill="url(#rl-mud)" opacity={0.7} />);
     return <g transform={`rotate(${dead ? -3 : 0})`}>{o}</g>; }
-  // senjata AA: Flak 38 (Jerman, 20 mm) / 61-K (Soviet, 37 mm) / DShK (12,7 mm)
-  const a = Math.max(10, Math.min(170, v.aim ?? 45)), big = v.kind === "k61", col = burnt(v.kind === "flak38" ? "#5d6047" : "#4f5a34"), Lb = big ? 3.4 : v.kind === "flak38" ? 2.3 : 1.6;
-  const pv = big ? 1.5 : 1.1;
-  if (big) o.push(<path key="car" d="M-2.6,-0.55 L2.6,-0.55 L2.3,-0.85 L-2.3,-0.85 Z" fill={col} />, wheel(-1.7, 0.45, 0.45, "a1"), wheel(1.7, 0.45, 0.45, "a2"));
-  else o.push(<path key="cr" d="M-1.2,0 L-0.4,-0.65 L0.4,-0.65 L1.2,0" fill="none" stroke={col} strokeWidth={0.12} />);
-  o.push(<g key="brl" transform={`translate(0,${-pv}) rotate(${F(-a)})`}><rect x={-0.4} y={-0.12} width={Lb + 0.4} height={big ? 0.16 : 0.1} fill="#2b2c24" /><rect x={Lb - 0.1} y={-0.15} width={0.3} height={0.2} fill="#2b2c24" /></g>);
-  o.push(<path key="cradle" d={`M-0.55,${-pv + 0.45} L-0.45,${-pv - 0.25} L0.45,${-pv - 0.25} L0.55,${-pv + 0.45} Z`} fill={col} />, sh(`M-0.55,${-pv + 0.45} L-0.45,${-pv - 0.25} L0.45,${-pv - 0.25} L0.55,${-pv + 0.45} Z`, "crs"));
-  if (big || v.kind === "flak38") o.push(<path key="shield" d={`M-0.25,${-pv - 0.5} L0.15,${-pv - 0.55} L0.2,${-pv + 0.3} L-0.25,${-pv + 0.3} Z`} fill={col} />);
-  return <g>{o}</g>;
+  // senjata/kendaraan AA (13 tipe Jerman + Soviet) -> lab/v4/fx/aa.tsx (digambar ulang dari referensi Nanda, 5 Des 2026)
+  return <AAUnit kind={v.kind} aim={v.aim} fire={v.fire} dead={dead} rot={v.wheel ?? 0} uid={uid} />;
 }

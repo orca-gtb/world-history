@@ -8,7 +8,9 @@ Dibangun di atas air2.py (Doppler fisik, jeda tempuh dibatasi lajunya). Tambahan
   * Flak: DShK 12,7 mm (ketukan cepat) + 61-K 37 mm (dentum + ledakan udara di ujung lintasan jika `airburst`).
   * Bom SC250 lebih besar: dentum sub tambahan + gemuruh panjang. Ledakan `far` (Kette lain) teredam jarak.
 Karakter semua bunyi = PERKIRAAN sintetis, belum dibandingkan dengan rekaman asli.
-Pakai: python3 lab/audio/air3.py lab/v4/out/air/cine3_<mode>/audio_scene.json VIDEO_SENYAP.mp4 OUTDIR NAMA"""
+Pakai: python3 lab/audio/air3.py lab/v4/out/air/cine3_<mode>/audio_scene.json VIDEO_SENYAP.mp4 OUTDIR NAMA [--stuka WAV]
+  --stuka WAV : mesin + sirene Ju 87 diambil dari StukaAudioEngine (lab/v4/audio/render_stuka.mjs), bukan sintesis internal.
+                Levelnya disamakan dengan RMS versi internal supaya imbang terhadap bom/flak."""
 import json, os, sys, subprocess
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -72,11 +74,25 @@ def big_boom(seed, r, kg):
     return x + sub + roll
 
 
+def load_wav(path, n):
+    import wave
+    w = wave.open(path); sr, ch = w.getframerate(), w.getnchannels(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
+    x = x.reshape(-1, ch).T if ch > 1 else np.vstack([x, x])
+    if sr != SR: t = np.arange(int(x.shape[1] * SR / sr)) * sr / SR; x = np.vstack([np.interp(t, np.arange(x.shape[1]), c) for c in x])
+    y = np.zeros((2, n)); m = min(n, x.shape[1]); y[:, :m] = x[:, :m]; return y
+
+
 def main():
-    sc = json.load(open(sys.argv[1])); video, OUT, NAME = sys.argv[2], sys.argv[3], sys.argv[4]; os.makedirs(OUT, exist_ok=True)
+    args = sys.argv[1:]; stuka = None
+    if "--stuka" in args: i = args.index("--stuka"); stuka = args[i + 1]; del args[i:i + 2]
+    sc = json.load(open(args[0])); video, OUT, NAME = args[1], args[2], args[3]; os.makedirs(OUT, exist_ok=True)
     D = sc["dur"]; n = int(D * SR); out = np.zeros((2, n)); depth = float(sc["depth"]); camx, camy = sc["camx"], sc["camy"]
     camd = sc.get("camd") or [depth] * len(camx)
-    for k, tr in enumerate(sc["tracks"]): render_track(out, tr, n, depth, k + 1)
+    ju = np.zeros((2, n)) if stuka else out
+    for k, tr in enumerate(sc["tracks"]): render_track(ju if tr["id"] == "ju87d5" else out, tr, n, depth, k + 1)
+    if stuka:                                                                   # ganti Ju 87 internal dengan StukaAudioEngine, RMS disamakan
+        st = load_wav(stuka, n); g = np.sqrt((ju ** 2).mean() / max((st ** 2).mean(), 1e-12)); out += st * g
+        print(f"stuka WAV dipakai, gain {g:.3f}")
 
     def ci(t): return int(np.clip(t * CR, 0, len(camx) - 1))
 
