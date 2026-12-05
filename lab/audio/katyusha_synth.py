@@ -51,22 +51,62 @@ def rocket(seed=1, pitch=1.0, dur=3.2):
     dens = 220 * amp(t)                                                # derak sedikit, teredam
     imp = (r.random(n) < dens / SR) * r.standard_normal(n)
     sizzle = S.bp(signal.lfilter([1], [1, -0.7], imp), 1200, 3500) * 0.25
+    body = np.tanh(body * 1.6) / 1.6                                  # saturasi ringan (saran Friday: waveshaper) -> lebih kasar
     return crack + thump + body + sizzle
 
 
-def salvo(n=16, dt=0.18, seed=10):
+def salvo(n=16, dt=0.18, seed=10, jit=0.012, verb=False, times=None):
     """16 roket berurutan, tiap roket sedikit beda nada/keras/posisi stereo (rel atas-bawah, kiri-kanan)."""
-    r = S.rng(seed); L = int((n * dt + 3.6) * SR); out = np.zeros((2, L))
+    r = S.rng(seed); L = int((n * dt + 3.6 + (3.0 if verb else 0)) * SR); out = np.zeros((2, L))
     for j in range(n):
         x = rocket(seed + j * 7, pitch=1.0 + 0.16 * (r.random() - 0.5), dur=3.2)
         g = 0.75 + 0.25 * r.random(); p = 0.35 * (r.random() - 0.5) + 0.15 * (1 if j % 2 else -1)
-        i = int((j * dt + 0.012 * r.standard_normal()) * SR); i = max(0, i)
+        tj = times[j] if times is not None else j * dt + jit * r.standard_normal(); i = max(0, int(tj * SR))
         lgain, rgain = np.cos((p + 1) * np.pi / 4), np.sin((p + 1) * np.pi / 4)
         m = min(len(x), L - i); out[0, i:i + m] += x[:m] * g * lgain; out[1, i:i + m] += x[:m] * g * rgain
     # gaung lapangan terbuka pendek (pantulan tanah + hutan): 3 tap teredam
     for d, a in [(0.045, 0.30), (0.11, 0.18), (0.23, 0.10)]:
         k = int(d * SR); out[:, k:] += S.lp(out[:, :-k], 2000) * a
+    return reverb(out) if verb else out
+
+
+def reverb(x, rt60=2.4, mix=0.32, seed=77):
+    """Gaung lapangan terbuka: IR noise stereo meluruh (RT60 ±2,4 dtk, makin redup di frekuensi tinggi) + 2 gema tepi hutan jauh.
+    Ini KEPUTUSAN DESAIN (rekaman referensi terpotong editan, gaungnya tidak bisa diukur)."""
+    r = S.rng(seed); n = int(rt60 * 1.3 * SR); t = np.arange(n) / SR
+    out = np.zeros((2, x.shape[1] + n))
+    for c in range(2):
+        ir = r.standard_normal(n) * np.exp(-6.9 * t / rt60)
+        ir = S.lp(ir, 2600) * 0.6 + S.lp(ir * np.exp(-t / 0.35), 6000) * 0.4    # ekor gelap, awal sedikit terang
+        ir[: int(0.025 * SR)] = 0                                                # pre-delay 25 ms
+        for d, a in [(0.38, 0.45), (0.92, 0.25)]:                                # gema tepi hutan / punggung bukit
+            k = int((d + 0.02 * c) * SR); ir[k:k + 2400] += S.lp(r.standard_normal(2400), 900) * a * np.exp(-np.arange(2400) / SR / 0.02)
+        ir /= np.sqrt((ir ** 2).sum())
+        wet = signal.fftconvolve(x[c], ir)
+        out[c, :len(wet)] += wet * mix * 6
+        out[c, :x.shape[1]] += x[c] * (1 - mix)
     return out
+
+
+def battery_times(n_launchers=3, n=16, dt=0.5, offsets=(0.0, 0.17, 0.34), jit=0.05, seed=5):
+    """Waktu tiap roket (detik, relatif awal salvo) per peluncur. Satu sumber untuk suara DAN gambar."""
+    r = S.rng(seed)
+    return [[round(max(0.0, offsets[k] + j * dt + (jit * (2 * r.random() - 1) if j else 0)), 3) for j in range(n)] for k in range(n_launchers)]
+
+
+def battery(n_launchers=3, n=16, dt=0.5, offsets=(0.0, 0.17, 0.34), pans=(-0.55, 0.0, 0.55), seed=100, times=None):
+    """Baterai BM-13: tiap peluncur 16 roket. Fakta: salvo penuh 16 roket butuh ±7–10 dtk (Wikipedia "Katyusha rocket launcher"),
+    jadi jeda ±0,5 dtk per roket (cocok dengan spesifikasi Friday 0,4 dtk dan durasi peluncuran ±11 dtk di referensi 1).
+    3 peluncur digeser 0,17 dtk -> efektif 1 roket tiap ±0,17 dtk, tumpang tindih jadi lolongan rapat."""
+    outs = []; times = times or battery_times(n_launchers, n, dt, offsets)
+    for k in range(n_launchers):
+        x = salvo(n, dt, seed=seed + 31 * k, times=[tt - times[k][0] for tt in times[k]])
+        g = np.array([np.cos((pans[k] + 1) * np.pi / 4), np.sin((pans[k] + 1) * np.pi / 4)]) * np.sqrt(2)
+        outs.append((x.mean(0)[None, :] * g[:, None], int(times[k][0] * SR)))
+    L = max(len(o[0][0]) + i for o in [(a, b) for a, b in outs] for i in [o[1]])
+    mix = np.zeros((2, L))
+    for x, i in outs: mix[:, i:i + x.shape[1]] += x
+    return reverb(mix)
 
 
 def impacts(n=16, dt=0.15, seed=40, dur=6.0):
@@ -97,4 +137,9 @@ if __name__ == "__main__":
     write(f"{OUT}/single.wav", rocket(3))
     write(f"{OUT}/salvo.wav", salvo(n, dt))
     write(f"{OUT}/impacts.wav", impacts(n))
+    import json
+    T = battery_times()
+    json.dump({"_note": "dibuat katyusha_synth.py; waktu roket relatif awal salvo, dipakai suara & gambar", "times": T}, open("lab/v4/artillery/katyusha_times.json", "w"))
+    write(f"{OUT}/battery3.wav", battery(times=T))
+    write(f"{OUT}/impacts48.wav", impacts(48, dt=0.12, dur=9.0))
     print("ok", OUT)

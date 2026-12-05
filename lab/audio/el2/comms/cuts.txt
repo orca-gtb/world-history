@@ -25,3 +25,9 @@ ru_art_take ru_zaryazheno 2.4 3.64
 ru_art_take ru_pritsel 3.827 6.12
 ru_art_take ru_ogon 6.32 6.92
 ru_art_take ru_sleduyushchiy 7.12 8.32
+ru_katyusha_take ru_k_zalpu 0.12 3.32
+ru_katyusha_take ru_vtoraya 3.40 4.68
+ru_katyusha_take ru_tretya 4.76 6.04
+ru_katyusha_take ru_cel 6.10 8.52
+ru_katyusha_take ru_pusk 8.60 10.90
+ru_katyusha_take ru_smert 11.08 12.88

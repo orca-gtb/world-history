@@ -1,0 +1,27 @@
+{
+  "_note": "Demo lab: 1 baterai 3x BM-13N, komando radio Soviet (EL v4, voice Aram, lisensi PENDING), suara roket prosedural (bebas lisensi). Waktu roket dari katyusha_times.json (dibuat katyusha_synth.py). LAB SAJA.",
+  "dur": 30.0, "fps": 30, "launch": 14.45, "elev": { "from": 8, "to": 40, "t0": 1.4, "t1": 4.6 },
+  "trucks": [
+    { "x": 815, "gy": 520, "k": 0.31 },
+    { "x": 500, "gy": 548, "k": 0.38 },
+    { "x": 165, "gy": 585, "k": 0.46 }
+  ],
+  "subs": [
+    { "t0": 0.95, "t1": 4.5, "ru": "Первая батарея, к бою! Приготовиться к залпу!", "id": "Baterai satu, siap tempur! Siapkan salvo!", "radio": true },
+    { "t0": 5.05, "t1": 6.6, "ru": "Вторая готова!", "id": "Peluncur dua siap!", "radio": true },
+    { "t0": 7.25, "t1": 8.8, "ru": "Третья готова!", "id": "Peluncur tiga siap!", "radio": true },
+    { "t0": 9.55, "t1": 12.1, "ru": "Цель подтверждена. Квадрат двадцать два.", "id": "Target terkonfirmasi. Kuadran dua puluh dua.", "radio": true },
+    { "t0": 12.65, "t1": 15.2, "ru": "Батарея! Залпом... пуск!", "id": "Baterai! Salvo... luncurkan!", "radio": true },
+    { "t0": 22.8, "t1": 25.4, "ru": "Смерть немецким оккупантам!", "id": "Matilah penjajah Jerman!", "radio": false }
+  ],
+  "audio": [
+    { "t": 0.6, "file": "lab/audio/synth_out/radio/ru_k_zalpu.wav", "bus": "vo", "gain_db": -1, "pan": -0.1 },
+    { "t": 4.7, "file": "lab/audio/synth_out/radio/ru_vtoraya.wav", "bus": "vo", "gain_db": -3, "pan": 0.15 },
+    { "t": 6.9, "file": "lab/audio/synth_out/radio/ru_tretya.wav", "bus": "vo", "gain_db": -3, "pan": 0.3 },
+    { "t": 9.2, "file": "lab/audio/synth_out/radio/ru_cel.wav", "bus": "vo", "gain_db": -1, "pan": -0.1 },
+    { "t": 12.3, "file": "lab/audio/synth_out/radio/ru_pusk.wav", "bus": "vo", "gain_db": 0, "pan": -0.1 },
+    { "t": 14.45, "file": "lab/audio/synth_out/katyusha/battery3.wav", "_src": "prosedural katyusha_synth.py battery()", "bus": "weapon", "gain_db": -2, "pan": 0.0, "fo": 1.5 },
+    { "t": 22.8, "file": "lab/audio/el2/comms/ru_smert.mp3", "bus": "vo", "gain_db": 0, "pan": -0.25 },
+    { "t": 25.2, "file": "lab/audio/synth_out/katyusha/impacts48.wav", "_src": "prosedural, dentuman jauh 48 roket", "dur": 4.8, "bus": "impact", "gain_db": -4, "pan": 0.5, "fo": 1.2 }
+  ]
+}
