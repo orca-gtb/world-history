@@ -226,6 +226,20 @@ Mode `film` dan `fisik` kini memakai `whiz_nyata`. Mode `resep` dibiarkan apa ad
 
 Visual lesatan (`assault2.tsx`): semua tembakan (dua pihak) menggambar garis tipis bergradasi (ekor transparan → kepala terang), lebar 0,9 px. Tracer MG 42 (tiap peluru ke-3) dibuat oranye, lebar 1,5 px. Panjang garis = jarak tempuh peluru selama ¼ frame (rana 90° gaya film aksi). Contoh: MG 42 740 m/dtk @30 fps → ±6 m. Dengan begitu peluru tampak 2–4 frame lalu sampai, secepat kecepatan moncong sebenarnya.
 
+### Efek tekstur (5 Des 2026)
+
+`fx/texture.tsx`, semua prosedural (`feTurbulence`), tanpa aset luar → tanpa masalah lisensi. Matikan dengan env `TEX=0`.
+
+| Lapisan | Isi | Kekuatan |
+|---|---|---|
+| Noda cat | noise frekuensi rendah, soft-light | 22 % |
+| Serat kertas | noise halus statis, multiply | 16 % |
+| Butir film | noise sangat halus, berganti tiap frame | 8 % |
+| Vinyet | gelap lembut di sudut | 22 % |
+| Permukaan pesawat | noda cuaca/jelaga memanjang searah aliran udara + cat terkelupas halus | 35 % / 25 % |
+
+Dipasang di adegan serbuan (`assault2.tsx`) dan rig pesawat (`plane.tsx`). Judul/teks digambar di atas tekstur supaya tetap tajam. Biaya: render adegan 23 dtk naik dari ±2,3 ke ±7,3 menit.
+
 ## Pesawat (lab/v4/aircraft) — status 5 Des 2026
 
 Rig pesawat tampak samping dari blueprint kiriman Nanda (batch 1: 18 gambar, 17 pesawat). Titik dibaca manual dari grid zoom (piksel blueprint, ±1 px), dikalibrasi ke panjang resmi (Wikipedia), dicek dengan overlay garis merah di atas blueprint. Blueprint, crop, zoom, overlay **hanya di scratchpad, tidak di-commit**.

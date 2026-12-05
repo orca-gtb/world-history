@@ -4,6 +4,7 @@
 // Satuan internal: meter, x = dari ujung hidung ke belakang, z = naik (sumbu dorong = 0). Di layar hidung menghadap kanan.
 import React from "react";
 import { Insignia } from "../artillery/gun";
+import { SurfaceTexDefs, TEX_ON } from "../fx/texture";
 
 export type Pt = [number, number];
 export type Scheme = "su_green" | "su_grey" | "su_bomber" | "de_fighter" | "de_bomber" | "de_ground" | "us_od" | "po2";
@@ -79,7 +80,7 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
   if (S.up2) for (let i = 0; i < 9; i++) { const x = (i + 0.3) * L / 9, z = zSplit + (zTop - zSplit) * (0.55 + 0.35 * Math.sin(i * 2.7)), r = L * (0.035 + 0.02 * Math.sin(i * 1.9));
     blot.push(<ellipse key={i} cx={F(x)} cy={F(-z)} rx={F(r * 1.8)} ry={F(r)} fill={S.up2} transform={`rotate(${F(10 * Math.sin(i * 3.1))},${F(x)},${F(-z)})`} />); }
   o.push(<defs key="d"><clipPath id={id("b")}><path d={bodyD} /></clipPath>
-    <linearGradient id={id("sh")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.16} /><stop offset="0.45" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#000000" stopOpacity={0.22} /></linearGradient></defs>);
+    <linearGradient id={id("sh")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.16} /><stop offset="0.45" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#000000" stopOpacity={0.22} /></linearGradient>{TEX_ON && <SurfaceTexDefs id={id("tx")} />}</defs>);
   // sayap (sisi jauh tertutup badan; yang terlihat = pangkal sayap dekat) digambar DI DEPAN badan bawah
   // gear (di belakang badan)
   const g = M.gear, gd = Math.max(0, Math.min(1, gear));
@@ -97,7 +98,10 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
     <rect x={-1} y={-zTop - 3} width={L + 2} height={zTop - zBot + 6} fill={`url(#${id("sh")})`} />
     {/* garis panel: tiap 12 % panjang */}
     {Array.from({ length: 7 }, (_, i) => <line key={"pl" + i} x1={F(L * (0.14 + i * 0.12))} y1={F(-zTop - 1)} x2={F(L * (0.14 + i * 0.12) + 0.05)} y2={F(-zBot + 1)} stroke={S.line} strokeWidth={0.015} opacity={0.14} />)}
-    <path d={wave} fill="none" stroke={S.line} strokeWidth={0.012} opacity={0.2} /></g>);
+    <path d={wave} fill="none" stroke={S.line} strokeWidth={0.012} opacity={0.2} />
+    {/* tekstur: noda cuaca/jelaga memanjang searah aliran udara + cat terkelupas halus (efek tekstur, 5 Des 2026) */}
+    {TEX_ON && <><rect x={-1} y={-zTop - 1} width={L + 2} height={zTop - zBot + 2} filter={`url(#${id("tx")}-weather)`} opacity={0.35} />
+      <rect x={-1} y={-zTop - 1} width={L + 2} height={zTop - zBot + 2} filter={`url(#${id("tx")}-chip)`} opacity={0.25} /></>}</g>);
   // lambang
   if (sp.side === "su") { o.push(<Insignia key="mk" side="su" cx={M.mark.fus[0]} cy={-M.mark.fus[1]} r={M.mark.r} era="late" />); if (M.mark.fin) o.push(<Insignia key="mk2" side="su" cx={M.mark.fin[0]} cy={-M.mark.fin[1]} r={M.mark.r * 0.85} era="late" />); }
   else o.push(<Insignia key="mk" side="de" cx={M.mark.fus[0]} cy={-M.mark.fus[1]} r={M.mark.r} />);   // tanpa swastika di sirip (aturan kanal)

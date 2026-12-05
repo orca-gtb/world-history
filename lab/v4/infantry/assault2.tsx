@@ -1,6 +1,7 @@
 // lab/v4/infantry/assault2.tsx — demo lab v4 #2: regu Soviet dari padang terbuka menyerbu tepi kota yang dipertahankan infanteri Jerman. LAB SAJA.
 // Beda dengan assault.tsx (dipertahankan, tidak dihapus): jarak awal ±68 m (dulu ±33 m), medan tepi kota (rumah bata hancur + puing),
 // Jerman di jendela rumah (lantai dasar & atas) dan di balik puing; tiap tembakan diekspor (SCENE.shots/impacts) untuk suara peluru melesat.
+import { TextureDefs, TextureOverlay, TEX_ON } from "../fx/texture";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { simulate, frameAt, reflect, type Script, type Frame, type Part, WOUND_AT } from "./man";
@@ -210,7 +211,7 @@ export function frameSVG(t: number, labels = true) {
   el.push(<text key="t1" x={18} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={15} fontWeight={700} fill="#24211b">{`Lab v4 · rig MAN · serbuan · medan: ${BIOME.name}${ARTY ? ` · bombardemen ${ARTY === "katyusha" ? "Katyusha" : "howitzer 122 mm"}` : ""}`}</text>);
   el.push(<text key="t2" x={18} y={49} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={11} fill="#38322a">jalan → lari → cover → balas tembak · luka per bagian · helm bisa terpental · suara ElevenLabs lisensi pending + peluru sintetis · LAB SAJA</text>);
   const [shx, shy] = shake(BLASTS, t), title = el.splice(el.length - 2, 2);
-  return renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}><g transform={`translate(${640 + shx},${360 + shy}) scale(${(1 + (Math.abs(shx) + Math.abs(shy)) / 600).toFixed(4)}) translate(-640,-360)`}>{el}</g>{title}</svg>);
+  return renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>{TEX_ON && <defs><TextureDefs t={t} fps={FPS} /></defs>}<g transform={`translate(${640 + shx},${360 + shy}) scale(${(1 + (Math.abs(shx) + Math.abs(shy)) / 600).toFixed(4)}) translate(-640,-360)`}>{el}</g>{TEX_ON && <TextureOverlay W={W} H={H} />}{title}</svg>);
 }
 
 // ───────── suara (satu sumber waktu) ─────────
