@@ -17,5 +17,5 @@ for (const id of list) {
   await shot(A.oneSVG(id, { gear: 1, wire: true, bare: true, pxm: 60 }), `${O}/${id}_wire.png`, true);
   const sp = A.PLANES.find((p) => p.id === id); meta[id] = { cal: sp.cal, len: sp.len, nose: A.NOSE[id] };
 }
-writeFileSync(`${O}/meta.json`, JSON.stringify(meta));
+writeFileSync(`${O}/meta.json`, JSON.stringify(meta)); writeFileSync(`${O}/specs.json`, JSON.stringify(A.PLANES));
 await br.close(); console.log("ok", list.join(" "));

@@ -17,6 +17,8 @@ export type PlaneSpec = {
   /** mesin: tunggal di hidung, atau nasel (pesawat bermesin dua, nasel sisi dekat) */
   engines: Engine[];
   gear: { main: { x: number; y: number; r: number; top: Pt }; tail: { x: number; y: number; r: number; top: Pt }; tri?: false; /** roda tetap bertutup (Ju 87) */ spat?: Pt[] };
+  /** knalpot: x0,y = titik pertama (px crop), n buah, jarak dx meter ke arah ekor */
+  exhaust?: ({ x0: number; y: number; n: number; dx: number } | null)[]; thinStab?: boolean;
   scheme: Scheme; mark: { fus: Pt; fin?: Pt; r: number };
   /** biplan: sayap atas + bawah sebagai poligon, strut sebagai garis */
   struts?: [Pt, Pt][];
@@ -34,6 +36,7 @@ export function toM(sp: PlaneSpec) {
     engines: sp.engines.map((e) => ({ nac: e.nac.map(f), spinner: e.spinner?.map(f), prop: { x: (e.prop.x - nx) * k, y: (ny - e.prop.y) * k, r: e.prop.r * k, blades: e.prop.blades } })),
     gear: { main: { x: (sp.gear.main.x - nx) * k, y: (ny - sp.gear.main.y) * k, r: sp.gear.main.r * k, top: f(sp.gear.main.top) },
             tail: { x: (sp.gear.tail.x - nx) * k, y: (ny - sp.gear.tail.y) * k, r: sp.gear.tail.r * k, top: f(sp.gear.tail.top) }, spat: fp(sp.gear.spat) },
+    k, nx, ny,
     mark: { fus: f(sp.mark.fus), fin: sp.mark.fin ? f(sp.mark.fin) : undefined, r: sp.mark.r * k },
     struts: sp.struts?.map(([a, b]) => [f(a), f(b)] as [Pt, Pt]) };
 }
@@ -61,6 +64,19 @@ export const SCHEMES: Record<Scheme, { up: string; up2?: string; low: string; li
   po2: { up: "#4c5a35", low: "#9cb5bf", line: "#2a2c20", note: "AMT-4 hijau / biru muda (Po-2, kain)" },
 };
 
+/** profil sayap NACA 4-digit (tebal t, camber m) dari bbox titik ukur: tampak samping = irisan tipis, bukan gumpalan.
+ *  Tepi depan = x terkecil (hidung di x≈0). inc = sudut pasang (derajat, tepi depan naik). */
+export const airfoil = (pts: Pt[], t = 0.13, m = 0.02, inc = 1.5) => {
+  const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]), x0 = Math.min(...xs), c = Math.max(...xs) - x0, zc = (Math.min(...zs) + Math.max(...zs)) / 2;
+  const a = (inc * Math.PI) / 180, up: string[] = [], lo: string[] = [];
+  for (let i = 0; i <= 28; i++) { const u = (1 - Math.cos((i / 28) * Math.PI)) / 2;
+    const yt = 5 * t * (0.2969 * Math.sqrt(u) - 0.126 * u - 0.3516 * u * u + 0.2843 * u ** 3 - 0.1036 * u ** 4);
+    const ycc = u < 0.4 ? (m / 0.16) * (0.8 * u - u * u) : (m / 0.36) * (0.2 + 0.8 * u - u * u);
+    const P = (z: number) => { const x = u * c, zz = (z - (u - 0.25) * Math.tan(a)) * c; return `${F(x0 + x)},${F(-(zc + zz))}`; };
+    up.push(P(ycc + yt)); lo.unshift(P(ycc - yt)); }
+  return `M${up.join(" L")} L${lo.join(" L")} Z`;
+};
+
 const mix = (a: string, b: string, k: number) => { const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b);
   return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join(""); };
 
@@ -80,7 +96,9 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
   if (S.up2) for (let i = 0; i < 9; i++) { const x = (i + 0.3) * L / 9, z = zSplit + (zTop - zSplit) * (0.55 + 0.35 * Math.sin(i * 2.7)), r = L * (0.035 + 0.02 * Math.sin(i * 1.9));
     blot.push(<ellipse key={i} cx={F(x)} cy={F(-z)} rx={F(r * 1.8)} ry={F(r)} fill={S.up2} transform={`rotate(${F(10 * Math.sin(i * 3.1))},${F(x)},${F(-z)})`} />); }
   o.push(<defs key="d"><clipPath id={id("b")}><path d={bodyD} /></clipPath>
-    <linearGradient id={id("sh")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.16} /><stop offset="0.45" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#000000" stopOpacity={0.22} /></linearGradient>{TEX_ON && <SurfaceTexDefs id={id("tx")} />}</defs>);
+    <linearGradient id={id("sh")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.16} /><stop offset="0.45" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#000000" stopOpacity={0.22} /></linearGradient><linearGradient id={id("wg")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={mix(S.up, "#ffffff", 0.12)} /><stop offset="0.5" stopColor={S.up} /><stop offset="0.62" stopColor={S.low} /><stop offset="1" stopColor={mix(S.low, "#000000", 0.25)} /></linearGradient>
+    <linearGradient id={id("ng")} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity={0.2} /><stop offset="0.4" stopColor="#ffffff" stopOpacity={0} /><stop offset="0.7" stopColor="#000000" stopOpacity={0.1} /><stop offset="1" stopColor="#000000" stopOpacity={0.35} /></linearGradient>
+    {TEX_ON && <SurfaceTexDefs id={id("tx")} />}</defs>);
   // sayap (sisi jauh tertutup badan; yang terlihat = pangkal sayap dekat) digambar DI DEPAN badan bawah
   // gear (di belakang badan)
   const g = M.gear, gd = Math.max(0, Math.min(1, gear));
@@ -90,7 +108,8 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
       <circle cx={F(cx)} cy={F(-cy)} r={F(w.r)} fill="#1d1d1b" /><circle cx={F(cx)} cy={F(-cy)} r={F(w.r * 0.55)} fill="#6a6a62" /><circle cx={F(cx)} cy={F(-cy)} r={F(w.r * 0.16)} fill="#2a2a26" /></g>; };
   o.push(gearN(g.tail, "gt", false));
   // stabilisator horizontal (sisi jauh agak gelap)
-  if (M.stab) o.push(<path key="stab2" d={smooth(M.stab)} fill={mix(S.up, "#000000", 0.25)} transform={`translate(${F(-0.04)},${F(-0.02)})`} />);
+  const stabD = M.stab ? (sp.thinStab === false ? smooth(M.stab) : airfoil(M.stab, 0.1, 0, 0)) : "";
+  if (M.stab) o.push(<path key="stab2" d={stabD} fill={mix(S.up, "#000000", 0.25)} transform={`translate(${F(-0.05)},${F(-0.02)})`} />);
   // badan
   o.push(<path key="body" d={bodyD} fill={S.low} />);
   o.push(<g key="cam" clipPath={`url(#${id("b")})`}><path d={wave} fill={S.up} />{blot}
@@ -106,18 +125,29 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
   if (sp.side === "su") { o.push(<Insignia key="mk" side="su" cx={M.mark.fus[0]} cy={-M.mark.fus[1]} r={M.mark.r} era="late" />); if (M.mark.fin) o.push(<Insignia key="mk2" side="su" cx={M.mark.fin[0]} cy={-M.mark.fin[1]} r={M.mark.r * 0.85} era="late" />); }
   else o.push(<Insignia key="mk" side="de" cx={M.mark.fus[0]} cy={-M.mark.fus[1]} r={M.mark.r} />);   // tanpa swastika di sirip (aturan kanal)
   // stabilisator dekat
-  if (M.stab) o.push(<path key="stab" d={smooth(M.stab)} fill={S.up} stroke={S.line} strokeWidth={0.015} />);
+  if (M.stab) o.push(<path key="stab" d={stabD} fill={S.up} stroke={S.line} strokeWidth={0.015} />);
   // kanopi
   M.canopy?.forEach((c, i) => o.push(<g key={"cn" + i}><path d={smooth(c)} fill="#9fb3b8" stroke="#2b2f2c" strokeWidth={0.035} />
-    <path d={smooth(c)} fill="#ffffff" opacity={0.18} transform={`translate(0,${F(0.04)}) scale(1,0.98)`} /></g>));
+    <path d={smooth(c)} fill="#ffffff" opacity={0.18} transform={`translate(0,${F(0.04)}) scale(1,0.98)`} />
+    {(() => { const xs = c.map((p) => p[0]), zs = c.map((p) => p[1]), a = Math.min(...xs), b = Math.max(...xs), n = Math.max(2, Math.round((b - a) / 0.45));
+      return <g clipPath={`url(#${id("cc" + i)})`}><clipPath id={id("cc" + i)}><path d={smooth(c)} /></clipPath>
+        {Array.from({ length: n - 1 }, (_, k) => { const x = a + ((k + 1) * (b - a)) / n; return <line key={k} x1={F(x)} y1={F(-Math.max(...zs) - 0.1)} x2={F(x + 0.06)} y2={F(-Math.min(...zs) + 0.1)} stroke="#2b2f2c" strokeWidth={0.035} />; })}
+        <path d={smooth(c)} fill="none" stroke="#2b2f2c" strokeWidth={0.05} /></g>; })()}</g>));
   M.extra?.filter((e) => e.tone === "glass").forEach((e, i) => o.push(<path key={"gl" + i} d={smooth(e.pts)} fill="#9fb3b8" stroke="#2b2f2c" strokeWidth={0.03} />));
   // sayap pangkal + nasel + mesin
-  if (M.wing) o.push(<path key="wing" d={smooth(M.wing)} fill={mix(S.up, S.low, 0.35)} stroke={S.line} strokeWidth={0.015} />);
+  if (M.wing) { const wd = airfoil(M.wing, 0.13, 0.02, 1.5);
+    o.push(<g key="wing"><path d={wd} fill={`url(#${id("wg")})`} stroke={S.line} strokeWidth={0.015} /><path d={wd} fill="none" stroke="#ffffff" strokeWidth={0.02} opacity={0.12} transform={`translate(0,${F(-0.015)})`} /></g>); }
   if (M.struts) o.push(<g key="st" stroke="#3a3a30" strokeWidth={0.05} strokeLinecap="round">{M.struts.map(([a, b], i) => <line key={i} x1={F(a[0])} y1={F(-a[1])} x2={F(b[0])} y2={F(-b[1])} />)}</g>);
   o.push(gearN(g.main, "gm", true));
   if (g.spat && gd > 0.5) o.push(<path key="spat" d={smooth(g.spat)} fill={S.up} stroke={S.line} strokeWidth={0.015} />);
   M.engines.forEach((e, i) => {
-    if (e.nac.length) o.push(<path key={"nc" + i} d={smooth(e.nac)} fill={S.up} stroke={S.line} strokeWidth={0.015} />);
+    if (e.nac.length) { const nd = smooth(e.nac), xs = e.nac.map((p) => p[0]), zs = e.nac.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), cw = x0 + (x1 - x0) * 0.1;
+      o.push(<g key={"nc" + i}><clipPath id={id("nc" + i)}><path d={nd} /></clipPath><path d={nd} fill={S.up} />
+        <g clipPath={`url(#${id("nc" + i)})`}><rect x={F(x0 - 0.1)} y={F(-Math.max(...zs) - 0.05)} width={F(x1 - x0 + 0.2)} height={F(Math.max(...zs) - Math.min(...zs) + 0.1)} fill={`url(#${id("ng")})`} />
+          <line x1={F(cw)} y1={F(-Math.max(...zs) - 0.1)} x2={F(cw)} y2={F(-Math.min(...zs) + 0.1)} stroke={S.line} strokeWidth={0.03} opacity={0.6} /></g>
+        <path d={nd} fill="none" stroke={S.line} strokeWidth={0.015} /></g>); }
+    if (sp.exhaust?.[i]) { const ex = sp.exhaust[i], k = M.k; for (let j = 0; j < ex.n; j++) { const x = (ex.x0 - M.nx) * k + j * ex.dx, z = (M.ny - ex.y) * k;
+      o.push(<rect key={"ex" + i + j} x={F(x - 0.05)} y={F(-z - 0.035)} width={0.1} height={0.07} rx={0.02} fill="#2b221c" stroke="#6b4a2f" strokeWidth={0.01} />); } }
     if (e.spinner) o.push(<path key={"sp" + i} d={smooth(e.spinner)} fill={sp.side === "su" ? "#b23a2a" : "#2c3133"} />);
     // baling-baling tampak samping: piringan kabur + 1 bilah tajam berputar (proyeksi cos)
     const P = e.prop, ang = (t * rpm / 60) * 2 * Math.PI;

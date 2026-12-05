@@ -2,6 +2,7 @@
 // Semua titik = piksel blueprint asli (dibaca manual dari grid zoom, ±1 px). cal = ujung hidung + x ekor -> skala ke panjang resmi.
 // Panjang/bentang dari Wikipedia (infobox, diakses 5 Des 2026). Blueprint & crop tidak di-commit (hanya di scratchpad).
 import type { PlaneSpec } from "./plane";
+import { SNAP } from "./snapped";
 const wiki = (s: string) => `https://en.wikipedia.org/wiki/${s}`;
 
 export const PLANES: PlaneSpec[] = [
@@ -230,3 +231,10 @@ export const PLANES: PlaneSpec[] = [
     notes: "Ekor kembar (twin-boom): yang digambar boom sisi dekat + gondola. Roda tidak terlihat di #18: perkiraan.",
   },
 ];
+
+// snap menangkap goresan lain (pangkal sayap, garis panel) -> riak kecil. Haluskan [1,2,1]/4 dua kali (geser < ±1 px crop).
+const relax = (P: [number, number][], n: number) => { let a = P; for (let k = 0; k < n; k++) a = a.map((p, i) => { const q = a[(i - 1 + a.length) % a.length], r = a[(i + 1) % a.length];
+  return [(q[0] + 2 * p[0] + r[0]) / 4, (q[1] + 2 * p[1] + r[1]) / 4] as [number, number]; }); return a; };
+// pakai garis luar hasil snap (lihat snapped.ts). Titik manual di atas tetap disimpan sebagai catatan ukur. SNAP=0 untuk membandingkan.
+if ((globalThis as any).process?.env?.SNAP !== "0") for (const p of PLANES) { const s = SNAP[p.id]; if (!s) continue;
+  p.body = relax(s.body, 2); s.nac.forEach((n, i) => { if (n && p.engines[i]) p.engines[i].nac = n; }); }
