@@ -337,3 +337,22 @@ Catatan jujur: tetap 2D tampak samping (foreshortening 3D penuh tidak ada), lent
 | `lab/v4/fx/aa.tsx` | 13 unit AA tampak samping (FlaK 38, Flakvierling 38, 3.7 cm FlaK 36/37, 8.8 cm FlaK 36, Sd.Kfz. 10/4, Sd.Kfz. 7/1, Möbelwagen, Wirbelwind, 72-K, 61-K, 52-K, DShK tripod, M17). Traverse + elevasi dijepit per senjata, kilatan moncong sinkron jadwal tembakan. Uji: `node lab/v4/fx/test/aasheet.mjs [aim,..] [fire]`. |
 
 Catatan jujur: ukuran AA = perkiraan dari dimensi umum, belum dicocokkan garis per garis dengan 3-view. Referensi gambar Nanda hanya dipakai untuk proporsi, tidak disimpan di repo. ZSU-37 tidak dibuat (produksi 1945, praktis tidak bertempur di PD II). Möbelwagen/Wirbelwind = 1944, jangan dipasang di adegan 1941–43.
+
+## Audio Stuka cocok-referensi (5 Des 2026)
+
+`lab/audio/stuka_match.py` mengukur 3 rekaman referensi (disediakan Nanda; **tidak di-commit**, hanya dipakai untuk analisis) lalu membangkitkan ulang sirene dengan sintesis sendiri (aditif + noise ber-EQ). Yang disimpan hanya parameter ringkas di `lab/audio/stuka_match_params.json`.
+
+- `python3 lab/audio/stuka_match.py fit <dir_ref>`: fitting + WAV hasil ke `lab/v4/out/audio/match/` + `report.json`.
+- `python3 lab/audio/stuka_dive_v2.py`: versi 8 dtk siap pakai (`lab/v4/out/audio/stuka_dive_v2.wav`).
+
+Metrik (segmen target, mono, RMS disamakan): LTAS (korelasi pita 1/3 oktaf), MEL (korelasi log-mel per 100 ms), F0 (% frame dalam ±50 cent), ENV (korelasi loudness 100 ms). Skor = rata-rata ×100.
+
+| Segmen | Sumber | LTAS | MEL | F0 | ENV | Skor |
+|---|---|---|---|---|---|---|
+| dive_rise | ref1 4–14 dtk | 0,996 | 0,940 | 92,3 % | 0,997 | **96,4** |
+| scream_a | ref3 15–25 dtk | 0,984 | 0,913 | 100 % | 0,940 | **95,9** |
+| scream_b | ref2 21–26 dtk | 0,968 | 0,902 | 100 % | 0,994 | **96,6** |
+
+Kalibrasi kejujuran: stuka_dive.wav v1 vs segmen yang sama 24–59; rekaman asli vs rekaman asli lain 53; rekaman yang sama digeser 0,3 dtk MEL 0,92–0,95 (plafon MEL). Uji hold-out (ref3 25–35, tidak dipakai fitting): LTAS 0,972, MEL 0,900, F0 94,6 %, tapi ENV −0,41 → timbre dan nada terbawa, kontur volume spesifik segmen. ref2 hold-out gagal (LTAS 0,52, ganti adegan).
+
+Temuan: nada dasar sirene di rekaman ±205→255 Hz (harmonik sampai ±2,5 kHz), bukan 200→1150 Hz seperti brief v1. Ada sirene kedua ±0,7–0,8× (pesawat lain) dan denyut amplitudo 50–77 Hz.
