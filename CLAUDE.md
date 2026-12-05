@@ -7,6 +7,7 @@ Konteks tetap untuk sesi Claude di repo ini. Pemilik: Nanda (Orca / Lone Orca). 
 - Audiens target RPM tinggi: US, UK, Eropa. Channel berbahasa Inggris.
 - Angka dasar 17 Nov 2026: 75 subs, 36.731 views total, ≈97,5 jam tonton 12 bln (semua format), views Shorts 90 hari 5.763. Mayoritas penonton visible dari Indonesia.
 - Jangan turunkan target. Kalau angka kurang, ubah taktik.
+- **Multi income minim effort** (ditambahkan 5 Des 2026): bangun beberapa sumber income yang setelah disiapkan butuh effort harian kecil (aset digital, konten evergreen, otomasi). Catatan jujur: "minim effort" berlaku setelah fondasi jadi; di awal tetap butuh kerja dan modal. Tawaran "cepat + tanpa effort" = tanda bahaya (scam).
 - Uang YPP dipakai dulu untuk tool penting (vidIQ Boost, konektor), bukan ditarik untuk dipakai lain.
 
 ## Suara
@@ -17,6 +18,7 @@ Konteks tetap untuk sesi Claude di repo ini. Pemilik: Nanda (Orca / Lone Orca). 
 2. Data-driven: angka, tabel. Output rapi dan mudah disalin.
 3. Jangan sarankan istirahat/turunkan goal. Jangan sarankan minta tolong orang lain (seed review dll).
 4. Ritme fleksibel harian, bukan sprint kaku.
+5. **Izin tetap (5 Des 2026).** Claude TIDAK perlu minta izin untuk langkah yang memajukan project dan main project (sukses sebelum umur 25). Langsung kerjakan, lalu laporkan. Tanya izin HANYA kalau Nanda sendiri memerintahkan "tanya dulu" untuk tugas itu. Yang tetap di tangan Nanda (governance, bukan soal izin): QG0 Greenlight dan QG5 Publish, tidak ada publish otomatis; pembatasan keamanan/lisensi sistem tetap dihormati, dan aset berlisensi pending tetap diblok dari produksi sampai statusnya jelas.
 
 ## Aturan konten
 - Fakta wajib bersumber (status verified/corroborated/contested/unverified di `src/episodes/schema.ts`). Mode `final` menyembunyikan yang belum terkonfirmasi.

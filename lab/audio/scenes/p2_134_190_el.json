@@ -1,0 +1,226 @@
+{
+ "_doc": "Prototype lab v2: sama dengan p2_134_190.json + sampel ElevenLabs (lisensi PENDING, diblok dari produksi): radio L1/L2, mesin+rantai T-34 armorB dekat, tembakan 85 mm, putar turret, elevasi meriam. Synth tetap untuk sisanya.",
+ "t0": 134.0,
+ "t1": 190.0,
+ "video": "out/conquer/part2-muted.mp4",
+ "vo": [
+  {
+   "file": "vo-bobruisk/a3.mp3",
+   "start": 135.323,
+   "ss": 0.0,
+   "dur": 18.364
+  },
+  {
+   "file": "vo-bagration-p2/p2_3.mp3",
+   "start": 154.688,
+   "ss": 0.0,
+   "dur": 13.479
+  },
+  {
+   "file": "vo-bobruisk/a4.mp3",
+   "start": 179.867,
+   "ss": 0.0,
+   "dur": 5.3
+  },
+  {
+   "file": "vo-bagration-p2/p2_4.mp3",
+   "start": 185.467,
+   "ss": 0.0,
+   "dur": 29.388
+  }
+ ],
+ "radio": [
+  {
+   "file": "lab/audio/el/L1a.mp3",
+   "t": 168.42,
+   "nation": "su",
+   "pan": -0.1,
+   "pre": 0.15,
+   "post": 0.25,
+   "who": "Granit (komandan, Alexei)"
+  },
+  {
+   "file": "lab/audio/el/L2a.mp3",
+   "t": 174.6,
+   "nation": "su",
+   "pan": 0.15,
+   "pre": 0.15,
+   "post": 0.25,
+   "who": "Bereza-3 (Vladik)"
+  }
+ ],
+ "modes": [
+  {
+   "t": 134.0,
+   "mode": "documentary",
+   "intensity": 0.5
+  },
+  {
+   "t": 167.6,
+   "mode": "cinematic",
+   "intensity": 1.0
+  },
+  {
+   "t": 178.9,
+   "mode": "documentary",
+   "intensity": 0.4
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "t34_A",
+   "category": "tank",
+   "faction": "su",
+   "t0": 146.3,
+   "t1": 154.6,
+   "dist": 0.35,
+   "speed_ms": 4.5,
+   "pan": -0.2
+  },
+  {
+   "id": "t34_B1",
+   "category": "tank",
+   "faction": "su",
+   "t0": 167.8,
+   "t1": 179.3,
+   "dist": 0.15,
+   "speed_ms": 5.5,
+   "pan": 0.15,
+   "sample": {
+    "engine": "lab/audio/el/sfx_engine.mp3",
+    "engine_ss": 2.0,
+    "track": "lab/audio/el/sfx_tracks.mp3",
+    "track_ss": 1.0
+   }
+  },
+  {
+   "id": "t34_B2",
+   "category": "tank",
+   "faction": "su",
+   "t0": 167.8,
+   "t1": 179.3,
+   "dist": 0.45,
+   "speed_ms": 5.0,
+   "pan": -0.35
+  }
+ ],
+ "fire": [
+  {
+   "t": 147.92,
+   "weapon": "tank_gun_76_85",
+   "dist": 0.4,
+   "pan": -0.2,
+   "sample": "lab/audio/el/sfx_gun85.mp3",
+   "ss": 0.2
+  },
+  {
+   "t": 149.42,
+   "weapon": "tank_gun_76_85",
+   "dist": 0.5,
+   "pan": 0.3,
+   "sample": "lab/audio/el/sfx_gun85.mp3",
+   "ss": 0.2
+  },
+  {
+   "t": 150.82,
+   "weapon": "tank_gun_76_85",
+   "dist": 0.4,
+   "pan": -0.1,
+   "sample": "lab/audio/el/sfx_gun85.mp3",
+   "ss": 0.2
+  },
+  {
+   "t": 152.22,
+   "weapon": "tank_gun_76_85",
+   "dist": 0.5,
+   "pan": 0.2,
+   "sample": "lab/audio/el/sfx_gun85.mp3",
+   "ss": 0.2
+  },
+  {
+   "t": 170.17,
+   "weapon": "tank_gun_76_85",
+   "dist": 0.1,
+   "pan": 0.15,
+   "sample": "lab/audio/el/sfx_gun85.mp3",
+   "ss": 0.2
+  },
+  {
+   "t": 172.57,
+   "weapon": "tank_gun_76_85",
+   "dist": 0.3,
+   "pan": -0.3,
+   "sample": "lab/audio/el/sfx_gun85.mp3",
+   "ss": 0.2
+  },
+  {
+   "t": 174.97,
+   "weapon": "tank_gun_76_85",
+   "dist": 0.15,
+   "pan": 0.1,
+   "sample": "lab/audio/el/sfx_gun85.mp3",
+   "ss": 0.2
+  }
+ ],
+ "impacts": [
+  {
+   "t": 135.12,
+   "dist": 0.5,
+   "pan": -0.3
+  },
+  {
+   "t": 136.92,
+   "dist": 0.6,
+   "pan": 0.4
+  },
+  {
+   "t": 149.92,
+   "dist": 0.6,
+   "pan": 0.4
+  }
+ ],
+ "mg": [
+  {
+   "t": 134.82,
+   "dur": 1.2,
+   "dist": 0.6,
+   "pan": 0.4
+  },
+  {
+   "t": 136.62,
+   "dur": 1.0,
+   "dist": 0.6,
+   "pan": -0.3
+  }
+ ],
+ "env": {
+  "wind": 1.0,
+  "battle_far": 1.0
+ },
+ "samples": [
+  {
+   "file": "lab/audio/el/sfx_turret.mp3",
+   "t": 167.8,
+   "ss": 2.0,
+   "dur": 3.4,
+   "bus": "weapon",
+   "gain_db": -8,
+   "pan": 0.15,
+   "fi": 0.3,
+   "fo": 0.4,
+   "what": "putar turret, klunk ±169,6"
+  },
+  {
+   "file": "lab/audio/el/sfx_elev.mp3",
+   "t": 170.9,
+   "ss": 0.3,
+   "dur": 2.2,
+   "bus": "weapon",
+   "gain_db": -10,
+   "pan": 0.15,
+   "fi": 0.05,
+   "fo": 0.3,
+   "what": "elevasi meriam sebelum tembakan 172,57"
+  }
+ ]
+}

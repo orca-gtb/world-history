@@ -33,6 +33,32 @@ def load(path, ss=0.0, dur=None):
     return np.frombuffer(subprocess.run(a, capture_output=True, check=True).stdout, np.float32).copy()
 
 
+def trim_sil(x, thr_db=-45):
+    h = 480; n = len(x) // h
+    if n == 0: return x
+    db = 10 * np.log10(np.mean(x[:n * h].reshape(n, h) ** 2, 1) + 1e-12); a = np.where(db > db.max() + thr_db)[0]
+    return x[max(a[0] - 1, 0) * h:min(a[-1] + 2, n) * h] if len(a) else x
+
+
+def sample(path, ss=0.0, dur=None, kind="peak", lvl=0.9, loop_to=None):
+    """Sampel luar (ElevenLabs, lisensi PENDING). kind=peak: transien dinormalkan ke puncak; kind=rms: suara kontinu ke RMS (dBFS)."""
+    x = load(path, ss, dur).astype(np.float64)
+    if loop_to and len(x) < loop_to * SR:                    # sambung berulang dengan crossfade 0,5 dtk
+        xf = int(0.5 * SR); y = x.copy()
+        while len(y) < loop_to * SR:
+            r = np.linspace(0, 1, xf); y = np.concatenate([y[:-xf], y[-xf:] * (1 - r) + x[:xf] * r, x[xf:]])
+        x = y
+    if loop_to: x = x[:int(loop_to * SR)]
+    if kind == "rms": return x / (np.sqrt(np.mean(x ** 2)) + 1e-9) * 10 ** (lvl / 20)
+    return x / (np.max(np.abs(x)) + 1e-9) * lvl
+
+
+def muffle(x):
+    """Preset gaya 'dum' (opsi, BUKAN klaim sejarah): potong frekuensi atas + lunakkan transien, seolah didengar dari jauh/balik tanah."""
+    y = S.lp(x, 700, 4); env = S.lp(np.abs(y), 30, 1) + 1e-4
+    return y / np.maximum(env / (env.max() + 1e-9), 0.25) ** 0.3
+
+
 def pan2(x, p):
     th = (p + 1) * np.pi / 4; return np.stack([x * np.cos(th), x * np.sin(th)]) * np.sqrt(2)
 
@@ -82,7 +108,7 @@ def main():
         x = fades(x, 0.005, 0.06 if a1 < T1 else 0.8); place(bus["vo"], np.stack([x, x]), a0, T0)
     # ---- radio (voice line + efek 1940-an) ----
     for i, r in enumerate(spec.get("radio", [])):
-        y = radio_fx(load(r["file"]), r.get("nation", "su"), seed=11 + i)
+        y = radio_fx(trim_sil(load(r["file"])), r.get("nation", "su"), seed=11 + i, pre=r.get("pre", 0.35), post=r.get("post", 0.45))
         place(bus["radio"], pan2(y, r.get("pan", 0.0)), r["t"], T0)
     # ---- kendaraan: mesin + rantai/roda per kategori/faksi ----
     for k, v in enumerate(spec["vehicles"]):
@@ -91,17 +117,27 @@ def main():
         d = v["t1"] - v["t0"]; dist = v["dist"]
         rpm = lambda x, e=eng, d=d: e["rpm_idle"] + (e["rpm_run"] - e["rpm_idle"]) * min(1, x / 1.5) * (0.92 + 0.08 * np.sin(x * 0.7))
         sp = lambda x, s=v["speed_ms"]: s * min(1, x / 2.0)
-        e = S.lp(S.engine(eng, d, rpm, seed=20 + k), 6000 - 4000 * dist) * 10 ** (-dist * 10 / 20)
-        g = S.lp(S.running_gear(gear, d, sp, seed=30 + k), 7000 - 5000 * dist) * 10 ** (-dist * 14 / 20)
+        sm = v.get("sample", {})
+        e0 = sample(sm["engine"], sm.get("engine_ss", 0), kind="rms", lvl=-16, loop_to=d) if "engine" in sm else S.engine(eng, d, rpm, seed=20 + k)
+        g0 = sample(sm["track"], sm.get("track_ss", 0), kind="rms", lvl=-20, loop_to=d) if "track" in sm else S.running_gear(gear, d, sp, seed=30 + k)
+        e = S.lp(e0, 6000 - 4000 * dist) * 10 ** (-dist * 10 / 20)
+        g = S.lp(g0, 7000 - 5000 * dist) * 10 ** (-dist * 14 / 20)
         place(bus["engine"], fades(pan2(e, v["pan"]), 1.5, 1.5), v["t0"], T0)
         place(bus["track"], fades(pan2(g, v["pan"]), 1.5, 1.5), v["t0"], T0)
     for k, f in enumerate(spec["fire"]):
-        x = S.gun(PROF["weapons"][f["weapon"]], seed=40 + k, dist=f["dist"]) * 10 ** (-f["dist"] * 8 / 20)
+        x = sample(f["sample"], f.get("ss", 0.0), lvl=0.95) if "sample" in f else S.gun(PROF["weapons"][f["weapon"]], seed=40 + k, dist=f["dist"])
+        if "sample" in f: x = S.lp(x, 12000 - 8000 * f["dist"])
+        if f.get("fx") == "muffled": x = muffle(x); x = x * 0.95 / (np.max(np.abs(x)) + 1e-9)
+        x = x * 10 ** (-f["dist"] * 8 / 20)
         place(bus["weapon"], pan2(x, f["pan"]), f["t"], T0)
     for k, f in enumerate(spec["impacts"]):
         place(bus["impact"], pan2(S.explosion(seed=60 + k, dist=f["dist"]) * 10 ** (-f["dist"] * 8 / 20), f["pan"]), f["t"], T0)
     for k, f in enumerate(spec.get("mg", [])):
         place(bus["weapon"], pan2(S.mg_burst(seed=70 + k, dur=f["dur"], dist=f["dist"]) * 0.5, f["pan"]), f["t"], T0)
+    for f in spec.get("samples", []):
+        x = sample(f["file"], f.get("ss", 0.0), f.get("dur"), lvl=0.9) * 10 ** (f.get("gain_db", 0) / 20)
+        if f.get("lp"): x = S.lp(x, f["lp"])
+        place(bus[f["bus"]], fades(pan2(x, f.get("pan", 0.0)), f.get("fi", 0.02), f.get("fo", 0.3)), f["t"], T0)
     bus["env"] += np.stack([S.wind(D, 6), S.wind(D, 9)]) * spec["env"]["wind"]
     bus["env"] += pan2(S.battle_far(D, 7), 0.0) * 0.8 * spec["env"]["battle_far"]
     # ---- kurva mode: m(t) 0 = documentary, 1 = cinematic; intensitas per adegan ----
