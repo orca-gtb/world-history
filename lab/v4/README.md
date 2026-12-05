@@ -4,6 +4,7 @@ Batas: tidak mengubah `src/` (rig v2 hanya diimpor), tidak menyentuh registry pr
 
 ## Artileri (`artillery/`)
 - `gun.tsx`: mesin parametrik tampak samping (cm, titik asal = tanah di bawah as roda): recoil, hop, kilatan, asap.
+- `bm13.tsx`: BM-13N di Studebaker US6, **diukur** dari gambar teknik tampak samping (ref #224, tidak di-commit). Skala dari ban 7.50-20 + wheelbase 148 in (1 unit = 1,16 cm); rel terukur 506 cm vs 5 m di manual. Rel berputar di pivot belakang, penopang elevasi tetap di dudukan, roket hilang satu per satu saat ripple.
 - `specs.ts`: 22 meriam (12 Jerman, 9 Soviet, bonus BM-13). Dimensi dari Wikipedia (URL per spek), bentuk detail = perkiraan ±10%.
   - Tanpa foto referensi: NbW 42, PM-38, MT-13. Panjang laras PM-38 belum dicek ulang.
 - `render_arty.mjs`: `sheet.png` + strip 48/32 px; `--anim` siklus tembak; `--demo` demo baterai 24 dtk (`demo_scene.json`).
@@ -13,11 +14,18 @@ Batas: tidak mengubah `src/` (rig v2 hanya diimpor), tidak menyentuh registry pr
   - Belum ada: helm Brodie Inggris, art MP 40 (smock sementara pakai Kar 98k).
 - `render_inf.mjs`: `sheet.png`; `--demo` demo regu 16 dtk (`inf_demo.json`).
 
+## Efek ledakan lapangan (`fx/`)
+- `blast.tsx`: `FieldBlast` per medan (`field`, `road`, `marsh`, `forest`, `river`): kilatan, cincin kejut, inti kolom + 9 jari semburan, partikel balistik, serpihan kayu, kolom air + riak, awan debu yang terbawa angin, kawah.
+- `render_fx.tsx` + `fx_demo.json`: 4 medan Bagration (hutan pinus/birch, ladang barley + jalan tanah, rawa + jalan log, tepi sungai), 11 tumbukan 14 dtk, kamera meluncur tanpa zoom.
+- `BAGRATION-TERRAIN.md`: riset medan bersumber + daftar yang TIDAK ditemukan.
+
 ## Jalankan
 ```
 node lab/v4/artillery/render_arty.mjs --demo
 python3 lab/audio/demo_arty.py lab/v4/artillery/demo_scene.json lab/v4/out/arty/demo_silent.mp4 out/lab-audio/demo_arty
 node lab/v4/infantry/render_inf.mjs --demo
 python3 lab/audio/demo_arty.py lab/v4/infantry/inf_demo.json lab/v4/out/inf/demo_silent.mp4 out/lab-audio/demo_inf demo_inf
+node lab/v4/fx/render_fx.mjs --demo
+python3 lab/audio/demo_arty.py lab/v4/fx/fx_demo.json lab/v4/out/fx/demo_silent.mp4 out/lab-audio/demo_fx demo_fx
 ```
 Output ke `lab/v4/out/` dan `out/` (tidak di-commit).

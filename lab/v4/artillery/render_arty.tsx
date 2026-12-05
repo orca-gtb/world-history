@@ -48,7 +48,7 @@ const Cell: React.FC<{ S: Spec; w: number; h: number; k: number; t?: number; fir
             {!S.tubes && <Smoke x={mz[0] * 0.6} y={8} since={since - 0.05} size={Math.max(30, S.barrel.d1 * 2)} drift={10} seed={i + 3} color="#c8b99c" />}
           </g>;
         })}
-        <GunView S={S} t={t} fires={tubesFire.length ? [] : fires} />
+        <GunView S={S} t={t} fires={tubesFire.length ? [] : fires} loaded={S.custom ? 16 - fires.filter((f) => f <= t).length * 2 : undefined} />
         {S.tubes && fires.map((f, i) => { const since = t - f; if (since < 0 || since > 0.12) return null;
           return <g key={"rf" + i} transform={`translate(${F(mz[0])},${F(-mz[1])}) rotate(${F(-S.elev)})`} opacity={1 - since / 0.12}><circle r={30} fill="#ffcf73" opacity={0.5} /><circle r={14} fill="#fff0c0" /></g>; })}
       </g>
@@ -127,7 +127,7 @@ export function demoSVG(t: number) {
               <Smoke x={mz[0]} y={mz[1]} since={since} size={Math.max(40, S.barrel.d1 * 3)} drift={35} seed={j + 1 + i * 9} />
               {!S.tubes && <Smoke x={mz[0] * 0.55} y={10} since={since - 0.04} size={Math.max(50, S.barrel.d1 * 2.6)} drift={15} seed={j + 3} color="#b8a888" />}
             </g>; })}
-            <GunView S={S} t={t} fires={S.tubes ? [] : fires} />
+            <GunView S={S} t={t} fires={S.tubes ? [] : fires} loaded={S.custom ? 16 - fires.filter((f) => f <= t).length : undefined} />
             {S.tubes && fires.map((f, j) => { const since = t - f; if (since < 0 || since > 0.12) return null;
               return <g key={"rf" + j} transform={`translate(${F(mz[0])},${F(-mz[1])}) rotate(${F(-S.elev)})`} opacity={1 - since / 0.12}><circle r={40} fill="#ffcf73" opacity={0.5} /><circle r={18} fill="#fff0c0" /></g>; })}
             {/* roket BM-13: garis lintasan singkat setelah ripple */}

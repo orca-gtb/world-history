@@ -4,6 +4,7 @@
 // Geometri lain (tinggi trunnion, panjang trail, bentuk perisai, roda) = PERKIRAAN ±10% dari proporsi foto referensi Nanda
 // (foto tidak dijiplak, tidak di-commit). Elevasi tampilan dipilih supaya siluet terbaca, bukan klaim posisi tembak tertentu.
 import type { Spec, Side, WheelType } from "./gun";
+import { BM_PIVOT_CM, BM_MUZZLE, BM_BOX } from "./bm13";
 
 const W = (r: number, type: WheelType, n = 8, x = 0) => ({ r, type, n, x });
 const wiki = (slug: string) => `https://en.wikipedia.org/wiki/${slug}`;
@@ -178,13 +179,14 @@ export const SPECS: Spec[] = [
     prov: "TANPA foto referensi (belum dikirim); bentuk dari deskripsi umum + panjang laras Wikipedia" }),
 
   // ───────────── BONUS (tidak di daftar) ─────────────
-  base({ id: "bm13", name: "BM-13 Katyusha (bonus)", side: "su", cal: "132 mm", role: "peluncur roket di truk",
-    wheel: W(48, "tyre", 6, 120), carriage: "platform",
-    extras: [[[-260, 30], [230, 30], [230, 95], [-260, 95]], [[120, 95], [230, 95], [240, 210], [140, 230], [120, 200]], [[-102.0, 48.0],[-116.1, 81.9],[-150.0, 96.0],[-183.9, 81.9],[-198.0, 48.0],[-183.9, 14.1],[-150.0, 0.0],[-116.1, 14.1]], [[-187.0, 48.0],[-201.1, 81.9],[-235.0, 96.0],[-268.9, 81.9],[-283.0, 48.0],[-268.9, 14.1],[-235.0, 0.0],[-201.1, 14.1]]],
-    lower: [[-250, 95], [80, 95], [60, 140], [-220, 140]], trunnion: [-150, 150], cradle: { x0: 0, x1: 380, h: 12, y: -4 },
-    barrel: { bk: -10, L: 500, d0: 14, d1: 14, breech: 0, bh: 0 }, tubes: { n: 4, d: 14, len: 500 },
-    elev: 12, elevMax: 45, recoil: 0, recoilTau: 0.3, dims: { note: "rel peluncur 16 roket di truk ZiS-6 / Studebaker" }, src: [wiki("Katyusha_rocket_launcher")],
-    prov: "bonus, tidak ada di daftar Nanda; truk disederhanakan, perkiraan" }),
+  base({ id: "bm13", name: "BM-13N Katyusha (Studebaker US6)", side: "su", cal: "132 mm", role: "peluncur roket 16 rel di truk",
+    carriage: "platform", custom: "bm13", trunnion: BM_PIVOT_CM, cradle: { x0: 0, x1: 0, h: 0 },
+    barrel: { bk: 0, L: BM_MUZZLE.L, my: BM_MUZZLE.my, d0: 14, d1: 14, breech: 0, bh: 0 }, tubes: { n: 2, d: 14, len: 0 },
+    extras: [[[BM_BOX.x0, 0], [BM_BOX.x1, 0], [BM_BOX.x1, BM_BOX.top], [BM_BOX.x0, BM_BOX.top]]],
+    elev: 25, elevMax: 45, recoil: 0, recoilTau: 0.3,
+    dims: { rails: 16, rail_m: "5 (manual BM-13NM); terukur 5,06", wheelbase_m: "3.76 (US6 148 in)", tyre: "7.50-20", length_m: "≈6.6 terukur", elev: "0..45" },
+    src: [wiki("Katyusha_rocket_launcher"), wiki("Studebaker_US6_2½-ton_6×6_truck"), "https://en.valka.cz/topic/view/85996"],
+    prov: "DIUKUR dari gambar teknik tampak samping (ref Nanda #224), skala dari ban 7.50-20 + wheelbase 148 in; detail kecil ±5%" }),
 ];
 
 export const BY_ID: Record<string, Spec> = Object.fromEntries(SPECS.map((s) => [s.id, s]));

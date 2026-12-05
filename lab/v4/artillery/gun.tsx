@@ -3,6 +3,7 @@
 // berwarna faksi, dengan bagian bergerak: elevasi laras, recoil laras, lompatan kecil meriam ringan, kilatan + asap moncong.
 // Tidak ada marking/lambang (aturan CLAUDE.md). Gambar referensi tidak dijiplak: geometri disusun dari dimensi + proporsi (lihat specs.ts).
 import React from "react";
+import { BM13View } from "./bm13";
 
 export type Side = "de" | "su" | "al";
 export type WheelType = "spoke" | "holes" | "tyre" | "cast" | "disc";
@@ -16,12 +17,13 @@ export type Spec = {
   base?: { x0: number; x1: number; h: number; feet?: number[] };             // cruciform/platform: balok dasar + kaki
   trunnion: [number, number];                                                 // poros elevasi (x, tinggi)
   cradle: { x0: number; x1: number; h: number; y?: number };                 // blok buaian di bingkai laras (tidak recoil)
-  barrel: { bk: number; L: number; d0: number; d1: number; breech: number; bh: number; brake?: { l: number; d: number } };
+  barrel: { bk: number; L: number; d0: number; d1: number; breech: number; bh: number; brake?: { l: number; d: number }; my?: number };
   cyls?: Cyl[];
   shield?: number[][];                                                        // poligon perisai (bingkai kereta, tidak berputar)
   tubes?: { n: number; d: number; len: number };                              // peluncur roket (Nebelwerfer)
   track?: { x0: number; x1: number; h: number; n: number };                   // B-4
   extras?: number[][][];                                                      // poligon tambahan statis (dudukan, alat bidik, dll.)
+  custom?: "bm13";                                                           // gambar khusus (truk BM-13N, lihat bm13.tsx)
   elev: number; elevMax: number; recoil: number; hop?: number; recoilTau?: number;
   dims: Record<string, number | string>; src: string[]; prov: string;
 };
@@ -54,7 +56,7 @@ export const barrelPt = (S: Spec, elev: number, x: number, y: number): [number, 
   const [tx, th] = S.trunnion, c = Math.cos(elev * D), s = Math.sin(elev * D);
   return [tx + x * c - y * s, th + x * s + y * c];
 };
-export const muzzle = (S: Spec, elev: number, rec = 0) => barrelPt(S, elev, S.barrel.L - S.barrel.bk - rec, 0);
+export const muzzle = (S: Spec, elev: number, rec = 0) => barrelPt(S, elev, S.barrel.L - S.barrel.bk - rec, S.barrel.my ?? 0);
 
 const Wheel: React.FC<{ x: number; r: number; type: WheelType; n: number; c: typeof TINT.de; far?: boolean }> = ({ x, r, type, n, c, far }) => {
   const body = far ? c.dark : c.fill, tyreW = type === "tyre" ? r * 0.24 : type === "spoke" ? r * 0.08 : r * 0.12;
@@ -72,8 +74,9 @@ const Wheel: React.FC<{ x: number; r: number; type: WheelType; n: number; c: typ
 };
 
 /** Tampilan meriam. Koordinat SVG: 1 unit = 1 cm, y SVG = -tinggi. Pakai transform luar untuk posisi/skala. */
-export const GunView: React.FC<{ S: Spec; t?: number; fires?: number[]; elev?: number; flip?: boolean; showFlash?: boolean }> = ({ S, t = 0, fires = [], elev, showFlash = true }) => {
+export const GunView: React.FC<{ S: Spec; t?: number; fires?: number[]; elev?: number; flip?: boolean; showFlash?: boolean; loaded?: number }> = ({ S, t = 0, fires = [], elev, showFlash = true, loaded }) => {
   const c = TINT[S.side], st = gunState(S, t, fires, elev), e = st.elev, B = S.barrel;
+  if (S.custom === "bm13") return <BM13View S={S} c={c} elev={e} loaded={loaded} />;
   const bp = (x: number, y: number) => barrelPt(S, e, x, y);
   const rectB = (x0: number, x1: number, y0: number, y1: number) => [bp(x0, y0), bp(x1, y0), bp(x1, y1), bp(x0, y1)];
   const r0 = -B.bk - st.rec;                                       // ujung belakang laras (ikut recoil)

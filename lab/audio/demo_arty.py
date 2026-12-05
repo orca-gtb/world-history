@@ -24,17 +24,26 @@ def main():
     bus["env"] += np.stack([S.wind(D, 6), S.wind(D, 9)]) * 0.05
     bus["env"] += pan2(S.battle_far(D, 7), 0.0) * 0.25
     # ducking latar saat komando (bukan transien senjata yang baru meledak: komando ditaruh di sela tembakan)
-    vo = bus["vo"].mean(0); ev = env_follow(vo); pres = np.clip(ev / (np.percentile(ev[ev > 1e-4], 50) + 1e-9), 0, 1)
-    for b in ["weapon", "impact", "env"]: bus[b] = bus[b] * 10 ** (-6 * pres / 20)
+    vo = bus["vo"].mean(0); has_vo = bool(np.abs(vo).max() > 1e-4)
+    if has_vo:
+        ev = env_follow(vo); pres = np.clip(ev / (np.percentile(ev[ev > 1e-4], 50) + 1e-9), 0, 1)
+        for b in ["weapon", "impact", "env"]: bus[b] = bus[b] * 10 ** (-6 * pres / 20)
     mix = fades(sum(bus.values()), 0.3, 0.8)
     _w(f"{OUT}/pre.wav", mix); gain = -14.0 - _lufs(f"{OUT}/pre.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/pre.wav", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=0", "-ar", str(SR), "-c:a", "pcm_s24le", f"{OUT}/mix.wav"], check=True)
+    for _ in range(3):   # limiter memangkas transien -> ukur ulang dan koreksi gain (materi ledakan padat)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/pre.wav", "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=0", "-ar", str(SR), "-c:a", "pcm_s24le", f"{OUT}/mix.wav"], check=True)
+        d = -14.0 - _lufs(f"{OUT}/mix.wav")
+        if abs(d) < 0.4: break
+        gain += d
     # QC: margin komando vs latar pada pita bicara (300–4000 Hz), hanya saat komando aktif
-    hop = int(0.05 * SR); vdb = band_db(vo, hop); bed = sum(bus[b] for b in ["weapon", "impact", "env"]).mean(0); bdb = band_db(bed, hop)
-    act = vdb > (vdb.max() - 25); mg = (vdb - bdb)[act]
-    qc = {"lufs_I": _lufs(f"{OUT}/mix.wav"), "true_peak_dBTP": _tp(f"{OUT}/mix.wav"),
-          "command_margin_db": {"p5": round(float(np.percentile(mg, 5)), 1), "median": round(float(np.median(mg)), 1), "target_p5": 6.0}}
-    qc["pass"] = bool(abs(qc["lufs_I"] + 14) <= 1 and qc["true_peak_dBTP"] <= -1 and qc["command_margin_db"]["p5"] >= 6)
+    qc = {"lufs_I": _lufs(f"{OUT}/mix.wav"), "true_peak_dBTP": _tp(f"{OUT}/mix.wav"), "command_margin_db": "n/a (tanpa komando)"}
+    ok_margin = True
+    if has_vo:
+        hop = int(0.05 * SR); vdb = band_db(vo, hop); bed = sum(bus[b] for b in ["weapon", "impact", "env"]).mean(0); bdb = band_db(bed, hop)
+        act = vdb > (vdb.max() - 25); mg = (vdb - bdb)[act]
+        qc["command_margin_db"] = {"p5": round(float(np.percentile(mg, 5)), 1), "median": round(float(np.median(mg)), 1), "target_p5": 6.0}
+        ok_margin = qc["command_margin_db"]["p5"] >= 6
+    qc["pass"] = bool(abs(qc["lufs_I"] + 14) <= 1 and qc["true_peak_dBTP"] <= -1 and ok_margin)
     json.dump(qc, open(f"{OUT}/qc.json", "w"), indent=1); print(json.dumps(qc, indent=1))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", f"{OUT}/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", f"{OUT}/{NAME}.mp4"], check=True)

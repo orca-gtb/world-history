@@ -59,9 +59,10 @@ Catatan jujur:
 
 ## Demo bersuara (mesin: `demo_arty.py`)
 `python3 lab/audio/demo_arty.py SCENE.json VIDEO_SENYAP.mp4 OUTDIR [NAMA]`
-- Latar diduck −6 dB saat komando. QC: LUFS −14 ±1, TP ≤ −1 dBTP, margin komando p5 ≥ 6 dB.
+- Latar diduck −6 dB saat komando (kalau ada). Loudness dikoreksi ulang setelah limiter (maks 3 putaran). QC: LUFS −14 ±1, TP ≤ −1 dBTP, margin komando p5 ≥ 6 dB.
 
 | Demo | Scene | LUFS | TP | Margin p5 / median | Status |
 |---|---|---|---|---|---|
 | Baterai artileri (24 dtk) | `lab/v4/artillery/demo_scene.json` | −14,4 | −1,4 | 15,8 / 32,5 dB | PASS |
 | Regu infanteri (16 dtk) | `lab/v4/infantry/inf_demo.json` | −14,3 | −1,5 | 11,6 / 29,6 dB | PASS |
+| Ledakan 4 medan (14 dtk) | `lab/v4/fx/fx_demo.json` | −14,6 | −1,3 | n/a (tanpa komando) | PASS |

@@ -1,0 +1,347 @@
+{
+ "_note": "Demo lab efek ledakan lapangan di 4 medan Bagration (hutan, ladang+jalan tanah, rawa+jalan log, sungai). Riset: BAGRATION-TERRAIN.md. Satu sumber waktu gambar+suara. Suara ElevenLabs = lisensi pending, LAB SAJA.",
+ "dur": 14.0,
+ "fps": 30,
+ "world": 3000,
+ "ground": 560,
+ "zones": [
+  {
+   "x0": 0,
+   "x1": 760,
+   "t": "forest"
+  },
+  {
+   "x0": 760,
+   "x1": 1640,
+   "t": "field"
+  },
+  {
+   "x0": 1640,
+   "x1": 2440,
+   "t": "marsh"
+  },
+  {
+   "x0": 2440,
+   "x1": 3000,
+   "t": "river"
+  }
+ ],
+ "roads": [
+  {
+   "x0": 1000,
+   "x1": 1320,
+   "t": "dirt"
+  },
+  {
+   "x0": 1900,
+   "x1": 2250,
+   "t": "logs"
+  }
+ ],
+ "impacts": [
+  {
+   "t": 1.2,
+   "x": 420,
+   "terrain": "forest",
+   "R": 26
+  },
+  {
+   "t": 2.4,
+   "x": 650,
+   "terrain": "forest",
+   "R": 30
+  },
+  {
+   "t": 3.6,
+   "x": 900,
+   "terrain": "field",
+   "R": 32
+  },
+  {
+   "t": 4.4,
+   "x": 1150,
+   "terrain": "road",
+   "R": 30
+  },
+  {
+   "t": 5.6,
+   "x": 1450,
+   "terrain": "field",
+   "R": 36
+  },
+  {
+   "t": 6.8,
+   "x": 1800,
+   "terrain": "marsh",
+   "R": 32
+  },
+  {
+   "t": 7.6,
+   "x": 2050,
+   "terrain": "road",
+   "R": 30
+  },
+  {
+   "t": 8.8,
+   "x": 2300,
+   "terrain": "marsh",
+   "R": 36
+  },
+  {
+   "t": 10.2,
+   "x": 2500,
+   "terrain": "river",
+   "R": 34
+  },
+  {
+   "t": 11.4,
+   "x": 2700,
+   "terrain": "river",
+   "R": 30
+  },
+  {
+   "t": 12.6,
+   "x": 2800,
+   "terrain": "river",
+   "R": 36
+  }
+ ],
+ "audio": [
+  {
+   "t": 0.4,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": -0.32,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 1.2,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -3.0,
+   "pan": -0.32,
+   "fo": 1.2
+  },
+  {
+   "t": 1.6,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": -0.16,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 2.4,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -2.0,
+   "pan": -0.16,
+   "fo": 1.2
+  },
+  {
+   "t": 2.8,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": -0.03,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 3.6,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -1.5,
+   "pan": -0.03,
+   "fo": 1.2
+  },
+  {
+   "t": 3.6,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": 0.13,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 4.4,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -2.0,
+   "pan": 0.13,
+   "fo": 1.2
+  },
+  {
+   "t": 4.8,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": 0.26,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 5.6,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -0.5,
+   "pan": 0.26,
+   "fo": 1.2
+  },
+  {
+   "t": 6.0,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": 0.42,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 6.8,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -1.5,
+   "pan": 0.42,
+   "fo": 1.2,
+   "lp": 1600
+  },
+  {
+   "t": 6.8,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": 0.55,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 7.6,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -2.0,
+   "pan": 0.55,
+   "fo": 1.2
+  },
+  {
+   "t": 8.0,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": 0.59,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 8.8,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -0.5,
+   "pan": 0.59,
+   "fo": 1.2,
+   "lp": 1600
+  },
+  {
+   "t": 9.4,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": 0.56,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 10.2,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -1.0,
+   "pan": 0.56,
+   "fo": 1.2,
+   "lp": 2600
+  },
+  {
+   "t": 10.6,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": 0.62,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 11.4,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -2.0,
+   "pan": 0.62,
+   "fo": 1.2,
+   "lp": 2600
+  },
+  {
+   "t": 11.8,
+   "file": "lab/audio/el2/incoming.mp3",
+   "ss": 0.25,
+   "dur": 0.85,
+   "bus": "env",
+   "gain_db": -16,
+   "pan": 0.61,
+   "fi": 0.15,
+   "fo": 0.08,
+   "lp": 3000
+  },
+  {
+   "t": 12.6,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 3.2,
+   "bus": "impact",
+   "gain_db": -0.5,
+   "pan": 0.61,
+   "fo": 1.2,
+   "lp": 2600
+  }
+ ]
+}
