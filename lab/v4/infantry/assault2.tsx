@@ -178,15 +178,19 @@ export function frameSVG(t: number, labels = true) {
       if (a < 0.35) fxN.push(<g key={"hp" + c.id + w.t} opacity={1 - a / 0.35}>{[0, 1, 2, 3].map((i) => <circle key={i} cx={wx + c.dir * (6 + 30 * a) * (0.5 + hash(i + w.t))} cy={wy - 10 * a * hash(i * 3 + w.t)} r={(2 + 8 * a) * (0.6 + hash(i + 1))} fill="#8e8574" />)}</g>);
       if (labels && a < 2.2 && (!isBl || blT.includes(w.t))) { const k = isBl ? 0 : f.wounds.indexOf(w); tags.push(<g key={"tg" + c.id + w.t} opacity={a < 1.8 ? 1 : (2.2 - a) / 0.4}><rect x={wx - 26} y={sy - 125 * s - 26 - 18 * k} width={52} height={16} rx={3} fill="#2a2620" opacity={0.75} /><text x={wx} y={sy - 125 * s - 14 - 18 * k} textAnchor="middle" fontFamily="DejaVu Sans, Arial" fontSize={11} fill="#f2ead8">{isBl ? "ledakan" : PART_ID[w.part]}</text></g>); }
     }
-    // MG 42: muzzle nyata dari rig untuk tracer
-    if (c.id === "G2" && b.butt) {
-      const mz = reflect(b, add(b.butt, [Math.cos(b.wAng * Math.PI / 180) * 124, Math.sin(b.wAng * Math.PI / 180) * 124]));
-      for (const e of shots().filter((e) => e.id === "G2" && e.tracer)) {
-        const a = t - e.t, mx = f.x + c.dir * mz[0], my = -b.lift + mz[1], fl = Math.abs(mx - e.tx) / VEL.mg42, p = a / fl;
-        if (a < 0 || p > 1.15) continue; const p0 = Math.max(0, p - 0.22), p1 = Math.min(1, p), ty = -e.ty;
-        tracers.push(<line key={"tc" + e.i} x1={X(mx + (e.tx - mx) * p0)} y1={L(0) + (my + (ty - my) * p0) * px} x2={X(mx + (e.tx - mx) * p1)} y2={L(0) + (my + (ty - my) * p1) * px} stroke="#ffd98a" strokeWidth={2.4} strokeLinecap="round" opacity={0.92} />);
-      }
-    }
+  }
+  // lesatan peluru (permintaan Nanda 5 Des 2026): garis tipis yang melesat secepat aslinya.
+  // Panjang garis = jarak tempuh peluru selama seperempat durasi frame (rana 90°): MG 42 740 m/dtk @30 fps ≈ 6 m.
+  // Jadi tiap peluru hanya tampak 2–4 frame, seperti kamera sungguhan. Tracer MG 42 (tiap peluru ke-3) lebih terang.
+  const SHUT = 0.25 / FPS;   // rana 90° (film aksi): garis ±6 m, tetap tipis
+  for (const e of shots()) {
+    const a = t - e.t, v = VEL[e.weapon], fl = Math.abs(e.tx - e.x) / v; if (a < 0 || a > fl + SHUT) continue;
+    const p1 = Math.min(1, a / fl), p0 = Math.max(0, (a - SHUT) / fl); if (p1 - p0 < 0.002) continue;
+    const P = (q: number): [number, number] => [X(e.x + (e.tx - e.x) * q), L(0) - (e.y + (e.ty - e.y) * q) * px];
+    const [x0, y0] = P(p0), [x1, y1] = P(p1), gid = `bl${e.id}${e.i}`, tr = e.tracer;
+    tracers.push(<g key={"bs" + e.id + e.i}><defs><linearGradient id={gid} gradientUnits="userSpaceOnUse" x1={x0} y1={y0} x2={x1} y2={y1}>
+      <stop offset="0" stopColor={tr ? "#ffb347" : "#fff6dc"} stopOpacity={0} /><stop offset="1" stopColor={tr ? "#ffe2a0" : "#fff6dc"} stopOpacity={tr ? 0.95 : 0.6} /></linearGradient></defs>
+      <line x1={x0} y1={y0} x2={x1} y2={y1} stroke={`url(#${gid})`} strokeWidth={tr ? 1.5 : 0.9} strokeLinecap="round" /></g>);
   }
   // titik kena: tanah (Soviet), bata/plester (Jerman), percikan pantul
   for (const im of impacts()) { const a = t - im.t; if (a < 0 || a > 0.45) continue; const gx = X(im.x), k = im.t * 31;

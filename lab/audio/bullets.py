@@ -62,6 +62,34 @@ def whiz_resep(seed):
     return l1 * env * 0.9 + l2 * 0.7, pre
 
 
+def tv_lp(x, fc):
+    """low-pass 2-kutub dengan cutoff berubah tiap blok 64 sampel (pita LEBAR, bukan nada)."""
+    y = np.zeros(len(x)); z = None
+    for i in range(0, len(x), 64):
+        b, a = signal.butter(2, float(np.clip(fc[i], 150, SR * 0.45)), fs=SR)
+        if z is None: z = signal.lfilter_zi(b, a) * 0
+        y[i:i + 64], z = signal.lfilter(b, a, x[i:i + 64], zi=z)
+    return y
+
+
+def whiz_nyata(seed, miss=2.0):
+    """Lesatan peluru versi 'nyata' (perbaikan 5 Des 2026: desing lama terdengar seperti anak ayam).
+    Penyebab bunyi anak ayam: komponen NADA (sinus / bandpass Q tinggi) yang meluncur turun = cicitan.
+    Peluru supersonik yang lewat dekat telinga aslinya: RETAK tajam (gelombang-N < 1 ms) lalu desis udara pita lebar
+    "ffft" yang cepat meredup. Jadi di sini tidak ada nada sama sekali:
+      1. desis datang 60 ms sebelum lintasan (noise, low-pass naik 3 -> 9 kHz),
+      2. retak supersonik di titik lintas (crack()),
+      3. desis pergi: low-pass turun 9 kHz -> ±900 Hz dalam ±0,1 dtk (kesan Doppler tanpa cicit)."""
+    r = S.rng(seed); pre = 0.06; n = int((pre + 0.2) * SR); t = np.arange(n) / SR - pre
+    dk = 0.035 * (0.8 + 0.5 * r.random())
+    fc = np.where(t < 0, 3000 + 6000 * np.exp(t / 0.03), 900 + 8000 * np.exp(-t / dk))
+    env = np.where(t < 0, 0.55 * np.exp(t / 0.018), np.exp(-t / (dk * 1.3)))
+    nz = S.hp(tv_lp(r.standard_normal(n), fc), 250); nz /= (np.abs(nz).max() + 1e-9)
+    y = nz * env * 0.55; c = crack(seed, miss); i0 = int(pre * SR); m = min(len(c), n - i0)
+    y[i0:i0 + m] += c[:m] * 1.0
+    return y, pre
+
+
 def crack(seed, miss=2.0):
     """retak supersonik: gelombang-N sangat pendek + pantulan tanah + tamparan lingkungan pendek."""
     r = S.rng(seed); n = int(0.09 * SR); y = np.zeros(n)
@@ -157,13 +185,12 @@ def build(sc, mode, seed=1):
             continue
         if mode == "fisik":
             tc = s["t"] + Dm / v
-            if not subsonic: add(out, crack(int(h * 1e6), miss), tc, g * 0.95, pan0 * 0.2); n_crk += 1
-            z = zip_by(int(h * 1e6) + 3, tumble=False); add(out, z, tc - 0.16, g * (0.6 if subsonic else 0.28), pan0, pan1); n_zip += 1
+            n_crk += 1
+            z, pre = whiz_nyata(int(h * 1e6) + 3, miss); add(out, z, tc - pre, g * 0.9, pan0 * 0.6, pan1 * 0.6); n_zip += 1
         else:
             gap = 0.10 + 0.25 * min(1.0, Dm / 80) + 0.04 * rng.random()
-            z = zip_by(int(h * 1e6) + 3, f_hi=3800 + 900 * rng.random(), f_lo=1100 + 500 * rng.random())
-            add(out, z, s["t"] + gap - 0.16, g, pan0, pan1); n_zip += 1
-            if not subsonic: add(out, crack(int(h * 1e6), miss), s["t"] + gap, g * 0.3, pan0 * 0.2)
+            z, pre = whiz_nyata(int(h * 1e6) + 3, miss)
+            add(out, z, s["t"] + gap - pre, g * 0.9, pan0 * 0.6, pan1 * 0.6); n_zip += 1; n_crk += 1
     for k, m in enumerate(sc["impacts"]):
         Lx, px = lis(m["t"]); dist = abs(m["x"] - Lx) / 100
         if dist > 25: continue

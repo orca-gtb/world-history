@@ -84,7 +84,7 @@ Suara peluru (`bullets.py`), dua versi untuk dibandingkan:
 | `_fisik` | retak peluru dulu → bunyi tembakan menyusul (jarak/343 m/dtk) | urutan fisika untuk pendengar di dekat sasaran: peluru supersonik lebih cepat dari suara |
 
 Rincian `bullets.py`:
-- Desing dibuat dari nada + noise sempit yang turun ±4,2 → 1,4 kHz dalam ±0,1 dtk. Panning bergerak sesuai arah peluru.
+- Desing (sejak 5 Des 2026: `whiz_nyata`, tanpa nada) = desis pita lebar + retak supersonik. Panning bergerak sesuai arah peluru.
 - Desing hanya muncul bila kamera (pendengar) berada di jalur peluru. Peluang per tembakan: MG 0,38, senapan 0,6, PPSh 0,3.
 - Kecepatan moncong (dibulatkan dari Wikipedia): MG 42 ±740, Kar98k ±760, Mosin ±820, PPSh ±490 m/dtk.
 - Tambahan: pantulan, kena tanah, kena bata. Semuanya dari `SCENE.impacts`, jadi waktunya sama dengan debu/serpih bata di gambar.
@@ -211,6 +211,20 @@ Resep dari Nanda (aslinya Web Audio API) diterjemahkan ke Python di `bullets.py`
 | Dipicu acak saat Jerman menembak | ya, hanya tembakan Jerman yang lewat dekat kamera |
 
 Pakai: `MODES=resep python3 lab/audio/bullets.py SCENE VIDEO OUTDIR NAMA` (default tetap `film,fisik`).
+
+### Perbaikan desing "anak ayam" + visual lesatan peluru (5 Des 2026)
+
+Keluhan Nanda: desing peluru terdengar seperti anak ayam. Penyebabnya: desing lama berisi **nada** (sinus + noise pita sempit Q 5–12) yang meluncur turun = cicitan. Peluru supersonik asli yang lewat dekat telinga bunyinya **retak tajam + desis udara pita lebar**, tanpa nada.
+
+| Versi | Isi | Spectral flatness (0 = nada murni, 1 = noise) |
+|---|---|---|
+| lama `film` (`zip_by`) | sinus + noise Q 5, 4,2 → 1,3 kHz | 0,14 |
+| lama `resep` (`whiz_resep`) | noise bandpass Q 8–12, 2200 → 400 Hz | 0,33 |
+| **baru (`whiz_nyata`)** | desis datang (low-pass naik 3 → 9 kHz) + retak gelombang-N + desis pergi (low-pass turun 9 kHz → 900 Hz) | **0,56** |
+
+Mode `film` dan `fisik` kini memakai `whiz_nyata`. Mode `resep` dibiarkan apa adanya untuk perbandingan.
+
+Visual lesatan (`assault2.tsx`): semua tembakan (dua pihak) menggambar garis tipis bergradasi (ekor transparan → kepala terang), lebar 0,9 px. Tracer MG 42 (tiap peluru ke-3) dibuat oranye, lebar 1,5 px. Panjang garis = jarak tempuh peluru selama ¼ frame (rana 90° gaya film aksi). Contoh: MG 42 740 m/dtk @30 fps → ±6 m. Dengan begitu peluru tampak 2–4 frame lalu sampai, secepat kecepatan moncong sebenarnya.
 
 ## Pesawat (lab/v4/aircraft) — status 5 Des 2026
 
