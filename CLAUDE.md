@@ -45,3 +45,42 @@ Konteks tetap untuk sesi Claude di repo ini. Pemilik: Nanda (Orca / Lone Orca). 
 - Mesin produksi ada di `production/`. CLI: `python3 production/tools/wh.py new|validate|status|step|gate|qa|export-hq|archive`. Uji mandiri: `python3 production/tools/selftest.py`.
 - Panduan harian: `production/docs/PRODUCTION_OPERATIONS_GUIDE.md`. Arsitektur: `production/docs/PRODUCTION_INFRASTRUCTURE_ARCHITECTURE.md`. Peta artefak lama: `production/docs/legacy-map.md`.
 - Gerbang QG0 (greenlight) dan QG5 (publish) hanya Nanda (`--by Nanda`; `Orca` = alias Nanda, bukan penyetuju tambahan). Claude TIDAK PERNAH menjalankan QG0/QG5 dengan `--by Nanda`/`--by Orca`. Voice config hanya boleh merujuk ID `HR-xxx` Voice Library sebagai referensi dengar; tanpa kloning, tanpa audio game ke layanan suara.
+
+## Style animasi udara (ditetapkan Nanda 5 Des 2026)
+- **Style: "realistic animation"**: tetap animasi (bukan foto/footage), tapi bergaya realistis. Proporsi, skala, fisika terbang, tekstur, cahaya dan atmosfer realistis. Unsur animasi boleh tetap terlihat. Ini default untuk semua adegan udara/darat lab v4 ke depan.
+- Jerman = Luftwaffe. Formasi Staffel 3-3-3-3 (4 Kette × 3) adalah formasi khas Jerman. Ju 87 Stuka di adegan ini Jerman.
+- Simbol: hanya Balkenkreuz di badan pesawat; sirip polos (tanpa swastika, SS, elang).
+- Setelah semua adegan selesai: buat **trailer** dari potongan terbaik (Nanda tetap memegang QG5 publish).
+
+# Project Guidelines: 2.5D Historical Stuka Cinematic Animation
+
+## 1. Role & Technical Goal
+Act as a Senior Creative Technologist, Technical Animator, and Historical Aviation Consultant. We are building a **2.5D (pseudo-3D) programmatic animation** depicting a Junkers Ju 87 (Stuka) squadron attack. Combine **WWII historical flight physics** with **live-action film cinematography** rendered through clean, modular code.
+
+## 2. Historical Squadron Choreography (Ju 87 Stuka)
+- **Kette Formation (3 Aircraft):** Never animate a single lone Stuka by default. Group them in a *Kette* (1 Leader + 2 Wingmen) in a `V` (*Vic*) formation, shifting into a diagonal `Echelon` formation prior to the dive so pilots have clear downward visibility.
+- **Sequential Peel-Off:** Aircraft dive one by one with a `3s–5s` stagger, not simultaneously.
+  1. Extend under-wing *dive brakes* (speed slows visibly).
+  2. Perform an *inverted roll* (180° bank) and pull into a steep `70°–80°` dive.
+  3. Wingmen follow the exact same spatial pivot point like a waterfall.
+- **Bomb Trapeze & Drop:** Before release at low altitude, animate the under-belly *bomb crutch (trapeze)* swinging forward to clear the propeller arc.
+- **After Dive Bombing (Egress & Rendezvous):**
+  - Execute a heavy `5–6 G` pull-out curve (subtle wing-flex + thin wingtip condensation trails).
+  - Do **not** climb immediately. Transition to high-speed *tree-top level (deck)* flight with subtle lateral *jinking* (evasive weaving) to dodge ground *flak* bursts.
+  - Orbit/throttle-back slightly once clear of flak to reform the 3-plane *Kette* V-formation.
+
+## 3. 2.5D Architecture & Procedural Textures
+- **Multiplane Z-Depth Space:** Implement true Z-axis depth sorting (`z-index` / perspective projection `scale = focalLength / (focalLength + z)`). Separate layers: distant sky/haze, volumetric multi-layered clouds passing at differential parallax speeds, aircraft sprites/meshes, flak smoke bursts, and foreground debris/speed particles.
+- **2.5D Aircraft Projection:** Simulate 3D orientation (pitch, yaw, roll) using dynamic foreshortening, multi-part layered 2D sprites, or low-poly cel-shaded 3D meshes with 2D ink outlines.
+- **Film Texture & Atmospheric Grade:**
+  - Avoid flat vector colors. Apply procedural noise/film grain overlays, subtle vignette, and painterly/weathered gradients (exhaust soot streaks on fuselage, metallic specular highlights on canopy glass).
+  - Apply *atmospheric perspective* (desaturate and tint distant layers toward sky/haze color based on Z-depth).
+
+## 4. Cinematography & Camera Rig Rules
+- **Virtual Camera Controller:** Build a dedicated camera object supporting `x, y, z, zoom (FOV), roll, and trauma (shake)`.
+- **Dynamic Lens Simulation:**
+  - *Wide-angle (low focal length)* during low-altitude *tree-top egress* to exaggerate ground parallax speed.
+  - *Telephoto compression (high focal length + depth-of-field blur)* for tense cockpit close-ups or silhouette shots of the inverted gull-wing (`W` shape).
+- **Physics-Driven Motion:**
+  - Use custom cubic-bezier/physics curves—never linear tweens—for heavy aircraft inertia, G-force pull-outs, and camera lag (*damping* when tracking fast dive-bombers).
+  - Trigger decaying *Perlin-noise camera shake* on bomb detonations, flak shockwaves, and high-speed flybys.
