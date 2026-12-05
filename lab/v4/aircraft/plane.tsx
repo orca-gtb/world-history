@@ -15,7 +15,7 @@ export type PlaneSpec = {
   body: Pt[]; canopy?: Pt[][]; wing?: Pt[]; stab?: Pt[]; extra?: { pts: Pt[]; tone: "dark" | "under" | "metal" | "glass" | "upper" }[];
   /** mesin: tunggal di hidung, atau nasel (pesawat bermesin dua, nasel sisi dekat) */
   engines: Engine[];
-  gear: { main: { x: number; y: number; r: number; top: Pt }; tail: { x: number; y: number; r: number; top: Pt }; tri?: false };
+  gear: { main: { x: number; y: number; r: number; top: Pt }; tail: { x: number; y: number; r: number; top: Pt }; tri?: false; /** roda tetap bertutup (Ju 87) */ spat?: Pt[] };
   scheme: Scheme; mark: { fus: Pt; fin?: Pt; r: number };
   /** biplan: sayap atas + bawah sebagai poligon, strut sebagai garis */
   struts?: [Pt, Pt][];
@@ -32,7 +32,7 @@ export function toM(sp: PlaneSpec) {
     extra: sp.extra?.map((e) => ({ tone: e.tone, pts: e.pts.map(f) })),
     engines: sp.engines.map((e) => ({ nac: e.nac.map(f), spinner: e.spinner?.map(f), prop: { x: (e.prop.x - nx) * k, y: (ny - e.prop.y) * k, r: e.prop.r * k, blades: e.prop.blades } })),
     gear: { main: { x: (sp.gear.main.x - nx) * k, y: (ny - sp.gear.main.y) * k, r: sp.gear.main.r * k, top: f(sp.gear.main.top) },
-            tail: { x: (sp.gear.tail.x - nx) * k, y: (ny - sp.gear.tail.y) * k, r: sp.gear.tail.r * k, top: f(sp.gear.tail.top) } },
+            tail: { x: (sp.gear.tail.x - nx) * k, y: (ny - sp.gear.tail.y) * k, r: sp.gear.tail.r * k, top: f(sp.gear.tail.top) }, spat: fp(sp.gear.spat) },
     mark: { fus: f(sp.mark.fus), fin: sp.mark.fin ? f(sp.mark.fin) : undefined, r: sp.mark.r * k },
     struts: sp.struts?.map(([a, b]) => [f(a), f(b)] as [Pt, Pt]) };
 }
@@ -70,7 +70,7 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
   if (wire) return <g fill="none" stroke="#ff2d55" strokeWidth={0.03}><path d={bodyD} />{M.canopy?.map((c, i) => <path key={i} d={smooth(c)} stroke="#0050ff" />)}
     {M.wing && <path d={smooth(M.wing)} stroke="#00a050" />}{M.stab && <path d={smooth(M.stab)} stroke="#00a050" />}
     {M.engines.map((e, i) => <g key={"e" + i}>{e.nac.length ? <path d={smooth(e.nac)} stroke="#ff8c00" /> : null}<line x1={e.prop.x} y1={-e.prop.y - e.prop.r} x2={e.prop.x} y2={-e.prop.y + e.prop.r} stroke="#7a00ff" /></g>)}
-    {[M.gear.main, M.gear.tail].map((w, i) => <circle key={"g" + i} cx={w.x} cy={-w.y} r={w.r} stroke="#7a00ff" />)}</g>;
+    {M.gear.spat && <path d={smooth(M.gear.spat)} stroke="#ff8c00" />}{[M.gear.main, M.gear.tail].map((w, i) => <circle key={"g" + i} cx={w.x} cy={-w.y} r={w.r} stroke="#7a00ff" />)}</g>;
   // batas atas/bawah kamuflase: garis bergelombang di ±40 % tinggi badan
   const zs = M.body.map((p) => p[1]), zTop = Math.max(...zs), zBot = Math.min(...zs), zSplit = zBot + (zTop - zBot) * 0.34;
   let wave = `M-1,${F(-zSplit)}`; for (let i = 0; i <= 40; i++) { const x = (i / 40) * (L + 2) - 1; wave += ` L${F(x)},${F(-(zSplit + 0.05 * Math.sin(x * 2.3) + 0.03 * Math.sin(x * 5.1)))}`; }
@@ -96,7 +96,7 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
     {M.extra?.filter((e) => e.tone !== "glass").map((e, i) => <path key={i} d={smooth(e.pts)} fill={e.tone === "dark" ? "#1e1f1c" : e.tone === "metal" ? "#8d8f88" : e.tone === "under" ? S.low : S.up} opacity={e.tone === "dark" ? 0.85 : 1} />)}
     <rect x={-1} y={-zTop - 3} width={L + 2} height={zTop - zBot + 6} fill={`url(#${id("sh")})`} />
     {/* garis panel: tiap 12 % panjang */}
-    {Array.from({ length: 7 }, (_, i) => <line key={"pl" + i} x1={F(L * (0.14 + i * 0.12))} y1={F(-zTop - 1)} x2={F(L * (0.14 + i * 0.12) + 0.05)} y2={F(-zBot + 1)} stroke={S.line} strokeWidth={0.02} opacity={0.35} />)}
+    {Array.from({ length: 7 }, (_, i) => <line key={"pl" + i} x1={F(L * (0.14 + i * 0.12))} y1={F(-zTop - 1)} x2={F(L * (0.14 + i * 0.12) + 0.05)} y2={F(-zBot + 1)} stroke={S.line} strokeWidth={0.015} opacity={0.14} />)}
     <path d={wave} fill="none" stroke={S.line} strokeWidth={0.012} opacity={0.2} /></g>);
   // lambang
   if (sp.side === "su") { o.push(<Insignia key="mk" side="su" cx={M.mark.fus[0]} cy={-M.mark.fus[1]} r={M.mark.r} era="late" />); if (M.mark.fin) o.push(<Insignia key="mk2" side="su" cx={M.mark.fin[0]} cy={-M.mark.fin[1]} r={M.mark.r * 0.85} era="late" />); }
@@ -111,6 +111,7 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
   if (M.wing) o.push(<path key="wing" d={smooth(M.wing)} fill={mix(S.up, S.low, 0.35)} stroke={S.line} strokeWidth={0.015} />);
   if (M.struts) o.push(<g key="st" stroke="#3a3a30" strokeWidth={0.05} strokeLinecap="round">{M.struts.map(([a, b], i) => <line key={i} x1={F(a[0])} y1={F(-a[1])} x2={F(b[0])} y2={F(-b[1])} />)}</g>);
   o.push(gearN(g.main, "gm", true));
+  if (g.spat && gd > 0.5) o.push(<path key="spat" d={smooth(g.spat)} fill={S.up} stroke={S.line} strokeWidth={0.015} />);
   M.engines.forEach((e, i) => {
     if (e.nac.length) o.push(<path key={"nc" + i} d={smooth(e.nac)} fill={S.up} stroke={S.line} strokeWidth={0.015} />);
     if (e.spinner) o.push(<path key={"sp" + i} d={smooth(e.spinner)} fill={sp.side === "su" ? "#b23a2a" : "#2c3133"} />);

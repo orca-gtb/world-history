@@ -211,3 +211,32 @@ Resep dari Nanda (aslinya Web Audio API) diterjemahkan ke Python di `bullets.py`
 | Dipicu acak saat Jerman menembak | ya, hanya tembakan Jerman yang lewat dekat kamera |
 
 Pakai: `MODES=resep python3 lab/audio/bullets.py SCENE VIDEO OUTDIR NAMA` (default tetap `film,fisik`).
+
+## Pesawat (lab/v4/aircraft) — status 5 Des 2026
+
+Rig pesawat tampak samping dari blueprint kiriman Nanda (batch 1: 18 gambar, 17 pesawat). Titik dibaca manual dari grid zoom (piksel blueprint, ±1 px), dikalibrasi ke panjang resmi (Wikipedia), dicek dengan overlay garis merah di atas blueprint. Blueprint, crop, zoom, overlay **hanya di scratchpad, tidak di-commit**.
+
+Render: `node lab/v4/aircraft/render_air.mjs [id ...]` → `lab/v4/out/air/<id>.png` (60 px/m, semua skala sama) + `<id>_wire.png` (outline untuk overlay).
+
+| id | Pesawat | Panjang (m) | Blueprint | Catatan |
+|---|---|---|---|---|
+| yak9 | Yak-9 | 8,55 | #02 | overlay cocok |
+| yak9p | Yak-9P (1946) | 8,55 | #03 | baling & roda dari rasio Yak-9 |
+| la7 | La-7 | 8,6 | #04 | overlay cocok |
+| la5fn | La-5FN | 8,67 | #05 (profil warna) | roda dari rasio La-7 |
+| il2 | Il-2 | 11,6 | #01 (kecil) | ±8 cm/px |
+| p39 | P-39 (VVS) | 9,2 | #06 | roda tiga (slot tail = roda hidung) |
+| tu2 | Tu-2 | 13,8 | #07 | identifikasi perkiraan; roda perkiraan |
+| pe2 | Pe-2 | 12,66 | #08 | skala blueprint cocok ±2 % |
+| il4 | Il-4 | 14,76 | #09 | roda turun perkiraan |
+| po2 | Po-2 (varian kabin S-2) | 8,17 | #10 | bukan Po-2 kokpit terbuka standar |
+| fw190a8 | Fw 190 A-8 | 9,0 | #11 | overlay cocok |
+| bf109f4 | Bf 109 F-4 | 8,94 | #12 (kecil, dicerminkan) | roda perkiraan |
+| ju87d5 | Ju 87 D-5 | 11,5 | #13 | spat roda tetap; bentang D-5 perlu cek |
+| hs129b2 | Hs 129 B-2 | 9,75 | #14 | |
+| he111 | He 111 H | 16,4 | #15 (gambar padat) | ±2 px |
+| ju88g6 | Ju 88 G-6 | 15,5 (airpages.ru) | #16 (decal sheet buram) | antena FuG 220 belum; roda perkiraan |
+| fw189 | Fw 189 A | 12,03 | #18 (+#17 cek kanopi) | twin-boom: boom dekat + gondola |
+
+Aturan: tanpa swastika/SS/elang; pesawat Jerman hanya Balkenkreuz di badan, sirip polos.
+Sisa: kerangka kanopi, knalpot, antena radar Ju 88, boom jauh Fw 189, animasi terbang (pitch/bank), batch blueprint berikutnya.
