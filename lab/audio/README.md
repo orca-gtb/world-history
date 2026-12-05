@@ -73,3 +73,6 @@ Catatan jujur:
 - Kenapa ganti dari `el2/katyusha.mp3`: spektrogram take EL = desis pita lebar rata tanpa struktur riak. Versi prosedural punya jerit naik per roket (±0,9→2,8 kHz, harmonik ±5,6 kHz), lolongan bertumpuk, derak, lalu dentuman jauh teredam.
 - Demo arty QC: LUFS −14,3 · TP −1,3 dBTP · margin komando p5 15,8 dB · PASS. Salvo RMS −14,2 dB vs tembakan sFH 18 −16,8 dB.
 - Status: desain suara, bukan rekonstruksi rekaman. Belum dibandingkan A/B dengan rekaman arsip berlisensi.
+- **v2 (5 Des 2026, revisi Nanda: v1 "mirip laser")**: dikalibrasi ke 2 rekaman referensi yang diunggah Nanda (YouTube CUDguf8ajqc dan mcaSEPl2GZ8). Rekaman itu hanya DIUKUR (spektrum, pita, nada), tidak disalin/dicampur, dan tidak di-commit.
+  - Temuan ukur: lolongan khas = pita bernada lebar di ±480–530 Hz + harmonik ±1 kHz; energi ref1 per pita 0–200/200–500/500–1k/1–2k/2–4k Hz = 6/33/35/20/5 %. v1 memusatkan jerit di 2,7 kHz + sinus murni, itu penyebab kesan laser.
+  - v2 per pita: 3/29/42/23/2 % (mendekati ref1). Demo arty QC: LUFS −14,2 · TP −1,3 · margin komando p5 15,8 dB · PASS. Salvo RMS −13,9 dB vs sFH 18 −14,8 dB.

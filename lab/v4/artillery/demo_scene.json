@@ -30,7 +30,7 @@
     { "t": 15.95, "file": "lab/audio/el2/comms/ru_ogon.mp3", "bus": "vo", "gain_db": 0, "pan": -0.15 },
     { "t": 16.45, "file": "lab/audio/el2/how152.mp3", "ss": 0.0, "bus": "weapon", "gain_db": 0, "pan": -0.35 },
     { "t": 16.8, "file": "lab/audio/el2/atgun.mp3", "ss": 0.1, "bus": "weapon", "gain_db": -3, "pan": 0.3 },
-    { "t": 18.0, "file": "lab/audio/synth_out/katyusha/salvo.wav", "_src": "prosedural lab/audio/katyusha_synth.py (bebas lisensi)", "bus": "weapon", "gain_db": -3, "pan": 0.45, "fo": 0.8 },
+    { "t": 18.0, "file": "lab/audio/synth_out/katyusha/salvo.wav", "_src": "prosedural lab/audio/katyusha_synth.py (bebas lisensi)", "bus": "weapon", "gain_db": -6, "pan": 0.45, "fo": 0.8 },
     { "t": 21.6, "file": "lab/audio/el2/comms/ru_ura.mp3", "bus": "env", "gain_db": -8, "pan": -0.5, "lp": 3500 },
     { "t": 21.9, "file": "lab/audio/synth_out/katyusha/impacts.wav", "_src": "prosedural, dentuman jauh salvo", "dur": 2.1, "bus": "impact", "gain_db": -6, "pan": 0.6, "fo": 0.6 }
   ]
