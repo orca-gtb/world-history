@@ -1,5 +1,5 @@
 // lab/v4/infantry/inf.tsx — infanteri lab di atas rig v2 (src/ww2/v2 TIDAK diubah, hanya diimpor).
-// Tambahan lab: warna faksi (Jerman abu, Soviet merah, Sekutu biru), mantel panjang (greatcoat/shinel), smock kamuflase
+// Tambahan lab: warna seragam asli + bintang merah di helm Soviet, mantel panjang (greatcoat/shinel), smock kamuflase
 // (TANPA rune/lambang apa pun), dan pose kru artileri: bawa peluru, masukkan peluru (tangan di-override lewat IK).
 import React from "react";
 import { figure, SKINS, toneOf, type Skin, type Tone } from "../../../src/ww2/v2/Soldier";
@@ -7,9 +7,12 @@ import { solveRigScene, type Rig } from "../../../src/ww2/v2/rig2";
 import type { AnimId, Traits } from "../../../src/ww2/v2/gait";
 import { type V, add, ik2, rot, mixHex } from "../../../src/ww2/v2/math";
 import { ARM, TORSO } from "../../../src/ww2/v2/gait";
+import { Insignia } from "../artillery/gun";
 
 export type Side = "de" | "su" | "al";
-export const SIDE_TINT: Record<Side, string> = { de: "#4f565f", su: "#7e261f", al: "#2b4a73" };
+// Warna seragam ASLI (nilai tengah, kain wol pudar beda tiap batch): Jerman feldgrau, Soviet "khaki" gymnastyorka/shinel
+// (hijau-cokelat), US seragam wol OD + jaket M1941 (cokelat-zaitun). Sebelumnya merah/biru = kode faksi (terlalu kaku, kritik Nanda 5 Des 2026).
+export const SIDE_TINT: Record<Side, string> = { de: "#555a50", su: "#6a6845", al: "#6b5f43" };
 
 // mantel: profil badan diperpanjang sampai lutut (t negatif = di bawah pinggul)
 const COAT_DE: Skin["profile"] = [[-38, -14.5, 16.5], [-20, -13.4, 14.4], [-3, -11.6, 12], [14, -10.4, 11.4], [30, -12.4, 14.2], [44, -13.4, 14.6], [53, -10.2, 11.2]];
@@ -83,6 +86,7 @@ export const Inf: React.FC<{ id: string; anim: AnimId; t: number; x: number; y: 
         {body}{camo}
         {shellEl}
         {p.crew && <g fill={c.fill}><circle cx={F(rig.nearHand[0])} cy={F(rig.nearHand[1])} r={3.6} /></g>}
+        {L.side === "su" && (() => { const q = add(rig.head, rot([4.2, -4.6], rig.headAng)); return <Insignia side="su" cx={q[0]} cy={q[1]} r={3.2} />; })()}
       </g>
     </g>);
 };

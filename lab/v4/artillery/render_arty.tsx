@@ -1,7 +1,7 @@
 // lab/v4/artillery/render_arty.tsx — SVG lembar artileri, strip keterbacaan 48/32 px, dan frame animasi tembak. LAB SAJA.
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { GunView, Smoke, gunState, muzzle, barrelPt, TINT, type Spec } from "./gun";
+import { GunView, Smoke, gunState, muzzle, barrelPt, TINT, Insignia, type Spec, type Side } from "./gun";
 import { SPECS, SIDE_LABEL } from "./specs";
 
 const F = (n: number) => Math.round(n * 10) / 10;
@@ -69,7 +69,7 @@ export function sheetSVG(t = 0, anim = false) {
     <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
       <rect width={W} height={H} fill="#f3efe6" />
       <text x={16} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={20} fontWeight={700} fill="#2a2620">Artileri lab v4 · skala seragam {K} px/cm · garis kanan = orang 175 cm</text>
-      <text x={16} y={52} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={12} fill="#4c463b">Abu = Jerman · Merah = Soviet (kode warna faksi, bukan cat asli) · tanpa lambang · geometri perkiraan ±10% (lihat specs.ts) · LAB, belum produksi</text>
+      <text x={16} y={52} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={12} fill="#4c463b">Warna cat asli (perkiraan): Jerman Dunkelgrau RAL 7021 · Soviet hijau 4BO · bintang merah hanya di kendaraan · geometri perkiraan ±10% (lihat specs.ts) · LAB, belum produksi</text>
       {SPECS.map((S, i) => {
         const fires = anim ? firesOf(i) : [];
         const tubeFires = S.tubes ? fires.flatMap((f) => Array.from({ length: S.id === "bm13" ? 8 : S.tubes!.n * 2 }, (_, j) => f + j * (S.id === "bm13" ? 0.12 : 0.28))) : fires;
@@ -146,3 +146,36 @@ export function demoSVG(t: number) {
   return renderToStaticMarkup(el);
 }
 (globalThis as any).ARTY.demoSVG = demoSVG; (globalThis as any).ARTY.demo = DEMO;
+
+// ───────── lembar referensi warna + lambang per faksi (1280x560) ─────────
+export function nationSVG() {
+  const W = 1280, H = 600;
+  const N: { side: Side; name: string; paint: string; mark: string; era?: "early" | "late" }[] = [
+    { side: "de", name: "Jerman", paint: "Dunkelgrau RAL 7021 (s/d 1943)", mark: "tanpa lambang (aturan channel)" },
+    { side: "su", name: "Soviet", paint: "Hijau pelindung 4BO", mark: "bintang merah, tepi putih tipis" },
+    { side: "al", name: "Amerika Serikat", paint: "Olive Drab No. 9", mark: "bintang putih dalam lingkaran (1944)" },
+    { side: "uk", name: "Inggris 1940–42", paint: "SCC No. 2 cokelat", mark: "roundel merah-putih-biru", era: "early" },
+    { side: "uk", name: "Inggris 1944–45", paint: "SCC No. 15 / SCC No. 2", mark: "bintang putih Sekutu", era: "late" },
+  ];
+  const cw = W / N.length;
+  const el = (<svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} fontFamily="DejaVu Sans, Arial, sans-serif">
+    <rect width={W} height={H} fill="#f2efe8" />
+    <text x={20} y={34} fontSize={22} fontWeight={700} fill="#2b2720">Warna cat asli + lambang pengenal per faksi (lab v4)</text>
+    <text x={20} y={56} fontSize={12} fill="#4c463b">Warna = nilai tengah perkiraan layar (cat era perang pudar, beda tiap pabrik). Lambang di kendaraan; meriam tarik umumnya tanpa lambang.</text>
+    {N.map((n, i) => { const c = TINT[n.side], x = i * cw + 12, w = cw - 24;
+      return <g key={i}>
+        <rect x={x} y={80} width={w} height={300} rx={6} fill={c.fill} />
+        <rect x={x} y={80} width={w} height={300} rx={6} fill="none" stroke={c.dark} strokeWidth={4} />
+        <line x1={x + 10} y1={92} x2={x + w - 10} y2={92} stroke={c.hi} strokeWidth={2} opacity={0.5} />
+        <Insignia side={n.side} cx={x + w / 2} cy={230} r={70} era={n.era} />
+        {n.side === "de" && <text x={x + w / 2} y={236} textAnchor="middle" fontSize={14} fill="#c9ccd0">(tanpa lambang)</text>}
+        {[c.fill, c.dark, c.hi].map((col, k) => <g key={k}><rect x={x + k * (w / 3)} y={392} width={w / 3 - 4} height={34} fill={col} /><text x={x + k * (w / 3) + 4} y={442} fontSize={11} fill="#4c463b">{col}</text></g>)}
+        <text x={x} y={472} fontSize={17} fontWeight={700} fill="#2b2720">{n.name}</text>
+        <text x={x} y={494} fontSize={12} fill="#4c463b">{n.paint}</text>
+        <text x={x} y={514} fontSize={12} fill="#4c463b">{n.mark}</text>
+      </g>; })}
+    <text x={20} y={H - 18} fontSize={11} fill="#6b6457">LAB · bukan produksi · sumber warna/lambang: lihat lab/v4/README.md (bagian warna faksi)</text>
+  </svg>);
+  return renderToStaticMarkup(el);
+}
+(globalThis as any).ARTY.nationSVG = nationSVG;

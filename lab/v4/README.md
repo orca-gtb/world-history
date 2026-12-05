@@ -29,3 +29,10 @@ node lab/v4/fx/render_fx.mjs --demo
 python3 lab/audio/demo_arty.py lab/v4/fx/fx_demo.json lab/v4/out/fx/demo_silent.mp4 out/lab-audio/demo_fx demo_fx
 ```
 Output ke `lab/v4/out/` dan `out/` (tidak di-commit).
+
+## Warna faksi + lambang (5 Des 2026, revisi Nanda: merah/biru terlalu kaku)
+- Artileri (`gun.tsx` TINT) pakai warna cat asli (nilai tengah perkiraan): Jerman Dunkelgrau RAL 7021 · Soviet hijau 4BO · US Olive Drab No. 9 · Inggris SCC No. 2 (1941–44; SCC No. 15 sejak 1944).
+- Infanteri (`inf.tsx` SIDE_TINT): feldgrau · khaki Soviet · OD/M1941 US.
+- Lambang (`Insignia`): Soviet bintang merah tepi putih · US bintang putih dalam lingkaran (1944) · Inggris roundel (1940–42) atau bintang putih Sekutu (1944–45) · Jerman TANPA lambang (aturan: tanpa salib/swastika/rune/elang).
+- Lambang hanya di kendaraan (BM-13: pintu kabin) dan helm Soviet. Meriam tarik default tanpa lambang (jarang berlambang di foto era perang); posisi bisa diisi lewat `Spec.mark`.
+- Lembar referensi: `node lab/v4/artillery/render_arty.mjs` → `lab/v4/out/arty/faksi_warna_lambang.png`.

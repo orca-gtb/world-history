@@ -18,8 +18,8 @@ export function sheetSVG() {
   const el = (
     <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
       <rect width={W} height={H} fill="#e9e3d6" />
-      <text x={16} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={20} fontWeight={700} fill="#2a2620">Infanteri lab v4 · rig v2 (tidak diubah) · warna faksi: abu Jerman · merah Soviet · biru Sekutu</text>
-      <text x={16} y={52} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={12} fill="#4c463b">Tanpa lambang/rune/insignia. Mantel, smock, dan pose kru = tambahan lab. LAB SAJA, belum produksi.</text>
+      <text x={16} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={20} fontWeight={700} fill="#2a2620">Infanteri lab v4 · rig v2 (tidak diubah) · warna seragam asli: feldgrau Jerman · khaki Soviet · OD Amerika</text>
+      <text x={16} y={52} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={12} fill="#4c463b">Bintang merah di helm Soviet; Jerman tanpa lambang/rune. Mantel, smock, dan pose kru = tambahan lab. LAB SAJA, belum produksi.</text>
       {LAB_SKINS.map((L, r) => { const gy = 70 + r * RH + RH - 22, cols = L.crew ? CREW : COLS; return (
         <g key={L.id}>
           <rect x={0} y={gy} width={W} height={22} fill="#d8cfbd" /><line x1={0} x2={W} y1={gy} y2={gy} stroke="#6d6250" />

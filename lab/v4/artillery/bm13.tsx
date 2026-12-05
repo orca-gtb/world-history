@@ -5,6 +5,7 @@
 // Cek silang: rel terukur 436 unit = 506 cm vs rel peluncur 5 m (manual BM-13NM); jarak tandem 96 unit = 111 cm.
 // Sudut rel posisi jalan terukur 6,65°. Pivot rel di belakang (unit 118,122). Tanpa lambang/bintang.
 import React from "react";
+import { Insignia } from "./gun";
 import type { Spec } from "./gun";
 
 export const BM_K = 1.16;                       // cm per unit gambar
@@ -119,6 +120,8 @@ export const BM13View: React.FC<{ S: Spec; c: any; elev: number; loaded?: number
         [277, 224], [274, 196], [266, 179], [252, 168], [236, 163], [144, 163], [123, 167], [107, 178], [97, 196], [92, 224]])} fill={c.fill} stroke={c.dark} strokeWidth={1.2} />
       {/* kabin + kap mesin + spatbor depan */}
       <polygon points={p(cab)} fill={c.fill} stroke={c.dark} strokeWidth={1.4} />
+      {/* bintang merah di pintu kabin (penanda Tentara Merah) */}
+      <Insignia side="su" cx={X(392)} cy={-Y(160)} r={17 * BM_K} />
       <polygon points={p([[368, 80], [418, 80], [428, 96], [430, 114], [368, 114]])} fill={c.dark} opacity={0.9} />
       <polyline points={p([[362, 72], [362, 196], [446, 196], [446, 110]])} fill="none" stroke={c.dark} strokeWidth={1.2} opacity={0.7} />
       <polyline points={p([[450, 108], [452, 150], [470, 152]])} fill="none" stroke={c.dark} strokeWidth={1.2} opacity={0.6} />

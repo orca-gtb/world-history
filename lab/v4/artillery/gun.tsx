@@ -5,7 +5,7 @@
 import React from "react";
 import { BM13View } from "./bm13";
 
-export type Side = "de" | "su" | "al";
+export type Side = "de" | "su" | "al" | "uk";   // al = Sekutu/US
 export type WheelType = "spoke" | "holes" | "tyre" | "cast" | "disc";
 export type Cyl = { off: number; x0: number; len: number; d: number };            // silinder (recuperator/rem recoil) di bingkai laras, TIDAK ikut recoil
 export type Spec = {
@@ -26,12 +26,30 @@ export type Spec = {
   custom?: "bm13";                                                           // gambar khusus (truk BM-13N, lihat bm13.tsx)
   elev: number; elevMax: number; recoil: number; hop?: number; recoilTau?: number;
   dims: Record<string, number | string>; src: string[]; prov: string;
+  mark?: false | [number, number, number];   // posisi lambang (cm, y ke atas) + radius; false = tanpa lambang
 };
 
+// Warna cat ASLI (perkiraan layar; cat era perang pudar & beda tiap pabrik, jadi ini nilai tengah, bukan kode resmi):
+// Jerman Dunkelgrau RAL 7021 (standar s/d Feb 1943; sesudahnya Dunkelgelb), Soviet "4BO" hijau pelindung,
+// US Olive Drab No. 9 (lusterless OD), Inggris SCC No. 2 cokelat (1941–44; sejak 1944 SCC No. 15 olive drab).
 export const TINT: Record<Side, { fill: string; dark: string; hi: string; tyre: string }> = {
-  de: { fill: "#4b5159", dark: "#2c3036", hi: "#8b939c", tyre: "#16181b" },   // Jerman: abu-abu
-  su: { fill: "#8a2a22", dark: "#561813", hi: "#c9665a", tyre: "#1d1312" },   // Soviet: merah (kode faksi, bukan warna cat asli)
-  al: { fill: "#2c4a72", dark: "#1a2d47", hi: "#7b9cc6", tyre: "#12161d" },   // Sekutu: biru
+  de: { fill: "#454b50", dark: "#2a2e32", hi: "#858d94", tyre: "#16181b" },   // Dunkelgrau
+  su: { fill: "#4f5b36", dark: "#323a22", hi: "#8f9b6b", tyre: "#191a14" },   // 4BO
+  al: { fill: "#4e4b31", dark: "#312f1f", hi: "#8d8860", tyre: "#17160f" },   // US OD No. 9
+  uk: { fill: "#544a37", dark: "#362f22", hi: "#918368", tyre: "#18150f" },   // SCC No. 2
+};
+
+/** Lambang pengenal faksi. Soviet: bintang merah (tepi putih tipis); US: bintang putih dalam lingkaran (pola 1944);
+ *  Inggris: roundel merah-putih-biru (pola tentara 1940–42; sejak 1943–44 kendaraan Inggris juga memakai bintang putih Sekutu).
+ *  Jerman: TANPA lambang (aturan channel: tanpa simbol Nazi). cx,cy dalam koordinat SVG (y ke bawah). */
+export const Insignia: React.FC<{ side: Side; cx: number; cy: number; r: number; era?: "early" | "late" }> = ({ side, cx, cy, r, era = "late" }) => {
+  const star = (R: number) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * 0.382 : R; return `${F(cx + Math.cos(a) * rr)},${F(cy + Math.sin(a) * rr)}`; }).join(" ");
+  if (side === "su") return <polygon points={star(r)} fill="#b3221c" stroke="#f1ece0" strokeWidth={F(r * 0.09)} strokeLinejoin="miter" />;
+  if (side === "al" || (side === "uk" && era === "late")) return <g>
+    <circle cx={F(cx)} cy={F(cy)} r={F(r * 1.18)} fill="none" stroke="#ecebe4" strokeWidth={F(r * 0.13)} />
+    <polygon points={star(r * 0.98)} fill="#ecebe4" /></g>;
+  if (side === "uk") return <g><circle cx={F(cx)} cy={F(cy)} r={F(r)} fill="#22356e" /><circle cx={F(cx)} cy={F(cy)} r={F(r * 0.66)} fill="#ecebe4" /><circle cx={F(cx)} cy={F(cy)} r={F(r * 0.33)} fill="#b3221c" /></g>;
+  return null;
 };
 
 const F = (n: number) => Math.round(n * 10) / 10;
@@ -74,9 +92,18 @@ const Wheel: React.FC<{ x: number; r: number; type: WheelType; n: number; c: typ
 };
 
 /** Tampilan meriam. Koordinat SVG: 1 unit = 1 cm, y SVG = -tinggi. Pakai transform luar untuk posisi/skala. */
-export const GunView: React.FC<{ S: Spec; t?: number; fires?: number[]; elev?: number; flip?: boolean; showFlash?: boolean; loaded?: number }> = ({ S, t = 0, fires = [], elev, showFlash = true, loaded }) => {
+/** Lambang hanya kalau spec menyebut posisi (S.mark). Meriam tarik Soviet/Jerman umumnya TIDAK berlambang di foto era perang,
+ *  jadi default kosong; lambang dipakai di kendaraan (truk, traktor, tank). Dipaksa tampil di lembar referensi lewat prop forceMark. */
+function markPos(S: Spec): [number, number, number] | null {
+  if (!S.mark || S.side === "de") return null;
+  return S.mark;
+}
+
+export const GunView: React.FC<{ S: Spec; t?: number; fires?: number[]; elev?: number; flip?: boolean; showFlash?: boolean; loaded?: number; side?: Side; era?: "early" | "late" }> = ({ S: S0, t = 0, fires = [], elev, showFlash = true, loaded, side, era }) => {
+  const S = side ? { ...S0, side } : S0;
   const c = TINT[S.side], st = gunState(S, t, fires, elev), e = st.elev, B = S.barrel;
   if (S.custom === "bm13") return <BM13View S={S} c={c} elev={e} loaded={loaded} />;
+  const mk = markPos(S);
   const bp = (x: number, y: number) => barrelPt(S, e, x, y);
   const rectB = (x0: number, x1: number, y0: number, y1: number) => [bp(x0, y0), bp(x1, y0), bp(x1, y1), bp(x0, y1)];
   const r0 = -B.bk - st.rec;                                       // ujung belakang laras (ikut recoil)
@@ -120,6 +147,7 @@ export const GunView: React.FC<{ S: Spec; t?: number; fires?: number[]; elev?: n
       {(S.cyls ?? []).filter((q) => q.off >= 0).map((q, i) => <g key={"ca" + i}><polygon points={pts(rectB(q.x0, q.x0 + q.len, q.off - q.d / 2, q.off + q.d / 2))} fill={c.fill} />
         <polyline points={pts([bp(q.x0 + 3, q.off + q.d / 2 - 1.2), bp(q.x0 + q.len - 3, q.off + q.d / 2 - 1.2)])} stroke={c.hi} strokeWidth={1} opacity={0.45} fill="none" /></g>)}
       {S.shield && <g><polygon points={pts(S.shield)} fill={c.fill} /><polyline points={pts(S.shield.slice(0, 2))} stroke={c.hi} strokeWidth={1.4} opacity={0.5} fill="none" /></g>}
+      {mk && <Insignia side={S.side} cx={mk[0]} cy={-mk[1]} r={mk[2]} era={era} />}
       {W && <Wheel x={wx} r={W.r} type={W.type} n={W.n ?? 8} c={c} />}
       {showFlash && st.flash > 0 && <g transform={`translate(${F(mz[0])},${F(-mz[1])}) rotate(${F(-e)})`} opacity={st.flash}>
         <circle r={B.d1 * 2.6} fill="#ffcf73" opacity={0.35} /><path d={`M0,0 L${B.d1 * 3},${-B.d1 * 1.4} L${B.d1 * 2},${-B.d1 * 0.3} L${B.d1 * 6},0 L${B.d1 * 2},${B.d1 * 0.3} L${B.d1 * 3},${B.d1 * 1.4} Z`} fill="#fff0c0" /></g>}

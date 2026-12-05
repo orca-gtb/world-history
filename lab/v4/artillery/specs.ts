@@ -190,4 +190,4 @@ export const SPECS: Spec[] = [
 ];
 
 export const BY_ID: Record<string, Spec> = Object.fromEntries(SPECS.map((s) => [s.id, s]));
-export const SIDE_LABEL: Record<Side, string> = { de: "Jerman", su: "Soviet", al: "Sekutu" };
+export const SIDE_LABEL: Record<Side, string> = { de: "Jerman", su: "Soviet", al: "Sekutu (US)", uk: "Inggris" };
