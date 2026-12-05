@@ -66,3 +66,10 @@ Catatan jujur:
 | Baterai artileri (24 dtk) | `lab/v4/artillery/demo_scene.json` | −14,4 | −1,4 | 15,8 / 32,5 dB | PASS |
 | Regu infanteri (16 dtk) | `lab/v4/infantry/inf_demo.json` | −14,3 | −1,5 | 11,6 / 29,6 dB | PASS |
 | Ledakan 4 medan (14 dtk) | `lab/v4/fx/fx_demo.json` | −14,6 | −1,3 | n/a (tanpa komando) | PASS |
+
+## Katyusha prosedural (5 Des 2026) — bebas lisensi
+- `python3 lab/audio/katyusha_synth.py lab/audio/synth_out/katyusha` → `single.wav`, `salvo.wav` (16 roket, jeda 0,18 dtk = riak visual), `impacts.wav`.
+- Referensi karakter: video YouTube CUDguf8ajqc, dianalisis lewat vidIQ (didengar saja, audionya TIDAK diunduh/dipakai).
+- Kenapa ganti dari `el2/katyusha.mp3`: spektrogram take EL = desis pita lebar rata tanpa struktur riak. Versi prosedural punya jerit naik per roket (±0,9→2,8 kHz, harmonik ±5,6 kHz), lolongan bertumpuk, derak, lalu dentuman jauh teredam.
+- Demo arty QC: LUFS −14,3 · TP −1,3 dBTP · margin komando p5 15,8 dB · PASS. Salvo RMS −14,2 dB vs tembakan sFH 18 −16,8 dB.
+- Status: desain suara, bukan rekonstruksi rekaman. Belum dibandingkan A/B dengan rekaman arsip berlisensi.

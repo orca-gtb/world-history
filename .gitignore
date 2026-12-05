@@ -34,3 +34,6 @@ production/**/engine/cache/
 production/**/engine/out/
 production/**/engine/.lock
 production/docs/phase2/benchmark/inbox/
+
+# audio prosedural hasil generate (buat ulang: python3 lab/audio/katyusha_synth.py lab/audio/synth_out/katyusha)
+lab/audio/synth_out/
