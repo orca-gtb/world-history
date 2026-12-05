@@ -173,3 +173,28 @@ Batasan yang diketahui:
 - Tampak samping 2D tidak bisa menampilkan "rebah miring". Meringkuk digambar sebagai terlentang atau tengkurap.
 - Guling dibuat dengan refleksi cepat terhadap sumbu badan (±0,4 dtk).
 - Inggris (helm Brodie) belum ada.
+
+## Demo #3: bombardemen artileri / Katyusha ke posisi Jerman (5 Des 2026)
+
+Permintaan Nanda: ledakan artileri di pos Jerman, kehancuran unit & objek, infanteri terpental dan terluka parah oleh serpihan/ledakan, tergantung siapa yang menyerang.
+
+| Bagian | Isi |
+|---|---|
+| Pemilihan | env `ARTY=katyusha` atau `ARTY=howitzer` (kosong = demo #2 lama, tidak berubah). `ATTACKER="su"`: serangan Soviet → artileri Soviet menembak pos Jerman. Arah datang roket mengikuti penyerang. Adegan serangan Jerman (artileri Jerman ke Soviet) belum dibuat. |
+| Katyusha | 11 roket jatuh dalam ±2,3 dtk (13,55–15,85 dtk), jejak asap + titik api menukik dari kiri atas. Dipadatkan untuk demo; salvo BM-13 asli 16 roket dalam 7–10 dtk per peluncur, sebaran ratusan meter. |
+| Howitzer | 5 peluru 122 mm (13,3 · 14,0 · 15,0 · 15,9 · 17,2 dtk), siulan datang 1,3 dtk sebelum kena. Juga dipadatkan. |
+| Efek (`fx_blast.tsx`) | kilat, bola api tak rata (inti terang → merah → asap hitam), gelombang kejut debu, paku-paku tanah/bata, 18 serpihan balistik, asap tebal ±7 dtk, kawah hangus menetap, guncangan kamera. |
+| Kehancuran objek | ledakan yang menghantam tembok (y > 60 cm) melubangi lapisan bangunan lewat mask + onggok puing baru tumbuh di kaki tembok. Generik untuk semua medan. |
+| Korban (`man.ts`, `Hit.blast`) | dilempar balistik menjauhi titik ledak (vx 180–800 cm/dtk, vy 160–680), anggota badan terlempar, salto bila power > 0,8, mendarat ke pose akhir, senjata & helm ikut terpental. `drop` = jatuh dari lantai atas yang runtuh. |
+
+Keparahan (keputusan desain lab, bukan data medis):
+
+| power | Hasil | Di demo |
+|---|---|---|
+| > 0,8 | tewas seketika, salto | G4 (0,95) |
+| 0,5–0,8 | sekarat (τ 2,6 dtk), menggeliat lalu diam | G2 (0,7) |
+| < 0,5 | roboh terluka, masih bergerak | G3 (0,45, jatuh dari lantai atas) |
+
+Batas sengaja: tanpa potongan tubuh / darah muncrat. Luka serpihan = noda kecil seperti luka peluru. Alasan: konten grafis bisa kena batasan umur YouTube dan iklan terbatas, padahal target kita YPP + RPM US/UK.
+
+Suara: roket datang (desis-gemuruh naik), siulan peluru artileri, ledakan (dentum 40–70 Hz + gemuruh + hujan serpihan). Semua sintetis milik sendiri (`lab/audio/bullets.py`), bebas lisensi. Mode `fisik` menunda dentum sesuai jarak/343 m/dtk.

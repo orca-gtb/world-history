@@ -80,6 +80,32 @@ def brick(seed):
     return clack + crumble
 
 
+def incoming_rocket(seed, dur=0.9):
+    """roket datang (sintetis): desis-gemuruh pita lebar yang makin keras & naik sedikit lalu putus di saat tumbukan."""
+    r = S.rng(seed); n = int(dur * SR); t = np.arange(n) / SR; k = t / dur
+    nz = tv_bandnoise(n, r, 700 + 900 * k ** 2, q=1.6); nz /= (np.abs(nz).max() + 1e-9)
+    rush = S.bp(r.standard_normal(n), 300, 3000); rush /= (np.abs(rush).max() + 1e-9)
+    return (nz * 0.6 + rush * 0.5) * (k ** 2.2) * (1 + 0.25 * np.sin(2 * np.pi * 9 * t))
+
+
+def incoming_shell(seed, dur=1.3):
+    """siulan peluru artileri datang (gaya film): nada turun 1,7 kHz -> 650 Hz, makin keras, sedikit desis."""
+    r = S.rng(seed); n = int(dur * SR); t = np.arange(n) / SR; k = t / dur
+    f = 1700 - 1050 * k ** 1.3; ph = 2 * np.pi * np.cumsum(f) / SR
+    nz = tv_bandnoise(n, r, f, q=7.0); nz /= (np.abs(nz).max() + 1e-9)
+    return (np.sin(ph) * 0.55 + nz * 0.45) * (0.08 + 0.92 * k ** 2.5)
+
+
+def boom(seed, dist_m, size=1.0):
+    """ledakan dekat: transien + dentum rendah (40–70 Hz) + gemuruh + hujan serpihan; jarak meredam frekuensi tinggi."""
+    r = S.rng(seed); n = int(3.5 * SR); t = np.arange(n) / SR
+    d = float(np.clip(dist_m / 120, 0, 1))
+    thump = np.sin(2 * np.pi * np.cumsum(42 + 40 * np.exp(-t / 0.08)) / SR) * np.exp(-t / 0.35) * 1.1 * size
+    x = S.explosion(seed, dist=0.15 + 0.6 * d, dur=3.5) + thump
+    rain = (r.random(n) < 120 / SR * np.clip((t - 0.4) / 0.3, 0, 1) * np.exp(-t / 1.1)) * r.standard_normal(n)
+    return x + S.bp(signal.lfilter([1], [1, -0.85], rain), 900, 5000) * 0.5 * (1 - d)
+
+
 def add(out, x, t, gain, pan0, pan1=None):
     i = int(round(t * SR))
     if i >= out.shape[1] or i + len(x) <= 0: return
@@ -124,6 +150,14 @@ def build(sc, mode, seed=1):
         if m["kind"] == "ric": add(out, ricochet(900 + k), m["t"] + dl, g * 0.8, pan, -pan)
         elif m["kind"] == "brick": add(out, brick(500 + k), m["t"] + dl, g * 0.55, pan)
         else: add(out, dirt(700 + k), m["t"] + dl, g * 0.6, pan)
+    for k, b in enumerate(sc.get("blasts", [])):
+        Lx, px = lis(b["t"]); dist = float(np.hypot((b["x"] - Lx) / 100, 8)); pan = float(np.clip((b["x"] - Lx) * px / 640, -0.9, 0.9))
+        g = float(np.clip(25.0 / dist, 0.25, 1.0)); dl = dist / C_AIR if mode == "fisik" else 0.0
+        if b["kind"] == "rocket":
+            z = incoming_rocket(1300 + k); add(out, z, b["t"] - len(z) / SR, g * 0.55, -0.6, pan)
+        else:
+            z = incoming_shell(1400 + k); add(out, z, b["t"] - len(z) / SR, g * 0.5, pan * 0.5, pan)
+        add(out, boom(1500 + k, dist, b["size"]), b["t"] + dl, g * 1.0, pan)
     return out[:, :int(D * SR)], n_zip, n_crk
 
 

@@ -9,11 +9,16 @@ import { WEAPON_ART } from "../../../src/ww2/v2/weapons2";
 import { type V, add, hash, mixHex } from "../../../src/ww2/v2/math";
 import { TownDefs, HOUSE } from "./town";
 import { BIOMES, clouds, type Biome } from "./biome";
+import { Blast, BlastDefs, Scorch, Incoming, Trail, NewRubble, holePath, shake, type BlastEv } from "./fx_blast";
 /** medan dipilih lewat env BIOME (kota|hutan|padang|desa); di produksi nanti dari tag terrain lokasi peta (biomeFor) */
 export const BIOME: Biome = BIOMES[(typeof process !== "undefined" && process.env.BIOME) || "kota"] ?? BIOMES.kota;
+/** bombardemen ke posisi Jerman (env ARTY = katyusha | howitzer; kosong = tanpa). Penyerangnya Soviet, jadi artileri Soviet yang menembak.
+ *  attacker dibuat parameter supaya nanti adegan serangan Jerman memakai artileri Jerman ke posisi Soviet (belum dibuat). */
+export const ARTY = ((typeof process !== "undefined" && process.env.ARTY) || "") as "" | "katyusha" | "howitzer";
+export const ATTACKER: "su" | "de" = "su";
 
 const burst = (t0: number, d: number, rate = 20) => Array.from({ length: Math.max(1, Math.round(d * rate)) }, (_, i) => +(t0 + i / rate + 0.006 * Math.sin(i * 7.1)).toFixed(3));
-const MG_B: [number, number][] = [[3.0, 1.4], [8.7, 0.6], [11.2, 1.1], [12.6, 0.45], [15.0, 0.35]];
+const MG_B: [number, number][] = [[3.0, 1.4], [8.7, 0.6], [11.2, 1.1], [12.6, 0.45], [15.0, 0.35]].filter(([t]) => !ARTY || t < 13) as [number, number][];
 const PP_S1: [number, number][] = [[7.3, 0.6], [9.3, 0.5], [15.6, 0.6], [17.75, 0.35]], PP_S6: [number, number][] = [[9.9, 0.4]];
 const MG = MG_B.flatMap(([t, d]) => burst(t, d)), PPSH_S1 = PP_S1.flatMap(([t, d]) => burst(t, d, 15)), PPSH_S6 = PP_S6.flatMap(([t, d]) => burst(t, d, 15));
 type Cast = Script & { kit: Kit; name: string; floor?: number };
@@ -22,6 +27,25 @@ type Cast = Script & { kit: Kit; name: string; floor?: number };
 // padang: kawah -500..-230 · gerobak 40..300 · tembok kebun 900..1180 · pohon hangus 1350 · tiang 2000 · pagar 2300..2700
 // tepi kota: gudang runtuh 3300..3650 · kawat 4250..4550 · puing G4 4600..4730 · puing G1 4840..5010 · rumah A 5240..6050 · rumah B 6300..7100
 const HA = 5240, DP = BIOME.de;
+// ── rencana ledakan. y = tinggi titik kena (cm; >60 = menghantam tembok/lantai atas -> lubang + puing). hit = korban yang dilempar ──
+// Katyusha: 11 roket jatuh dalam ±2,3 dtk (gaya sinematik; salvo BM-13 asli 16 roket dalam 7–10 dtk per peluncur, sebaran ratusan meter).
+// Howitzer: 5 peluru 122 mm (M-30) berselang 0,7–1,3 dtk (juga dipadatkan untuk demo).
+type Plan = { t: number; x: number; y: number; size: number; mat?: BlastEv["mat"]; hit?: { id: string; power: number; drop?: number }[] };
+const G3F = DP.G3.floor, bm = (y: number): BlastEv["mat"] => (y > 60 ? (BIOME.id === "kota" ? "brick" : "wood") : "dirt");
+const PLAN: Record<string, Plan[]> = {
+  katyusha: [
+    { t: 13.55, x: DP.G4x - 80, y: 0, size: 1.0, hit: [{ id: "G4", power: 0.95 }] }, { t: 13.8, x: 5900, y: BIOME.id === "kota" ? 360 : 0, size: 1.0 },
+    { t: 14.05, x: 4430, y: 0, size: 0.9 }, { t: 14.3, x: 5120, y: 0, size: 0.95 }, { t: 14.55, x: 6550, y: BIOME.id === "kota" ? 250 : 0, size: 0.9 },
+    { t: 14.8, x: 4930, y: 0, size: 0.85 }, { t: 15.0, x: DP.G2.x0 - 150, y: 0, size: 1.0, hit: [{ id: "G2", power: 0.7 }] },
+    { t: 15.08, x: DP.G3.x0 + 70, y: G3F > 0 ? G3F - 20 : 0, size: 1.05, hit: [{ id: "G3", power: 0.45, drop: G3F }] },
+    { t: 15.3, x: 3950, y: 0, size: 0.8 }, { t: 15.55, x: 5700, y: 0, size: 0.9 }, { t: 15.85, x: 6250, y: BIOME.id === "kota" ? 200 : 0, size: 0.9 }],
+  howitzer: [
+    { t: 13.3, x: 4420, y: 0, size: 1.1 }, { t: 14.0, x: DP.G4x - 60, y: 0, size: 1.15, hit: [{ id: "G4", power: 0.95 }] },
+    { t: 15.0, x: DP.G3.x0 + 40, y: G3F > 0 ? G3F - 20 : 0, size: 1.2, hit: [{ id: "G2", power: 0.7 }, { id: "G3", power: 0.45, drop: G3F }] },
+    { t: 15.9, x: 5600, y: BIOME.id === "kota" ? 300 : 0, size: 1.1 }, { t: 17.2, x: 5000, y: 0, size: 1.1 }],
+};
+export const BLASTS: (BlastEv & { hit?: Plan["hit"] })[] = (PLAN[ARTY] ?? []).map((p) => ({ t: p.t, x: p.x, y: p.y, size: p.size, mat: p.mat ?? bm(p.y), kind: ARTY === "katyusha" ? "rocket" : "shell", from: ATTACKER === "su" ? 1 : -1, hit: p.hit }));
+const blastHits = (id: string) => BLASTS.flatMap((b) => (b.hit ?? []).filter((h) => h.id === id).map((h) => ({ t: b.t, part: "chest" as Part, blast: { power: h.power, from: b.x, drop: h.drop } })));
 const SU: Cast[] = [
   { id: "S1", name: "S1 avtomatchik", weapon: "ppsh", dir: 1, x0: -1500, lane: 1, phase: 0.0, kit: KIT.su(SKIN_TONES[0]), shots: PPSH_S1,
     clips: [{ a: "walk" }, { t: 3.15, a: "run", toX: 940 }, { a: "kneelAim" }, { t: 10.55, a: "sprint", toX: 2280 }, { a: "kneelAim" }], hits: [] },
@@ -47,6 +71,11 @@ const DE: Cast[] = [
     clips: [{ a: "kneelAim", wa: 1 }], hits: [] },
 ];
 const DUR = 23, FPS = 30;
+if (ARTY) {
+  // bombardemen menggantikan tembakan akhir: Jerman G2–G4 kena ledakan; Soviet tidak lagi tertembak setelah posisi Jerman lumpuh
+  for (const c of DE) if (c.id !== "G1") c.hits = blastHits(c.id);
+  for (const c of SU) c.hits = (c.hits ?? []).filter((h) => h.t < 13);
+}
 const CAST = [...SU, ...DE];
 let SIM: Map<string, Frame[]> | null = null;
 const sims = () => { if (!SIM) { SIM = new Map(); for (const c of CAST) SIM.set(c.id, simulate(c, DUR)); } return SIM; };
@@ -61,7 +90,7 @@ export const SHOTS: Shot[] = [
   { t0: 4.05, px: 0.55, follow: SQ, lead: 300 },
   { t0: 9.2, px: 0.55, cx: 5150 },            // G1 tertembak di balik puing
   { t0: 10.5, px: 0.6, follow: ["S1"], lead: 280 },
-  { t0: 15.5, px: 0.5, cx: 5330 },            // penembak MG & lantai atas
+  ...(ARTY ? [{ t0: 13.0, px: 0.46, cx: 5150 }] : [{ t0: 15.5, px: 0.5, cx: 5330 }]),   // bombardemen: bidik lebar seluruh posisi Jerman / penembak MG & lantai atas
   { t0: 18.6, px: 0.45, follow: SQ, lead: 500 },
 ];
 export function cam(t: number) {
@@ -79,7 +108,7 @@ let SHOTLIST: ShotEv[] | null = null;
 export function shots(): ShotEv[] {
   if (SHOTLIST) return SHOTLIST; const out: ShotEv[] = [];
   for (const c of CAST) (c.shots ?? []).forEach((t, i) => {
-    const f = fx(c.id, t); if (!f.alive) return;
+    const f = fx(c.id, t); if (!f.alive || f.wounds.some((w) => w.t <= t)) return;
     const de = c.dir === -1, mz = f.x + c.dir * (c.weapon === "ppsh" ? 95 : 125), my = (c.floor ?? 0) + (c.clips[0].a === "standAim" ? 140 : 95);
     let tx: number, ty: number;
     if (de) { tx = suMean(t) + 900 * (hash(i * 1.7 + c.x0) - 0.5); ty = 20 + 120 * hash(i * 2.3 + c.x0); }
@@ -107,9 +136,11 @@ const PART_ID: Record<Part, string> = { head: "kepala", chest: "dada", belly: "p
 export function frameSVG(t: number, labels = true) {
   const { px, cx } = cam(t), X = (wx: number) => W / 2 + (wx - cx) * px, el: React.ReactNode[] = [];
   const L = (lane: number) => G0 + laneY(lane);
-  const B = BIOME, ctx = { X, px, cx, t, L, G0, HZ, W, H };
-  el.push(<defs key="d"><TownDefs /><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={B.sky[0]} /><stop offset="1" stopColor={B.sky[1]} /></linearGradient>
+  const B = BIOME, ctx = { X, px, cx, t, L, G0, HZ, W, H }, bc = { X, px, L, t };
+  const holes = BLASTS.map((b) => holePath(b, bc)).filter(Boolean) as string[];
+  el.push(<defs key="d"><TownDefs /><BlastDefs /><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={B.sky[0]} /><stop offset="1" stopColor={B.sky[1]} /></linearGradient>
     <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={B.ground[0]} /><stop offset="1" stopColor={B.ground[1]} /></linearGradient>
+    {holes.length > 0 && <mask id="dmg" maskUnits="userSpaceOnUse" x={-200} y={-200} width={W + 400} height={H + 400}><rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#fff" />{holes.map((d, i) => <path key={i} d={d} fill="#000" />)}</mask>}
     <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={B.far[0]} /><stop offset="1" stopColor={B.far[1]} /></linearGradient></defs>);
   el.push(<rect key="sky" width={W} height={H} fill="url(#sky)" />);
   el.push(clouds(ctx, mixHex(B.sky[1], "#8a8577", 0.25), 0.33));   // awan stratus mendung (paralaks 25)
@@ -126,7 +157,8 @@ export function frameSVG(t: number, labels = true) {
     if (B.debris && hash(i * 7.7) < dz * 0.7) el.push(<rect key={"db" + i} x={sx} y={y} width={(6 + 10 * hash(i + 4)) * px * 2} height={3.5 * px * 2} fill={B.debris.cols[hash(i + 1) < 0.6 ? 0 : 1]} transform={`rotate(${(hash(i + 8) - 0.5) * 60},${sx},${y})`} />);
     else el.push(<path key={"tx" + i} d={`M${sx.toFixed(1)},${y.toFixed(1)} l${(3 + 5 * hash(i + 2)) * px * 2},-${(4 + 7 * hash(i + 5)) * px * 2} m${2 * px},${3 * px * 2} l${2 * px * 2},-${(5 + 5 * hash(i + 6)) * px * 2}`} stroke={B.tick} strokeWidth={1.1} fill="none" opacity={0.6} />); }
   // lapisan belakang (di belakang prajurit)
-  el.push(...B.back(ctx));
+  el.push(<g key="backL" mask={holes.length ? "url(#dmg)" : undefined}>{B.back(ctx)}</g>);
+  el.push(<g key="scorch">{BLASTS.map((b, i) => <Scorch key={i} b={b} c={bc} />)}</g>);
   // prajurit (jauh dulu), senjata jatuh, efek
   const ord = CAST.slice().sort((a, b) => a.lane - b.lane);
   const tracers: React.ReactNode[] = [], fxN: React.ReactNode[] = [], tags: React.ReactNode[] = [];
@@ -136,14 +168,15 @@ export function frameSVG(t: number, labels = true) {
     const f = frameAt(S.get(c.id)!, t), s = px * laneS(c.lane), gy = L(c.lane) - (c.floor ?? 0) * s, b = f.body;
     const sx = X(f.x), sy = gy - b.lift * s;
     if (sx < -260 || sx > W + 260) continue;
+    const blT = (c.hits ?? []).filter((h) => h.blast).map((h) => h.t);
     const lying = Math.abs(Math.sin(b.tor * Math.PI / 180));
-    el.push(<ellipse key={"sh" + c.id} cx={X(f.x + c.dir * (lying * 40))} cy={gy + 1} rx={(26 + 60 * lying) * s} ry={3.2 * s * 2} fill="#000" opacity={0.16} />);
+    const gyS = gy + Math.max(0, f.dy) * s, up = Math.max(0, -f.dy); el.push(<ellipse key={"sh" + c.id} cx={X(f.x + c.dir * (lying * 40))} cy={gyS + 1} rx={(26 + 60 * lying) * s / (1 + up / 150)} ry={3.2 * s * 2} fill="#000" opacity={0.16 / (1 + up / 100)} />);
     if (!f.weapon.held) el.push(<g key={"wd" + c.id} transform={`translate(${X(f.weapon.x).toFixed(1)},${(gy + f.weapon.y * s).toFixed(1)}) scale(${(c.dir * s).toFixed(3)},${s.toFixed(3)}) rotate(${f.weapon.ang.toFixed(1)})`}>{WEAPON_ART[c.weapon]("#3b3128", "#7d6649")}</g>);
-    el.push(<g key={c.id} transform={`translate(${sx.toFixed(1)},${sy.toFixed(1)}) scale(${(c.dir * s).toFixed(3)},${s.toFixed(3)})`}><ManFigure b={b} kit={c.kit} wounds={f.wounds} t={t} dead={!f.alive} noHelmet={!f.helmet.on} /></g>);
+    el.push(<g key={c.id} transform={`translate(${sx.toFixed(1)},${(sy + f.dy * s).toFixed(1)}) scale(${(c.dir * s).toFixed(3)},${s.toFixed(3)}) rotate(${f.rot.toFixed(1)})`}><ManFigure b={b} kit={c.kit} wounds={f.wounds} t={t} dead={!f.alive} noHelmet={!f.helmet.on} /></g>);
     if (!f.helmet.on) el.push(<g key={"hm" + c.id} transform={`translate(${X(f.helmet.x).toFixed(1)},${(gy + f.helmet.y * s).toFixed(1)}) scale(${(c.dir * s).toFixed(3)},${s.toFixed(3)}) rotate(${f.helmet.ang.toFixed(1)})`}><LooseHelmet kit={c.kit} /></g>);
-    for (const w of f.wounds) { const a = t - w.t; if (a < 0) continue; const q = woundLocal(f, w.part), wx = sx + c.dir * q[0] * s, wy = sy + q[1] * s;
+    for (const w of f.wounds) { const a = t - w.t; if (a < 0) continue; const q = woundLocal(f, w.part), wx = sx + c.dir * q[0] * s, wy = sy + (q[1] + f.dy) * s, isBl = blT.some((bt) => w.t >= bt && w.t < bt + 0.1);
       if (a < 0.35) fxN.push(<g key={"hp" + c.id + w.t} opacity={1 - a / 0.35}>{[0, 1, 2, 3].map((i) => <circle key={i} cx={wx + c.dir * (6 + 30 * a) * (0.5 + hash(i + w.t))} cy={wy - 10 * a * hash(i * 3 + w.t)} r={(2 + 8 * a) * (0.6 + hash(i + 1))} fill="#8e8574" />)}</g>);
-      if (labels && a < 2.2) { const k = f.wounds.indexOf(w); tags.push(<g key={"tg" + c.id + w.t} opacity={a < 1.8 ? 1 : (2.2 - a) / 0.4}><rect x={wx - 26} y={sy - 125 * s - 26 - 18 * k} width={52} height={16} rx={3} fill="#2a2620" opacity={0.75} /><text x={wx} y={sy - 125 * s - 14 - 18 * k} textAnchor="middle" fontFamily="DejaVu Sans, Arial" fontSize={11} fill="#f2ead8">{PART_ID[w.part]}</text></g>); }
+      if (labels && a < 2.2 && (!isBl || blT.includes(w.t))) { const k = isBl ? 0 : f.wounds.indexOf(w); tags.push(<g key={"tg" + c.id + w.t} opacity={a < 1.8 ? 1 : (2.2 - a) / 0.4}><rect x={wx - 26} y={sy - 125 * s - 26 - 18 * k} width={52} height={16} rx={3} fill="#2a2620" opacity={0.75} /><text x={wx} y={sy - 125 * s - 14 - 18 * k} textAnchor="middle" fontFamily="DejaVu Sans, Arial" fontSize={11} fill="#f2ead8">{isBl ? "ledakan" : PART_ID[w.part]}</text></g>); }
     }
     // MG 42: muzzle nyata dari rig untuk tracer
     if (c.id === "G2" && b.butt) {
@@ -164,13 +197,16 @@ export function frameSVG(t: number, labels = true) {
       {im.kind === "ric" && a < 0.05 && <path d={`M${gx},${gy} l${-22},${-12}`} stroke="#ffe7b0" strokeWidth={1.6} />}</g>); }
   }
   // perlindungan di DEPAN prajurit
-  el.push(...B.front(ctx));
+  el.push(<g key="frontL" mask={holes.length ? "url(#dmg)" : undefined}>{B.front(ctx)}</g>);
+  el.push(<g key="rub">{BLASTS.map((b, i) => <NewRubble key={i} b={b} c={bc} base={L(0) + 4} />)}</g>);
   el.push(<g key="fx">{fxN}</g>, <g key="tr">{tracers}</g>);
+  el.push(<g key="blast">{BLASTS.map((b, i) => <Trail key={"tr" + i} b={b} c={bc} />)}{BLASTS.map((b, i) => <Blast key={"bl" + i} b={b} c={bc} />)}{BLASTS.map((b, i) => <Incoming key={"in" + i} b={b} c={bc} />)}</g>);
   if (labels) el.push(<g key="tags">{tags}</g>);
   void front;
-  el.push(<text key="t1" x={18} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={15} fontWeight={700} fill="#24211b">{`Lab v4 · rig MAN · serbuan · medan: ${BIOME.name} (jarak awal ±68 m)`}</text>);
+  el.push(<text key="t1" x={18} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={15} fontWeight={700} fill="#24211b">{`Lab v4 · rig MAN · serbuan · medan: ${BIOME.name}${ARTY ? ` · bombardemen ${ARTY === "katyusha" ? "Katyusha" : "howitzer 122 mm"}` : ""}`}</text>);
   el.push(<text key="t2" x={18} y={49} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={11} fill="#38322a">jalan → lari → cover → balas tembak · luka per bagian · helm bisa terpental · suara ElevenLabs lisensi pending + peluru sintetis · LAB SAJA</text>);
-  return renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>{el}</svg>);
+  const [shx, shy] = shake(BLASTS, t), title = el.splice(el.length - 2, 2);
+  return renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}><g transform={`translate(${640 + shx},${360 + shy}) scale(${(1 + (Math.abs(shx) + Math.abs(shy)) / 600).toFixed(4)}) translate(-640,-360)`}>{el}</g>{title}</svg>);
 }
 
 // ───────── suara (satu sumber waktu) ─────────
@@ -184,7 +220,7 @@ function weaponAudio() {
   for (const [t, d] of MG_B) out.push(wpn(t, g2.x0, "mg42.mp3", -2, { ss: 0.85, dur: d + 0.25, fo: 0.12 }));
   for (const [t, d] of PP_S1) out.push(wpn(t, s1x(t), "ppsh.mp3", -3, { ss: 0.1, dur: d + 0.2, fo: 0.08 }));
   for (const [t, d] of PP_S6) out.push(wpn(t, s6x(t), "ppsh.mp3", -3, { ss: 0.1, dur: d + 0.2, fo: 0.08 }));
-  for (const c of CAST) if (c.weapon === "kar98k" || c.weapon === "mosin") for (const t of c.shots ?? []) { if (!fx(c.id, t).alive) continue; out.push(wpn(t, fx(c.id, t).x, c.weapon === "mosin" ? "rifle_mosin.mp3" : "rifle_kar98k.mp3", -4, { dur: 1.5 })); }
+  for (const c of CAST) if (c.weapon === "kar98k" || c.weapon === "mosin") for (const t of c.shots ?? []) { const ff = fx(c.id, t); if (!ff.alive || ff.wounds.some((w) => w.t <= t)) continue; out.push(wpn(t, fx(c.id, t).x, c.weapon === "mosin" ? "rifle_mosin.mp3" : "rifle_kar98k.mp3", -4, { dur: 1.5 })); }
   return out;
 }
 // komando: tidak diredam jarak (kejelasan suara > efek, aturan Nanda); hanya posisi stereo + redup frekuensi tinggi bila jauh
@@ -195,12 +231,13 @@ export const SCENE = {
   audio: [
     A(0.0, "boots_march.mp3", "env", -12, -0.3, { dur: 3.4, fo: 0.5 }), A(3.2, "boots_run_mud.mp3", "env", -9, -0.3, { ss: 0.2, dur: 5.0, fo: 0.6 }), A(10.6, "boots_run_mud.mp3", "env", -9, -0.1, { ss: 6.0, dur: 4.4, fo: 0.6 }),
     vo(2.2, "de_feuer_frei.mp3", 5300, -2), vo(3.6, "ru_lozhis.mp3", -1500, 0), vo(5.0, "ru_sanitara.mp3", -1800, -1), vo(9.95, "de_sanitaeter.mp3", 5100, -2),
-    vo(10.1, "ru_vperyod.mp3", -560, 0), vo(10.95, "ru_ura.mp3", -500, -2), vo(13.4, "ru_sanitara.mp3", 300, -1), vo(16.9, "de_mg_vorne.mp3", 5400, -2),
+    vo(10.1, "ru_vperyod.mp3", -560, 0), vo(10.95, "ru_ura.mp3", -500, -2), vo(13.4, "ru_sanitara.mp3", 300, -1), ...(ARTY ? [vo(17.3, "de_sanitaeter.mp3", DP.G3.x0, -2)] : [vo(16.9, "de_mg_vorne.mp3", 5400, -2)]),
     ...weaponAudio(),
   ],
-  shots: [] as any[], impacts: [] as any[], listener: [] as any[],
+  shots: [] as any[], impacts: [] as any[], listener: [] as any[], blasts: [] as any[], arty: ARTY, attacker: ATTACKER,
 };
 SCENE.shots = shots().map((s) => ({ t: s.t, side: s.side, weapon: s.weapon, x: Math.round(s.x), tx: Math.round(s.tx), i: s.i }));
 SCENE.impacts = impacts().map((m) => ({ t: +m.t.toFixed(3), x: Math.round(m.x), kind: m.kind }));
+SCENE.blasts = BLASTS.map((b) => ({ t: b.t, x: b.x, y: b.y, kind: b.kind, size: b.size }));
 SCENE.listener = Array.from({ length: Math.round(DUR * 20) + 1 }, (_, k) => { const c = cam(k / 20); return [+(k / 20).toFixed(2), Math.round(c.cx), c.px]; });
 (globalThis as any).AS = { frameSVG, SCENE, cast: CAST.map((c) => ({ id: c.id, name: c.name, hits: c.hits })) };
