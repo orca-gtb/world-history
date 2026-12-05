@@ -11,8 +11,8 @@ CUTS = [CARD("EASTERN FRONT", 1.6),
         (ST, 8.4, 1.3),   # rem tukik membuka (telefoto)
         CARD("ONE KETTE. THREE DIVES.", 1.4),
         (ST, 11.8, 1.9),  # roll terbalik + whip pan
-        (ST, 15.2, 1.6),  # tukik, sirene
         (ST, 18.0, 1.5),  # flak dari darat
+        (ST, 20.2, 1.9),  # tukik, sirene dive v2 mendekati puncak (bersambung ke garpu bom)
         (ST, 22.3, 2.2),  # garpu bom + pull-out
         (ST, 26.6, 2.0),  # T-34 kena
         (KV, 4.6, 2.6),   # Il-2 menembak

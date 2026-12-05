@@ -22,23 +22,29 @@ def resample_windows(W, n):
     return np.array([[np.interp(v, x0, W[:, b]) for b in range(W.shape[1])] for v in x1]).tolist()
 
 
-tk = np.arange(0, DUR + 0.25, 0.25)
-f_main = np.where(tk <= T_DIVE, 205 * (255 / 205) ** (tk / T_DIVE), 170 + 85 * np.exp(-(tk - T_DIVE) / 0.45))
-env_t = np.arange(0, DUR, M.EK) + M.EK / 2
-lvl = np.where(env_t <= T_DIVE, -22 + 22 * (env_t / T_DIVE) ** 0.8, -6 * (1 - np.exp(-(env_t - T_DIVE) / 0.4)))
-lvl = lvl + np.minimum(0, 20 * np.log10(np.clip(env_t / 0.35, 1e-3, 1)))  # fade-in pendek
-P = dict(p1=[tk.tolist(), f_main.tolist()], p2=[tk.tolist(), (0.75 * f_main).tolist()],
-         h1=resample_windows(P0["h1"], 8), h2=(np.asarray(resample_windows(P0["h2"], 8)) - 8).tolist(),
-         noise=resample_windows(P0["noise"], 8), env=(lvl - 12).tolist(), mix=[1.0, 1.0, 1.0], am=[54.0, 0.095])
+def make(dur=DUR, t_dive=T_DIVE, seed=87):
+    """suara dive v2 (mono, belum dinormalisasi). t_dive = saat pull-out mulai; nada naik 205->255 Hz sampai t_dive, lalu jatuh ke ~170 Hz."""
+    tk = np.arange(0, dur + 0.25, 0.25)
+    f_main = np.where(tk <= t_dive, 205 * (255 / 205) ** (tk / t_dive), 170 + 85 * np.exp(-(tk - t_dive) / 0.45))
+    env_t = np.arange(0, dur, M.EK) + M.EK / 2
+    lvl = np.where(env_t <= t_dive, -22 + 22 * (env_t / t_dive) ** 0.8, -6 * (1 - np.exp(-(env_t - t_dive) / 0.4)))
+    lvl = lvl + np.minimum(0, 20 * np.log10(np.clip(env_t / 0.35, 1e-3, 1)))  # fade-in pendek
+    P = dict(p1=[tk.tolist(), f_main.tolist()], p2=[tk.tolist(), (0.75 * f_main).tolist()],
+             h1=resample_windows(P0["h1"], 8), h2=(np.asarray(resample_windows(P0["h2"], 8)) - 8).tolist(),
+             noise=resample_windows(P0["noise"], 8), env=(lvl - 12).tolist(), mix=[1.0, 1.0, 1.0], am=[54.0, 0.095])
+    x = M.synth(P, dur, seed=seed)
+    return x * np.minimum(1, (dur - np.arange(len(x)) / M.SR) / 0.25)
 
-x = M.synth(P, DUR, seed=87)
-fade = np.minimum(1, (DUR - np.arange(len(x)) / M.SR) / 0.25)
-x *= fade
-d = int(0.011 * M.SR)
-L = x.copy(); R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08  # stereo: geser 11 ms di kanal kanan
-st = np.stack([L, R], 1); st = st / np.max(np.abs(st)) * 10 ** (-1 / 20)
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(M.HERE, "..", "v4", "out", "audio", "stuka_dive_v2.wav")
-os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-wavfile.write(out, M.SR, (st * 32767).astype(np.int16))
-print(f"ok {os.path.abspath(out)}  {DUR:.0f} dtk  {M.SR} Hz stereo  puncak {20*np.log10(np.max(np.abs(st))):.2f} dBFS  "
-      f"clip {(np.abs(st) >= 1).sum()} sampel")
+
+if __name__ != "__main__":
+    pass
+else:
+    x = make()
+    d = int(0.011 * M.SR)
+    L = x.copy(); R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08  # stereo: geser 11 ms di kanal kanan
+    st = np.stack([L, R], 1); st = st / np.max(np.abs(st)) * 10 ** (-1 / 20)
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(M.HERE, "..", "v4", "out", "audio", "stuka_dive_v2.wav")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    wavfile.write(out, M.SR, (st * 32767).astype(np.int16))
+    print(f"ok {os.path.abspath(out)}  {DUR:.0f} dtk  {M.SR} Hz stereo  puncak {20*np.log10(np.max(np.abs(st))):.2f} dBFS  "
+          f"clip {(np.abs(st) >= 1).sum()} sampel")
