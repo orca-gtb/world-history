@@ -1,0 +1,278 @@
+// lab/v4/aircraft/airscene3.tsx — scene udara gaya "Realistic 2D / 2.5D" (arahan Nanda 5 Des 2026). LAB SAJA.
+// AIR3 = konvoi | staffel
+//   konvoi  : Il-2 menyergap konvoi Opel Blitz. Skala nyata pesawat : kendaraan, kamera dekat (bukan unit dibesarkan).
+//   staffel : 1 Staffel Ju 87 D-5 = 4 Kette × 3 (3-3-3-3 = 12). Kette 1 diikuti penuh: V -> echelon -> rem tukik dibuka -> roll terbalik
+//             -> tukikan 70–85° bergiliran tiap 3,5 dtk -> garpu bom (trapeze) mengayun -> lepas ±650 m -> pull-out berat
+//             -> kabur rendah zig-zag (jinking) menghindari flak -> kumpul lagi. Kette 2 mulai menukik di kejauhan.
+// Kamera: lensa (f px) -> jarak subjek D = f/S; pesawat di samping-belakang (lat m) tampak z = (D+lat)/D (paralaks nyata).
+// Kejujuran: tampak samping 2D (bukan 3D); jarak antar-Kette dipadatkan; posisi/kecepatan/skala ukuran nyata.
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Plane, toM, smooth } from "./plane";
+import { PLANES } from "./specs";
+import { fly, at, type Seg, type St } from "./airscene";
+import { Blast, Scorch, BlastDefs, type BlastEv } from "../infantry/fx_blast";
+import { TextureDefs, TextureOverlay, TEX_ON } from "../fx/texture";
+import { CineDefs, Sky, Land, CineGrade, Cumulus, W, H, BAR } from "../fx/cine";
+import { RealDefs, RealGround, Foreground, Vehicle, Shadow } from "../fx/real";
+import { hash, mixHex } from "../../../src/ww2/v2/math";
+
+const FPS = 30, D2R = Math.PI / 180, F = (n: number) => Math.round(n * 10) / 10;
+export const MODE = ((globalThis as any).process?.env?.AIR3 || "staffel") as "konvoi" | "staffel";
+const ease = (k: number) => { const x = Math.max(0, Math.min(1, k)); return x * x * (3 - 2 * x); };
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const FN = 1256;   // lensa normal (±35 mm): FOV horizontal ±54°
+
+type Cam = { cx: number; cy: number; S: number; hz: number; f?: number; blur?: [number, number]; dof?: number; white?: number; hand?: number; shot: string };
+type Actor = { id: string; P: St[]; lat: (t: number) => number; siren?: boolean; brakes?: [number, number]; trap?: number; gear?: number; rpm?: number;
+  /** muzzle relatif pusat pesawat (m, maju; m, naik) */ gun?: [number, number]; zv?: number };
+type Burst = { who: string; t0: number; t1: number; rate: number; target?: string; miss?: [number, number]; to?: [number, number]; v: number; cal: "37" | "23" | "20" | "12"; from?: [number, number]; airburst?: boolean };
+type Bomb = { who: string; t: number; kg: number; ti?: number; tx?: number };
+type Gu = { v: "opel" | "zis5" | "t34" | "flak38" | "k61" | "dshk"; x: number; vx?: number; stop?: number; dead?: number; aimAt?: string };
+type Ev = { t: number; kind: "rocket" | "boom" | "far"; x: number; y: number; x0?: number; y0?: number; lat?: number; size?: number };
+type Sc = { dur: number; actors: Actor[]; bursts: Burst[]; bombs: Bomb[]; gnd: Gu[]; evs: Ev[]; cam: (t: number) => Cam; title: string; note: string };
+
+function bombPath(P: St[], tr: number) { const s = at(P, tr), vx = s.v * Math.cos(s.h * D2R), vy = s.v * Math.sin(s.h * D2R);
+  const ti = (vy + Math.sqrt(vy * vy + 2 * 9.8 * s.y)) / 9.8; return { s, vx, vy, ti, x: (a: number) => s.x + vx * a, y: (a: number) => s.y + vy * a - 4.9 * a * a }; }
+const shift = (P: St[], dx: number, dy = 0): St[] => P.map((s) => ({ ...s, x: s.x + dx, y: s.y + dy }));
+const tWhen = (P: St[], f: (s: St) => boolean, t0 = 0) => { for (let t = t0; t < 80; t += 0.01) if (f(at(P, t))) return t; return 80; };
+/** getaran kamera genggam (px) */
+const hand = (t: number, a: number) => [a * (Math.sin(t * 7.3) * 0.6 + Math.sin(t * 13.1 + 1) * 0.4), a * (Math.sin(t * 6.1 + 2) * 0.6 + Math.sin(t * 11.7) * 0.4)];
+
+// ═════════ KONVOI (Il-2) ═════════
+const KONVOI = (): Sc => {
+  const v = 92, lead: Seg[] = [{ d: 1, v }, { d: 1, v, turn: -22 }, { d: 5.6, v }, { d: 1.6, v, turn: 13.6 }, { d: 1.8, v }, { d: 2, v, turn: 12 }, { d: 5, v }];
+  const P1 = fly(-150, 252, 0, lead), P2 = fly(-215, 286, 0, lead);
+  const rk = (P: St[], t: number, tx: number) => { const s = at(P, t), d = Math.hypot(tx - s.x, s.y); return { t: t + d / 380, kind: "rocket" as const, x: tx, y: 0, x0: s.x, y0: s.y - 0.6 }; };
+  const rks = [rk(P1, 6.0, 702), rk(P1, 6.15, 724), rk(P2, 6.7, 746), rk(P2, 6.85, 736)], stop = rks[0].t;
+  let tr = 8.0; for (let t = 7.0; t < 10.5; t += 0.01) { const b = bombPath(P1, t); if (b.x(b.ti) >= 790) { tr = t; break; } }
+  const bi = tr + bombPath(P1, tr).ti, fin = [702, 724, 746, 768, 790], deadAt = [rks[0].t, rks[1].t, rks[2].t + 0.4, undefined, bi];
+  const gnd: Gu[] = [{ v: "flak38", x: 668, dead: 6.35, aimAt: "0" }, ...fin.map((x, k) => ({ v: "opel" as const, x: x - 8 * stop, vx: 8, stop, dead: deadAt[k] }))];
+  const evs: Ev[] = [...rks, { t: 6.35, kind: "boom", x: 668, y: 0 }];
+  const cam = (t: number): Cam => {
+    if (t < 3.4) { const p = at(P1, t); return { cx: p.x + 6, cy: p.y - 2, S: 26, hz: 360, shot: "ikut Il-2 (85 mm)", f: 3200, hand: 1.2 }; }
+    if (t < 6.6) { const p = at(P1, t), k = ease((t - 4.6) / 1.2); return { cx: p.x + 10 - 4 * k, cy: p.y - 1.5, S: lerp(22, 30, k), hz: 360, shot: "tukikan & tembakan", f: 3200, hand: 1.8 + 2 * k }; }
+    // kamera rendah di tepi jalan (24 mm), menengadah saat Il-2 melintas
+    let cx = 0; for (let i = 0; i < 12; i++) cx += Math.max(706, Math.min(782, at(P1, Math.max(6.6, t - i * 0.06)).x + 4)); cx /= 12;
+    const up = ease((t - 9.0) / 0.9) * (1 - ease((t - 10.9) / 1.2));
+    return { cx, cy: 1.6, S: 34, hz: 504 + 190 * up, shot: "tepi jalan, menengadah", hand: 2.2 };
+  };
+  return { dur: 15, actors: [{ id: "il2", P: P1, lat: () => 0, gun: [1.6, -0.4] }, { id: "il2", P: P2, lat: () => 28, gun: [1.6, -0.4] }], gnd, evs, cam,
+    bombs: [{ who: "0", t: tr, kg: 100 }, { who: "0", t: tr + 0.12, kg: 100 }],
+    bursts: [{ who: "0", t0: 5.2, t1: 6.0, rate: 9, to: [668, 0], v: 880, cal: "23" }, { who: "1", t0: 7.0, t1: 7.8, rate: 9, to: [757, 0], v: 880, cal: "23" },
+      { who: "flak", from: [668, 1.6], t0: 3.6, t1: 6.3, rate: 4.5, target: "0", miss: [14, 8], v: 900, cal: "20" }],
+    title: "Il-2 menyergap konvoi Opel Blitz", note: "skala nyata · Il-2 11,6 m : Opel Blitz 6,0 m" };
+};
+
+// ═════════ STAFFEL Ju 87 ═════════
+type Kp = { P: St[]; roll: number; rel: number; imp: number; ix: number };
+const STAFFEL = (): Sc => {
+  const A = 2200, REL = 650, VA = 95;
+  // satu pesawat: datar sampai tRoll, roll terbalik + tarik hidung ke sudut tukik th, lurus, lepas bom di 650 m, pull-out ±6 G, turun ke ±30 m, zig-zag
+  const build = (x0: number, y0: number, tRoll: number, th: number, jink: number): { P: St[]; rel: number } => {
+    const pre: Seg[] = [{ d: tRoll, v: VA }, { d: 0.9, v: VA, roll: 180 }, { d: 1.7, v: 110, turn: -th / 1.7, roll: 180 }, { d: 0.8, v: 130, roll: 360 }];
+    const P0 = fly(x0, y0, 0, [...pre, { d: 40, v: 150 }]), rel = tWhen(P0, (s) => s.y <= REL, tRoll + 2);
+    const head: Seg[] = [{ d: rel - (tRoll + 3.4), v: 150 }, { d: (th - 28) / 21, v: 148, turn: 21 }];
+    const P1 = fly(x0, y0, 0, [...pre, ...head, { d: 30, v: 142 }]), tLow = tWhen(P1, (s) => s.y <= 95, rel + 1);   // turun lurus -28° ke ketinggian pohon
+    const post: Seg[] = [...head, { d: tLow - (rel + (th - 28) / 21) + (rel - (tRoll + 3.4)) - (rel - (tRoll + 3.4)), v: 142 }, { d: 1.4, v: 138, turn: 20 }];
+    post.push({ d: 0.35, v: 132, turn: -jink });
+    for (let i = 0; i < 8; i++) post.push({ d: 0.7, v: 132, turn: (i % 2 ? -1 : 1) * jink });   // jinking (naik-turun) di atas pohon, rata-rata datar
+    post.push({ d: 0.35, v: 130, turn: -jink }, { d: 15, v: 125, turn: 0.45 });
+    return { P: fly(x0, y0, 0, [...pre, ...post]), rel };
+  };
+  const T0 = 10.0, GAP = 3.5;
+  const lead = (() => { const { P, rel } = build(0, A, T0, 72, 5), b = bombPath(P, rel); const dx = 0 - b.x(b.ti); return { P: shift(P, dx), rel, dx }; })();
+  // wingman: posisi formasi (x di belakang 22 m), giliran +3,5 dtk; sudut dicari supaya kena bidiknya
+  const wing = (k: number, aim: number, dxForm: number): Kp => { let lo = 60, hi = 89.5, best: any = null;
+    for (let it = 0; it < 22; it++) { const th = (lo + hi) / 2, { P, rel } = build(lead.dx + dxForm, A + 4 * k, T0 + GAP * k, th, 5 + k), b = bombPath(P, rel), ix = b.x(b.ti); best = { P, rel, ix, ti: b.ti, th };
+      if (ix > aim) lo = th; else hi = th; }
+    return { P: best.P, roll: T0 + GAP * k, rel: best.rel, imp: best.rel + best.ti, ix: best.ix, th: best.th } as any; };
+  const K: Kp[] = [{ P: lead.P, roll: T0, rel: lead.rel, imp: lead.rel + bombPath(lead.P, lead.rel).ti, ix: 0 }, wing(1, 15, -22), wing(2, 33, -44)];
+  // formasi V -> echelon: lateral (menjauhi kamera) per pesawat
+  const latK = [(t: number) => 0, (t: number) => lerp(-26, 24, ease((t - 4.5) / 2.2)) + (t > K[1].rel + 4 ? 18 * Math.sin((t - K[1].rel) * 1.3) : 0),
+    (t: number) => lerp(26, 48, ease((t - 4.5) / 2.2)) + (t > K[2].rel + 4 ? 18 * Math.sin((t - K[2].rel) * 1.1 + 1) : 0)];
+  latK[0] = (t: number) => (t > K[0].rel + 4 ? 20 * Math.sin((t - K[0].rel) * 1.2) : 0);
+  const actors: Actor[] = K.map((k, i) => ({ id: "ju87d5", P: k.P, lat: latK[i], siren: true, gear: 1, brakes: [k.roll - (i === 0 ? 1.2 : 0.6), k.rel + 1.6] as [number, number], trap: k.rel, rpm: 1500 }));
+  // Kette 2–4 di latar: formasi V, lateral 160/320/480 m; kecepatan tampak lebih lambat (terbang menyerong dari kamera) — DIPADATKAN
+  for (let q = 1; q <= 3; q++) for (let j = 0; j < 3; j++) {
+    const dx = -60 * q - 22 * j, dy = 30 * q + 4 * j, lat0 = 160 * q + (j === 0 ? 0 : j === 1 ? -24 : 24), tr = 32.5 + (q - 1) * 6 + j * 3.5;
+    const P = shift(fly(lead.dx + dx, A + dy, 0, [{ d: tr, v: VA }, { d: 0.9, v: VA, roll: 180 }, { d: 1.7, v: 110, turn: -80 / 1.7, roll: 180 }, { d: 0.8, v: 130, roll: 360 }, { d: 30, v: 150 }]), 0, 0);
+    actors.push({ id: "ju87d5", P, lat: () => lat0, siren: true, gear: 1, brakes: [tr - 0.6, 99], rpm: 1500 }); }
+  const bombs: Bomb[] = K.map((k, i) => ({ who: String(i), t: k.rel, kg: 250 }));
+  const gnd: Gu[] = [{ v: "dshk", x: -46, aimAt: "0" }, { v: "k61", x: -64, aimAt: "0" }, { v: "zis5", x: -15, dead: K[0].imp + 0.1 },
+    { v: "t34", x: 0, dead: K[0].imp }, { v: "zis5", x: 15, dead: K[1].imp }, { v: "t34", x: 31, dead: undefined }, { v: "zis5", x: 47 }, { v: "k61", x: 62, aimAt: "1" }];
+  const evs: Ev[] = [{ t: K[2].imp + 6.0, kind: "far", x: -140, y: 0, lat: 400, size: 3 }];
+  const tE = K[0].imp, tB = K[1].imp, tC = K[2].imp;
+  const cam = (t: number): Cam => {
+    const L = K[0].P;
+    if (t < 5.0) { const p = at(L, t); return { cx: p.x - 40 + 6 * t, cy: p.y + 12, S: 7.5, hz: 380, f: 3400, shot: "establishing: Staffel 3-3-3-3 (135 mm)", hand: 0.8 }; }
+    if (t < 8.3) { const p = at(L, t); return { cx: p.x - 22, cy: p.y + 4, S: 15, hz: 360, f: 2400, shot: "Kette 1: V -> echelon", hand: 1.0 }; }
+    if (t < 9.8) { const p = at(L, t); return { cx: p.x + 0.8, cy: p.y - 1.4, S: 70, hz: 360, f: 6000, dof: 1, shot: "insert telefoto: rem tukik membuka", hand: 1.6 }; }
+    if (t < 14.2) { const p = at(L, Math.min(t, 13.0)), q = at(L, t), k = ease((t - 12.4) / 0.6);   // ikut roll-in lalu whip-pan turun
+      return { cx: lerp(p.x + 4, q.x, k), cy: lerp(p.y - 2, q.y + 25, k), S: lerp(16, 11, k), hz: 360, f: 2400, blur: [0, 26 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 12.4) / 0.7)))], shot: "roll terbalik -> whip pan", hand: 1.4 }; }
+    if (t < 17.6) { const p = at(L, t); return { cx: p.x - 3, cy: p.y + 8, S: 12, hz: 300, f: 2400, shot: "ikut tukikan (siren)", hand: 2.4 }; }
+    if (t < 20.0) return { cx: lerp(-52, -38, ease((t - 17.6) / 2.4)), cy: 1.7, S: 26, hz: 470, shot: "darat: kolom Soviet, flak menembak ke atas", hand: 1.5 };
+    if (t < K[0].rel + 0.5) { const p = at(L, t); return { cx: p.x + 1, cy: p.y + 4, S: 20, hz: 360, f: 2400, shot: "garpu bom mengayun, bom lepas", hand: 3 }; }
+    if (t < tE + 2.6) return { cx: 2, cy: 1.6, S: 36, hz: 500, shot: "darat dekat: T-34 (bom pertama)", hand: 2 };
+    if (t < tC + 1.8) { const k = ease((t - tE - 2.6) / 2); return { cx: lerp(8, 20, k), cy: 2.0, S: 10, hz: 506, shot: "lebar: bom #2 #3 menghantam kolom", hand: 1.8 }; }
+    const p = at(L, t); return { cx: p.x - 34, cy: Math.min(58, p.y - 13), S: 9, hz: 420, f: 2000, shot: "kabur rendah di atas pohon, kumpul ulang; Kette 2 menukik di kejauhan", hand: 1.6 };
+  };
+  return { dur: Math.ceil(tC + 9), actors, bursts: [
+      { who: "dshk", from: [-46, 1.6], t0: 16.5, t1: tC + 3, rate: 9, target: "0", miss: [40, 30], v: 850, cal: "12" },
+      { who: "k61", from: [-64, 1.9], t0: 17.2, t1: tC + 4, rate: 2.0, target: "0", miss: [55, 45], v: 880, cal: "37", airburst: true },
+      { who: "k61b", from: [62, 1.9], t0: 18.0, t1: tC + 4, rate: 2.0, target: "1", miss: [60, 40], v: 880, cal: "37", airburst: true }],
+    bombs, gnd, evs, cam, title: "Staffel Ju 87 D-5 (4 Kette × 3) menyerang kolom Soviet",
+    note: `skala nyata · tukik #1 ${72}° #2 ${Math.round((K[1] as any).th)}° #3 ${Math.round((K[2] as any).th)}° · lepas ±650 m · Kette 2–4 dipadatkan` };
+};
+
+export const SC: Sc = MODE === "konvoi" ? KONVOI() : STAFFEL();
+const sp = (id: string) => PLANES.find((p) => p.id === id)!;
+for (const b of SC.bombs) { const p = bombPath(SC.actors[+b.who].P, b.t); b.ti = p.ti; b.tx = p.x(p.ti); }
+const gx = (g: Gu, t: number) => g.x + (g.vx ?? 0) * Math.min(t, g.stop ?? 1e9, g.dead ?? 1e9);
+
+// ───────── proyeksi ─────────
+const Dof = (c: Cam) => (c.f ?? FN) / c.S;
+const zOf = (c: Cam, lat: number) => Math.max(0.15, (Dof(c) + lat) / Dof(c));
+const P2 = (c: Cam, x: number, y: number, lat = 0): [number, number, number] => { const z = zOf(c, lat); return [W / 2 + (x - c.cx) * c.S / z, c.hz - (y - c.cy) * c.S / z, z]; };
+const gunPos = (a: Actor, t: number) => { const s = at(a.P, t), [gf, gu] = a.gun ?? [2.2, -0.3], h = s.h * D2R, cr = Math.cos(s.r * D2R);
+  return { x: s.x + Math.cos(h) * gf - Math.sin(h) * gu * cr, y: s.y + Math.sin(h) * gf + Math.cos(h) * gu * cr }; };
+const posOf = (who: string, t: number) => { if (/^\d+$/.test(who)) { const s = at(SC.actors[+who].P, t); return { x: s.x, y: s.y }; } return { x: 0, y: 0 }; };
+
+// ───────── proyektil ─────────
+type Rd = { t: number; x0: number; y0: number; vx: number; vy: number; tr: boolean; life: number; b: Burst };
+export const RD: Rd[] = (() => { const o: Rd[] = [];
+  for (const b of SC.bursts) for (let i = 0, n = Math.round((b.t1 - b.t0) * b.rate); i < n; i++) {
+    const t = b.t0 + i / b.rate, j = hash(i * 7.3 + b.t0); let x0: number, y0: number;
+    if (b.from) { x0 = b.from[0]; y0 = b.from[1]; } else { const g = gunPos(SC.actors[+b.who], t); x0 = g.x; y0 = g.y; }
+    let tx: number, ty: number;
+    if (b.to) { tx = b.to[0] + (j - 0.5) * 14; ty = b.to[1]; }
+    else { const p0 = posOf(b.target!, t), d0 = Math.hypot(p0.x - x0, p0.y - y0), tg = posOf(b.target!, t + d0 / b.v); tx = tg.x + (b.miss ? b.miss[0] * (j - 0.3) : 0); ty = tg.y + (b.miss ? b.miss[1] * (0.6 + j - 0.8) : 0); }
+    const d = Math.hypot(tx - x0, ty - y0), life = b.to ? d / b.v : Math.min(4, d / b.v * 1.15);
+    o.push({ t, x0, y0, vx: ((tx - x0) / d) * b.v, vy: ((ty - y0) / d) * b.v, tr: i % 2 === 0 || b.cal === "12" || b.cal === "37", life, b }); }
+  return o; })();
+
+// ───────── pesawat ─────────
+function PlaneAt({ a, t, c, k }: { a: Actor; t: number; c: Cam; k: string }) {
+  const s = at(a.P, t), L = sp(a.id).len, [X, Y, z] = P2(c, s.x, s.y, a.lat(t)), sc = c.S / z, cr = Math.cos(s.r * D2R);
+  if (X < -L * sc - 50 || X > W + L * sc + 50 || Y < -L * sc - 50 || Y > H + L * sc + 50) return null;
+  const M = toM(sp(a.id)), isJu = a.id === "ju87d5", o: React.ReactNode[] = [];
+  // rem tukik (Ju 87): bilah di bawah sayap, berputar 90° saat dibuka
+  if (isJu && a.brakes) { const k1 = Math.min(ease((t - a.brakes[0]) / 0.6), 1 - ease((t - a.brakes[1]) / 0.6));
+    const hgt = 0.08 + 0.42 * k1; o.push(<g key="br"><rect x={3.35} y={0.8} width={F(0.12 + 0.05 * (1 - k1))} height={F(hgt)} fill="#2d2f27" />
+      {k1 > 0.3 && [0.25, 0.5, 0.75].map((q) => <line key={q} x1={3.35} y1={F(0.8 + hgt * q)} x2={3.52} y2={F(0.8 + hgt * q)} stroke="#8b8e80" strokeWidth={0.03} />)}</g>); }
+  // bom SC 250 + garpu (trapeze) mengayun ke depan-bawah 0,35 dtk sebelum lepas, lalu kembali
+  if (isJu && a.trap != null) { const sw = ease((t - (a.trap - 0.35)) / 0.35) * (1 - ease((t - a.trap - 0.6) / 0.8)), ang = (-151.6 + 45 * sw) * D2R, pvx = 4.95, pvz = -0.8;
+    const bx = pvx + Math.cos(ang) * 0.6, bz = pvz + Math.sin(ang) * 0.6;
+    o.push(<line key="arm" x1={pvx} y1={-pvz} x2={F(bx)} y2={F(-bz)} stroke="#25251f" strokeWidth={0.07} />);
+    if (t < a.trap) o.push(<g key="bomb" transform={`translate(${F(bx)},${F(-bz + 0.05)})`}><ellipse rx={0.82} ry={0.19} fill="#3a3d33" /><ellipse rx={0.82} ry={0.19} fill="url(#rl-vsh)" />
+      <path d="M0.75,0 L1.15,-0.22 L1.15,0.22 Z" fill="#30332a" /><rect x={-0.3} y={-0.19} width={0.06} height={0.38} fill="#8a6f2a" /></g>); }
+  // pesawat utama + rim light + kilau kanopi
+  const glint = Math.max(0, Math.sin((s.h + 20) * D2R * 3 + t * 0.3)) ** 8;
+  return <g transform={`translate(${F(X)},${F(Y)}) rotate(${F(-s.h)}) scale(${F(sc * 100) / 100},${F(sc * cr * 100) / 100}) scale(-1,1) translate(${F(-L * 0.5)},0.6)`}>
+    <Plane sp={sp(a.id)} t={t} gear={a.gear ?? 0} rpm={a.rpm ?? 1500} uid={k} />
+    <path d={smooth(M.body)} fill="none" stroke="url(#rl-rim)" strokeWidth={0.07} opacity={cr > 0 ? 0.9 : 0.4} />
+    {o}
+    {M.canopy && glint > 0.05 && (() => { const cc = M.canopy[0], gx0 = cc.reduce((m, p) => m + p[0], 0) / cc.length, gz = Math.max(...cc.map((p) => p[1])) - 0.1;
+      return <g transform={`translate(${F(gx0)},${F(-gz)})`} opacity={F(glint)}><path d="M-0.6,0 L0,-0.06 L0.6,0 L0,0.06 Z M0,-0.45 L0.05,0 L0,0.45 L-0.05,0 Z" fill="#fffbe8" /><circle r={0.12} fill="#fff" /></g>; })()}
+  </g>;
+}
+
+/** asap knalpot dari leher knalpot (sisi badan), memudar; jejak jelaga sudah di tekstur badan */
+function exhaust(a: Actor, t: number, c: Cam, key: string) {
+  const L = sp(a.id).len, o: React.ReactNode[] = [];
+  for (let i = 0; i < 18; i++) { const age = i * 0.018, te = t - age, s = at(a.P, te), h = s.h * D2R, fx = 0.18 * L, fy = 0.1;
+    const wx = s.x + Math.cos(h) * fx - Math.sin(h) * fy, wy = s.y + Math.sin(h) * fx + Math.cos(h) * fy + age * 0.6;
+    const [x, y, z] = P2(c, wx, wy, a.lat(te)), r = (0.1 + age * 1.3) * c.S / z;
+    o.push(<circle key={i} cx={F(x)} cy={F(y)} r={F(Math.max(0.6, r))} fill="#6c7074" opacity={F(Math.max(0, 0.2 - age * 0.6))} filter="url(#bsoft)" />); }
+  return <g key={key}>{o}</g>;
+}
+
+// ───────── frame ─────────
+export function frameSVG(t: number, labels = true) {
+  const c0 = SC.cam(t), [hx, hy] = hand(t, c0.hand ?? 0);
+  const bl: BlastEv[] = [...SC.bombs.filter((b) => b.ti! + b.t < SC.dur + 1).map((b) => ({ t: b.t + b.ti!, x: b.tx! * 100, y: 0, kind: "bomb" as const, size: b.kg >= 250 ? 3.6 : 1.7, mat: "dirt" as const, from: -1 as const })),
+    ...SC.evs.filter((e) => e.kind === "rocket" || e.kind === "boom").map((e) => ({ t: e.t, x: e.x * 100, y: 0, kind: "shell" as const, size: e.kind === "rocket" ? 1.1 : 0.9, mat: "dirt" as const, from: -1 as const }))];
+  // guncangan ledakan sebanding jarak kamera (S besar = dekat)
+  let bx = 0, by = 0; for (const b of bl) { const a = t - b.t; if (a < 0 || a > 1.2) continue; const k = Math.min(18, 0.5 * b.size * c0.S) * Math.exp(-a / 0.2) / (1 + Math.abs(b.x / 100 - c0.cx) / 40);
+    bx += k * Math.sin(a * 71 + b.x) * 0.7; by += k * Math.sin(a * 93 + b.x * 0.3); }
+  const c = c0, G = c.hz + c.cy * c.S, o: React.ReactNode[] = [], bg: React.ReactNode[] = [];
+  const bc = { X: (xcm: number) => W / 2 + (xcm / 100 - c.cx) * c.S, px: c.S / 100, L: () => G, t };
+  // langit + awan berlapis (paralaks)
+  bg.push(<Sky key="sky" />);
+  for (const [z, alt, n, w, op] of [[40, 3600, 6, 340, 0.75], [14, 2600, 5, 420, 0.9], [5, 1500, 4, 520, 0.95]] as const) { const k = c.S / Math.max(z, Dof(c) > 600 ? z * 0.3 : z) , span = (W + 1400) / k;
+    for (let i = 0; i < n; i++) { const wx = (i + hash(i * 5 + z) * 0.6) * span / n, rel = ((wx - c.cx) % span + span * 1.5) % span - span / 2, sx = W / 2 + rel * k, sy = c.hz - (alt + 160 * hash(i * 7 + z) - c.cy) * k, ww = w * (0.7 + 0.6 * hash(i * 3 + z));
+      if (sx < -ww || sx > W + ww || sy < -ww || sy > H + ww) continue; bg.push(<Cumulus key={`cl${z}-${i}`} x={sx} y={sy} w={ww} seed={i * 13 + z} op={op} dark={z < 8} />); } }
+  bg.push(<RealGround key="rg" c={c} t={t} road={c.cy < 60} poles={c.cy < 60} village={c.cy < 60} />);
+  o.push(<g key="bg" filter={c.dof ? "url(#rl-dof)" : undefined}>{bg}</g>);
+  // pesawat jauh (z besar) di belakang tanah dekat
+  const far = SC.actors.map((a, i) => ({ a, i, z: zOf(c, a.lat(t)) })).filter((q) => q.z > 1.6).sort((p, q) => q.z - p.z);
+  far.forEach(({ a, i, z }) => o.push(<g key={"pf" + i} opacity={F(Math.max(0.35, 1 - (z - 1) / 14))}>{exhaust(a, t, c, "exf" + i)}<PlaneAt a={a} t={t} c={c} k={"pf" + i} /></g>));
+  // ledakan jauh (Kette lain)
+  for (const e of SC.evs) { const a = t - e.t; if (e.kind !== "far" || a < 0 || a > 9) continue; const [x, y, z] = P2(c, e.x, 0, e.lat ?? 0), k = c.S / z * (e.size ?? 2);
+    o.push(<g key={"far" + e.t} filter="url(#bsoft)">{a < 0.15 && <circle cx={F(x)} cy={F(y - 2 * k)} r={F(4 * k)} fill="#ffcf7a" />}
+      {[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={F(x + (hash(j + e.t) - 0.5) * 6 * k + a * 1.5 * k)} cy={F(y - (2 + j * 3 + a * 2.2) * k)} r={F((2 + 1.5 * j + a) * k)} fill="#3a352e" opacity={F(0.6 * (1 - a / 9))} />)}</g>); }
+  // unit darat + bayangan
+  if (c.cy <= 60) { const m = c.S;
+    for (const [i, g] of SC.gnd.entries()) { const x = W / 2 + (gx(g, t) - c.cx) * m; if (x < -12 * m || x > W + 12 * m) continue;
+      const tg = g.aimAt ? posOf(g.aimAt, t) : null, aim = tg ? Math.atan2(tg.y - 2, tg.x - gx(g, t)) / D2R : 45, wl = (g.vx ?? 0) * Math.min(t, g.stop ?? 1e9, g.dead ?? 1e9);
+      o.push(<Shadow key={"sh" + i} x={x} y={G} w={g.v === "dshk" ? 1.5 : g.v === "k61" ? 5 : 6} k={m} />);
+      o.push(<g key={"gu" + i} transform={`translate(${F(x)},${F(G)}) scale(${F(m * 100) / 100})`}><Vehicle v={{ kind: g.v, dead: g.dead, aim, wheel: wl }} t={t} uid={"v" + i} /></g>);
+      if (g.dead != null && t >= g.dead) { const a = t - g.dead;   // terbakar: asap hitam tebal + api
+        for (let q = 0; q < 9; q++) { const age = (a + q * 0.55) % 5; o.push(<circle key={`gs${i}_${q}`} cx={F(x + (hash(q + i) - 0.5) * m + age * 0.8 * m)} cy={F(G - (2.2 + age * 3) * m)} r={F(m * (0.7 + age * 0.9))} fill={mixHex("#1c1a17", "#6d675e", age / 6)} opacity={F(0.55 * (1 - age / 5))} filter="url(#bsoft)" />); }
+        o.push(<ellipse key={"gf" + i} cx={F(x)} cy={F(G - 1.6 * m)} rx={F(0.8 * m * (0.8 + 0.2 * Math.sin(t * 37 + i)))} ry={F(0.6 * m)} fill="#ff9a3a" opacity={0.85} filter="url(#bsoft)" />); } }
+    bl.forEach((b, i) => o.push(<Scorch key={"sc" + i} b={b} c={bc} />)); }
+  // pesawat dekat
+  const near = SC.actors.map((a, i) => ({ a, i, z: zOf(c, a.lat(t)) })).filter((q) => q.z <= 1.6).sort((p, q) => q.z - p.z);
+  near.forEach(({ a, i }) => { o.push(exhaust(a, t, c, "ex" + i)); o.push(<PlaneAt key={"p" + i} a={a} t={t} c={c} k={"p" + i} />); });
+  // bom jatuh
+  for (const [j, b] of SC.bombs.entries()) { const a = t - b.t; if (a < 0 || a > b.ti!) continue; const p = bombPath(SC.actors[+b.who].P, b.t), [x, y, z] = P2(c, p.x(a), p.y(a), SC.actors[+b.who].lat(b.t)), ang = Math.atan2(-(p.vy - 9.8 * a), p.vx) / D2R, s = c.S / z;
+    if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+    o.push(<g key={"bm" + j} transform={`translate(${F(x)},${F(y)}) rotate(${F(ang)}) scale(${F(s * 100) / 100})`}><ellipse rx={b.kg >= 250 ? 0.82 : 0.5} ry={b.kg >= 250 ? 0.19 : 0.12} fill="#3a3d33" /><path d={b.kg >= 250 ? "M-0.75,0 L-1.15,-0.22 L-1.15,0.22 Z" : "M-0.45,0 L-0.7,-0.14 L-0.7,0.14 Z"} fill="#30332a" /></g>); }
+  // peluru (moncong ikut pesawat; ekor tracer tidak boleh di belakang moncong)
+  const SH = 0.25 / FPS;
+  for (const r of RD) { const a = t - r.t; if (a < 0 || a > r.life + SH) continue; const air = !r.b.from, lat = air ? SC.actors[+r.b.who].lat(t) : 0;
+    const a1 = Math.min(a, r.life), a0 = Math.max(0, a - SH - (r.tr ? 0.025 : 0)); let x0w = r.x0 + r.vx * a0, y0w = r.y0 + r.vy * a0;
+    if (air) { const m = gunPos(SC.actors[+r.b.who], t), dot = (x0w - m.x) * r.vx + (y0w - m.y) * r.vy; if (dot < 0) { x0w = m.x; y0w = m.y; } }
+    const [x1, y1] = P2(c, r.x0 + r.vx * a1, r.y0 + r.vy * a1, lat), [x0, y0] = P2(c, x0w, y0w, lat), big = r.b.cal === "37" || r.b.cal === "23";
+    if (a <= r.life) o.push(<line key={"r" + r.t + r.b.who} x1={F(x0)} y1={F(y0)} x2={F(x1)} y2={F(y1)} stroke={r.tr ? (r.b.from ? "#ffd2a0" : "#fff1c0") : "#e9e2cf"} strokeWidth={big ? 2.6 : r.tr ? 1.7 : 1} opacity={r.tr ? 0.95 : 0.5} strokeLinecap="round" />);
+    if (r.b.airburst && a > r.life - 0.02 && a < r.life + 1.8) { const [ex, ey] = P2(c, r.x0 + r.vx * r.life, r.y0 + r.vy * r.life, 0), q = a - r.life, rr = (1.2 + 3 * Math.sqrt(Math.max(0, q))) * c.S / Math.max(1, Dof(c) / 120);
+      o.push(<g key={"ab" + r.t + r.b.who} filter="url(#bsoft)">{q < 0.06 && <circle cx={F(ex)} cy={F(ey)} r={F(rr * 1.2)} fill="#ffe0a0" />}<circle cx={F(ex)} cy={F(ey)} r={F(rr)} fill="#3b3833" opacity={F(0.6 * (1 - q / 1.8))} /></g>); }
+    if (a < 0.04 && air) { const m = gunPos(SC.actors[+r.b.who], t), [mx, my] = P2(c, m.x, m.y, lat), s = at(SC.actors[+r.b.who].P, t);
+      o.push(<g key={"mf" + r.t + r.b.who} transform={`translate(${F(mx)},${F(my)}) rotate(${F(-s.h)})`}><path d={`M0,0 L${F(c.S * 1.6)},${F(-c.S * 0.25)} L${F(c.S * 2.2)},0 L${F(c.S * 1.6)},${F(c.S * 0.25)} Z`} fill="#ffe7a6" opacity={0.95} /><circle r={F(c.S * 0.35)} fill="#fff6d8" /></g>); }
+    if (a < 0.05 && !air) { const [mx, my] = P2(c, r.x0, r.y0, 0); o.push(<circle key={"gmf" + r.t + r.b.who} cx={F(mx)} cy={F(my)} r={F(c.S * 0.5)} fill="#ffe7a6" opacity={0.9} />); } }
+  // roket RS-82 (jejak asap mulai dari rel bawah sayap, ikut pesawat di awal)
+  for (const e of SC.evs) { if (e.kind !== "rocket") continue; const T0 = e.t - Math.hypot(e.x - e.x0!, e.y0!) / 380; if (t < T0 || t > e.t) continue; const k = (t - T0) / (e.t - T0), kk = Math.max(0, k - 0.3);
+    const [x, y] = P2(c, e.x0! + (e.x - e.x0!) * k, e.y0! * (1 - k)), [tx, ty] = P2(c, e.x0! + (e.x - e.x0!) * kk, e.y0! * (1 - kk));
+    o.push(<g key={"rk" + e.t}><line x1={F(tx)} y1={F(ty)} x2={F(x)} y2={F(y)} stroke="#d6d0c2" strokeWidth={F(c.S * 0.5)} opacity={0.45} strokeLinecap="round" filter="url(#bsoft)" /><circle cx={F(x)} cy={F(y)} r={F(c.S * 0.35)} fill="#ffe08a" /></g>); }
+  if (c.cy <= 60) bl.forEach((b, i) => o.push(<Blast key={"bl" + i} b={b} c={bc} />));
+  if (c.cy <= 60) o.push(<Foreground key="fg" c={c} z={Math.max(0.12, 7 / Dof(c))} />);
+  const flash = bl.reduce((m, b) => { const a = t - b.t; return a >= 0 && a < 0.12 ? Math.max(m, 0.45 * (1 - a / 0.12) * Math.min(1, b.size / 2.6)) : m; }, 0);
+  const blur = c.blur && (c.blur[0] > 0.3 || c.blur[1] > 0.3);
+  const out = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+    <defs><CineDefs /><RealDefs /><BlastDefs />{TEX_ON && <TextureDefs t={t} fps={FPS} />}{blur && <filter id="whip" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation={`${F(c.blur![0])} ${F(c.blur![1])}`} /></filter>}</defs>
+    <g transform={`translate(${F(hx + bx)},${F(hy + by)}) scale(1.02) translate(-12.8,-7.2)`} filter={blur ? "url(#whip)" : undefined}>{o}</g>
+    {c.white != null && c.white > 0 && <rect width={W} height={H} fill="#f3f4f2" opacity={F(c.white * 100) / 100} />}
+    {TEX_ON && <TextureOverlay W={W} H={H} strength={0.8} />}
+    <CineGrade flash={flash} />
+    {labels && <g fontFamily="DejaVu Sans" fill="#e9e4d8"><text x={20} y={BAR - 30} fontSize={14}>{`LAB · ${SC.title}`}</text><text x={20} y={BAR - 12} fontSize={11}>{`t=${t.toFixed(2)} s · ${c.shot} · ${SC.note}`}</text></g>}
+  </svg>;
+  return renderToStaticMarkup(out);
+}
+
+/** data audio (format air2.py, + kolom ke-4 = jarak lateral ke pendengar) */
+export function audioScene() {
+  const n = Math.round(SC.dur * 50);
+  const tracks = SC.actors.map((a) => ({ id: a.id, par: 1, siren: !!a.siren, s: [] as number[][] }));
+  const camx: number[] = [], camy: number[] = [], camd: number[] = [];
+  for (let i = 0; i < n; i++) { const t = i / 50, c = SC.cam(t), D = Math.min(Dof(c), 140); camx.push(F(c.cx)); camy.push(F(c.cy)); camd.push(F(D));
+    SC.actors.forEach((a, k) => { const s = at(a.P, t); tracks[k].s.push([F(s.x - c.cx), F(s.y - c.cy), F(s.v), F(D + a.lat(t))]); }); }
+  const rounds = RD.map((r) => { let best = 1e9, tb = 0, xb = 0;
+    for (let a = 0; a <= r.life; a += 0.005) { const t = r.t + a, c = SC.cam(t), dx = r.x0 + r.vx * a - c.cx, dy = r.y0 + r.vy * a - c.cy, d = Math.hypot(dx, dy, Math.min(Dof(c), 140)); if (d < best) { best = d; tb = t; xb = dx; } }
+    return { t: +r.t.toFixed(3), who: r.b.who, cal: r.b.cal === "23" ? "20" : r.b.cal, from: r.b.from ?? null, life: +r.life.toFixed(2), airburst: !!r.b.airburst,
+      end: [F(r.x0 + r.vx * r.life), F(r.y0 + r.vy * r.life)], whiz: best < 45 ? { t: +tb.toFixed(3), d: +best.toFixed(1), dir: Math.sign(r.vx) || 1, x: +xb.toFixed(1) } : null }; });
+  const bombs = SC.bombs.map((b) => ({ t: b.t, who: b.who, ti: b.ti, x: b.tx, kg: b.kg }));
+  const evs = SC.evs.map((e) => e.kind === "far" ? { ...e, kind: "boom", far: e.lat } : e);
+  return { mode: MODE, dur: SC.dur, fps: FPS, depth: 40, tracks, rounds, bombs, evs, camx, camy, camd, env: "land" };
+}
+export const SCENE = { dur: SC.dur, fps: FPS };
+(globalThis as any).AIRSC = { frameSVG, audioScene, SCENE, MODE };

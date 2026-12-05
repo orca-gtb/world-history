@@ -310,3 +310,18 @@ Catatan jujur:
 - Klip kota masih gaya infanteri flat 2D; disamakan hanya lewat letterbox + grade warna + vignette, belum semi-realistis penuh.
 - Karakter sirene Jericho dan mesin = PERKIRAAN dari spesifikasi (rpm, reduksi, bilah), belum dibandingkan dengan rekaman asli.
 - Semua audio udara sintetis milik sendiri; klip kota memakai SFX/VO ElevenLabs (lisensi pending → lab saja).
+
+## Scene sinema udara v3 "Realistic 2D" (5 Des 2026) — `lab/v4/aircraft/airscene3.tsx`, `lab/v4/fx/real.tsx`, `lab/audio/air3.py`
+
+Perintah: `AIR3=konvoi|staffel node lab/v4/aircraft/airscene3.mjs --demo --clean --part k/4` (k = 0..3 paralel), lalu `--encode --clean`.
+Suara: `python3 lab/audio/air3.py lab/v4/out/air/cine3_<m>/audio_scene.json <m>_silent.mp4 OUT NAMA`.
+
+| Bagian | Isi |
+|---|---|
+| Kamera | Model lensa nyata: f (px) / S (px/m) = jarak ke subjek; lateral -> kedalaman z. Skala darat:udara tetap 1:1 (Ju 87 11,1 m, T-34 6,7 m, Opel 6,0 m). |
+| `real.tsx` | Tanah realistis: petak ladang trapesium perspektif (juga dari ketinggian 2 km), barisan pohon berlapis, desa izba, tiang telegraf, jalan tanah beralur, kabut cakrawala, rumput DOF di depan. Kendaraan: Opel Blitz, ZiS-5, T-34/76 1943, Flak 38, 61-K, DShK. |
+| Konvoi (15 dtk) | Il-2 menembak dari moncong meriam (bug "tembak dari buntut" diperbaiki: kilatan di posisi senjata saat ini, ekor tracer tidak boleh di belakang moncong), roket, 5 truk bergerak. |
+| Staffel (43 dtk) | 4 Kette x 3 Ju 87 D-5. Kette 1: V -> echelon, rem tukik, roll terbalik, tukik 72/80/88°, garpu bom, lepas ±650 m, pull-out, turun -28° ke ketinggian pohon, zig-zag, kumpul. Giliran tiap 3,5 dtk. Kette 2–4 dipadatkan di latar. |
+| `air3.py` | Kedalaman nyata per pesawat, mesin + sub + letupan knalpot + angin tukik, sirene chorus 3 suara + formant, DShK/37 mm + ledakan udara, SC250 dengan dentum sub. |
+
+Catatan jujur: tetap 2D tampak samping (foreshortening 3D penuh tidak ada), lentur sayap saat pull-out tidak ditampilkan, Kette 2–4 dipadatkan, semua suara sintetis perkiraan. Video referensi (mp4) dari Nanda belum diterima di container.
