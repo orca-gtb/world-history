@@ -97,7 +97,7 @@ export class StukaAudioEngine {
   }
 
   /** offline: pasang kurva dari lintasan (sampel seragam, laju `rate` Hz). Potongan kamera (lompatan jarak) tidak memutar ulang / meng-glide Doppler. */
-  schedule(tr: StukaTrack, rate: number, t0 = 0) {
+  schedule(tr: StukaTrack, rate: number, t0 = 0, siren = true) {
     const n = tr.t.length, mk = () => new Float32Array(n), A = { e1: mk(), e2: mk(), fire: mk(), exh: mk(), propG: mk(), propF: mk(), sA: mk(), sB: mk(), sBP: mk(), trem: mk(), sG: mk(), dl: mk(), dist: mk(), air: mk(), pan: mk() };
     let dPrev = 0;
     for (let i = 0; i < n; i++) {
@@ -105,7 +105,7 @@ export class StukaAudioEngine {
       // sirene di kaki roda: sedikit terhalang badan saat pesawat terbalik terhadap kamera (roll ~180°)
       const occl = 0.8 + 0.2 * Math.cos(tr.roll[i] * Math.PI / 180) ** 2;
       A.e1[i] = m.engF; A.e2[i] = m.engF * 0.5; A.fire[i] = m.engF * 6 / 2.2; A.exh[i] = 0.5 + 0.5 * m.rpmN; A.propG[i] = 0.12 + 0.6 * m.wind; A.propF[i] = 500 + 900 * m.wind;
-      A.sA[i] = m.sirF; A.sB[i] = m.sirF + 4 + 4 * m.sirG; A.sBP[i] = m.sirF * 1.6; A.trem[i] = m.trem; A.sG[i] = 0.9 * m.sirG * occl;
+      A.sA[i] = m.sirF; A.sB[i] = m.sirF + 4 + 4 * m.sirG; A.sBP[i] = m.sirF * 1.6; A.trem[i] = m.trem; A.sG[i] = siren ? 0.9 * m.sirG * occl : 0;
       // Doppler: delay = r/c, laju ubah dibatasi |dd/dt| <= 0,35 (pitch maks ±35 %), KECUALI lompatan karena cut kamera (langsung pindah)
       const d = r / C, jump = i > 0 && Math.abs(d - dPrev) > 25 / C;
       const dd = i === 0 || jump ? d : dPrev + clamp(d - dPrev, -0.35 / rate, 0.35 / rate); A.dl[i] = dd; dPrev = dd;
@@ -119,7 +119,7 @@ export class StukaAudioEngine {
 }
 
 /** render offline seluruh Staffel dari audio_scene.json (dipanggil di Chromium). Hasil: kanal kiri/kanan Float32. */
-export async function renderStaffel(scene: { dur: number; tracks: { id: string; s: number[][] }[] }, sr = 48000) {
+export async function renderStaffel(scene: { dur: number; tracks: { id: string; s: number[][] }[] }, sr = 48000, opts: { siren?: boolean } = {}) {
   const ctx = new OfflineAudioContext(2, Math.ceil(scene.dur * sr), sr), master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
   const wet = ctx.createGain(); wet.gain.value = 0.5; const rev = skyReverb(ctx); wet.connect(rev).connect(master);
   // gema tambahan: pantulan tunda 0,42 dtk dengan umpan balik (kesan "dari langit")
@@ -128,7 +128,7 @@ export async function renderStaffel(scene: { dur: number; tracks: { id: string; 
   scene.tracks.forEach((tr, k) => { if (tr.id !== "ju87d5") return;
     const S = tr.s, rate = 50, f = (j: number) => S.map((r) => r[j]);
     const e = new StukaAudioEngine(ctx, master, wet, k + 1);
-    e.schedule({ t: S.map((_, i) => i / rate), x: f(0), y: f(1), airspeed: f(2), z: f(3), diveAngle: f(4).map((h) => -h), roll: f(5) }, rate); });
+    e.schedule({ t: S.map((_, i) => i / rate), x: f(0), y: f(1), airspeed: f(2), z: f(3), diveAngle: f(4).map((h) => -h), roll: f(5) }, rate, 0, opts.siren !== false); });
   const buf = await ctx.startRendering(); return [buf.getChannelData(0), buf.getChannelData(1)];
 }
 (globalThis as any).StukaAudio = { StukaAudioEngine, renderStaffel, mapState };
