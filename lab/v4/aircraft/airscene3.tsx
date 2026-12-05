@@ -23,9 +23,9 @@ const ease = (k: number) => { const x = Math.max(0, Math.min(1, k)); return x * 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const FN = 1256;   // lensa normal (±35 mm): FOV horizontal ±54°
 
-type Cam = { cx: number; cy: number; S: number; hz: number; f?: number; blur?: [number, number]; dof?: number; white?: number; hand?: number; shot: string };
+type Cam = { cx: number; cy: number; S: number; hz: number; f?: number; roll?: number; blur?: [number, number]; dof?: number; white?: number; hand?: number; shot: string };
 type Actor = { id: string; P: St[]; lat: (t: number) => number; siren?: boolean; brakes?: [number, number]; trap?: number; gear?: number; rpm?: number;
-  /** muzzle relatif pusat pesawat (m, maju; m, naik) */ gun?: [number, number]; zv?: number };
+  /** muzzle relatif pusat pesawat (m, maju; m, naik) */ gun?: [number, number]; zv?: number; /** jendela pull-out (jejak embun ujung sayap) */ pull?: [number, number] };
 type Burst = { who: string; t0: number; t1: number; rate: number; target?: string; miss?: [number, number]; to?: [number, number]; v: number; cal: "37" | "23" | "20" | "12"; from?: [number, number]; airburst?: boolean };
 type Bomb = { who: string; t: number; kg: number; ti?: number; tx?: number };
 type Gu = { v: "opel" | "zis5" | "t34" | "flak38" | "k61" | "dshk"; x: number; vx?: number; stop?: number; dead?: number; aimAt?: string };
@@ -37,7 +37,11 @@ function bombPath(P: St[], tr: number) { const s = at(P, tr), vx = s.v * Math.co
 const shift = (P: St[], dx: number, dy = 0): St[] => P.map((s) => ({ ...s, x: s.x + dx, y: s.y + dy }));
 const tWhen = (P: St[], f: (s: St) => boolean, t0 = 0) => { for (let t = t0; t < 80; t += 0.01) if (f(at(P, t))) return t; return 80; };
 /** getaran kamera genggam (px) */
-const hand = (t: number, a: number) => [a * (Math.sin(t * 7.3) * 0.6 + Math.sin(t * 13.1 + 1) * 0.4), a * (Math.sin(t * 6.1 + 2) * 0.6 + Math.sin(t * 11.7) * 0.4)];
+/** noise Perlin 1D (gradien) -1..1 */
+const pn = (x: number, sd: number) => { const i = Math.floor(x), f = x - i, g0 = hash(i * 1.7 + sd) * 2 - 1, g1 = hash((i + 1) * 1.7 + sd) * 2 - 1, u = f * f * (3 - 2 * f); return 2 * lerp(g0 * f, g1 * (f - 1), u); };
+const fbm = (x: number, sd: number) => pn(x, sd) * 0.65 + pn(x * 2.3, sd + 11) * 0.25 + pn(x * 5.1, sd + 23) * 0.1;
+/** getaran kamera genggam (px) — Perlin, bukan sinus */
+const hand = (t: number, a: number) => [a * 2.2 * fbm(t * 1.6, 3), a * 2.2 * fbm(t * 1.4, 41)];
 
 // ═════════ KONVOI (Il-2) ═════════
 const KONVOI = (): Sc => {
@@ -69,38 +73,53 @@ type Kp = { P: St[]; roll: number; rel: number; imp: number; ix: number };
 const STAFFEL = (): Sc => {
   const A = 2200, REL = 650, VA = 95;
   // satu pesawat: datar sampai tRoll, roll terbalik + tarik hidung ke sudut tukik th, lurus, lepas bom di 650 m, pull-out ±6 G, turun ke ±30 m, zig-zag
-  const build = (x0: number, y0: number, tRoll: number, th: number, jink: number): { P: St[]; rel: number } => {
-    const pre: Seg[] = [{ d: tRoll, v: VA }, { d: 0.9, v: VA, roll: 180 }, { d: 1.7, v: 110, turn: -th / 1.7, roll: 180 }, { d: 0.8, v: 130, roll: 360 }];
+  const build = (x0: number, y0: number, tRoll: number, th: number, jink: number, vEnd = 125, dv = 0): { P: St[]; rel: number } => {
+    const pre: Seg[] = [{ d: 4.5, v: VA }, { d: tRoll - 4.5, v: VA - dv }, { d: 0.9, v: VA, roll: 180 }, { d: 1.7, v: 110, turn: -th / 1.7, roll: 180 }, { d: 0.8, v: 130, roll: 360 }];
     const P0 = fly(x0, y0, 0, [...pre, { d: 40, v: 150 }]), rel = tWhen(P0, (s) => s.y <= REL, tRoll + 2);
     const head: Seg[] = [{ d: rel - (tRoll + 3.4), v: 150 }, { d: (th - 28) / 21, v: 148, turn: 21 }];
     const P1 = fly(x0, y0, 0, [...pre, ...head, { d: 30, v: 142 }]), tLow = tWhen(P1, (s) => s.y <= 95, rel + 1);   // turun lurus -28° ke ketinggian pohon
     const post: Seg[] = [...head, { d: tLow - (rel + (th - 28) / 21) + (rel - (tRoll + 3.4)) - (rel - (tRoll + 3.4)), v: 142 }, { d: 1.4, v: 138, turn: 20 }];
     post.push({ d: 0.35, v: 132, turn: -jink });
     for (let i = 0; i < 8; i++) post.push({ d: 0.7, v: 132, turn: (i % 2 ? -1 : 1) * jink });   // jinking (naik-turun) di atas pohon, rata-rata datar
-    post.push({ d: 0.35, v: 130, turn: -jink }, { d: 15, v: 125, turn: 0.45 });
+    post.push({ d: 0.35, v: 130, turn: -jink }, { d: 2.5, v: (130 + vEnd) / 2, turn: 0.45 }, { d: 20, v: vEnd, turn: 0.3 });   // lepas flak: leader menurunkan gas, wingman menyusul ke V
     return { P: fly(x0, y0, 0, [...pre, ...post]), rel };
   };
   const T0 = 10.0, GAP = 3.5;
-  const lead = (() => { const { P, rel } = build(0, A, T0, 72, 5), b = bombPath(P, rel); const dx = 0 - b.x(b.ti); return { P: shift(P, dx), rel, dx }; })();
+  const lead = (() => { const { P, rel } = build(0, A, T0, 72, 5, 98), b = bombPath(P, rel); const dx = 0 - b.x(b.ti); return { P: shift(P, dx), rel, dx }; })();
   // wingman: posisi formasi (x di belakang 22 m), giliran +3,5 dtk; sudut dicari supaya kena bidiknya
-  const wing = (k: number, aim: number, dxForm: number): Kp => { let lo = 60, hi = 89.5, best: any = null;
-    for (let it = 0; it < 22; it++) { const th = (lo + hi) / 2, { P, rel } = build(lead.dx + dxForm, A + 4 * k, T0 + GAP * k, th, 5 + k), b = bombPath(P, rel), ix = b.x(b.ti); best = { P, rel, ix, ti: b.ti, th };
-      if (ix > aim) lo = th; else hi = th; }
-    return { P: best.P, roll: T0 + GAP * k, rel: best.rel, imp: best.rel + best.ti, ix: best.ix, th: best.th } as any; };
-  const K: Kp[] = [{ P: lead.P, roll: T0, rel: lead.rel, imp: lead.rel + bombPath(lead.P, lead.rel).ti, ix: 0 }, wing(1, 15, -22), wing(2, 33, -44)];
+  // wingman: sudut tukik tetap 70–80° (brief), waktu roll-in digeser ±1,5 dtk di sekitar giliran 3,5 dtk supaya bom kena bidiknya
+  // wingman: giliran tepat 3,5 dtk, sudut tukik tetap (70–80°); yang dicari = berapa wingman memperlambat diri saat formasi melebar ke echelon (t > 4,5 dtk)
+  const wing = (k: number, aim: number, dxForm: number, th: number): Kp => { let lo = 0, hi = 60, best: any = null;
+    for (let it = 0; it < 24; it++) { const dv = (lo + hi) / 2, tr = T0 + GAP * k, { P, rel } = build(lead.dx + dxForm, A + 4 * k, tr, th, 5 + k, 150, dv), b = bombPath(P, rel), ix = b.x(b.ti); best = { P, rel, ix, ti: b.ti, th, tr, dv };
+      if (ix > aim) lo = dv; else hi = dv; }
+    return { P: best.P, roll: best.tr, rel: best.rel, imp: best.rel + best.ti, ix: best.ix, th: best.th, dv: best.dv } as any; };
+  const K: Kp[] = [{ P: lead.P, roll: T0, rel: lead.rel, imp: lead.rel + bombPath(lead.P, lead.rel).ti, ix: 0 }, wing(1, 15, -22, 76), wing(2, 33, -44, 79)];
   // formasi V -> echelon: lateral (menjauhi kamera) per pesawat
-  const latK = [(t: number) => 0, (t: number) => lerp(-26, 24, ease((t - 4.5) / 2.2)) + (t > K[1].rel + 4 ? 18 * Math.sin((t - K[1].rel) * 1.3) : 0),
-    (t: number) => lerp(26, 48, ease((t - 4.5) / 2.2)) + (t > K[2].rel + 4 ? 18 * Math.sin((t - K[2].rel) * 1.1 + 1) : 0)];
-  latK[0] = (t: number) => (t > K[0].rel + 4 ? 20 * Math.sin((t - K[0].rel) * 1.2) : 0);
-  const actors: Actor[] = K.map((k, i) => ({ id: "ju87d5", P: k.P, lat: latK[i], siren: true, gear: 1, brakes: [k.roll - (i === 0 ? 1.2 : 0.6), k.rel + 1.6] as [number, number], trap: k.rel, rpm: 1500 }));
+  // lateral: V -> echelon (t 4,5–6,7), liukan samping (jinking) setelah lepas bom, lalu kembali ke V saat kumpul ulang
+  const tR = K[2].imp + 7, back = (t: number) => ease((t - tR) / 5), jk = (t: number, k: number, a: number, w: number, ph: number) => (t > K[k].rel + 4 ? a * Math.sin((t - K[k].rel) * w + ph) * (1 - back(t)) : 0);
+  const latK = [(t: number) => jk(t, 0, 20, 1.2, 0),
+    (t: number) => lerp(lerp(-26, 24, ease((t - 4.5) / 2.2)), -26, back(t)) + jk(t, 1, 18, 1.3, 0),
+    (t: number) => lerp(lerp(26, 48, ease((t - 4.5) / 2.2)), 26, back(t)) + jk(t, 2, 18, 1.1, 1)];
+  const actors: Actor[] = K.map((k, i) => ({ id: "ju87d5", P: k.P, lat: latK[i], siren: true, gear: 1, brakes: [k.roll - (i === 0 ? 1.2 : 0.6), k.rel + 1.6] as [number, number], trap: k.rel, rpm: 1500, pull: [k.rel + 0.25, k.rel + 0.25 + (((k as any).th ?? 72) - 28) / 21] as [number, number] }));
   // Kette 2–4 di latar: formasi V, lateral 160/320/480 m; kecepatan tampak lebih lambat (terbang menyerong dari kamera) — DIPADATKAN
   for (let q = 1; q <= 3; q++) for (let j = 0; j < 3; j++) {
     const dx = -60 * q - 22 * j, dy = 30 * q + 4 * j, lat0 = 160 * q + (j === 0 ? 0 : j === 1 ? -24 : 24), tr = 32.5 + (q - 1) * 6 + j * 3.5;
     const P = shift(fly(lead.dx + dx, A + dy, 0, [{ d: tr, v: VA }, { d: 0.9, v: VA, roll: 180 }, { d: 1.7, v: 110, turn: -80 / 1.7, roll: 180 }, { d: 0.8, v: 130, roll: 360 }, { d: 30, v: 150 }]), 0, 0);
     actors.push({ id: "ju87d5", P, lat: () => lat0, siren: true, gear: 1, brakes: [tr - 0.6, 99], rpm: 1500 }); }
+  // kumpul ulang: setelah jinking semua mendatar ke ±40 m; wingman mengejar slot V (22 / 44 m di belakang leader)
+  // dengan kecepatan maks leader + 55 m/s (Ju 87 D ±150 m/s di ketinggian rendah), melambat halus saat masuk slot — tanpa menyalip
+  { const tA = K[2].imp + 3, L0 = K[0].P;
+    K.forEach((k, i) => { const P = k.P; let xp = NaN;
+      for (let n = 0; n < P.length; n++) { const q = P[n], w = ease((q.t - tA) / 4); if (w <= 0) { xp = q.x; continue; }
+        let x = q.x;
+        if (i > 0) { const lx = L0[Math.min(n, L0.length - 1)], vl = lx.v * Math.cos(lx.h * D2R), gap = lx.x - 22 * i - xp, vw = Math.min(vl + 55, vl + Math.max(-8, gap / 2.2));
+          x = lerp(q.x, xp + vw * 0.01, w); }
+        P[n] = { ...q, x, y: lerp(q.y, 40 + 3 * i, w), h: lerp(q.h, 0, w) }; xp = x; }
+      for (let n = 1; n < P.length; n++) if (P[n].t > tA) P[n] = { ...P[n], v: Math.hypot(P[n].x - P[n - 1].x, P[n].y - P[n - 1].y) / 0.01 }; }); }
+  if (process.env.AIRDBG) for (const tt of [38, 42, 46, 50, 54]) console.error('DBG', tt, K.map((k) => { const a = at(k.P, tt); return `${a.x.toFixed(0)},${a.y.toFixed(0)}`; }).join(' | '));
   const bombs: Bomb[] = K.map((k, i) => ({ who: String(i), t: k.rel, kg: 250 }));
   const gnd: Gu[] = [{ v: "dshk", x: -46, aimAt: "0" }, { v: "k61", x: -64, aimAt: "0" }, { v: "zis5", x: -15, dead: K[0].imp + 0.1 },
-    { v: "t34", x: 0, dead: K[0].imp }, { v: "zis5", x: 15, dead: K[1].imp }, { v: "t34", x: 31, dead: undefined }, { v: "zis5", x: 47 }, { v: "k61", x: 62, aimAt: "1" }];
+    { v: "t34", x: 0, dead: K[0].imp }, { v: "zis5", x: K[1].ix, dead: K[1].imp }, { v: "t34", x: K[2].ix - 2, dead: K[2].imp + 0.05 }, { v: "zis5", x: 47 }, { v: "k61", x: 62, aimAt: "1" }];
   const evs: Ev[] = [{ t: K[2].imp + 6.0, kind: "far", x: -140, y: 0, lat: 400, size: 3 }];
   const tE = K[0].imp, tB = K[1].imp, tC = K[2].imp;
   const cam = (t: number): Cam => {
@@ -109,20 +128,22 @@ const STAFFEL = (): Sc => {
     if (t < 8.3) { const p = at(L, t); return { cx: p.x - 22, cy: p.y + 4, S: 15, hz: 360, f: 2400, shot: "Kette 1: V -> echelon", hand: 1.0 }; }
     if (t < 9.8) { const p = at(L, t); return { cx: p.x + 0.8, cy: p.y - 1.4, S: 70, hz: 360, f: 6000, dof: 1, shot: "insert telefoto: rem tukik membuka", hand: 1.6 }; }
     if (t < 14.2) { const p = at(L, Math.min(t, 13.0)), q = at(L, t), k = ease((t - 12.4) / 0.6);   // ikut roll-in lalu whip-pan turun
-      return { cx: lerp(p.x + 4, q.x, k), cy: lerp(p.y - 2, q.y + 25, k), S: lerp(16, 11, k), hz: 360, f: 2400, blur: [0, 26 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 12.4) / 0.7)))], shot: "roll terbalik -> whip pan", hand: 1.4 }; }
-    if (t < 17.6) { const p = at(L, t); return { cx: p.x - 3, cy: p.y + 8, S: 12, hz: 300, f: 2400, shot: "ikut tukikan (siren)", hand: 2.4 }; }
+      return { cx: lerp(p.x + 4, q.x, k), cy: lerp(p.y - 2, q.y + 25, k), S: lerp(16, 11, k), hz: 360, f: 2400, roll: -9 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 11.6) / 1.6))), blur: [0, 26 * Math.sin(Math.PI * Math.max(0, Math.min(1, (t - 12.4) / 0.7)))], shot: "roll terbalik -> whip pan", hand: 1.4 }; }
+    if (t < 17.6) { const p = at(L, t); return { cx: p.x - 3, cy: p.y + 8, S: 12, hz: 300, f: 2400, shot: "ikut tukikan (siren)", hand: 2.4, roll: 3 * fbm(t * 0.7, 5) }; }
     if (t < 20.0) return { cx: lerp(-52, -38, ease((t - 17.6) / 2.4)), cy: 1.7, S: 26, hz: 470, shot: "darat: kolom Soviet, flak menembak ke atas", hand: 1.5 };
-    if (t < K[0].rel + 0.5) { const p = at(L, t); return { cx: p.x + 1, cy: p.y + 4, S: 20, hz: 360, f: 2400, shot: "garpu bom mengayun, bom lepas", hand: 3 }; }
+    if (t < K[0].rel + 2.4) { const p = at(L, t), k = ease((t - K[0].rel - 0.3) / 1.2); return { cx: p.x + 1 - 6 * k, cy: p.y + 4 - 6 * k, S: lerp(20, 15, k), hz: 360, f: 2400, roll: 5 * k, shot: k > 0 ? "pull-out 5–6 G, jejak embun ujung sayap" : "garpu bom mengayun, bom lepas", hand: 3 }; }
     if (t < tE + 2.6) return { cx: 2, cy: 1.6, S: 36, hz: 500, shot: "darat dekat: T-34 (bom pertama)", hand: 2 };
     if (t < tC + 1.8) { const k = ease((t - tE - 2.6) / 2); return { cx: lerp(8, 20, k), cy: 2.0, S: 10, hz: 506, shot: "lebar: bom #2 #3 menghantam kolom", hand: 1.8 }; }
-    const p = at(L, t); return { cx: p.x - 34, cy: Math.min(58, p.y - 13), S: 9, hz: 420, f: 2000, shot: "kabur rendah di atas pohon, kumpul ulang; Kette 2 menukik di kejauhan", hand: 1.6 };
+    if (t < tC + 7) { const p = at(L, t); return { cx: p.x - 34, cy: Math.min(58, p.y - 13), S: 9, hz: 420, f: 2000, shot: "kabur rendah di atas pohon (24 mm), zig-zag menghindari flak", hand: 1.6, roll: 2.5 * Math.sin((t - tC) * 1.2) }; }
+    const p = at(L, t), q = at(K[2].P, t), cx = Math.max(q.x + 45, p.x - 40);   // ikut #3 mengejar; leader & #2 masuk frame dari kanan saat V terbentuk
+    return { cx, cy: Math.min(58, q.y - 6), S: 9, hz: 470, f: 2000, shot: "lepas flak: leader turunkan gas, wingman mengejar, Kette kumpul ulang ke V", hand: 1.0 };
   };
-  return { dur: Math.ceil(tC + 9), actors, bursts: [
+  return { dur: Math.ceil(tC + 23), actors, bursts: [
       { who: "dshk", from: [-46, 1.6], t0: 16.5, t1: tC + 3, rate: 9, target: "0", miss: [40, 30], v: 850, cal: "12" },
       { who: "k61", from: [-64, 1.9], t0: 17.2, t1: tC + 4, rate: 2.0, target: "0", miss: [55, 45], v: 880, cal: "37", airburst: true },
       { who: "k61b", from: [62, 1.9], t0: 18.0, t1: tC + 4, rate: 2.0, target: "1", miss: [60, 40], v: 880, cal: "37", airburst: true }],
     bombs, gnd, evs, cam, title: "Staffel Ju 87 D-5 (4 Kette × 3) menyerang kolom Soviet",
-    note: `skala nyata · tukik #1 ${72}° #2 ${Math.round((K[1] as any).th)}° #3 ${Math.round((K[2] as any).th)}° · lepas ±650 m · Kette 2–4 dipadatkan` };
+    note: `skala nyata · giliran ${(K[1].roll - K[0].roll).toFixed(1)}/${(K[2].roll - K[1].roll).toFixed(1)} dtk · tukik #1 ${72}° #2 ${Math.round((K[1] as any).th)}° #3 ${Math.round((K[2] as any).th)}° · lepas ±650 m · Kette 2–4 dipadatkan` };
 };
 
 export const SC: Sc = MODE === "konvoi" ? KONVOI() : STAFFEL();
@@ -170,11 +191,24 @@ function PlaneAt({ a, t, c, k }: { a: Actor; t: number; c: Cam; k: string }) {
   const glint = Math.max(0, Math.sin((s.h + 20) * D2R * 3 + t * 0.3)) ** 8;
   return <g transform={`translate(${F(X)},${F(Y)}) rotate(${F(-s.h)}) scale(${F(sc * 100) / 100},${F(sc * cr * 100) / 100}) scale(-1,1) translate(${F(-L * 0.5)},0.6)`}>
     <Plane sp={sp(a.id)} t={t} gear={a.gear ?? 0} rpm={a.rpm ?? 1500} uid={k} />
+    {isJu && (() => { const zz = M.body.map((p: number[]) => p[1]), zm = (Math.max(...zz) + Math.min(...zz)) / 2, x0 = 0.12 * L;   // jelaga knalpot memanjang ke belakang
+      return <path d={`M${F(x0)},${F(-zm - 0.12)} C${F(x0 + 1.5)},${F(-zm - 0.2)} ${F(0.45 * L)},${F(-zm - 0.05)} ${F(0.62 * L)},${F(-zm + 0.08)} L${F(0.62 * L)},${F(-zm + 0.16)} C${F(0.45 * L)},${F(-zm + 0.1)} ${F(x0 + 1.5)},${F(-zm + 0.08)} ${F(x0)},${F(-zm + 0.05)} Z`} fill="#1b1a16" opacity={0.42} filter="url(#bsoft)" />; })()}
     <path d={smooth(M.body)} fill="none" stroke="url(#rl-rim)" strokeWidth={0.07} opacity={cr > 0 ? 0.9 : 0.4} />
     {o}
     {M.canopy && glint > 0.05 && (() => { const cc = M.canopy[0], gx0 = cc.reduce((m, p) => m + p[0], 0) / cc.length, gz = Math.max(...cc.map((p) => p[1])) - 0.1;
       return <g transform={`translate(${F(gx0)},${F(-gz)})`} opacity={F(glint)}><path d="M-0.6,0 L0,-0.06 L0.6,0 L0,0.06 Z M0,-0.45 L0.05,0 L0,0.45 L-0.05,0 Z" fill="#fffbe8" /><circle r={0.12} fill="#fff" /></g>; })()}
   </g>;
+}
+
+/** jejak embun ujung sayap saat pull-out 5–6 G: dua garis tipis putih dari ujung sayap (lateral ±7,5 m), memudar */
+function vapor(a: Actor, t: number, c: Cam, key: string) {
+  if (!a.pull || t < a.pull[0] || t > a.pull[1] + 1.2) return null; const o: React.ReactNode[] = [];
+  for (const side of [-7.5, 7.5]) { const pts: string[] = []; let op = 0;
+    for (let i = 0; i < 26; i++) { const te = t - i * 0.03; if (te < a.pull[0] || te > a.pull[1]) continue; const s = at(a.P, te), h = s.h * D2R, fx = -0.05 * sp(a.id).len;
+      const [x, y] = P2(c, s.x + Math.cos(h) * fx, s.y + Math.sin(h) * fx + 0.3, a.lat(te) + side); pts.push(`${F(x)},${F(y)}`); op = Math.max(op, 1); }
+    if (pts.length > 1) o.push(<polyline key={side} points={pts.join(" ")} fill="none" stroke="#f4f6f8" strokeWidth={F(Math.max(0.7, 0.05 * c.S / zOf(c, a.lat(t) + side)))} strokeLinecap="round"
+      opacity={F(0.7 * Math.min(1, (a.pull[1] + 1.2 - t) / 1.2))} />); }
+  return <g key={key}>{o}</g>;
 }
 
 /** asap knalpot dari leher knalpot (sisi badan), memudar; jejak jelaga sudah di tekstur badan */
@@ -193,8 +227,8 @@ export function frameSVG(t: number, labels = true) {
   const bl: BlastEv[] = [...SC.bombs.filter((b) => b.ti! + b.t < SC.dur + 1).map((b) => ({ t: b.t + b.ti!, x: b.tx! * 100, y: 0, kind: "bomb" as const, size: b.kg >= 250 ? 3.6 : 1.7, mat: "dirt" as const, from: -1 as const })),
     ...SC.evs.filter((e) => e.kind === "rocket" || e.kind === "boom").map((e) => ({ t: e.t, x: e.x * 100, y: 0, kind: "shell" as const, size: e.kind === "rocket" ? 1.1 : 0.9, mat: "dirt" as const, from: -1 as const }))];
   // guncangan ledakan sebanding jarak kamera (S besar = dekat)
-  let bx = 0, by = 0; for (const b of bl) { const a = t - b.t; if (a < 0 || a > 1.2) continue; const k = Math.min(18, 0.5 * b.size * c0.S) * Math.exp(-a / 0.2) / (1 + Math.abs(b.x / 100 - c0.cx) / 40);
-    bx += k * Math.sin(a * 71 + b.x) * 0.7; by += k * Math.sin(a * 93 + b.x * 0.3); }
+  let bx = 0, by = 0, tr = 0; for (const b of bl) { const a = t - b.t; if (a < 0 || a > 1.2) continue; const k = Math.min(18, 0.5 * b.size * c0.S) * Math.exp(-a / 0.2) / (1 + Math.abs(b.x / 100 - c0.cx) / 40);
+    bx += k * fbm(a * 22, b.x * 0.01) * 0.9; by += k * fbm(a * 25, b.x * 0.01 + 7); tr += k / 18; }   // trauma meluruh (Perlin)
   const c = c0, G = c.hz + c.cy * c.S, o: React.ReactNode[] = [], bg: React.ReactNode[] = [];
   const bc = { X: (xcm: number) => W / 2 + (xcm / 100 - c.cx) * c.S, px: c.S / 100, L: () => G, t };
   // langit + awan berlapis (paralaks)
@@ -223,7 +257,7 @@ export function frameSVG(t: number, labels = true) {
     bl.forEach((b, i) => o.push(<Scorch key={"sc" + i} b={b} c={bc} />)); }
   // pesawat dekat
   const near = SC.actors.map((a, i) => ({ a, i, z: zOf(c, a.lat(t)) })).filter((q) => q.z <= 1.6).sort((p, q) => q.z - p.z);
-  near.forEach(({ a, i }) => { o.push(exhaust(a, t, c, "ex" + i)); o.push(<PlaneAt key={"p" + i} a={a} t={t} c={c} k={"p" + i} />); });
+  near.forEach(({ a, i }) => { o.push(exhaust(a, t, c, "ex" + i)); o.push(vapor(a, t, c, "vp" + i)); o.push(<PlaneAt key={"p" + i} a={a} t={t} c={c} k={"p" + i} />); });
   // bom jatuh
   for (const [j, b] of SC.bombs.entries()) { const a = t - b.t; if (a < 0 || a > b.ti!) continue; const p = bombPath(SC.actors[+b.who].P, b.t), [x, y, z] = P2(c, p.x(a), p.y(a), SC.actors[+b.who].lat(b.t)), ang = Math.atan2(-(p.vy - 9.8 * a), p.vx) / D2R, s = c.S / z;
     if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
@@ -244,13 +278,13 @@ export function frameSVG(t: number, labels = true) {
   for (const e of SC.evs) { if (e.kind !== "rocket") continue; const T0 = e.t - Math.hypot(e.x - e.x0!, e.y0!) / 380; if (t < T0 || t > e.t) continue; const k = (t - T0) / (e.t - T0), kk = Math.max(0, k - 0.3);
     const [x, y] = P2(c, e.x0! + (e.x - e.x0!) * k, e.y0! * (1 - k)), [tx, ty] = P2(c, e.x0! + (e.x - e.x0!) * kk, e.y0! * (1 - kk));
     o.push(<g key={"rk" + e.t}><line x1={F(tx)} y1={F(ty)} x2={F(x)} y2={F(y)} stroke="#d6d0c2" strokeWidth={F(c.S * 0.5)} opacity={0.45} strokeLinecap="round" filter="url(#bsoft)" /><circle cx={F(x)} cy={F(y)} r={F(c.S * 0.35)} fill="#ffe08a" /></g>); }
-  if (c.cy <= 60) bl.forEach((b, i) => o.push(<Blast key={"bl" + i} b={b} c={bc} />));
+  if (c.cy <= 60) o.push(<g key="blasts" filter="url(#rl-smoke)">{bl.map((b, i) => <Blast key={"bl" + i} b={b} c={bc} />)}</g>);
   if (c.cy <= 60) o.push(<Foreground key="fg" c={c} z={Math.max(0.12, 7 / Dof(c))} />);
   const flash = bl.reduce((m, b) => { const a = t - b.t; return a >= 0 && a < 0.12 ? Math.max(m, 0.45 * (1 - a / 0.12) * Math.min(1, b.size / 2.6)) : m; }, 0);
   const blur = c.blur && (c.blur[0] > 0.3 || c.blur[1] > 0.3);
   const out = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
     <defs><CineDefs /><RealDefs /><BlastDefs />{TEX_ON && <TextureDefs t={t} fps={FPS} />}{blur && <filter id="whip" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation={`${F(c.blur![0])} ${F(c.blur![1])}`} /></filter>}</defs>
-    <g transform={`translate(${F(hx + bx)},${F(hy + by)}) scale(1.02) translate(-12.8,-7.2)`} filter={blur ? "url(#whip)" : undefined}>{o}</g>
+    <g transform={`rotate(${F((c0.roll ?? 0) + 1.2 * tr * fbm(t * 9, 77))},${W / 2},${H / 2}) translate(${F(hx + bx)},${F(hy + by)}) scale(1.035) translate(-22.4,-12.6)`} filter={blur ? "url(#whip)" : undefined}>{o}</g>
     {c.white != null && c.white > 0 && <rect width={W} height={H} fill="#f3f4f2" opacity={F(c.white * 100) / 100} />}
     {TEX_ON && <TextureOverlay W={W} H={H} strength={0.8} />}
     <CineGrade flash={flash} />

@@ -19,6 +19,9 @@ const hz2 = (col: string, dist: number) => mixHex(col, HAZE, Math.min(0.9, 1 - M
 
 export function RealDefs() {
   return <>
+    {/* asap/ledakan "realistic animation": tepi bulatan dipecah turbulensi + sedikit blur, supaya tidak terlihat seperti lingkaran kartun */}
+    <filter id="rl-smoke" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="4" seed="9" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d" /><feGaussianBlur in="d" stdDeviation="1.6" /></filter>
     <filter id="rl-paint" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="5" result="n" />
       <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" /></filter>
     <filter id="rl-grass" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.08" numOctaves="3" seed="21" />
