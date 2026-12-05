@@ -1,0 +1,37 @@
+{
+  "_note": "Demo lab: 2 segmen baterai (Jerman lalu Soviet) dengan komando kru. Satu sumber waktu untuk gambar (render_arty) dan suara (demo_arty.py). Semua aset ElevenLabs = lisensi pending, LAB SAJA.",
+  "dur": 24.0, "fps": 30,
+  "segments": [
+    { "t0": 0.0, "t1": 11.0, "title": "Baterai Jerman · sFH 18 + leFH 18/40", "k": 0.62,
+      "guns": [ { "id": "sfh18", "x": 860, "fires": [4.9, 9.4] }, { "id": "lefh18_40", "x": 330, "fires": [5.15, 9.7] } ] },
+    { "t0": 11.0, "t1": 24.0, "title": "Baterai Soviet · ML-20 + ZiS-3 + BM-13", "k": 0.45,
+      "guns": [ { "id": "ml20", "x": 300, "fires": [16.45] }, { "id": "zis3", "x": 680, "fires": [16.8] },
+                { "id": "bm13", "x": 1000, "ripple": { "t": 18.0, "n": 16, "dt": 0.18 } } ] }
+  ],
+  "audio": [
+    { "t": 0.0, "file": "lab/audio/el2/boots_march.mp3", "ss": 0.3, "dur": 4.5, "bus": "env", "gain_db": -14, "pan": -0.3, "fo": 1.5 },
+    { "t": 0.5, "file": "lab/audio/el2/comms/de_geschuetz_laden.mp3", "bus": "vo", "gain_db": -2, "pan": -0.2 },
+    { "t": 1.7, "file": "lab/audio/el2/breech_load.mp3", "ss": 0.6, "dur": 1.25, "bus": "weapon", "gain_db": -6, "pan": 0.2 },
+    { "t": 3.0, "file": "lab/audio/el2/comms/de_geladen.mp3", "bus": "vo", "gain_db": -4, "pan": 0.35 },
+    { "t": 3.75, "file": "lab/audio/el2/comms/de_fertig.mp3", "bus": "vo", "gain_db": -4, "pan": -0.35 },
+    { "t": 4.35, "file": "lab/audio/el2/comms/de_feuer.mp3", "bus": "vo", "gain_db": 0, "pan": -0.2 },
+    { "t": 4.9, "file": "lab/audio/el2/how152.mp3", "ss": 0.0, "bus": "weapon", "gain_db": 0, "pan": 0.2 },
+    { "t": 5.15, "file": "lab/audio/el2/how105.mp3", "ss": 0.0, "bus": "weapon", "gain_db": -2, "pan": -0.4 },
+    { "t": 5.9, "file": "lab/audio/el2/casing.mp3", "ss": 0.3, "dur": 1.2, "bus": "weapon", "gain_db": -12, "pan": 0.25 },
+    { "t": 6.9, "file": "lab/audio/el2/comms/de_naechste.mp3", "bus": "vo", "gain_db": -2, "pan": -0.2 },
+    { "t": 7.9, "file": "lab/audio/el2/breech_load.mp3", "ss": 0.6, "dur": 1.8, "bus": "weapon", "gain_db": -8, "pan": 0.2 },
+    { "t": 8.85, "file": "lab/audio/el2/comms/de_feuer.mp3", "bus": "vo", "gain_db": 0, "pan": -0.2 },
+    { "t": 9.4, "file": "lab/audio/el2/how152.mp3", "ss": 0.0, "bus": "weapon", "gain_db": 0, "pan": 0.2 },
+    { "t": 9.7, "file": "lab/audio/el2/how105.mp3", "ss": 0.0, "bus": "weapon", "gain_db": -2, "pan": -0.4 },
+    { "t": 11.3, "file": "lab/audio/el2/comms/ru_k_boyu.mp3", "bus": "vo", "gain_db": -2, "pan": -0.15 },
+    { "t": 12.6, "file": "lab/audio/el2/comms/ru_zaryazhai.mp3", "bus": "vo", "gain_db": -2, "pan": -0.15 },
+    { "t": 13.3, "file": "lab/audio/el2/breech_load.mp3", "ss": 0.6, "dur": 1.25, "bus": "weapon", "gain_db": -6, "pan": -0.3 },
+    { "t": 14.6, "file": "lab/audio/el2/comms/ru_zaryazheno.mp3", "bus": "vo", "gain_db": -4, "pan": 0.3 },
+    { "t": 15.95, "file": "lab/audio/el2/comms/ru_ogon.mp3", "bus": "vo", "gain_db": 0, "pan": -0.15 },
+    { "t": 16.45, "file": "lab/audio/el2/how152.mp3", "ss": 0.0, "bus": "weapon", "gain_db": 0, "pan": -0.35 },
+    { "t": 16.8, "file": "lab/audio/el2/atgun.mp3", "ss": 0.1, "bus": "weapon", "gain_db": -3, "pan": 0.3 },
+    { "t": 17.95, "file": "lab/audio/el2/katyusha.mp3", "ss": 0.4, "dur": 5.6, "bus": "weapon", "gain_db": -1, "pan": 0.5, "fo": 1.2 },
+    { "t": 21.6, "file": "lab/audio/el2/comms/ru_ura.mp3", "bus": "env", "gain_db": -8, "pan": -0.5, "lp": 3500 },
+    { "t": 22.6, "file": "lab/audio/el2/incoming.mp3", "ss": 0.6, "dur": 1.4, "bus": "impact", "gain_db": -16, "pan": 0.7, "lp": 2500 }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+ "_note": "Demo lab infanteri: regu Soviet maju (merah) vs posisi MG Jerman (abu). Satu sumber waktu untuk gambar (render_inf --demo) dan suara (demo_arty.py). Semua aset ElevenLabs = lisensi pending, LAB SAJA.",
+ "dur": 16.0,
+ "fps": 30,
+ "ground": 640,
+ "px": 1.35,
+ "su_path": {
+  "run": [
+   [
+    1.0,
+    5.8
+   ],
+   [
+    8.6,
+    12.8
+   ]
+  ],
+  "v": 55
+ },
+ "units": [
+  {
+   "id": "su_avtomatchik",
+   "x0": -40,
+   "phase": 0.0,
+   "shots": [
+    7.01,
+    7.08,
+    7.16,
+    7.24,
+    7.32,
+    7.39,
+    7.47,
+    7.51,
+    7.57
+   ],
+   "throw": 12.3
+  },
+  {
+   "id": "su_strelok",
+   "x0": -170,
+   "phase": 0.31,
+   "shots": [
+    7.9
+   ]
+  },
+  {
+   "id": "su_shinel",
+   "x0": -300,
+   "phase": 0.62,
+   "shots": [
+    8.3
+   ]
+  },
+  {
+   "id": "su_strelok",
+   "x0": -430,
+   "phase": 0.17,
+   "shots": []
+  },
+  {
+   "id": "de_mantel",
+   "x": 1065,
+   "flip": true,
+   "shots": [
+    5.0
+   ],
+   "kneelAt": 12.3
+  },
+  {
+   "id": "de_mg",
+   "x": 880,
+   "flip": true,
+   "shots": [
+    3.8,
+    3.96,
+    4.01,
+    4.05,
+    4.1,
+    4.17,
+    4.23,
+    4.3,
+    4.38,
+    4.45,
+    4.53,
+    4.59,
+    4.66,
+    4.73,
+    4.8,
+    4.87,
+    4.94,
+    5.01,
+    5.08,
+    5.15,
+    5.23,
+    5.3,
+    5.36,
+    10.0,
+    10.16,
+    10.21,
+    10.25,
+    10.3,
+    10.37,
+    10.43,
+    10.5,
+    10.58,
+    10.65,
+    10.73,
+    10.79,
+    10.86,
+    10.93,
+    11.0
+   ],
+   "kneel": true
+  },
+  {
+   "id": "de_schuetze",
+   "x": 1195,
+   "flip": true,
+   "shots": [
+    4.3
+   ],
+   "kneelAt": 12.4
+  }
+ ],
+ "grenade": {
+  "t0": 12.3,
+  "t1": 13.3,
+  "x": 760
+ },
+ "audio": [
+  {
+   "t": 0.9,
+   "file": "lab/audio/el2/boots_run_mud.mp3",
+   "ss": 0.2,
+   "dur": 5.2,
+   "bus": "env",
+   "gain_db": -8,
+   "pan": -0.6,
+   "fo": 0.6
+  },
+  {
+   "t": 0.4,
+   "file": "lab/audio/el2/comms/ru_vperyod.mp3",
+   "bus": "vo",
+   "gain_db": -1,
+   "pan": -0.6
+  },
+  {
+   "t": 2.6,
+   "file": "lab/audio/el2/comms/de_feuer_frei.mp3",
+   "bus": "vo",
+   "gain_db": -2,
+   "pan": 0.5
+  },
+  {
+   "t": 3.8,
+   "file": "lab/audio/el2/mg42.mp3",
+   "ss": 0.85,
+   "dur": 1.65,
+   "bus": "weapon",
+   "gain_db": -2,
+   "pan": 0.45,
+   "fo": 0.1
+  },
+  {
+   "t": 4.3,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "dur": 1.6,
+   "bus": "weapon",
+   "gain_db": -3,
+   "pan": 0.75
+  },
+  {
+   "t": 5.0,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "dur": 1.6,
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": 0.3
+  },
+  {
+   "t": 6.0,
+   "file": "lab/audio/el2/comms/ru_ogon_inf.mp3",
+   "bus": "vo",
+   "gain_db": -1,
+   "pan": -0.3
+  },
+  {
+   "t": 7.0,
+   "file": "lab/audio/el2/ppsh.mp3",
+   "ss": 0.1,
+   "dur": 0.8,
+   "bus": "weapon",
+   "gain_db": -3,
+   "pan": -0.2,
+   "fo": 0.08
+  },
+  {
+   "t": 7.9,
+   "file": "lab/audio/el2/rifle_mosin.mp3",
+   "dur": 1.6,
+   "bus": "weapon",
+   "gain_db": -3,
+   "pan": -0.35
+  },
+  {
+   "t": 8.3,
+   "file": "lab/audio/el2/rifle_mosin.mp3",
+   "dur": 1.6,
+   "bus": "weapon",
+   "gain_db": -5,
+   "pan": -0.5
+  },
+  {
+   "t": 8.6,
+   "file": "lab/audio/el2/comms/ru_ura.mp3",
+   "bus": "vo",
+   "gain_db": -2,
+   "pan": -0.2
+  },
+  {
+   "t": 8.6,
+   "file": "lab/audio/el2/boots_run_mud.mp3",
+   "ss": 6.0,
+   "dur": 4.4,
+   "bus": "env",
+   "gain_db": -8,
+   "pan": -0.1,
+   "fo": 0.6
+  },
+  {
+   "t": 10.0,
+   "file": "lab/audio/el2/mg42.mp3",
+   "ss": 0.85,
+   "dur": 1.05,
+   "bus": "weapon",
+   "gain_db": -2,
+   "pan": 0.45,
+   "fo": 0.1
+  },
+  {
+   "t": 11.15,
+   "file": "lab/audio/el2/comms/ru_granatu.mp3",
+   "bus": "vo",
+   "gain_db": -1,
+   "pan": 0.05
+  },
+  {
+   "t": 12.2,
+   "file": "lab/audio/el2/comms/de_handgranate.mp3",
+   "bus": "vo",
+   "gain_db": -1,
+   "pan": 0.55
+  },
+  {
+   "t": 13.3,
+   "file": "lab/audio/el2/grenade.mp3",
+   "dur": 2.6,
+   "bus": "impact",
+   "gain_db": -1,
+   "pan": 0.3,
+   "fo": 0.8
+  }
+ ]
+}

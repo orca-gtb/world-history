@@ -42,3 +42,26 @@ Status: **prototype lab, belum diintegrasikan**. Produksi, `src/`, `scripts/`, r
 ## Batasan jujur
 - Karakter mesin dan rantai adalah **perkiraan**: diturunkan dari jumlah silinder, rpm, dan jenis rantai, dan belum dibandingkan dengan rekaman asli. Pitch mata rantai ±0,17 m juga perkiraan.
 - QC margin mengukur energi pita bicara, bukan pemahaman pendengar. Tetap butuh telinga Nanda.
+
+## el2/ — SFX infanteri + artileri dan komando kru (5 Des 2026)
+**Lisensi PENDING (ElevenLabs), diblok dari produksi. LAB SAJA.**
+
+| Isi | Keterangan |
+|---|---|
+| `el2/*.mp3` (19) | SFX `eleven_text_to_sound_v3`: Kar 98k, Mosin, MG 42, PPSh-41, DP-28, MP 40, langkah sepatu (baris / lari lumpur), howitzer 105 & 152 mm, meriam AT, Nebelwerfer, Katyusha, peluru datang, isi sungsang, selongsong jatuh, Flak 88, mortir pengepung 203 mm, granat |
+| `el2/raw/` | 38 take a/b. **Tidak di-commit** (bisa diambil ulang dari sesi di `sessions.json`) |
+| `el2/metrics.json` | Metrik pemilihan take |
+| `el2/comms/` | 27 baris komando (TTS `eleven_v4`, dipotong pakai word timestamp; `cuts.txt`). Jerman: 8 infanteri + 6 artileri. Rusia: 7 infanteri + 6 artileri. 4 take utuh `*_take.mp3` |
+
+Catatan jujur:
+- Take dipilih **dari metrik** (lebih sedikit clipping, transien lebih jelas), **belum didengar**. Telinga Nanda tetap penentu.
+- Komando Inggris/US belum dibuat (dua demo = front timur).
+
+## Demo bersuara (mesin: `demo_arty.py`)
+`python3 lab/audio/demo_arty.py SCENE.json VIDEO_SENYAP.mp4 OUTDIR [NAMA]`
+- Latar diduck −6 dB saat komando. QC: LUFS −14 ±1, TP ≤ −1 dBTP, margin komando p5 ≥ 6 dB.
+
+| Demo | Scene | LUFS | TP | Margin p5 / median | Status |
+|---|---|---|---|---|---|
+| Baterai artileri (24 dtk) | `lab/v4/artillery/demo_scene.json` | −14,4 | −1,4 | 15,8 / 32,5 dB | PASS |
+| Regu infanteri (16 dtk) | `lab/v4/infantry/inf_demo.json` | −14,3 | −1,5 | 11,6 / 29,6 dB | PASS |

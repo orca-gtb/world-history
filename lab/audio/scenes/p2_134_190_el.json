@@ -38,15 +38,6 @@
    "pre": 0.15,
    "post": 0.25,
    "who": "Granit (komandan, Alexei)"
-  },
-  {
-   "file": "lab/audio/el/L2a.mp3",
-   "t": 174.6,
-   "nation": "su",
-   "pan": 0.15,
-   "pre": 0.15,
-   "post": 0.25,
-   "who": "Bereza-3 (Vladik)"
   }
  ],
  "modes": [
@@ -222,5 +213,6 @@
    "fo": 0.3,
    "what": "elevasi meriam sebelum tembakan 172,57"
   }
- ]
+ ],
+ "_radio_note": "L2 (Bereza-3) dibuang atas keputusan Nanda 5 Des 2026: beri ruang mesin penuh ±174,6–179,3."
 }
