@@ -268,3 +268,23 @@ Render: `node lab/v4/aircraft/render_air.mjs [id ...]` → `lab/v4/out/air/<id>.
 
 Aturan: tanpa swastika/SS/elang; pesawat Jerman hanya Balkenkreuz di badan, sirip polos.
 Sisa: kerangka kanopi, knalpot, antena radar Ju 88, boom jauh Fw 189, animasi terbang (pitch/bank), batch blueprint berikutnya.
+
+## Animasi pesawat (5 Des 2026)
+
+File: `lab/v4/aircraft/airscene.tsx` + `airscene.mjs` (render), audio `lab/audio/air.py` (sintetis, lewat `demo_arty.py`: LUFS −14, true peak ≤ −1 dBTP).
+Pakai: `AIR=attack|dogfight node lab/v4/aircraft/airscene.mjs --demo --clean`, lalu
+`python3 lab/audio/air.py lab/v4/out/air/scene_<mode>/audio_scene.json lab/v4/out/air/scene_<mode>/<mode>_silent.mp4 lab/v4/out/air/scene_<mode> <mode>`.
+
+| Scene | Durasi | Isi |
+|---|---|---|
+| `attack` | 16 dtk | 2× Il-2 menukik dangkal ±25° dari 190 m ke ±60 m, kanon ke flak 2 cm (t 5,9–6,9), RS-82 ke 2 truk (6,5–7,8), bom lepas t 7,3 (titik jatuh balistik = posisi Pak 40), flak 2 cm membalas + kepulan 88 mm |
+| `dogfight` | 18 dtk | Yak-9 mengejar Bf 109 F-4: tembakan pertama meleset (2,2 dtk), Bf 109 Immelmann (setengah loop + roll), tembakan kedua kena (9,0–9,6), asap 9,3, api 10,3, Bf 109 jatuh menukik; Yak-9 menanjak menjauh. Latar paralaks 0,5: La-7 vs Fw 190 |
+
+Model mesin:
+- Jalur terbang = integrasi segmen {durasi, kecepatan m/s, laju belok °/dtk, roll}. Roll digambar lewat scaleY = cos(roll); terbang ke kiri tegak = roll 180°.
+- Peluru: garis tipis sepanjang jarak tempuh selama rana 90° (0,25/FPS), tracer tiap peluru ke-2, kilat moncong 0,05 dtk.
+- Asap/api pesawat rusak = sampel posisi masa lalu sepanjang lintasan (jejak ikut melengkung), tanpa gore.
+- Audio: nada baling-baling (rpm × reduksi × bilah) + harmonik pengapian + derau, Doppler dari laju perubahan jarak, waktu tempuh suara r/343, peredaman 1/r dan peredaman treble oleh jarak.
+
+**Kejujuran skala (wajib disebut kalau dipakai di video):** posisi dan kecepatan pakai m/s nyata, tetapi sprite diperbesar (serangan 3×, dogfight 2×) dan jarak antar pesawat/durasi manuver dipadatkan supaya terbaca. Bukan rekonstruksi pertempuran tertentu. Karakter suara mesin = perkiraan dari data mesin, belum dibandingkan dengan rekaman asli.
+Belum: tanpa narasi; latar La-7 vs Fw 190 hanya sekilas; belum ada kru/penembak flak; tidak ada lambang selain Balkenkreuz di badan.
