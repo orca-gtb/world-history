@@ -32,7 +32,7 @@ function Truck({ tr, k, t }: { tr: any; k: number; t: number }) {
     for (let u = 0; u <= umax; u += 0.022) {
       const age = s - u; if (age > 6) continue;
       const d = 260 + dist(u), px = mz[0] - 260 * ux + ux * d, py = mz[1] - 260 * uy + uy * d + 18 * ((j % 4) - 1.5);
-      const r = 10 + age * 26 + 6 * rnd(j, u * 100), op = 0.62 * Math.exp(-age / 2.4) * Math.min(1, u * 30 + 0.3);
+      const r = 8 + age * 15 + 5 * rnd(j, u * 100), op = 0.55 * Math.exp(-age / 2.0) * Math.min(1, u * 30 + 0.3);
       front.push(<circle key={"tr" + j + "_" + Math.round(u * 1000)} cx={F(px - age * 40)} cy={F(-(py + age * 22))} r={F(r)} fill="#ece7dc" opacity={F(op)} />);
     }
     // badan roket M-13 + nyala (selama masih di layar)

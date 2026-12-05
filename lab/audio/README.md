@@ -76,3 +76,9 @@ Catatan jujur:
 - **v2 (5 Des 2026, revisi Nanda: v1 "mirip laser")**: dikalibrasi ke 2 rekaman referensi yang diunggah Nanda (YouTube CUDguf8ajqc dan mcaSEPl2GZ8). Rekaman itu hanya DIUKUR (spektrum, pita, nada), tidak disalin/dicampur, dan tidak di-commit.
   - Temuan ukur: lolongan khas = pita bernada lebar di ±480–530 Hz + harmonik ±1 kHz; energi ref1 per pita 0–200/200–500/500–1k/1–2k/2–4k Hz = 6/33/35/20/5 %. v1 memusatkan jerit di 2,7 kHz + sinus murni, itu penyebab kesan laser.
   - v2 per pita: 3/29/42/23/2 % (mendekati ref1). Demo arty QC: LUFS −14,2 · TP −1,3 · margin komando p5 15,8 dB · PASS. Salvo RMS −13,9 dB vs sFH 18 −14,8 dB.
+
+## Demo baterai Katyusha 3x BM-13 (5 Des 2026)
+- Scene: `lab/v4/artillery/katyusha_scene.json` · gambar: `node lab/v4/artillery/render_katyusha.mjs --demo` · suara: `python3 lab/audio/demo_arty.py lab/v4/artillery/katyusha_scene.json lab/v4/out/katyusha/katyusha_silent.mp4 lab/v4/out/katyusha demo_katyusha`.
+- Komando radio Soviet: 1 take EL `eleven_v4`, voice Aram (`Dd5SDO8GiEVc2Od6pkuc`), dipotong (`el2/comms/cuts.txt`), filter `radio1940.radio(nation="su")`. Lisensi PENDING. Teriakan komandan "Смерть немецким оккупантам!" tanpa filter radio (bicara langsung). Slogan ini umum di propaganda Soviet masa perang; sumber tertulis belum dicatat.
+- Roket: `katyusha_synth.battery()` 3 peluncur × 16, jeda ±0,5 dtk (16 roket ±7–10 dtk, Wikipedia), digeser 0,17 dtk, saturasi ringan + gaung lapangan RT60 ±2,4 dtk + 2 gema tepi hutan (desain, tidak terukur). Waktu roket dipakai bersama gambar lewat `katyusha_times.json`.
+- QC: LUFS −14,1 · TP −1,3 · margin komando p5 7,4 dB · PASS.
