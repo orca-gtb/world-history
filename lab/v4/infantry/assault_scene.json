@@ -1,0 +1,280 @@
+{
+ "_note": "Demo lab infanteri rig MAN (assault.tsx). Semua aset ElevenLabs = lisensi pending, LAB SAJA.",
+ "dur": 20.5,
+ "fps": 30,
+ "audio": [
+  {
+   "t": 0,
+   "file": "lab/audio/el2/boots_march.mp3",
+   "bus": "env",
+   "gain_db": -12,
+   "pan": -0.4,
+   "dur": 3.4,
+   "fo": 0.5
+  },
+  {
+   "t": 3.2,
+   "file": "lab/audio/el2/boots_run_mud.mp3",
+   "bus": "env",
+   "gain_db": -9,
+   "pan": -0.4,
+   "ss": 0.2,
+   "dur": 3,
+   "fo": 0.6
+  },
+  {
+   "t": 10.6,
+   "file": "lab/audio/el2/boots_run_mud.mp3",
+   "bus": "env",
+   "gain_db": -9,
+   "pan": -0.2,
+   "ss": 6,
+   "dur": 3.8,
+   "fo": 0.6
+  },
+  {
+   "t": 2.45,
+   "file": "lab/audio/el2/comms/de_feuer_frei.mp3",
+   "bus": "vo",
+   "gain_db": -2,
+   "pan": 0.55
+  },
+  {
+   "t": 3,
+   "file": "lab/audio/el2/mg42.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": 0.55,
+   "ss": 0.85,
+   "dur": 1.65,
+   "fo": 0.12
+  },
+  {
+   "t": 8.7,
+   "file": "lab/audio/el2/mg42.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": 0.55,
+   "ss": 0.85,
+   "dur": 0.85,
+   "fo": 0.12
+  },
+  {
+   "t": 11.2,
+   "file": "lab/audio/el2/mg42.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": 0.55,
+   "ss": 0.85,
+   "dur": 1.35,
+   "fo": 0.12
+  },
+  {
+   "t": 12.6,
+   "file": "lab/audio/el2/mg42.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": 0.55,
+   "ss": 0.85,
+   "dur": 0.7,
+   "fo": 0.12
+  },
+  {
+   "t": 15,
+   "file": "lab/audio/el2/mg42.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": 0.55,
+   "ss": 0.85,
+   "dur": 0.6,
+   "fo": 0.12
+  },
+  {
+   "t": 3.55,
+   "file": "lab/audio/el2/comms/ru_lozhis.mp3",
+   "bus": "vo",
+   "gain_db": 0,
+   "pan": -0.4
+  },
+  {
+   "t": 3.6,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": 0.6,
+   "dur": 1.5
+  },
+  {
+   "t": 4.5,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": 0.75,
+   "dur": 1.5
+  },
+  {
+   "t": 5.8,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": 0.6,
+   "dur": 1.5
+  },
+  {
+   "t": 5,
+   "file": "lab/audio/el2/comms/ru_sanitara.mp3",
+   "bus": "vo",
+   "gain_db": -1,
+   "pan": -0.5
+  },
+  {
+   "t": 6.6,
+   "file": "lab/audio/el2/ppsh.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": -0.35,
+   "ss": 0.1,
+   "dur": 0.8,
+   "fo": 0.08
+  },
+  {
+   "t": 9.3,
+   "file": "lab/audio/el2/ppsh.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": -0.35,
+   "ss": 0.1,
+   "dur": 0.7,
+   "fo": 0.08
+  },
+  {
+   "t": 15.6,
+   "file": "lab/audio/el2/ppsh.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": -0.35,
+   "ss": 0.1,
+   "dur": 0.8,
+   "fo": 0.08
+  },
+  {
+   "t": 17.75,
+   "file": "lab/audio/el2/ppsh.mp3",
+   "bus": "weapon",
+   "gain_db": -4,
+   "pan": -0.35,
+   "ss": 0.1,
+   "dur": 0.55,
+   "fo": 0.08
+  },
+  {
+   "t": 9.9,
+   "file": "lab/audio/el2/ppsh.mp3",
+   "bus": "weapon",
+   "gain_db": -5,
+   "pan": -0.5,
+   "ss": 0.1,
+   "dur": 0.55,
+   "fo": 0.08
+  },
+  {
+   "t": 7,
+   "file": "lab/audio/el2/rifle_mosin.mp3",
+   "bus": "weapon",
+   "gain_db": -5,
+   "pan": -0.45,
+   "dur": 1.5
+  },
+  {
+   "t": 7.4,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": 0.75,
+   "dur": 1.5
+  },
+  {
+   "t": 7.6,
+   "file": "lab/audio/el2/rifle_mosin.mp3",
+   "bus": "weapon",
+   "gain_db": -5,
+   "pan": -0.3,
+   "dur": 1.5
+  },
+  {
+   "t": 8,
+   "file": "lab/audio/el2/rifle_mosin.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": -0.4,
+   "dur": 1.5
+  },
+  {
+   "t": 8.1,
+   "file": "lab/audio/el2/comms/de_sanitaeter.mp3",
+   "bus": "vo",
+   "gain_db": -2,
+   "pan": 0.6
+  },
+  {
+   "t": 9.4,
+   "file": "lab/audio/el2/rifle_mosin.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": -0.45,
+   "dur": 1.5
+  },
+  {
+   "t": 10.2,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": 0.75,
+   "dur": 1.5
+  },
+  {
+   "t": 10.1,
+   "file": "lab/audio/el2/comms/ru_vperyod.mp3",
+   "bus": "vo",
+   "gain_db": 0,
+   "pan": -0.3
+  },
+  {
+   "t": 10.95,
+   "file": "lab/audio/el2/comms/ru_ura.mp3",
+   "bus": "vo",
+   "gain_db": -2,
+   "pan": -0.2
+  },
+  {
+   "t": 12.7,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": 0.75,
+   "dur": 1.5
+  },
+  {
+   "t": 17.05,
+   "file": "lab/audio/el2/rifle_kar98k.mp3",
+   "bus": "weapon",
+   "gain_db": -6,
+   "pan": 0.7,
+   "dur": 1.5
+  },
+  {
+   "t": 13.9,
+   "file": "lab/audio/el2/comms/ru_sanitara.mp3",
+   "bus": "vo",
+   "gain_db": -1,
+   "pan": -0.3
+  },
+  {
+   "t": 18.6,
+   "file": "lab/audio/el2/comms/de_mg_vorne.mp3",
+   "bus": "vo",
+   "gain_db": -3,
+   "pan": 0.6
+  }
+ ]
+}

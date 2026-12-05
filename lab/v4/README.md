@@ -52,3 +52,64 @@ Permintaan Nanda: coba Balkenkreuz / Iron Cross / Divisional Insignia. Lembar: `
 
 Tetap dilarang: swastika, rune SS, elang. Trisula 2. Pz-Div belum terverifikasi, tidak dibuat. Meriam tarik umumnya polos.
 Sumber: en.wikipedia.org/wiki/Balkenkreuz; panzerworld.com/german-armor-balkenkreuz; panzerworld.com/german-unit-insignia; handgrenadedivision.com/vehicles/markings.htm; mikesresearch.com/2022/04/24/grosdeutschland-panzers-1942-45.
+
+## Rig infanteri MAN (5 Des 2026, permintaan Nanda: gerak lebih halus & realistis, kulit, jarak lebih jauh, reaksi luka)
+
+Rig baru di `infantry/man.ts` (mesin) + `infantry/man_draw.tsx` (gambar). Rig v2 (`src/ww2/v2`) TIDAK diubah, hanya math & data senjata yang diimpor.
+
+| Masalah lama (v2) | Perbaikan MAN |
+|---|---|
+| Lari aneh: kaki dibentuk dari jalur pergelangan + IK, lutut/pinggul terlihat dipaksa | Kaki digerakkan kurva sudut pinggul, lutut, dan pergelangan per fase langkah (interpolasi Hermite periodik). Bentuk kurva mengikuti pola umum gait: lutut menekuk ±60° saat jalan dan ±105° saat lari. Ini disetel visual, bukan data motion-capture |
+| Kaki bisa meluncur | Posisi badan diturunkan dari titik kontak telapak yang "dikunci" ke tanah. Saat lari ada fase melayang |
+| Warna seragam menyatu dengan wajah/tangan | Kulit dipisah (wajah, telinga, leher, tangan), 6 variasi warna kulit. Sepatu bot, helm, dan perlengkapan punya warna sendiri |
+| Jarak unit dekat (±8 m) | Demo baru ±32 m, kamera mengikuti regu, potong ke gambar lebar saat baku tembak |
+
+Kecepatan hasil simulasi:
+- jalan siaga ±1,1 m/dtk;
+- lari tempur ±2,6 m/dtk;
+- sprint lebih cepat.
+
+Sistem luka (`SEV` di man.ts):
+
+| Bagian | Bobot |
+|---|---|
+| kepala | 1,0 (mati seketika) |
+| dada | 0,6 |
+| perut | 0,38 |
+| paha | 0,3 |
+| lutut | 0,24 |
+| betis | 0,17 |
+| lengan | 0,12 |
+
+Bobot luka dijumlahkan:
+- jumlah ≥ 1, atau kena kepala: mati seketika (lemas, tersungkur ke depan bila sedang lari);
+- jumlah ≥ 0,55, atau kena dada: sekarat. Gerakan melemah eksponensial. Makin besar jumlahnya, makin cepat mati (τ 3,2 → 0,7 dtk);
+- di bawah itu: terluka tapi sadar, menggeliat sambil memegang luka.
+
+Pose akhir per bagian:
+
+| Bagian | Pose akhir |
+|---|---|
+| paha | terlentang meringkuk, pegang paha |
+| lutut | terlentang, lutut ditarik, pegang lutut |
+| betis | duduk bersandar, kaki lurus, raih betis |
+| perut | meringkuk tengkurap, pegang perut |
+| dada | tengkurap sekarat (saat lari) / terhempas terlentang (saat berlutut) |
+| kepala | tersungkur, atau rebah di atas lutut |
+
+Gerak dan efek tambahan:
+- Kena saat lari: kaki tertekuk → badan terlempar ke depan → tersungkur dengan momentum → (bila keluarga "terlentang") berguling.
+- Tiap luka baru memberi hentakan.
+- Senjata terlepas dan jatuh sendiri.
+- Bekas luka berupa noda gelap kecil, tanpa cipratan darah (aman iklan).
+
+Berkas:
+- `infantry/assault.tsx` + `assault.mjs`: demo penyerbuan 20,5 dtk. Suara di `assault_scene.json`, dicampur lewat `lab/audio/demo_arty.py`.
+- `infantry/wound_reel.tsx` + `wound_reel.mjs`: klip close-up 8 panel reaksi luka.
+- `infantry/man_test.tsx`: lembar siklus jalan/lari/sprint + pose.
+- `man_fam.tsx`: zoom pose luka dan filmstrip jatuh.
+
+Batasan yang diketahui:
+- Tampak samping 2D tidak bisa menampilkan "rebah miring". Meringkuk digambar sebagai terlentang atau tengkurap.
+- Guling dibuat dengan refleksi cepat terhadap sumbu badan (±0,4 dtk).
+- Inggris (helm Brodie) belum ada.
