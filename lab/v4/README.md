@@ -325,3 +325,15 @@ Suara: `python3 lab/audio/air3.py lab/v4/out/air/cine3_<m>/audio_scene.json <m>_
 | `air3.py` | Kedalaman nyata per pesawat, mesin + sub + letupan knalpot + angin tukik, sirene chorus 3 suara + formant, DShK/37 mm + ledakan udara, SC250 dengan dentum sub. |
 
 Catatan jujur: tetap 2D tampak samping (foreshortening 3D penuh tidak ada), lentur sayap saat pull-out tidak ditampilkan, Kette 2–4 dipadatkan, semua suara sintetis perkiraan. Video referensi (mp4) dari Nanda belum diterima di container.
+
+## Update 5 Des 2026: StukaAudioEngine, rig Ju 87 2.5D, unit AA
+
+| File | Isi |
+|---|---|
+| `lab/v4/audio/StukaAudioEngine.ts` | Web Audio API. Mesin Jumo 211 (saw + triangle 45–110 Hz → lowpass 250 Hz Q 2,2, noise coklat knalpot, noise pink baling-baling). Sirene Jericho (2 saw, detune +4..8 Hz, 350 → 1.600 Hz eksponensial, tremolo 15–25 Hz, gema konvolusi + delay 0,42 dtk). Doppler = DelayNode r/c (dibatasi lajunya, lompat saat cut). Input: airspeed, diveAngle, roll, posisi relatif kamera. Mode real-time `update()` dan offline `schedule()`. |
+| `lab/v4/audio/render_stuka.mjs` | Render offline (OfflineAudioContext di Chromium) dari `audio_scene.json` → WAV. |
+| `lab/audio/air3.py --stuka WAV` | Mesin/sirene Ju 87 diganti WAV di atas, RMS disamakan dengan versi internal. |
+| `lab/v4/aircraft/ju87rig.tsx` | Rig multi-bagian: badan, sayap kiri/kanan W terbalik, ekor, kanopi, rem tukik, roda; roll/yaw/elevasi. Uji: `node lab/v4/aircraft/test/rigsheet.mjs`. |
+| `lab/v4/fx/aa.tsx` | 13 unit AA tampak samping (FlaK 38, Flakvierling 38, 3.7 cm FlaK 36/37, 8.8 cm FlaK 36, Sd.Kfz. 10/4, Sd.Kfz. 7/1, Möbelwagen, Wirbelwind, 72-K, 61-K, 52-K, DShK tripod, M17). Traverse + elevasi dijepit per senjata, kilatan moncong sinkron jadwal tembakan. Uji: `node lab/v4/fx/test/aasheet.mjs [aim,..] [fire]`. |
+
+Catatan jujur: ukuran AA = perkiraan dari dimensi umum, belum dicocokkan garis per garis dengan 3-view. Referensi gambar Nanda hanya dipakai untuk proporsi, tidak disimpan di repo. ZSU-37 tidak dibuat (produksi 1945, praktis tidak bertempur di PD II). Möbelwagen/Wirbelwind = 1944, jangan dipasang di adegan 1941–43.
