@@ -1,0 +1,21 @@
+{
+ "lufs_I": -14.4,
+ "true_peak_dBTP": -1.3,
+ "vo_margin_db": {
+  "p5": 12.6,
+  "median": 21.2,
+  "min": 11.0,
+  "p5_documentary": 12.6,
+  "p5_cinematic": 11.3,
+  "target": {
+   "documentary": 12.0,
+   "cinematic": 10.0
+  }
+ },
+ "guard_max_extra_db": {
+  "vo": 13.4,
+  "radio": 0.0
+ },
+ "radio_over_vo_s": 0.0,
+ "pass": true
+}

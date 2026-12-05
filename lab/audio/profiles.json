@@ -1,0 +1,35 @@
+{
+ "_doc": "Profil suara per kategori kendaraan (lab). Semua suara dibuat synth prosedural (lab/audio/synth.py) = milik sendiri. Angka mesin dari spesifikasi umum; karakter akustik PERKIRAAN, belum dibandingkan dengan rekaman asli.",
+ "_status": "perkiraan",
+ "engines": {
+  "diesel_v12_soviet": {"note": "Diesel V-2 V12 (T-34, KV, IS, SU/ISU)", "cyl": 12, "rpm_idle": 600, "rpm_run": 1800, "knock": 0.55, "body_hz": [70, 140, 260], "rough": 0.35},
+  "petrol_v12_maybach": {"note": "Bensin Maybach HL120/HL230 V12 (Pz IV, Panther, Tiger, StuG)", "cyl": 12, "rpm_idle": 800, "rpm_run": 2600, "knock": 0.15, "body_hz": [110, 220, 420], "rough": 0.15},
+  "petrol_i6_truck": {"note": "Mesin bensin 6 silinder truk/halftrack ringan (ZIS-5, Opel Blitz, Sd.Kfz. 251)", "cyl": 6, "rpm_idle": 600, "rpm_run": 2200, "knock": 0.1, "body_hz": [90, 180, 380], "rough": 0.25},
+  "petrol_v8_armoredcar": {"note": "Mesin V8 generik mobil lapis baja/Sherman (perkiraan; Puma sebenarnya diesel Tatra V12, belum dibuat profil khusus)", "cyl": 8, "rpm_idle": 700, "rpm_run": 2250, "knock": 0.2, "body_hz": [100, 200, 400], "rough": 0.2}
+ },
+ "running_gear": {
+  "steel_track_heavy": {"note": "Rantai baja tanpa karet: dentang logam rapat + derit", "kind": "track", "ring_hz": [850, 1650, 2550], "ring_decay": 0.035, "squeal": 0.35, "thud": 0.6},
+  "steel_track_medium": {"note": "Rantai baja kendaraan sedang", "kind": "track", "ring_hz": [1000, 1900, 3000], "ring_decay": 0.028, "squeal": 0.25, "thud": 0.45},
+  "halftrack": {"note": "Roda depan karet + rantai berlapis karet di belakang: dentang lebih lunak", "kind": "track", "ring_hz": [700, 1300], "ring_decay": 0.018, "squeal": 0.08, "thud": 0.35, "tire": 0.5},
+  "wheels_offroad": {"note": "Ban di tanah/lumpur + suspensi berderak", "kind": "wheel", "tire": 1.0, "rattle": 0.4}
+ },
+ "weapons": {
+  "tank_gun_76_85": {"note": "Meriam tank 76/85 mm", "boom_hz": 55, "crack": 0.9, "tail_s": 2.4},
+  "tank_gun_75_88": {"note": "Meriam 75/88 mm Jerman", "boom_hz": 60, "crack": 1.0, "tail_s": 2.2},
+  "howitzer_152": {"note": "Howitzer berat (SU/ISU-152, Hummel)", "boom_hz": 38, "crack": 0.7, "tail_s": 3.2},
+  "mg_bow": {"note": "MG lambung (DT/MG34)", "rate_hz": 10, "crack": 0.5}
+ },
+ "categories": {
+  "tank": {"engine": "diesel_v12_soviet", "gear": "steel_track_heavy", "weapon": "tank_gun_76_85", "speed_kmh": 20},
+  "tank_destroyer": {"engine": "petrol_v12_maybach", "gear": "steel_track_medium", "weapon": "tank_gun_75_88", "speed_kmh": 18},
+  "self_propelled_gun": {"engine": "diesel_v12_soviet", "gear": "steel_track_heavy", "weapon": "howitzer_152", "speed_kmh": 15},
+  "half_track": {"engine": "petrol_i6_truck", "gear": "halftrack", "weapon": "mg_bow", "speed_kmh": 25},
+  "armored_car": {"engine": "petrol_v8_armoredcar", "gear": "wheels_offroad", "weapon": "mg_bow", "speed_kmh": 40},
+  "logistics": {"engine": "petrol_i6_truck", "gear": "wheels_offroad", "weapon": null, "speed_kmh": 30}
+ },
+ "faction_overrides": {
+  "de": {"tank": {"engine": "petrol_v12_maybach", "gear": "steel_track_medium", "weapon": "tank_gun_75_88"}, "self_propelled_gun": {"engine": "petrol_v12_maybach", "gear": "steel_track_medium"}},
+  "su": {},
+  "us": {"tank": {"engine": "petrol_v8_armoredcar", "gear": "halftrack", "_note": "Sherman: rantai berbantalan karet, dipetakan ke profil dentang lunak (perkiraan)"}}
+ }
+}

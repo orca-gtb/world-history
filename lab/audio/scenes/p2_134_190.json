@@ -1,0 +1,38 @@
+{
+ "_doc": "Prototype lab: Bagration Part 2 detik 134–190. Waktu absolut di timeline Part 2 (src/conquer/part2-timeline.json + dio-events.json). Tidak mengubah produksi.",
+ "t0": 134.0, "t1": 190.0,
+ "video": "out/conquer/part2-muted.mp4",
+ "vo": [
+  {"file": "vo-bobruisk/a3.mp3", "start": 135.323, "ss": 0.0, "dur": 18.364},
+  {"file": "vo-bagration-p2/p2_3.mp3", "start": 154.688, "ss": 0.0, "dur": 13.479},
+  {"file": "vo-bobruisk/a4.mp3", "start": 179.867, "ss": 0.0, "dur": 5.3},
+  {"file": "vo-bagration-p2/p2_4.mp3", "start": 185.467, "ss": 0.0, "dur": 29.388}
+ ],
+ "radio": [],
+ "_radio_note": "Voice line ElevenLabs (Granit/Bereza-3) diisi setelah file bisa diunduh; slot: 168.45 dan 174.70 (di antara VO p2_3 dan a4).",
+ "modes": [
+  {"t": 134.0, "mode": "documentary", "intensity": 0.5},
+  {"t": 167.6, "mode": "cinematic", "intensity": 1.0},
+  {"t": 178.9, "mode": "documentary", "intensity": 0.4}
+ ],
+ "vehicles": [
+  {"id": "t34_A", "category": "tank", "faction": "su", "t0": 146.3, "t1": 154.6, "dist": 0.35, "speed_ms": 4.5, "pan": -0.2},
+  {"id": "t34_B1", "category": "tank", "faction": "su", "t0": 167.8, "t1": 179.3, "dist": 0.15, "speed_ms": 5.5, "pan": 0.15},
+  {"id": "t34_B2", "category": "tank", "faction": "su", "t0": 167.8, "t1": 179.3, "dist": 0.45, "speed_ms": 5.0, "pan": -0.35}
+ ],
+ "fire": [
+  {"t": 147.92, "weapon": "tank_gun_76_85", "dist": 0.4, "pan": -0.2},
+  {"t": 149.42, "weapon": "tank_gun_76_85", "dist": 0.5, "pan": 0.3},
+  {"t": 150.82, "weapon": "tank_gun_76_85", "dist": 0.4, "pan": -0.1},
+  {"t": 152.22, "weapon": "tank_gun_76_85", "dist": 0.5, "pan": 0.2},
+  {"t": 170.17, "weapon": "tank_gun_76_85", "dist": 0.1, "pan": 0.15},
+  {"t": 172.57, "weapon": "tank_gun_76_85", "dist": 0.3, "pan": -0.3},
+  {"t": 174.97, "weapon": "tank_gun_76_85", "dist": 0.15, "pan": 0.1}
+ ],
+ "impacts": [
+  {"t": 135.12, "dist": 0.5, "pan": -0.3}, {"t": 136.92, "dist": 0.6, "pan": 0.4},
+  {"t": 149.92, "dist": 0.6, "pan": 0.4}
+ ],
+ "mg": [{"t": 134.82, "dur": 1.2, "dist": 0.6, "pan": 0.4}, {"t": 136.62, "dur": 1.0, "dist": 0.6, "pan": -0.3}],
+ "env": {"wind": 1.0, "battle_far": 1.0}
+}
