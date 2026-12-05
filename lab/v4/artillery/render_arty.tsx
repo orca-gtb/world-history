@@ -1,7 +1,7 @@
 // lab/v4/artillery/render_arty.tsx — SVG lembar artileri, strip keterbacaan 48/32 px, dan frame animasi tembak. LAB SAJA.
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { GunView, Smoke, gunState, muzzle, barrelPt, TINT, Insignia, type Spec, type Side } from "./gun";
+import { GunView, Smoke, gunState, muzzle, barrelPt, TINT, Insignia, DeInsignia, type DeMark, type Spec, type Side } from "./gun";
 import { SPECS, SIDE_LABEL } from "./specs";
 
 const F = (n: number) => Math.round(n * 10) / 10;
@@ -179,3 +179,36 @@ export function nationSVG() {
   return renderToStaticMarkup(el);
 }
 (globalThis as any).ARTY.nationSVG = nationSVG;
+
+// ───────── opsi penanda Jerman (1280x720): 6 opsi × 2 warna dasar ─────────
+export function germanSVG() {
+  const W = 1280, H = 720;
+  const O: { k: DeMark; name: string; note: string; ok: string }[] = [
+    { k: "balken39", name: "Salib putih polos", note: "Polandia, Sep 1939", ok: "akurat (1939)" },
+    { k: "balken", name: "Balkenkreuz", note: "inti hitam + sayap putih, 1940–45", ok: "akurat (standar)" },
+    { k: "balkenLate", name: "Balkenkreuz garis", note: "tanpa inti hitam, akhir perang", ok: "akurat (1944–45)" },
+    { k: "eisernes", name: "Eisernes Kreuz", note: "lengan melebar, pola PD I", ok: "TIDAK akurat (PD II)" },
+    { k: "div1pz", name: "Daun ek · 1. Pz-Div", note: "lambang divisi, putih", ok: "akurat (divisi tsb.)" },
+    { k: "divGD", name: "Helm · GD-Div", note: "Großdeutschland, dari 1942", ok: "akurat (divisi tsb.)" },
+  ];
+  const base = [{ fill: "#454b50", dark: "#2a2e32", label: "Dunkelgrau RAL 7021 (s/d Feb 1943)" }, { fill: "#b59a62", dark: "#7d6a42", label: "Dunkelgelb RAL 7028 (1943–45 · Bagration 1944)" }];
+  const cw = W / O.length;
+  const el = (<svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} fontFamily="DejaVu Sans, Arial, sans-serif">
+    <rect width={W} height={H} fill="#f2efe8" />
+    <text x={20} y={34} fontSize={22} fontWeight={700} fill="#2b2720">Opsi penanda Jerman · pilih yang cocok (tanpa swastika / rune / elang)</text>
+    <text x={20} y={56} fontSize={12} fill="#4c463b">Baris atas: cat Dunkelgrau (1939–43). Baris bawah: Dunkelgelb (1943–45, termasuk Bagration Jun 1944). Penanda dipakai di kendaraan; meriam tarik umumnya polos.</text>
+    {base.map((b, row) => <g key={row}>
+      <text x={20} y={86 + row * 250} fontSize={13} fontWeight={700} fill="#4c463b">{b.label}</text>
+      {O.map((o, i) => { const x = i * cw + 10, y = 94 + row * 250, w = cw - 20;
+        return <g key={i}><rect x={x} y={y} width={w} height={220} rx={6} fill={b.fill} stroke={b.dark} strokeWidth={4} />
+          <DeInsignia kind={o.k} cx={x + w / 2} cy={y + 110} r={62} /></g>; })}
+    </g>)}
+    {O.map((o, i) => { const x = i * cw + 10; return <g key={"t" + i}>
+      <text x={x} y={620} fontSize={15} fontWeight={700} fill="#2b2720">{i + 1}. {o.name}</text>
+      <text x={x} y={640} fontSize={12} fill="#4c463b">{o.note}</text>
+      <text x={x} y={660} fontSize={12} fontWeight={700} fill={o.ok.startsWith("TIDAK") ? "#9a2a1f" : "#3d5a2a"}>{o.ok}</text></g>; })}
+    <text x={20} y={H - 16} fontSize={11} fill="#6b6457">LAB · bukan produksi · sumber: Wikipedia "Balkenkreuz", panzerworld.com (Balkenkreuz, unit insignia), handgrenadedivision.com (penempatan), mikesresearch.com (Großdeutschland)</text>
+  </svg>);
+  return renderToStaticMarkup(el);
+}
+(globalThis as any).ARTY.germanSVG = germanSVG;

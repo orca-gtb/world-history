@@ -36,3 +36,19 @@ Output ke `lab/v4/out/` dan `out/` (tidak di-commit).
 - Lambang (`Insignia`): Soviet bintang merah tepi putih · US bintang putih dalam lingkaran (1944) · Inggris roundel (1940–42) atau bintang putih Sekutu (1944–45) · Jerman TANPA lambang (aturan: tanpa salib/swastika/rune/elang).
 - Lambang hanya di kendaraan (BM-13: pintu kabin) dan helm Soviet. Meriam tarik default tanpa lambang (jarang berlambang di foto era perang); posisi bisa diisi lewat `Spec.mark`.
 - Lembar referensi: `node lab/v4/artillery/render_arty.mjs` → `lab/v4/out/arty/faksi_warna_lambang.png`.
+
+## Opsi penanda Jerman (5 Des 2026, untuk dipilih Nanda)
+
+Permintaan Nanda: coba Balkenkreuz / Iron Cross / Divisional Insignia. Lembar: `out/arty/opsi_penanda_jerman.png` (render `node lab/v4/artillery/render_arty.mjs`). Komponen: `DeInsignia` di `artillery/gun.tsx`. Belum dipasang ke unit mana pun sampai Nanda memilih.
+
+| # | Opsi | Era | Status akurasi |
+|---|---|---|---|
+| 1 | Salib putih polos | Polandia Sep 1939 | akurat |
+| 2 | Balkenkreuz inti hitam + sayap putih | Apr 1940–1945 | akurat (standar) |
+| 3 | Balkenkreuz garis putih tanpa inti | akhir perang | akurat |
+| 4 | Eisernes Kreuz lengan melebar | pola PD I / medali | TIDAK akurat untuk kendaraan PD II |
+| 5 | Daun ek putih, 1. Panzer-Division | divisi tsb. | akurat |
+| 6 | Helm putih, Großdeutschland | dari 1942 | akurat |
+
+Tetap dilarang: swastika, rune SS, elang. Trisula 2. Pz-Div belum terverifikasi, tidak dibuat. Meriam tarik umumnya polos.
+Sumber: en.wikipedia.org/wiki/Balkenkreuz; panzerworld.com/german-armor-balkenkreuz; panzerworld.com/german-unit-insignia; handgrenadedivision.com/vehicles/markings.htm; mikesresearch.com/2022/04/24/grosdeutschland-panzers-1942-45.

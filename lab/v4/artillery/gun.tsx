@@ -52,6 +52,32 @@ export const Insignia: React.FC<{ side: Side; cx: number; cy: number; r: number;
   return null;
 };
 
+/** Opsi penanda Jerman (lab, untuk dipilih Nanda 5 Des 2026; TANPA swastika/rune/elang):
+ *  balken39 = salib putih polos (Polandia 1939) · balken = inti hitam + sayap putih (standar Apr 1940–1945) · balkenLate = garis putih saja tanpa inti (akhir perang)
+ *  eisernes = Eisernes Kreuz lengan melebar (pola PD I/medali, BUKAN penanda kendaraan PD II) · div1pz = daun ek putih 1. Panzer-Division · divGD = helm putih Großdeutschland */
+export type DeMark = "balken39" | "balken" | "balkenLate" | "eisernes" | "div1pz" | "divGD";
+export const DeInsignia: React.FC<{ kind: DeMark; cx: number; cy: number; r: number }> = ({ kind, cx, cy, r }) => {
+  const W = "#ecebe4", K = "#1b1b1b";
+  const plus = (a: number, w: number) => `M${F(cx - w)},${F(cy - a)} H${F(cx + w)} V${F(cy - w)} H${F(cx + a)} V${F(cy + w)} H${F(cx + w)} V${F(cy + a)} H${F(cx - w)} V${F(cy + w)} H${F(cx - a)} V${F(cy - w)} H${F(cx - w)} Z`;
+  if (kind === "balken39") return <path d={plus(r, r * 0.2)} fill={W} />;
+  if (kind === "balken") return <g><path d={plus(r, r * 0.42)} fill={W} /><path d={plus(r * 0.86, r * 0.2)} fill={K} /></g>;
+  if (kind === "balkenLate") return <g><path d={plus(r, r * 0.42)} fill="none" stroke={W} strokeWidth={F(r * 0.09)} /></g>;
+  if (kind === "eisernes") {   // cross pattée: lengan melebar ke ujung
+    const arm = (rot: number) => { const a = r, n = r * 0.18, f = r * 0.5; return <path key={rot} d={`M${F(cx - n)},${F(cy)} L${F(cx - f)},${F(cy - a)} H${F(cx + f)} L${F(cx + n)},${F(cy)} Z`} transform={`rotate(${rot},${F(cx)},${F(cy)})`} />; };
+    return <g><g fill={W} transform={`translate(${F(cx)},${F(cy)}) scale(1.16) translate(${F(-cx)},${F(-cy)})`}>{[0, 90, 180, 270].map(arm)}</g><g fill={K}>{[0, 90, 180, 270].map(arm)}</g></g>;
+  }
+  if (kind === "div1pz") {     // daun ek: helai bergelombang + tangkai
+    const L = r * 1.0, lobes = 4; let d = `M${F(cx)},${F(cy + L)}`;
+    for (let i = 0; i <= lobes; i++) { const y = cy + L - (2 * L) * (i / lobes); d += ` Q${F(cx + r * (0.62 + 0.1 * (i % 2)))},${F(y - L / lobes * 0.5)} ${F(cx + r * 0.18)},${F(y - L / lobes)}`; }
+    for (let i = lobes; i >= 0; i--) { const y = cy + L - (2 * L) * (i / lobes); d += ` Q${F(cx - r * (0.62 + 0.1 * (i % 2)))},${F(y - L / lobes * 0.5)} ${F(cx - r * 0.18)},${F(y)}`; }
+    return <g transform={`rotate(-20,${F(cx)},${F(cy)})`}><path d={d + " Z"} fill={W} /><line x1={F(cx)} y1={F(cy + L)} x2={F(cx)} y2={F(cy + L * 1.35)} stroke={W} strokeWidth={F(r * 0.1)} strokeLinecap="round" /><line x1={F(cx)} y1={F(cy + L)} x2={F(cx)} y2={F(cy - L * 0.85)} stroke="#555" strokeWidth={F(r * 0.04)} opacity={0.5} /></g>;
+  }
+  // divGD: garis luar helm baja M35 tampak samping (putih)
+  const s = r / 50;
+  const P = (x: number, y: number) => `${F(cx + x * s)},${F(cy + y * s)}`;
+  return <path d={`M${P(-52, 22)} L${P(-44, 18)} Q${P(-46, -38)} ${P(0, -42)} Q${P(44, -40)} ${P(46, 8)} L${P(56, 14)} L${P(56, 22)} L${P(40, 20)} Q${P(0, 26)} ${P(-44, 28)} Z`} fill="none" stroke={W} strokeWidth={F(r * 0.11)} strokeLinejoin="round" />;
+};
+
 const F = (n: number) => Math.round(n * 10) / 10;
 const pts = (p: number[][]) => p.map((q) => `${F(q[0])},${F(-q[1])}`).join(" ");
 const D = Math.PI / 180;

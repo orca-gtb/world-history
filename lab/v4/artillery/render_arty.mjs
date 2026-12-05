@@ -14,6 +14,7 @@ async function shot(svg, path) {
 await shot(A.sheetSVG(0, false), `${O}/sheet.png`);
 for (const px of [48, 32]) await shot(A.stripSVG(px), `${O}/strip_${px}.png`);
 await shot(A.nationSVG(), `${O}/faksi_warna_lambang.png`);
+await shot(A.germanSVG(), `${O}/opsi_penanda_jerman.png`);
 console.log("sheet + strip ok,", A.n, "meriam");
 if (process.argv.includes("--anim")) {
   const FR = `${O}/frames`; rmSync(FR, { recursive: true, force: true }); mkdirSync(FR);
