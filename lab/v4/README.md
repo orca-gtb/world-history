@@ -198,3 +198,16 @@ Keparahan (keputusan desain lab, bukan data medis):
 Batas sengaja: tanpa potongan tubuh / darah muncrat. Luka serpihan = noda kecil seperti luka peluru. Alasan: konten grafis bisa kena batasan umur YouTube dan iklan terbatas, padahal target kita YPP + RPM US/UK.
 
 Suara: roket datang (desis-gemuruh naik), siulan peluru artileri, ledakan (dentum 40–70 Hz + gemuruh + hujan serpihan). Semua sintetis milik sendiri (`lab/audio/bullets.py`), bebas lisensi. Mode `fisik` menunda dentum sesuai jarak/343 m/dtk.
+
+### Desing peluru versi "resep Google AI" (5 Des 2026)
+
+Resep dari Nanda (aslinya Web Audio API) diterjemahkan ke Python di `bullets.py` (`whiz_resep`, mode `resep`), karena video kita dirender offline: Web Audio hanya bunyi live di browser, tidak masuk MP4.
+
+| Spek resep | Implementasi |
+|---|---|
+| L1 bandpass noise Q 8–12, sweep 2200 → 400 Hz dalam 0,15–0,25 dtk | ya (Q, durasi, pitch ±10 % diacak per peluru) |
+| L2 retak 0,03 dtk high-pass > 3 kHz di puncak volume | ya |
+| Pan acak −0,9..0,9 | ya, dan bergerak ke sisi seberang (melintas kiri↔kanan) |
+| Dipicu acak saat Jerman menembak | ya, hanya tembakan Jerman yang lewat dekat kamera |
+
+Pakai: `MODES=resep python3 lab/audio/bullets.py SCENE VIDEO OUTDIR NAMA` (default tetap `film,fisik`).

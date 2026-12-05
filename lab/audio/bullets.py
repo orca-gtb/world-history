@@ -46,6 +46,22 @@ def zip_by(seed, f_hi=4200.0, f_lo=1300.0, dur=0.36, tc=0.16, w=0.05, tumble=Tru
     return (tone + nz * 0.9) * am * env
 
 
+def whiz_resep(seed):
+    """Resep "bullet whiz-by" dari Google AI (diberikan Nanda 5 Des 2026), diterjemahkan dari Web Audio ke numpy:
+    L1 = noise putih lewat bandpass Q 8–12, frekuensi tengah turun ±2200 -> ±400 Hz dalam 0,15–0,25 dtk (Doppler "nyuuung").
+    L2 = retak 0,03 dtk: noise high-pass > 3 kHz tepat di puncak volume sweep.
+    Variasi: pitch ±10 %, durasi acak, Q acak; pan acak dipilih pemanggil (-0,9..0,9)."""
+    r = S.rng(seed); p = 0.9 + 0.2 * r.random(); dur = 0.15 + 0.10 * r.random(); q = 8 + 4 * r.random()
+    pre, n = 0.12, int((0.12 + dur + 0.08) * SR); t = np.arange(n) / SR - pre; k = np.clip(t / dur, 0, 1)
+    fc = p * (400 + 1800 * np.exp(-3.2 * k))                         # turun drastis di awal, melandai ke 400 Hz
+    fc = np.where(t < 0, p * 2200, fc)
+    env = np.where(t < 0, np.exp(-((t / 0.05) ** 2)), np.exp(-t / (dur * 0.35)))   # puncak di t=0 (peluru melintas)
+    l1 = tv_bandnoise(n, r, fc, q=q); l1 /= (np.abs(l1).max() + 1e-9)
+    m = int(0.03 * SR); i0 = int(pre * SR); l2 = np.zeros(n)
+    l2[i0:i0 + m] = S.hp(r.standard_normal(m), 3000) * np.exp(-np.arange(m) / SR / 0.008)
+    return l1 * env * 0.9 + l2 * 0.7, pre
+
+
 def crack(seed, miss=2.0):
     """retak supersonik: gelombang-N sangat pendek + pantulan tanah + tamparan lingkungan pendek."""
     r = S.rng(seed); n = int(0.09 * SR); y = np.zeros(n)
@@ -133,6 +149,12 @@ def build(sc, mode, seed=1):
         Dm = float(np.hypot((Lx - x) / 100, 8)); v = VEL[s["weapon"]]
         pan0, pan1 = (0.75, -0.75) if d < 0 else (-0.75, 0.75)
         subsonic = v < C_AIR * 1.05
+        if mode == "resep" and s["side"] != "de": continue
+        if mode == "resep":
+            gap = 0.10 + 0.25 * min(1.0, Dm / 80) + 0.04 * rng.random()
+            z, pre = whiz_resep(int(h * 1e6) + 5); pa = float(rng.uniform(-0.9, 0.9)); pb = float(np.clip(-pa + rng.uniform(-0.2, 0.2), -0.9, 0.9))
+            add(out, z, s["t"] + gap - pre, g, pa, pb); n_zip += 1; n_crk += 1
+            continue
         if mode == "fisik":
             tc = s["t"] + Dm / v
             if not subsonic: add(out, crack(int(h * 1e6), miss), tc, g * 0.95, pan0 * 0.2); n_crk += 1
@@ -166,7 +188,7 @@ def main():
     sc = json.load(open(scp)); lis = listener_fn(sc)
     BD = os.path.join(HERE, "synth_out", "bullets"); os.makedirs(BD, exist_ok=True); os.makedirs(OUT, exist_ok=True)
     S2 = __import__("katyusha_synth")
-    for mode in ["film", "fisik"]:
+    for mode in os.environ.get("MODES", "film,fisik").split(","):
         bed, nz, nc = build(sc, mode); wav = os.path.join(BD, f"{NAME}_{mode}.wav"); S2.write(wav, bed)
         v = copy.deepcopy(sc)
         if mode == "fisik":   # bunyi tembakan tiba setelah menempuh jarak sumber -> pendengar
