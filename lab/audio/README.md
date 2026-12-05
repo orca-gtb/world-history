@@ -79,6 +79,6 @@ Catatan jujur:
 
 ## Demo baterai Katyusha 3x BM-13 (5 Des 2026)
 - Scene: `lab/v4/artillery/katyusha_scene.json` · gambar: `node lab/v4/artillery/render_katyusha.mjs --demo` · suara: `python3 lab/audio/demo_arty.py lab/v4/artillery/katyusha_scene.json lab/v4/out/katyusha/katyusha_silent.mp4 lab/v4/out/katyusha demo_katyusha`.
-- Komando radio Soviet: 1 take EL `eleven_v4`, voice Aram (`Dd5SDO8GiEVc2Od6pkuc`), dipotong (`el2/comms/cuts.txt`), filter `radio1940.radio(nation="su")`. Lisensi PENDING. Teriakan komandan "Смерть немецким оккупантам!" tanpa filter radio (bicara langsung). Slogan ini umum di propaganda Soviet masa perang; sumber tertulis belum dicatat.
+- Komando radio Soviet: 1 take EL `eleven_v4`, voice Aram (`Dd5SDO8GiEVc2Od6pkuc`), dipotong (`el2/comms/cuts.txt`), filter `radio1940.radio(nation="su")`. Lisensi PENDING. Teriakan komandan "Смерть немецким оккупантам!" juga lewat radio (revisi Nanda: lebih sinematik). Slogan ini umum di propaganda Soviet masa perang; sumber tertulis belum dicatat.
 - Roket: `katyusha_synth.battery()` 3 peluncur × 16, jeda ±0,5 dtk (16 roket ±7–10 dtk, Wikipedia), digeser 0,17 dtk, saturasi ringan + gaung lapangan RT60 ±2,4 dtk + 2 gema tepi hutan (desain, tidak terukur). Waktu roket dipakai bersama gambar lewat `katyusha_times.json`.
 - QC: LUFS −14,1 · TP −1,3 · margin komando p5 7,4 dB · PASS.
