@@ -23,7 +23,8 @@ type Actor = { id: string; P: St[]; E: number; z?: number; dmg?: { smoke: number
 type Burst = { who: string; t0: number; t1: number; rate: number; target?: string; miss?: [number, number]; to?: [number, number]; v: number; cal: "37" | "20" | "12"; from?: [number, number] };
 type Bomb = { who: string; t: number; kg: number; tx?: number; ty?: number; ti?: number };
 type Ev = { t: number; kind: "rocket" | "flak88" | "hit" | "boom"; x: number; y: number; x0?: number; y0?: number; tgt?: string };
-type Gnd = { kind: "flak" | "truck" | "pak" | "t34" | "zis3" | "dshk"; x: number; side: "de" | "su"; dieAt?: number };
+type Gnd = { kind: "flak" | "truck" | "pak" | "t34" | "zis3" | "dshk"; x: number; side: "de" | "su"; dieAt?: number; vx?: number; stop?: number };
+const gx = (g: Gnd, t: number) => g.x + (g.vx ?? 0) * Math.min(t, g.stop ?? 1e9, g.dieAt ?? 1e9);
 type Cam = { cx: number; cy: number; S: number; white?: number; flash?: number };
 type Sc = { dur: number; actors: Actor[]; bursts: Burst[]; bombs: Bomb[]; evs: Ev[]; gnd: Gnd[]; Eg: number; env: "above" | "land"; cloudTop?: number; cam: (t: number) => Cam; title: string; note: string };
 
@@ -52,21 +53,32 @@ const DOG = (): Sc => {
 
 // ───────── SERANGAN Il-2 ─────────
 const ATT = (): Sc => {
-  const v = 92, lead: Seg[] = [{ d: 2.6, v }, { d: 1.0, v, turn: -24 }, { d: 2.9, v }, { d: 1.2, v, turn: 34 }, { d: 4, v: v * 0.95, turn: 4 }, { d: 8, v: v * 0.95 }];
-  const P1 = fly(-240, 190, 0, lead), P2 = fly(-300, 215, 0, lead);
-  // bom lepas saat titik jatuhnya mengenai Pak 40 di x=800
-  let tr = 7.0; for (let t = 6.0; t < 9; t += 0.01) { const b = bombPath(P1, t); if (b.x(b.ti) >= 800) { tr = t; break; } }
-  const bp = bombPath(P1, tr), pak = Math.round(bp.x(bp.ti));
-  const gnd: Gnd[] = [{ kind: "flak", x: 640, side: "de", dieAt: 6.55 }, { kind: "truck", x: 690, side: "de" }, { kind: "truck", x: 722, side: "de" }, { kind: "pak", x: pak, side: "de" }];
+  // PENYERGAPAN KONVOI (revisi 5 Des 2026, permintaan Nanda): SKALA NYATA — pesawat & unit darat satu skala (Il-2 11,6 m, truk ±6 m, Flak 38 ±4 m),
+  // tanpa pembesaran sprite. "Zoom" = kamera dekat (13 px/m), bukan unit yang dibesarkan.
+  // Il-2 menukik ±22° dari ±270 m, tembak 37 mm + RS-82 dari ±400 m, lepas bom di ketinggian rendah (±30 m), terbang rendah melintasi konvoi.
+  const v = 92, lead: Seg[] = [{ d: 1, v }, { d: 1, v, turn: -22 }, { d: 5.6, v }, { d: 1.6, v, turn: 13.2 }, { d: 1.8, v }, { d: 2, v, turn: 12 }, { d: 5, v }];
+  const P1 = fly(-150, 256, 0, lead), P2 = fly(-215, 290, 0, lead);
+  // konvoi 5 truk Opel Blitz bergerak 8 m/s ke kanan, berhenti saat roket pertama menghantam; Flak 38 pengawal diam di tepi jalan
   const rk = (P: St[], t: number, tx: number) => { const s = at(P, t), d = Math.hypot(tx - s.x, s.y); return { t: t + d / 380, kind: "rocket" as const, x: tx, y: 0, x0: s.x, y0: s.y }; };
-  const evs: Ev[] = [rk(P1, 6.15, 690), rk(P1, 6.3, 722), rk(P2, 7.0, 745), rk(P2, 7.15, 765), { t: 6.55, kind: "boom", x: 640, y: 0 },
-    ...[[1.6, -25, 30], [2.4, 40, 22], [3.1, 8, -20], [3.8, 55, 12], [10.6, 20, 25]].map(([t, dx, dy]) => { const p = at(P1, t); return { t, kind: "flak88" as const, x: p.x + dx, y: p.y + dy }; })];
-  const cam = (t: number): Cam => { const p = at(P1, t), k = ease((t - 4.6) / 2.4); return { cx: lerp(p.x + 30, 715, k), cy: lerp(p.y + 5, 52, k), S: 4 }; };
-  return { dur: 15, actors: [{ id: "il2", P: P1, E: 2 }, { id: "il2", P: P2, E: 2 }], Eg: 4, env: "land", cam, gnd, evs,
+  const rks = [rk(P1, 6.0, 702), rk(P1, 6.15, 724), rk(P2, 6.7, 746), rk(P2, 6.85, 736)], stop = rks[0].t;
+  // bom lepas rendah, titik jatuh mengenai truk terakhir (x=790)
+  let tr = 8.0; for (let t = 7.0; t < 10.5; t += 0.01) { const b = bombPath(P1, t); if (b.x(b.ti) >= 790) { tr = t; break; } }
+  const fin = [702, 724, 746, 768, 790], bi = tr + bombPath(P1, tr).ti;
+  const gnd: Gnd[] = [{ kind: "flak", x: 668, side: "de", dieAt: 6.35 },
+    ...fin.map((x, k) => ({ kind: "truck" as const, x: x - 8 * stop, vx: 8, stop, side: "de" as const, dieAt: [rks[0].t, rks[1].t, rks[2].t + 0.4, undefined, bi][k] }))];
+  const evs: Ev[] = [...rks, { t: 6.35, kind: "boom", x: 668, y: 0 },
+    ...[[1.4, -25, 25], [2.2, 30, 18], [2.9, 8, -16], [3.3, 45, 10]].map(([t, dx, dy]) => { const p = at(P1, t); return { t, kind: "flak88" as const, x: p.x + dx, y: p.y + dy }; })];
+  // shot 1 (0–6,6): ikut Il-2 terbang lalu menukik & menembak (dorong-masuk 13 -> 16 px/m hanya saat menembak = momen kunci).
+  // shot 2 (6,6–15): kamera rendah di tepi jalan, 22 px/m: roket menghantam, Il-2 melintas ±15 m, bom jatuh di truk terakhir.
+  const cam = (t: number): Cam => {
+    if (t < 6.6) { const p = at(P1, t), S = lerp(13, 16, ease((t - 4.6) / 1.2)); return { cx: p.x + 18 - 10 * ease((t - 4.6) / 1.2), cy: p.y - 3, S }; }
+    let cx = 0, n = 0; for (let i = 0; i < 12; i++) { const tt = Math.max(6.6, t - i * 0.06); cx += Math.max(714, Math.min(784, at(P1, tt).x + 8)); n++; }
+    return { cx: cx / n, cy: 250 / 22, S: 22 }; };
+  return { dur: 15, actors: [{ id: "il2", P: P1, E: 1 }, { id: "il2", P: P2, E: 1 }], Eg: 1, env: "land", cam, gnd, evs,
     bombs: [{ who: "0", t: tr, kg: 100 }, { who: "0", t: tr + 0.12, kg: 100 }],
-    bursts: [{ who: "0", t0: 5.5, t1: 6.4, rate: 9, to: [640, 0], v: 880, cal: "37" }, { who: "1", t0: 6.6, t1: 7.2, rate: 9, to: [705, 0], v: 880, cal: "20" },
-      { who: "flak", from: [640, 2.5], t0: 2.6, t1: 6.4, rate: 4.5, target: "0", miss: [16, 9], v: 900, cal: "20" }],
-    title: "Il-2 menyerang posisi Jerman", note: "sprite min. 120 px, darat 4× · posisi/kecepatan nyata" };
+    bursts: [{ who: "0", t0: 5.2, t1: 6.0, rate: 9, to: [668, 0], v: 880, cal: "37" }, { who: "1", t0: 7.0, t1: 7.8, rate: 9, to: [757, 0], v: 880, cal: "20" },
+      { who: "flak", from: [668, 2.5], t0: 3.6, t1: 6.3, rate: 4.5, target: "0", miss: [14, 8], v: 900, cal: "20" }],
+    title: "Il-2 menyergap konvoi truk Jerman", note: "SKALA NYATA pesawat : unit darat (13–22 px/m) · posisi/kecepatan nyata" };
 };
 
 // ───────── STUKA: tukikan + sirene ─────────
@@ -120,7 +132,7 @@ export const RD: Rd[] = (() => { const o: Rd[] = [];
 
 // ───────── gambar ─────────
 /** perbesaran sprite: minimal panjang 120 px di layar (lensa sinema), kecuali latar */
-const effE = (a: Actor, c: Cam) => (a.z ?? 1) > 1 ? a.E : Math.max(a.E, (MODE === "dogfight" ? 160 : MODE === "bomber" ? 170 : 120) / (sp(a.id).len * c.S));
+const effE = (a: Actor, c: Cam) => (a.z ?? 1) > 1 || MODE === "attack" ? a.E : Math.max(a.E, (MODE === "dogfight" ? 160 : MODE === "bomber" ? 170 : 120) / (sp(a.id).len * c.S));
 function PlaneAt({ a, t, c, k }: { a: Actor; t: number; c: Cam; k: string }) {
   const s = at(a.P, t), L = sp(a.id).len, z = a.z ?? 1, S = c.S / z;
   const X = W / 2 + (s.x - c.cx) * S, Y = H / 2 - (s.y - c.cy) * S, sc = S * effE(a, c), cr = Math.cos(s.r * D2R);
@@ -156,11 +168,20 @@ function damage(a: Actor, t: number, c: Cam, key: string) {
 
 function groundUnits(t: number, c: Cam) {
   const G = H / 2 + c.cy * c.S, m = c.S * SC.Eg, o: React.ReactNode[] = [];
-  for (const [i, g] of SC.gnd.entries()) { const x = W / 2 + (g.x - c.cx) * c.S, d = g.dieAt != null && t >= g.dieAt, base = g.side === "su" ? "#55603d" : "#5d6047", col = d ? "#24221d" : base;
+  if (MODE === "attack" && G < H) o.push(<g key="road"><rect x={0} y={F(G - 0.5 * m)} width={W} height={F(1.6 * m)} fill="#7a6a4f" opacity={0.85} filter="url(#cg-ridge)" /><rect x={0} y={F(G - 0.1 * m)} width={W} height={F(0.12 * m)} fill="#5c4f3a" opacity={0.6} /><rect x={0} y={F(G + 0.6 * m)} width={W} height={F(0.12 * m)} fill="#5c4f3a" opacity={0.6} /></g>);
+  for (const [i, g] of SC.gnd.entries()) { const x = W / 2 + (gx(g, t) - c.cx) * c.S, d = g.dieAt != null && t >= g.dieAt, base = g.side === "su" ? "#55603d" : "#5d6047", col = d ? "#24221d" : base;
     if (x < -200 || x > W + 200) continue;
-    const tgt = SC.actors[0] ? at(SC.actors[0].P, t) : null, aim = tgt ? Math.atan2(tgt.y - 2, tgt.x - g.x) / D2R : 40;
+    const tgt = SC.actors[0] ? at(SC.actors[0].P, t) : null, aim = tgt ? Math.atan2(tgt.y - 2, tgt.x - gx(g, t)) / D2R : 40;
     let el: React.ReactNode = null;
-    if (g.kind === "truck") el = <g transform={`rotate(${d ? 6 : 0})`}><rect x={-3 * m} y={-2.4 * m} width={3.9 * m} height={2.1 * m} fill={col} /><path d={`M${0.9 * m},${-0.3 * m} L${0.9 * m},${-2 * m} L${2.2 * m},${-2 * m} L${3 * m},${-1 * m} L${3 * m},${-0.3 * m} Z`} fill={mixHex(col, "#000", 0.2)} />{[-2.2, -1.2, 2.2].map((w, j) => <circle key={j} cx={w * m} cy={-0.3 * m} r={0.45 * m} fill="#1c1c19" />)}</g>;
+    if (g.kind === "truck") { const tarp = d ? "#2a2722" : mixHex(col, "#8a8466", 0.35), dk = mixHex(col, "#000", 0.25), sp = t * (g.vx ?? 0) / 0.45 * 57.3 * (g.stop != null && t > g.stop ? 0 : 1);
+      // Opel Blitz 3 t (panjang ±6,0 m, tinggi bak terpal ±2,7 m), menghadap kanan
+      el = <g transform={`rotate(${d ? 5 : 0})`}><rect x={-3.0 * m} y={-1.05 * m} width={5.9 * m} height={0.28 * m} fill="#23221e" />
+        <rect x={-3.0 * m} y={-1.65 * m} width={3.35 * m} height={0.62 * m} fill={col} /><path d={`M${-3.0 * m},${-1.65 * m} L${-3.0 * m},${-2.55 * m} Q${-1.32 * m},${-2.85 * m} ${0.35 * m},${-2.55 * m} L${0.35 * m},${-1.65 * m} Z`} fill={tarp} />
+        {[-2.2, -1.3, -0.4].map((q, j) => <line key={"r" + j} x1={q * m} y1={-1.65 * m} x2={q * m} y2={-2.62 * m} stroke={mixHex(tarp, "#000", 0.25)} strokeWidth={F(0.04 * m)} />)}
+        <path d={`M${0.55 * m},${-1.0 * m} L${0.55 * m},${-2.15 * m} L${1.55 * m},${-2.2 * m} L${1.8 * m},${-1.55 * m} L${2.85 * m},${-1.42 * m} L${2.95 * m},${-1.0 * m} Z`} fill={dk} />
+        {!d && <path d={`M${0.75 * m},${-1.6 * m} L${0.75 * m},${-2.02 * m} L${1.45 * m},${-2.05 * m} L${1.62 * m},${-1.6 * m} Z`} fill="#2c3330" opacity={0.9} />}
+        <path d={`M${1.7 * m},${-0.75 * m} A${0.62 * m},${0.62 * m} 0 0 1 ${2.95 * m},${-0.75 * m}`} fill="none" stroke={dk} strokeWidth={F(0.12 * m)} />
+        {[-2.1, -1.2, 2.3].map((w, j) => <g key={j} transform={`translate(${F(w * m)},${F(-0.45 * m)}) rotate(${F(sp % 360)})`}><circle r={0.45 * m} fill="#1c1c19" /><circle r={0.2 * m} fill="#4a4a42" /><line x1={0} y1={0} x2={0.2 * m} y2={0} stroke="#1c1c19" strokeWidth={F(0.05 * m)} /></g>)}</g>; }
     if (g.kind === "flak" || g.kind === "dshk") { const a2 = d ? 25 : Math.max(15, Math.min(165, aim)), Lb = g.kind === "flak" ? 2.2 : 1.6;
       el = <g><path d={`M${-1.4 * m},0 L${-0.8 * m},${-0.7 * m} L${0.8 * m},${-0.7 * m} L${1.4 * m},0 Z`} fill={col} /><line x1={0} y1={-0.9 * m} x2={F(Math.cos(a2 * D2R) * Lb * m)} y2={F(-0.9 * m - Math.sin(a2 * D2R) * Lb * m)} stroke="#2e2f28" strokeWidth={F(0.14 * m)} /><rect x={-0.4 * m} y={-1.4 * m} width={0.8 * m} height={0.6 * m} fill={col} /></g>; }
     if (g.kind === "pak" || g.kind === "zis3") el = <g transform={`rotate(${d ? -14 : 0})`}><path d={`M${-1 * m},0 L${-0.8 * m},${-1.1 * m} L${0.6 * m},${-1.2 * m} L${0.9 * m},0 Z`} fill={col} /><line x1={0} y1={-0.8 * m} x2={(g.side === "de" ? -1 : 1) * 3 * m} y2={-0.95 * m} stroke="#2e2f28" strokeWidth={F(0.15 * m)} /><circle cx={0} cy={-0.1 * m} r={0.45 * m} fill="#1c1c19" /></g>;
