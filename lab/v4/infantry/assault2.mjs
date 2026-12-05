@@ -9,6 +9,15 @@ const br = await chromium.launch(); const pg = await br.newPage(); await pg.setV
 const shot = async (t, path) => { await pg.setContent(`<html><body style="margin:0">${A.frameSVG(t, labels)}</body></html>`); await pg.screenshot({ path, clip: { x: 0, y: 0, width: 1280, height: 720 } }); };
 const si = process.argv.indexOf("--still");
 if (si > 0) for (const t of process.argv[si + 1].split(",").map(Number)) await shot(t, `${O}/still_${t.toFixed(2)}.png`);
+// --range a,b [--part k/N] : render potongan a..b dtk saja (mis. klip kota setelah pembom), lalu --range a,b --encode
+const ri = process.argv.indexOf("--range");
+if (ri > 0) {
+  const [ra, rb] = process.argv[ri + 1].split(",").map(Number), FR = `${O}/frames_r`; mkdirSync(FR, { recursive: true });
+  const pi = process.argv.indexOf("--part"), [PK, PN] = pi > 0 ? process.argv[pi + 1].split("/").map(Number) : [0, 1];
+  const i0 = Math.round(ra * A.SCENE.fps), i1 = Math.round(rb * A.SCENE.fps);
+  if (!process.argv.includes("--encode")) for (let i = i0 + PK; i < i1; i += PN) await shot(i / A.SCENE.fps, `${FR}/f${String(i - i0).padStart(4, "0")}.png`);
+  else { execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(A.SCENE.fps), "-i", `${FR}/f%04d.png`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", `${O}/range_${ra}_${rb}_silent.mp4`]); rmSync(FR, { recursive: true, force: true }); }
+}
 if (process.argv.includes("--demo")) {
   const FR = `${O}/frames`; rmSync(FR, { recursive: true, force: true }); mkdirSync(FR);
   const n = Math.round(A.SCENE.dur * A.SCENE.fps);

@@ -288,3 +288,25 @@ Model mesin:
 
 **Kejujuran skala (wajib disebut kalau dipakai di video):** posisi dan kecepatan pakai m/s nyata, tetapi sprite diperbesar (serangan 3×, dogfight 2×) dan jarak antar pesawat/durasi manuver dipadatkan supaya terbaca. Bukan rekonstruksi pertempuran tertentu. Karakter suara mesin = perkiraan dari data mesin, belum dibandingkan dengan rekaman asli.
 Belum: tanpa narasi; latar La-7 vs Fw 190 hanya sekilas; belum ada kru/penembak flak; tidak ada lambang selain Balkenkreuz di badan.
+
+## Scene sinema udara v2 (5 Des 2026) — `lab/v4/aircraft/airscene2.tsx`, `lab/v4/fx/cine.tsx`, `lab/audio/air2.py`
+
+Permintaan Nanda: lebih zoom, latar semi-realistis (awan, langit, sinematik 2D), aturan kamera per jenis serangan, asap knalpot, desing `whiz_nyata`, suara khusus Stuka.
+
+| Scene (`AIR2=`) | Dur | Lingkungan | Kamera | Suara khusus |
+|---|---|---|---|---|
+| `dogfight` | 17 dtk | di atas awan ±3.200 m, **tanpa tanah** (lautan awan perspektif) | ikut pasangan Yak-9/Bf 109, lalu ikut Bf yang jatuh | desing `whiz_nyata` saat peluru lewat < 45 m dari kamera |
+| `attack` | 15 dtk | darat (ladang perspektif) | zoom ke Il-2, lalu tahan di target | roket RS-82, bom kecil, flak, 37 mm |
+| `stuka` | 15 dtk | darat + kumulus | shot 1 ikut Stuka (roll-in), potong ke darat, dorong-masuk pelan sampai bom jatuh | **sirene Jericho** (hanya aktor `siren: true`), nada naik dengan kecepatan; DShK menembak ke atas |
+| `bomber` | 9,3 dtk + 7 dtk kota | di atas awan ±4.200 m | sorot formasi 3× Il-4 dulu (ruang bom terbuka), tilt turun, putih → **transisi ke kota** | klak pelepas bom; di kota: siulan bom + ledakan FAB-100 beruntun (assault2 `ARTY=bomb`) |
+
+Render: `AIR2=<m> node lab/v4/aircraft/airscene2.mjs --demo --clean --part k/4` (4 proses, k=0..3) lalu `--encode --clean`.
+Audio: `python3 lab/audio/air2.py lab/v4/out/air/cine_<m>/audio_scene.json <m>_silent.mp4 OUTDIR NAMA`.
+Klip kota: `ARTY=bomb node lab/v4/infantry/assault2.mjs --clean --range 12.6,19.6 [--part k/4]` lalu `--range 12.6,19.6 --encode`.
+
+Catatan jujur:
+- Ukuran pesawat dipaksa minimal 120–170 px di layar (bukan skala asli) dan jarak kejar dogfight dipadatkan (±75 m) supaya terbaca.
+- Waktu jatuh bom pembom (±28 dtk dari 4.200 m) dipadatkan lewat potongan ke kota.
+- Klip kota masih gaya infanteri flat 2D; disamakan hanya lewat letterbox + grade warna + vignette, belum semi-realistis penuh.
+- Karakter sirene Jericho dan mesin = PERKIRAAN dari spesifikasi (rpm, reduksi, bilah), belum dibandingkan dengan rekaman asli.
+- Semua audio udara sintetis milik sendiri; klip kota memakai SFX/VO ElevenLabs (lisensi pending → lab saja).
