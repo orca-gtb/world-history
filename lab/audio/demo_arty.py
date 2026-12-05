@@ -18,6 +18,10 @@ def main():
     D = sc["dur"]; N = int(D * SR)
     bus = {k: np.zeros((2, N)) for k in ["vo", "weapon", "impact", "env"]}
     for f in sc["audio"]:
+        if f.get("stereo"):   # lapisan stereo jadi (mis. peluru sintetis dengan panning bergerak): tidak di-downmix
+            a = subprocess.run(["ffmpeg", "-v", "error", "-i", f["file"], "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+            x2 = np.frombuffer(a, np.float32).reshape(-1, 2).T.astype(np.float64); x2 = x2 / (np.abs(x2).max() + 1e-9) * 0.9 * 10 ** (f.get("gain_db", 0) / 20)
+            place(bus[f["bus"]], x2, f["t"], 0.0); continue
         x = sample(f["file"], f.get("ss", 0.0), f.get("dur"), lvl=0.9) * 10 ** (f.get("gain_db", 0) / 20)
         if f.get("lp"): x = S.lp(x, f["lp"])
         place(bus[f["bus"]], fades(pan2(x, f.get("pan", 0.0)), f.get("fi", 0.01), f.get("fo", 0.15)), f["t"], 0.0)

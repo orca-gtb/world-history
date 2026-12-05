@@ -1,6 +1,6 @@
 # lab/v4 — artileri + infanteri (LAB SAJA)
 
-Batas: tidak mengubah `src/` (rig v2 hanya diimpor), tidak menyentuh registry produksi, tidak ada aset referensi foto yang di-commit. Kendaraan/tokoh Jerman tanpa salib, swastika, rune SS, atau elang. Warna faksi: Jerman abu `#4f565f`, Soviet merah `#7e261f`, Sekutu biru `#2b4a73`.
+Batas: tidak mengubah `src/` (rig v2 hanya diimpor), tidak menyentuh registry produksi, tidak ada aset referensi foto yang di-commit. Kendaraan Jerman memakai Balkenkreuz (pilihan Nanda 5 Des 2026); tetap tanpa swastika, rune SS, atau elang. Warna faksi: Jerman abu `#4f565f`, Soviet merah `#7e261f`, Sekutu biru `#2b4a73`.
 
 ## Artileri (`artillery/`)
 - `gun.tsx`: mesin parametrik tampak samping (cm, titik asal = tanah di bawah as roda): recoil, hop, kilatan, asap.
@@ -33,13 +33,13 @@ Output ke `lab/v4/out/` dan `out/` (tidak di-commit).
 ## Warna faksi + lambang (5 Des 2026, revisi Nanda: merah/biru terlalu kaku)
 - Artileri (`gun.tsx` TINT) pakai warna cat asli (nilai tengah perkiraan): Jerman Dunkelgrau RAL 7021 · Soviet hijau 4BO · US Olive Drab No. 9 · Inggris SCC No. 2 (1941–44; SCC No. 15 sejak 1944).
 - Infanteri (`inf.tsx` SIDE_TINT): feldgrau · khaki Soviet · OD/M1941 US.
-- Lambang (`Insignia`): Soviet bintang merah tepi putih · US bintang putih dalam lingkaran (1944) · Inggris roundel (1940–42) atau bintang putih Sekutu (1944–45) · Jerman TANPA lambang (aturan: tanpa salib/swastika/rune/elang).
+- Lambang (`Insignia`): Soviet bintang merah tepi putih · US bintang putih dalam lingkaran (1944) · Inggris roundel (1940–42) atau bintang putih Sekutu (1944–45) · Jerman: Balkenkreuz inti hitam + sayap putih (opsi 2, dipilih Nanda 5 Des 2026). Lambang hanya di kendaraan; meriam tarik dan seragam infanteri tetap tanpa lambang (sesuai foto era perang).
 - Lambang hanya di kendaraan (BM-13: pintu kabin) dan helm Soviet. Meriam tarik default tanpa lambang (jarang berlambang di foto era perang); posisi bisa diisi lewat `Spec.mark`.
 - Lembar referensi: `node lab/v4/artillery/render_arty.mjs` → `lab/v4/out/arty/faksi_warna_lambang.png`.
 
 ## Opsi penanda Jerman (5 Des 2026, untuk dipilih Nanda)
 
-Permintaan Nanda: coba Balkenkreuz / Iron Cross / Divisional Insignia. Lembar: `out/arty/opsi_penanda_jerman.png` (render `node lab/v4/artillery/render_arty.mjs`). Komponen: `DeInsignia` di `artillery/gun.tsx`. Belum dipasang ke unit mana pun sampai Nanda memilih.
+Permintaan Nanda: coba Balkenkreuz / Iron Cross / Divisional Insignia. Lembar: `out/arty/opsi_penanda_jerman.png` (render `node lab/v4/artillery/render_arty.mjs`). Komponen: `DeInsignia` di `artillery/gun.tsx`. **Keputusan 5 Des 2026: opsi 2 (Balkenkreuz standar) jadi default `Insignia side="de"`.** Opsi lain tetap ada di lembar untuk referensi.
 
 | # | Opsi | Era | Status akurasi |
 |---|---|---|---|
@@ -52,6 +52,44 @@ Permintaan Nanda: coba Balkenkreuz / Iron Cross / Divisional Insignia. Lembar: `
 
 Tetap dilarang: swastika, rune SS, elang. Trisula 2. Pz-Div belum terverifikasi, tidak dibuat. Meriam tarik umumnya polos.
 Sumber: en.wikipedia.org/wiki/Balkenkreuz; panzerworld.com/german-armor-balkenkreuz; panzerworld.com/german-unit-insignia; handgrenadedivision.com/vehicles/markings.htm; mikesresearch.com/2022/04/24/grosdeutschland-panzers-1942-45.
+
+## Demo #2: serbuan ke tepi kota + suara peluru (5 Des 2026)
+
+Permintaan Nanda: jarak antar-unit lebih jauh, ganti karung pasir dengan medan tepi kota, Jerman bertahan di bangunan dan reruntuhan, ada suara peluru melesat, dan cover lebih detail. `assault.tsx` (demo #1) tetap ada, tidak dihapus.
+
+File:
+- `infantry/town.tsx`: properti medan, semua digambar dari bentuk dasar.
+  - rumah bata 2 lantai hancur, tampak potong-samping: dinding ujung berjendela, plester terkelupas, bekas peluru, jelaga di atas jendela, lantai atas patah, usuk atap;
+  - tumpukan puing (bata, plester, balok), gerobak kayu terbalik, bibir kawah;
+  - tembok kebun patah, pohon hangus, tiang telegraf, pagar sisa, kuda-kuda kawat;
+  - siluet kota jauh dengan kubah gereja rusak dan asap.
+- `infantry/assault2.tsx` + `assault2.mjs`: adegan 23 dtk → `out/inf/assault2/`.
+- `../audio/bullets.py`: suara peluru sintetis (milik sendiri, bebas lisensi) + 2 versi mix.
+
+Tata letak (cm dunia):
+
+| Objek | Posisi |
+|---|---|
+| Regu Soviet mulai | −2180 … −1500 |
+| Kawah / gerobak / tembok kebun (cover Soviet) | −500 / 40 / 900 |
+| Puing G4, puing G1 | 4600, 4840 |
+| Rumah A: G2 MG 42 (jendela bawah), G3 (lantai atas) | 5240 … 6050 |
+| Jarak awal S1 → MG 42 | ±68 m (demo #1: ±33 m) |
+
+Suara peluru (`bullets.py`), dua versi untuk dibandingkan:
+
+| Versi | Urutan | Catatan |
+|---|---|---|
+| `_film` | bunyi tembakan → desing "ziiing" 0,10–0,35 dtk kemudian | sesuai permintaan Nanda (gaya film) |
+| `_fisik` | retak peluru dulu → bunyi tembakan menyusul (jarak/343 m/dtk) | urutan fisika untuk pendengar di dekat sasaran: peluru supersonik lebih cepat dari suara |
+
+Rincian `bullets.py`:
+- Desing dibuat dari nada + noise sempit yang turun ±4,2 → 1,4 kHz dalam ±0,1 dtk. Panning bergerak sesuai arah peluru.
+- Desing hanya muncul bila kamera (pendengar) berada di jalur peluru. Peluang per tembakan: MG 0,38, senapan 0,6, PPSh 0,3.
+- Kecepatan moncong (dibulatkan dari Wikipedia): MG 42 ±740, Kar98k ±760, Mosin ±820, PPSh ±490 m/dtk.
+- Tambahan: pantulan, kena tanah, kena bata. Semuanya dari `SCENE.impacts`, jadi waktunya sama dengan debu/serpih bata di gambar.
+
+Batas: penembak MG 42 berdiri membidik (rig belum punya pose senjata di atas bipod/ambang jendela). Rumah digambar potong-samping supaya penembak di dalam terlihat (konvensi 2D, bukan tampak nyata).
 
 ## Rig infanteri MAN (5 Des 2026, permintaan Nanda: gerak lebih halus & realistis, kulit, jarak lebih jauh, reaksi luka)
 

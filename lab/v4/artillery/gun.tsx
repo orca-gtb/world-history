@@ -1,7 +1,7 @@
 // lab/v4/artillery — mesin artileri parametrik (LAB SAJA, belum di produksi).
 // Satu spec angka per meriam (cm, tampak samping, x ke arah moncong, y ke atas, asal = tanah di bawah as roda) -> siluet SVG datar
 // berwarna faksi, dengan bagian bergerak: elevasi laras, recoil laras, lompatan kecil meriam ringan, kilatan + asap moncong.
-// Tidak ada marking/lambang (aturan CLAUDE.md). Gambar referensi tidak dijiplak: geometri disusun dari dimensi + proporsi (lihat specs.ts).
+// Lambang: hanya di posisi spec.mark (kendaraan); meriam tarik umumnya tanpa lambang. Jerman = Balkenkreuz (pilihan Nanda 5 Des 2026), tanpa swastika/rune/elang.
 import React from "react";
 import { BM13View } from "./bm13";
 
@@ -41,13 +41,15 @@ export const TINT: Record<Side, { fill: string; dark: string; hi: string; tyre: 
 
 /** Lambang pengenal faksi. Soviet: bintang merah (tepi putih tipis); US: bintang putih dalam lingkaran (pola 1944);
  *  Inggris: roundel merah-putih-biru (pola tentara 1940–42; sejak 1943–44 kendaraan Inggris juga memakai bintang putih Sekutu).
- *  Jerman: TANPA lambang (aturan channel: tanpa simbol Nazi). cx,cy dalam koordinat SVG (y ke bawah). */
+ *  Jerman: Balkenkreuz inti hitam + sayap putih (pilihan Nanda 5 Des 2026; standar Apr 1940–1945). Tetap TANPA swastika/rune SS/elang.
+ *  cx,cy dalam koordinat SVG (y ke bawah). */
 export const Insignia: React.FC<{ side: Side; cx: number; cy: number; r: number; era?: "early" | "late" }> = ({ side, cx, cy, r, era = "late" }) => {
   const star = (R: number) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? R * 0.382 : R; return `${F(cx + Math.cos(a) * rr)},${F(cy + Math.sin(a) * rr)}`; }).join(" ");
   if (side === "su") return <polygon points={star(r)} fill="#b3221c" stroke="#f1ece0" strokeWidth={F(r * 0.09)} strokeLinejoin="miter" />;
   if (side === "al" || (side === "uk" && era === "late")) return <g>
     <circle cx={F(cx)} cy={F(cy)} r={F(r * 1.18)} fill="none" stroke="#ecebe4" strokeWidth={F(r * 0.13)} />
     <polygon points={star(r * 0.98)} fill="#ecebe4" /></g>;
+  if (side === "de") return <DeInsignia kind="balken" cx={cx} cy={cy} r={r} />;
   if (side === "uk") return <g><circle cx={F(cx)} cy={F(cy)} r={F(r)} fill="#22356e" /><circle cx={F(cx)} cy={F(cy)} r={F(r * 0.66)} fill="#ecebe4" /><circle cx={F(cx)} cy={F(cy)} r={F(r * 0.33)} fill="#b3221c" /></g>;
   return null;
 };
@@ -121,7 +123,7 @@ const Wheel: React.FC<{ x: number; r: number; type: WheelType; n: number; c: typ
 /** Lambang hanya kalau spec menyebut posisi (S.mark). Meriam tarik Soviet/Jerman umumnya TIDAK berlambang di foto era perang,
  *  jadi default kosong; lambang dipakai di kendaraan (truk, traktor, tank). Dipaksa tampil di lembar referensi lewat prop forceMark. */
 function markPos(S: Spec): [number, number, number] | null {
-  if (!S.mark || S.side === "de") return null;
+  if (!S.mark) return null;
   return S.mark;
 }
 
