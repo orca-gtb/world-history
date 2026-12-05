@@ -9,6 +9,7 @@ Dibangun di atas air2.py (Doppler fisik, jeda tempuh dibatasi lajunya). Tambahan
   * Bom SC250 lebih besar: dentum sub tambahan + gemuruh panjang. Ledakan `far` (Kette lain) teredam jarak.
 Karakter semua bunyi = PERKIRAAN sintetis, belum dibandingkan dengan rekaman asli.
 Pakai: python3 lab/audio/air3.py lab/v4/out/air/cine3_<mode>/audio_scene.json VIDEO_SENYAP.mp4 OUTDIR NAMA [--stuka WAV]
+  --vl WAV    : voice line pilot/kru dari lab/audio/vl.py.
   --stuka WAV : mesin + sirene Ju 87 diambil dari StukaAudioEngine (lab/v4/audio/render_stuka.mjs), bukan sintesis internal.
                 Levelnya disamakan dengan RMS versi internal supaya imbang terhadap bom/flak."""
 import json, os, sys, subprocess
@@ -75,16 +76,16 @@ def big_boom(seed, r, kg):
 
 
 def load_wav(path, n):
-    import wave
-    w = wave.open(path); sr, ch = w.getframerate(), w.getnchannels(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
-    x = x.reshape(-1, ch).T if ch > 1 else np.vstack([x, x])
-    if sr != SR: t = np.arange(int(x.shape[1] * SR / sr)) * sr / SR; x = np.vstack([np.interp(t, np.arange(x.shape[1]), c) for c in x])
-    y = np.zeros((2, n)); m = min(n, x.shape[1]); y[:, :m] = x[:, :m]; return y
+    """baca WAV apa pun (int16/float) lewat ffmpeg -> stereo SR, dipotong/ditambal ke n sampel"""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).astype(float).reshape(-1, 2).T; y = np.zeros((2, n)); m = min(n, x.shape[1]); y[:, :m] = x[:, :m]; return y
 
 
 def main():
     args = sys.argv[1:]; stuka = None
     if "--stuka" in args: i = args.index("--stuka"); stuka = args[i + 1]; del args[i:i + 2]
+    vl = None
+    if "--vl" in args: i = args.index("--vl"); vl = args[i + 1]; del args[i:i + 2]
     sc = json.load(open(args[0])); video, OUT, NAME = args[1], args[2], args[3]; os.makedirs(OUT, exist_ok=True)
     D = sc["dur"]; n = int(D * SR); out = np.zeros((2, n)); depth = float(sc["depth"]); camx, camy = sc["camx"], sc["camy"]
     camd = sc.get("camd") or [depth] * len(camx)
@@ -125,6 +126,9 @@ def main():
         i = ci(ti); pi = (b["x"] - camx[i], -camy[i], camd[i]); r = float(np.sqrt(sum(c * c for c in pi)))
         wd = min(2.0, b["ti"] * 0.8); place(incoming_shell(800 + j, wd), ti - wd, pi, max(r, 60) * 0.5, 60)
         place(big_boom(900 + j, r, b["kg"]), ti, pi, 160, 40)
+    if vl:                                                                      # VL (lab/audio/vl.py): radio pilot ±setara RMS adegan, kru darat sudah -18 dB di dalam file
+        v = load_wav(vl, n); act = np.abs(v).max(0) > 0.02 * np.abs(v).max()
+        g = 1.1 * np.sqrt((out ** 2).mean()) / max(np.sqrt((v[:, act] ** 2).mean()), 1e-9); out += v * g; print(f"VL dipakai, gain {g:.3f}")
     wav = f"{OUT}/{NAME}_air.wav"; out = out / (np.abs(out).max() + 1e-9) * 0.9
     _w(wav, out)
     demo = {"dur": D, "audio": [{"file": os.path.abspath(wav), "stereo": True, "bus": "weapon", "t": 0}], "no_battle_far": sc["env"] == "above"}
