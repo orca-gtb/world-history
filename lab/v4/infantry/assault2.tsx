@@ -10,12 +10,12 @@ import { WEAPON_ART } from "../../../src/ww2/v2/weapons2";
 import { type V, add, hash, mixHex } from "../../../src/ww2/v2/math";
 import { TownDefs, HOUSE } from "./town";
 import { BIOMES, clouds, type Biome } from "./biome";
-import { Blast, BlastDefs, Scorch, Incoming, Trail, NewRubble, holePath, shake, type BlastEv } from "./fx_blast";
+import { Blast, BlastDefs, Scorch, Incoming, Trail, FallingBomb, NewRubble, holePath, shake, type BlastEv } from "./fx_blast";
 /** medan dipilih lewat env BIOME (kota|hutan|padang|desa); di produksi nanti dari tag terrain lokasi peta (biomeFor) */
 export const BIOME: Biome = BIOMES[(typeof process !== "undefined" && process.env.BIOME) || "kota"] ?? BIOMES.kota;
 /** bombardemen ke posisi Jerman (env ARTY = katyusha | howitzer; kosong = tanpa). Penyerangnya Soviet, jadi artileri Soviet yang menembak.
  *  attacker dibuat parameter supaya nanti adegan serangan Jerman memakai artileri Jerman ke posisi Soviet (belum dibuat). */
-export const ARTY = ((typeof process !== "undefined" && process.env.ARTY) || "") as "" | "katyusha" | "howitzer";
+export const ARTY = ((typeof process !== "undefined" && process.env.ARTY) || "") as "" | "katyusha" | "howitzer" | "bomb";
 export const ATTACKER: "su" | "de" = "su";
 
 const burst = (t0: number, d: number, rate = 20) => Array.from({ length: Math.max(1, Math.round(d * rate)) }, (_, i) => +(t0 + i / rate + 0.006 * Math.sin(i * 7.1)).toFixed(3));
@@ -44,8 +44,13 @@ const PLAN: Record<string, Plan[]> = {
     { t: 13.3, x: 4420, y: 0, size: 1.1 }, { t: 14.0, x: DP.G4x - 60, y: 0, size: 1.15, hit: [{ id: "G4", power: 0.95 }] },
     { t: 15.0, x: DP.G3.x0 + 40, y: G3F > 0 ? G3F - 20 : 0, size: 1.2, hit: [{ id: "G2", power: 0.7 }, { id: "G3", power: 0.45, drop: G3F }] },
     { t: 15.9, x: 5600, y: BIOME.id === "kota" ? 300 : 0, size: 1.1 }, { t: 17.2, x: 5000, y: 0, size: 1.1 }],
+  // bom FAB-100 dari 3× Il-4 (airscene2 AIR2=bomber): satu "tali" bom jatuh beruntun ±0,25 dtk dari timur ke barat posisi Jerman
+  bomb: [
+    { t: 13.3, x: 4380, y: 0, size: 1.5 }, { t: 13.55, x: DP.G4x - 70, y: 0, size: 1.6, hit: [{ id: "G4", power: 1.0 }] },
+    { t: 13.8, x: 5650, y: BIOME.id === "kota" ? 330 : 0, size: 1.5 }, { t: 14.05, x: DP.G3.x0 + 50, y: G3F > 0 ? G3F - 20 : 0, size: 1.6, hit: [{ id: "G2", power: 0.8 }, { id: "G3", power: 0.5, drop: G3F }] },
+    { t: 14.3, x: 6450, y: BIOME.id === "kota" ? 260 : 0, size: 1.5 }, { t: 14.6, x: 4950, y: 0, size: 1.4 }, { t: 14.9, x: 6100, y: 0, size: 1.5 }],
 };
-export const BLASTS: (BlastEv & { hit?: Plan["hit"] })[] = (PLAN[ARTY] ?? []).map((p) => ({ t: p.t, x: p.x, y: p.y, size: p.size, mat: p.mat ?? bm(p.y), kind: ARTY === "katyusha" ? "rocket" : "shell", from: ATTACKER === "su" ? 1 : -1, hit: p.hit }));
+export const BLASTS: (BlastEv & { hit?: Plan["hit"] })[] = (PLAN[ARTY] ?? []).map((p) => ({ t: p.t, x: p.x, y: p.y, size: p.size, mat: p.mat ?? bm(p.y), kind: ARTY === "katyusha" ? "rocket" : ARTY === "bomb" ? "bomb" : "shell", from: ATTACKER === "su" ? 1 : -1, hit: p.hit }));
 const blastHits = (id: string) => BLASTS.flatMap((b) => (b.hit ?? []).filter((h) => h.id === id).map((h) => ({ t: b.t, part: "chest" as Part, blast: { power: h.power, from: b.x, drop: h.drop } })));
 const SU: Cast[] = [
   { id: "S1", name: "S1 avtomatchik", weapon: "ppsh", dir: 1, x0: -1500, lane: 1, phase: 0.0, kit: KIT.su(SKIN_TONES[0]), shots: PPSH_S1,
@@ -205,7 +210,7 @@ export function frameSVG(t: number, labels = true) {
   el.push(<g key="frontL" mask={holes.length ? "url(#dmg)" : undefined}>{B.front(ctx)}</g>);
   el.push(<g key="rub">{BLASTS.map((b, i) => <NewRubble key={i} b={b} c={bc} base={L(0) + 4} />)}</g>);
   el.push(<g key="fx">{fxN}</g>, <g key="tr">{tracers}</g>);
-  el.push(<g key="blast">{BLASTS.map((b, i) => <Trail key={"tr" + i} b={b} c={bc} />)}{BLASTS.map((b, i) => <Blast key={"bl" + i} b={b} c={bc} />)}{BLASTS.map((b, i) => <Incoming key={"in" + i} b={b} c={bc} />)}</g>);
+  el.push(<g key="blast">{BLASTS.map((b, i) => <Trail key={"tr" + i} b={b} c={bc} />)}{BLASTS.map((b, i) => <Blast key={"bl" + i} b={b} c={bc} />)}{BLASTS.map((b, i) => <Incoming key={"in" + i} b={b} c={bc} />)}{BLASTS.map((b, i) => <FallingBomb key={"fb" + i} b={b} c={bc} />)}</g>);
   if (labels) el.push(<g key="tags">{tags}</g>);
   void front;
   el.push(<text key="t1" x={18} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={15} fontWeight={700} fill="#24211b">{`Lab v4 · rig MAN · serbuan · medan: ${BIOME.name}${ARTY ? ` · bombardemen ${ARTY === "katyusha" ? "Katyusha" : "howitzer 122 mm"}` : ""}`}</text>);

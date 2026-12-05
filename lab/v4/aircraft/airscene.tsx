@@ -15,19 +15,19 @@ const F = (n: number) => Math.round(n * 10) / 10;
 export const MODE = ((globalThis as any).process?.env?.AIR || "attack") as "attack" | "dogfight";
 
 // ---------- jalur terbang ----------
-type Seg = { d: number; v: number; turn?: number; roll?: number };   // turn: derajat/dtk (+ = hidung naik), roll: sudut roll akhir segmen
-type St = { t: number; x: number; y: number; h: number; r: number; v: number };
-function fly(x0: number, y0: number, h0: number, segs: Seg[], r0 = 0, dt = 0.01): St[] {
+export type Seg = { d: number; v: number; turn?: number; roll?: number };   // turn: derajat/dtk (+ = hidung naik), roll: sudut roll akhir segmen
+export type St = { t: number; x: number; y: number; h: number; r: number; v: number };
+export function fly(x0: number, y0: number, h0: number, segs: Seg[], r0 = 0, dt = 0.01): St[] {
   const out: St[] = []; let x = x0, y = y0, h = h0, r = r0, t = 0; out.push({ t, x, y, h, r, v: segs[0].v });
   for (const s of segs) { const n = Math.max(1, Math.round(s.d / dt)), r1 = s.roll ?? r, rs = r;
     for (let i = 0; i < n; i++) { h += (s.turn ?? 0) * dt; r = rs + (r1 - rs) * ((i + 1) / n); x += s.v * Math.cos(h * D2R) * dt; y += s.v * Math.sin(h * D2R) * dt; t += dt;
       out.push({ t, x, y, h, r, v: s.v }); } }
   return out;
 }
-const at = (P: St[], t: number): St => { if (t <= 0) { const a = P[0]; return { ...a, t, x: a.x + a.v * Math.cos(a.h * D2R) * t, y: a.y + a.v * Math.sin(a.h * D2R) * t }; }
+export const at = (P: St[], t: number): St => { if (t <= 0) { const a = P[0]; return { ...a, t, x: a.x + a.v * Math.cos(a.h * D2R) * t, y: a.y + a.v * Math.sin(a.h * D2R) * t }; }
   const i = Math.min(P.length - 1, Math.round(t / 0.01)); if (t <= P[P.length - 1].t) return P[i];
   const a = P[P.length - 1], e = t - a.t; return { ...a, t, x: a.x + a.v * Math.cos(a.h * D2R) * e, y: a.y + a.v * Math.sin(a.h * D2R) * e }; };
-const cut = (S: Seg[], T: number) => { const o: Seg[] = []; let acc = 0; for (const s of S) { if (acc >= T) break; o.push({ ...s, d: Math.min(s.d, T - acc) }); acc += s.d; } return o; };
+export const cut = (S: Seg[], T: number) => { const o: Seg[] = []; let acc = 0; for (const s of S) { if (acc >= T) break; o.push({ ...s, d: Math.min(s.d, T - acc) }); acc += s.d; } return o; };
 
 type Actor = { id: string; P: St[]; E: number; layer?: number; dmg?: { smoke: number; fire?: number }; rpm?: number };
 type Burst = { who: string; t0: number; t1: number; rate: number; target?: string; miss?: [number, number]; to?: [number, number]; v: number; cal: "20" | "12" | "37" };

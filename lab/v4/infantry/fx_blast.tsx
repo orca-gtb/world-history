@@ -7,7 +7,7 @@
 import React from "react";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 
-export type BlastEv = { t: number; x: number; y: number; kind: "rocket" | "shell"; size: number; mat: "dirt" | "brick" | "wood"; from: -1 | 1 };
+export type BlastEv = { t: number; x: number; y: number; kind: "rocket" | "shell" | "bomb"; size: number; mat: "dirt" | "brick" | "wood"; from: -1 | 1 };
 type C = { X: (wx: number) => number; px: number; L: (lane: number) => number; t: number };
 const F = (n: number) => Math.round(n * 10) / 10;
 const MAT = { dirt: ["#5b4d36", "#3f3424", "#7a6a4c"], brick: ["#8b5a45", "#6d4636", "#b9ad97"], wood: ["#5d4a33", "#3d3023", "#8a7556"] };
@@ -39,6 +39,13 @@ export function Incoming({ b, c }: { b: BlastEv; c: C }) {
   return <g><line x1={tx} y1={ty} x2={hx} y2={hy} stroke="#cfc8b8" strokeWidth={5} strokeLinecap="round" opacity={0.55} />
     <line x1={hx + (tx - hx) * 0.25} y1={hy + (ty - hy) * 0.25} x2={hx} y2={hy} stroke="#fff1c0" strokeWidth={2.2} strokeLinecap="round" />
     <circle cx={hx} cy={hy} r={4} fill="#ffe08a" /></g>;
+}
+
+/** bom udara yang sedang jatuh (0,35 dtk terakhir, hampir tegak, sedikit miring searah terbang pembom) */
+export function FallingBomb({ b, c }: { b: BlastEv; c: C }) {
+  const a = b.t - c.t; if (b.kind !== "bomb" || a < 0 || a > 0.35) return null;
+  const gx = c.X(b.x), gy = c.L(1) - b.y * c.px, d = 1400 * c.px * a / 0.35, x = gx - b.from * d * 0.25, y = gy - d, s = c.px * 55;
+  return <g transform={`translate(${F(x)},${F(y)}) rotate(${F(90 - b.from * 14)}) scale(${F(s * 10) / 10})`}><ellipse rx={1.1} ry={0.33} fill="#2e3029" /><path d="M-1.1,0 L-1.6,-0.4 L-1.6,0.4 Z" fill="#2e3029" /></g>;
 }
 
 /** sisa jejak asap roket setelah ledak (memudar 3 dtk) */
