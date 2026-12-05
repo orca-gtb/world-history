@@ -91,6 +91,28 @@ Rincian `bullets.py`:
 
 Batas: penembak MG 42 berdiri membidik (rig belum punya pose senjata di atas bipod/ambang jendela). Rumah digambar potong-samping supaya penembak di dalam terlihat (konvensi 2D, bukan tampak nyata).
 
+### Tambahan 5 Des 2026 (lanjutan): helm terpental + medan sesuai lokasi peta
+
+Helm & headshot (`man.ts`):
+- Saat peluru kena kepala, helm bisa terpental ke belakang (menjauhi penembak), berputar, lalu jatuh dan diam, kadang terbalik. Peluangnya `HELMET_OFF_P` = 0,4 (keputusan desain lab, bukan statistik sejarah). Bisa dipaksa per prajurit lewat `helmetOff`.
+- Kepala tanpa helm digambar dengan rambut.
+- Headshot dikurangi:
+  - Demo #2 kini hanya 1 headshot (S2, helm terpental). G3 diganti luka beruntun perut → dada.
+  - `HIT_WEIGHTS` + `rollPart()` untuk luka acak: kepala 6%, dada 22%, perut 18%, paha 18%, lengan 16%, betis 12%, lutut 8%.
+
+Medan (`infantry/biome.tsx`): adegan sama, latar diganti. Pilih lewat `BIOME=kota|hutan|padang|desa node lab/v4/infantry/assault2.mjs ...`. Di produksi, medan dipilih dari tag terrain lokasi di peta lewat `biomeFor(terrain)`.
+
+| Medan | Tag terrain | Cover Soviet | Posisi Jerman | Latar jauh |
+|---|---|---|---|---|
+| kota | urban edge / suburb | kawah, gerobak, tembok kebun | puing + rumah bata (jendela bawah & lantai atas) | siluet kota, gereja rusak, asap |
+| hutan | forest | kawah, batang tumbang, tunggul + semak | batang tumbang + bunker kayu (celah tembak) | dua lapis garis pinus |
+| padang | steppe / farmland | kawah, tumpukan jerami, bangkai kendaraan generik | parit + parapet + kawat | kincir angin, elevator gandum |
+| desa | village | kawah, gerobak, jerami | pagar anyaman + izba kayu | atap desa, gereja kecil |
+
+Bangkai kendaraan di padang = siluet generik tanpa tanda, bukan tipe tertentu.
+
+Suara komando tidak lagi diredam jarak (QC sebelumnya gagal: margin p5 1,3 dB). Sekarang hanya digeser stereo dan diredupkan frekuensi tingginya bila jauh.
+
 ## Rig infanteri MAN (5 Des 2026, permintaan Nanda: gerak lebih halus & realistis, kulit, jarak lebih jauh, reaksi luka)
 
 Rig baru di `infantry/man.ts` (mesin) + `infantry/man_draw.tsx` (gambar). Rig v2 (`src/ww2/v2`) TIDAK diubah, hanya math & data senjata yang diimpor.

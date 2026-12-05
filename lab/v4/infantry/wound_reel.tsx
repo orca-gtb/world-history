@@ -2,7 +2,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { simulate, frameAt, SEV, type Script, type Part, type Frame } from "./man";
-import { ManFigure, KIT, SKIN_TONES } from "./man_draw";
+import { ManFigure, LooseHelmet, KIT, SKIN_TONES } from "./man_draw";
 import { WEAPON_ART } from "../../../src/ww2/v2/weapons2";
 
 type Pn = { label: string; sc: Script; note: string };
@@ -14,7 +14,7 @@ const PANELS: Pn[] = [
   { label: "BETIS · saat lari", sc: run([{ t: 1.2, part: "shin" }], { phase: 0.2 }), note: "tersungkur → duduk bersandar, kaki lurus, raih betis" },
   { label: "PERUT · saat lari", sc: run([{ t: 1.2, part: "belly" }], { phase: 0.6 }), note: "tersungkur → meringkuk, pegang perut" },
   { label: "DADA (vital) · saat lari", sc: run([{ t: 1.2, part: "chest" }], { phase: 0.1 }), note: "tengkurap sekarat, melemah perlahan → mati" },
-  { label: "KEPALA · saat lari", sc: run([{ t: 1.2, part: "head" }], { phase: 0.7 }), note: "mati seketika, lemas, tersungkur ke depan" },
+  { label: "KEPALA · saat lari", sc: run([{ t: 1.2, part: "head" }], { phase: 0.7, helmetOff: true }), note: "mati seketika, helm terpental, tersungkur ke depan" },
   { label: "DADA · saat berlutut", sc: kneel([{ t: 1.2, part: "chest" }]), note: "terhempas ke belakang, tangan di dada, sekarat" },
   { label: "MULTI: paha → perut → dada", sc: run([{ t: 1.2, part: "thigh" }, { t: 3.6, part: "belly" }, { t: 4.6, part: "chest" }], { phase: 0.3 }), note: "luka bertambah → sekarat makin cepat" },
 ];
@@ -37,7 +37,8 @@ export function reelSVG(t: number) {
         <rect x={ox} y={gy} width={pw} height={60} fill="#7a6d50" />
         <ellipse cx={X(f.x)} cy={gy + 1} rx={30 + 40 * Math.abs(Math.sin(b.tor * Math.PI / 180))} ry={4} fill="#000" opacity={0.15} />
         {!f.weapon.held && <g transform={`translate(${X(f.weapon.x)},${gy + f.weapon.y * px}) scale(${px},${px}) rotate(${f.weapon.ang})`}>{WEAPON_ART.mosin("#3b3128", "#7d6649")}</g>}
-        <g transform={`translate(${X(f.x)},${gy - b.lift * px}) scale(${px},${px})`}><ManFigure b={b} kit={su} wounds={f.wounds} t={t} dead={!f.alive} /></g>
+        <g transform={`translate(${X(f.x)},${gy - b.lift * px}) scale(${px},${px})`}><ManFigure b={b} kit={su} wounds={f.wounds} t={t} dead={!f.alive} noHelmet={!f.helmet.on} /></g>
+        {!f.helmet.on && <g transform={`translate(${X(f.helmet.x)},${gy + f.helmet.y * px}) scale(${px},${px}) rotate(${f.helmet.ang})`}><LooseHelmet kit={su} /></g>}
       </g>
       <rect x={ox} y={oy} width={pw} height={ph} fill="none" stroke="#6d6250" />
       <text x={ox + 10} y={oy + 22} fontFamily="DejaVu Sans, Arial" fontSize={13} fontWeight={700} fill="#2a2620">{p.label}</text>

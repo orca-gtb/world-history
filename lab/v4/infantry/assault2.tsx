@@ -4,10 +4,13 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { simulate, frameAt, reflect, type Script, type Frame, type Part, WOUND_AT } from "./man";
-import { ManFigure, KIT, SKIN_TONES, type Kit } from "./man_draw";
+import { ManFigure, LooseHelmet, KIT, SKIN_TONES, type Kit } from "./man_draw";
 import { WEAPON_ART } from "../../../src/ww2/v2/weapons2";
-import { type V, add, hash } from "../../../src/ww2/v2/math";
-import { TownDefs, At, HouseBack, HouseFront, HOUSE, Rubble, Cart, CraterLip, CraterPit, GardenWall, BurntTree, Pole, Fence, Wire, Skyline, C } from "./town";
+import { type V, add, hash, mixHex } from "../../../src/ww2/v2/math";
+import { TownDefs, HOUSE } from "./town";
+import { BIOMES, clouds, type Biome } from "./biome";
+/** medan dipilih lewat env BIOME (kota|hutan|padang|desa); di produksi nanti dari tag terrain lokasi peta (biomeFor) */
+export const BIOME: Biome = BIOMES[(typeof process !== "undefined" && process.env.BIOME) || "kota"] ?? BIOMES.kota;
 
 const burst = (t0: number, d: number, rate = 20) => Array.from({ length: Math.max(1, Math.round(d * rate)) }, (_, i) => +(t0 + i / rate + 0.006 * Math.sin(i * 7.1)).toFixed(3));
 const MG_B: [number, number][] = [[3.0, 1.4], [8.7, 0.6], [11.2, 1.1], [12.6, 0.45], [15.0, 0.35]];
@@ -18,12 +21,12 @@ type Cast = Script & { kit: Kit; name: string; floor?: number };
 // ── tata letak dunia (cm, Soviet maju ke +x) ──
 // padang: kawah -500..-230 · gerobak 40..300 · tembok kebun 900..1180 · pohon hangus 1350 · tiang 2000 · pagar 2300..2700
 // tepi kota: gudang runtuh 3300..3650 · kawat 4250..4550 · puing G4 4600..4730 · puing G1 4840..5010 · rumah A 5240..6050 · rumah B 6300..7100
-const HA = 5240, HA_W = 810, HB = 6300, HB_W = 800;
+const HA = 5240, DP = BIOME.de;
 const SU: Cast[] = [
   { id: "S1", name: "S1 avtomatchik", weapon: "ppsh", dir: 1, x0: -1500, lane: 1, phase: 0.0, kit: KIT.su(SKIN_TONES[0]), shots: PPSH_S1,
     clips: [{ a: "walk" }, { t: 3.15, a: "run", toX: 940 }, { a: "kneelAim" }, { t: 10.55, a: "sprint", toX: 2280 }, { a: "kneelAim" }], hits: [] },
   { id: "S2", name: "S2 strelok", weapon: "mosin", dir: 1, x0: -1670, lane: 0, phase: 0.31, stride: 1.03, kit: KIT.su(SKIN_TONES[3]), shots: [7.0, 9.4],
-    clips: [{ a: "walk" }, { t: 3.3, a: "run", toX: 1640 }, { a: "proneAim" }, { t: 10.85, a: "run", toX: 2440 }, { a: "kneelAim" }], hits: [{ t: 11.62, part: "head" }] },
+    clips: [{ a: "walk" }, { t: 3.3, a: "run", toX: 1640 }, { a: "proneAim" }, { t: 10.85, a: "run", toX: 2440 }, { a: "kneelAim" }], hits: [{ t: 11.62, part: "head" }], helmetOff: true },
   { id: "S3", name: "S3 strelok", weapon: "mosin", dir: 1, x0: -1800, lane: 2, phase: 0.62, stride: 0.97, lean: 2, kit: KIT.su(SKIN_TONES[2]), shots: [7.6],
     clips: [{ a: "walk" }, { t: 3.35, a: "run", toX: 1220 }, { a: "kneelAim", wa: -1 }], hits: [{ t: 9.02, part: "chest" }] },
   { id: "S4", name: "S4 shinel", weapon: "mosin", dir: 1, x0: -1930, lane: 1, phase: 0.17, kit: KIT.su(SKIN_TONES[4], true), shots: [8.0],
@@ -34,13 +37,13 @@ const SU: Cast[] = [
     clips: [{ a: "walk" }, { t: 3.45, a: "sprint", toX: 1620 }, { a: "kneelAim" }, { t: 11.2, a: "run", toX: 2420 }, { a: "kneelAim" }], hits: [{ t: 12.95, part: "shin" }, { t: 19.8, part: "chest" }] },
 ];
 const DE: Cast[] = [
-  { id: "G1", name: "G1 Schütze (puing)", weapon: "kar98k", dir: -1, x0: 5050, lane: 1, phase: 0.2, kit: KIT.de(SKIN_TONES[2]), shots: [3.6, 5.8, 8.2],
+  { id: "G1", name: "G1 Schütze", weapon: "kar98k", dir: -1, x0: DP.G1x, lane: 1, phase: 0.2, kit: KIT.de(SKIN_TONES[2]), shots: [3.6, 5.8, 8.2],
     clips: [{ a: "kneelAim", wa: 1.5 }], hits: [{ t: 9.62, part: "chest" }] },
-  { id: "G2", name: "G2 MG-Schütze (jendela bawah)", weapon: "mg42", dir: -1, x0: HA + 92, lane: 0, phase: 0.5, kit: KIT.de(SKIN_TONES[0]), shots: MG,
+  { id: "G2", name: "G2 MG-Schütze", weapon: "mg42", dir: -1, x0: DP.G2.x0, floor: DP.G2.floor, lane: 0, phase: 0.5, kit: KIT.de(SKIN_TONES[0]), shots: MG,
     clips: [{ a: "standAim", wa: 1.5 }], hits: [{ t: 15.92, part: "belly" }, { t: 16.2, part: "chest" }] },
-  { id: "G3", name: "G3 Schütze (lantai atas)", weapon: "kar98k", dir: -1, x0: HA + 108, lane: 0, phase: 0.8, floor: HOUSE.FH, kit: KIT.de(SKIN_TONES[4]), shots: [4.5, 7.4, 10.2, 12.7, 17.05],
-    clips: [{ a: "standAim", wa: 1 }], hits: [{ t: 18.02, part: "head" }] },
-  { id: "G4", name: "G4 Schütze (puing kiri)", weapon: "kar98k", dir: -1, x0: 4775, lane: 2, phase: 0.35, kit: KIT.de(SKIN_TONES[1]), shots: [4.0, 6.2, 8.1, 13.4, 16.4, 19.2, 21.6],
+  { id: "G3", name: "G3 Schütze", weapon: "kar98k", dir: -1, x0: DP.G3.x0, lane: 0, phase: 0.8, floor: DP.G3.floor, kit: KIT.de(SKIN_TONES[4]), shots: [4.5, 7.4, 10.2, 12.7, 17.05],
+    clips: [{ a: "standAim", wa: 1 }], hits: [{ t: 17.9, part: "belly" }, { t: 18.1, part: "chest" }] },
+  { id: "G4", name: "G4 Schütze", weapon: "kar98k", dir: -1, x0: DP.G4x, lane: 2, phase: 0.35, kit: KIT.de(SKIN_TONES[1]), shots: [4.0, 6.2, 8.1, 13.4, 16.4, 19.2, 21.6],
     clips: [{ a: "kneelAim", wa: 1 }], hits: [] },
 ];
 const DUR = 23, FPS = 30;
@@ -70,7 +73,7 @@ export function cam(t: number) {
 
 // ── tembakan & titik kena (satu sumber untuk gambar dan suara) ──
 const suMean = (t: number) => { const xs = SU.map((c) => fx(c.id, t)).filter((f) => f.alive).map((f) => f.x); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0; };
-const DE_AIM: Record<string, [number, number]> = { G1: [5050, 95], G2: [HA + 30, 160], G3: [HA + 30, HOUSE.FH + 160], G4: [4700, 60] };
+const DE_AIM = DP.aim;
 export type ShotEv = { t: number; id: string; side: "de" | "su"; weapon: string; x: number; y: number; tx: number; ty: number; i: number; tracer: boolean };
 let SHOTLIST: ShotEv[] | null = null;
 export function shots(): ShotEv[] {
@@ -104,37 +107,26 @@ const PART_ID: Record<Part, string> = { head: "kepala", chest: "dada", belly: "p
 export function frameSVG(t: number, labels = true) {
   const { px, cx } = cam(t), X = (wx: number) => W / 2 + (wx - cx) * px, el: React.ReactNode[] = [];
   const L = (lane: number) => G0 + laneY(lane);
-  el.push(<defs key="d"><TownDefs /><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9d998c" /><stop offset="1" stopColor="#cbc4b0" /></linearGradient>
-    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#75684c" /><stop offset="1" stopColor="#564b35" /></linearGradient>
-    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a8166" /><stop offset="1" stopColor="#76694d" /></linearGradient></defs>);
+  const B = BIOME, ctx = { X, px, cx, t, L, G0, HZ, W, H };
+  el.push(<defs key="d"><TownDefs /><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={B.sky[0]} /><stop offset="1" stopColor={B.sky[1]} /></linearGradient>
+    <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={B.ground[0]} /><stop offset="1" stopColor={B.ground[1]} /></linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={B.far[0]} /><stop offset="1" stopColor={B.far[1]} /></linearGradient></defs>);
   el.push(<rect key="sky" width={W} height={H} fill="url(#sky)" />);
-  // awan stratus mendung (paralaks 25, bergeser pelan) supaya langit tidak kosong
-  for (let i = 0; i < 9; i++) { const span = W + 700, sx = ((((i * 470 + 37 * hash(i) - cx * px / 25 - t * 4) % span) + span) % span) - 350, y = 80 + 230 * hash(i * 3.3), rx = 170 + 170 * hash(i + 2), ry = 12 + 16 * hash(i + 5);
-    el.push(<g key={"cl" + i} opacity={0.33}><ellipse cx={sx} cy={y} rx={rx} ry={ry} fill="#b8b2a1" /><ellipse cx={sx + rx * 0.3} cy={y - ry * 0.6} rx={rx * 0.55} ry={ry * 0.9} fill="#c4bead" /><ellipse cx={sx - rx * 0.1} cy={y + ry * 0.5} rx={rx * 0.8} ry={ry * 0.45} fill="#aaa493" /></g>); }
-  // kota jauh (paralaks 5): hanya terlihat makin dekat ke kota
-  const par = 8, skyX = W / 2 + (4300 - cx) * px / par;
-  el.push(<Skyline key="skl" x0={skyX} W={W} base={HZ + 16} scale={0.75} t={t} />);
+  el.push(clouds(ctx, mixHex(B.sky[1], "#8a8577", 0.25), 0.33));   // awan stratus mendung (paralaks 25)
+  el.push(B.farLayer(ctx));
   const ridge = (p: number, base: number, amp: number, col: string, k: string, seed: number) => {
     let d = `M-10,${H}`; for (let sx = -10; sx <= W + 20; sx += 16) { const wx = (sx - W / 2) / (px * p) + cx; const y = base - amp * (0.5 + 0.3 * Math.sin(wx * 0.0011 + seed) + 0.2 * Math.sin(wx * 0.0043 + seed * 2)); d += ` L${sx},${y.toFixed(1)}`; }
     return <path key={k} d={d + ` L${W + 20},${H} Z`} fill={col} />; };
-  el.push(ridge(3, HZ + 26, 22, "#857f69", "r2", 4.1));
+  el.push(ridge(3, HZ + 26, 22, B.ridge, "r2", 4.1));
   el.push(<rect key="fg" x={0} y={HZ + 20} width={W} height={G0 - HZ} fill="url(#far)" />);
   el.push(<rect key="g" x={0} y={G0 - 40} width={W} height={H - G0 + 40} fill="url(#gnd)" />);
-  // jalan tanah (jejak roda) + tekstur rumput kering; puing kecil makin rapat dekat kota
-  el.push(<path key="road" d={`M0,${G0 + 44} L${W},${G0 + 40} L${W},${G0 + 58} L0,${G0 + 62} Z`} fill="#6a5c43" opacity={0.55} />);
-  for (let i = 0; i < 260; i++) { const wx = -3000 + i * 45 + 30 * hash(i * 3.1), sx = X(wx); if (sx < -20 || sx > W + 20) continue; const y = G0 - 30 + hash(i) * 120, town = Math.max(0, Math.min(1, (wx - 2800) / 1800));
-    if (hash(i * 7.7) < town * 0.7) el.push(<rect key={"db" + i} x={sx} y={y} width={(6 + 10 * hash(i + 4)) * px * 2} height={3.5 * px * 2} fill={hash(i + 1) < 0.6 ? C.brick : C.plasterD} transform={`rotate(${(hash(i + 8) - 0.5) * 60},${sx},${y})`} />);
-    else el.push(<path key={"tx" + i} d={`M${sx.toFixed(1)},${y.toFixed(1)} l${(3 + 5 * hash(i + 2)) * px * 2},-${(4 + 7 * hash(i + 5)) * px * 2} m${2 * px},${3 * px * 2} l${2 * px * 2},-${(5 + 5 * hash(i + 6)) * px * 2}`} stroke="#4f4632" strokeWidth={1.1} fill="none" opacity={0.6} />); }
+  // jalan tanah (jejak roda) + tekstur rumput; serpih (bata / ranting) makin rapat dekat posisi Jerman
+  el.push(<path key="road" d={`M0,${G0 + 44} L${W},${G0 + 40} L${W},${G0 + 58} L0,${G0 + 62} Z`} fill={mixHex(B.ground[0], "#000000", 0.12)} opacity={0.55} />);
+  for (let i = 0; i < 260; i++) { const wx = -3000 + i * 45 + 30 * hash(i * 3.1), sx = X(wx); if (sx < -20 || sx > W + 20) continue; const y = G0 - 30 + hash(i) * 120, dz = B.debris ? Math.max(0, Math.min(1, (wx - B.debris.from) / 1800)) : 0;
+    if (B.debris && hash(i * 7.7) < dz * 0.7) el.push(<rect key={"db" + i} x={sx} y={y} width={(6 + 10 * hash(i + 4)) * px * 2} height={3.5 * px * 2} fill={B.debris.cols[hash(i + 1) < 0.6 ? 0 : 1]} transform={`rotate(${(hash(i + 8) - 0.5) * 60},${sx},${y})`} />);
+    else el.push(<path key={"tx" + i} d={`M${sx.toFixed(1)},${y.toFixed(1)} l${(3 + 5 * hash(i + 2)) * px * 2},-${(4 + 7 * hash(i + 5)) * px * 2} m${2 * px},${3 * px * 2} l${2 * px * 2},-${(5 + 5 * hash(i + 6)) * px * 2}`} stroke={B.tick} strokeWidth={1.1} fill="none" opacity={0.6} />); }
   // lapisan belakang (di belakang prajurit)
-  const back = (x: number, node: React.ReactNode, k: string, gy = G0 - 6, flip = false) => el.push(<At key={k} x={x} px={px} X={X} gy={gy} flip={flip}>{node}</At>);
-  back(HB, <><HouseBack w={HB_W} seed={21} /><HouseFront w={HB_W} seed={22} /></>, "hb", G0 - 10);
-  back(HA, <HouseBack w={HA_W} seed={11} />, "hab");
-  back(-500, <CraterPit w={270} />, "cp", L(1));
-  back(1350, <BurntTree h={420} seed={3} />, "tree", G0 - 4);
-  back(2000, <Pole h={620} lean={-7} />, "pole", G0 - 6);
-  back(2300, <Fence w={400} seed={5} />, "fence", G0 - 4);
-  back(3300, <Rubble w={350} h={120} seed={31} />, "shed", G0 - 4);
-  back(3360, <path d="M0,-120 L60,-260 L70,-250 L16,-110 Z M150,-110 L230,-200 L238,-192 L162,-100 Z" fill={C.woodD} />, "shedb", G0 - 4);
+  el.push(...B.back(ctx));
   // prajurit (jauh dulu), senjata jatuh, efek
   const ord = CAST.slice().sort((a, b) => a.lane - b.lane);
   const tracers: React.ReactNode[] = [], fxN: React.ReactNode[] = [], tags: React.ReactNode[] = [];
@@ -147,7 +139,8 @@ export function frameSVG(t: number, labels = true) {
     const lying = Math.abs(Math.sin(b.tor * Math.PI / 180));
     el.push(<ellipse key={"sh" + c.id} cx={X(f.x + c.dir * (lying * 40))} cy={gy + 1} rx={(26 + 60 * lying) * s} ry={3.2 * s * 2} fill="#000" opacity={0.16} />);
     if (!f.weapon.held) el.push(<g key={"wd" + c.id} transform={`translate(${X(f.weapon.x).toFixed(1)},${(gy + f.weapon.y * s).toFixed(1)}) scale(${(c.dir * s).toFixed(3)},${s.toFixed(3)}) rotate(${f.weapon.ang.toFixed(1)})`}>{WEAPON_ART[c.weapon]("#3b3128", "#7d6649")}</g>);
-    el.push(<g key={c.id} transform={`translate(${sx.toFixed(1)},${sy.toFixed(1)}) scale(${(c.dir * s).toFixed(3)},${s.toFixed(3)})`}><ManFigure b={b} kit={c.kit} wounds={f.wounds} t={t} dead={!f.alive} /></g>);
+    el.push(<g key={c.id} transform={`translate(${sx.toFixed(1)},${sy.toFixed(1)}) scale(${(c.dir * s).toFixed(3)},${s.toFixed(3)})`}><ManFigure b={b} kit={c.kit} wounds={f.wounds} t={t} dead={!f.alive} noHelmet={!f.helmet.on} /></g>);
+    if (!f.helmet.on) el.push(<g key={"hm" + c.id} transform={`translate(${X(f.helmet.x).toFixed(1)},${(gy + f.helmet.y * s).toFixed(1)}) scale(${(c.dir * s).toFixed(3)},${s.toFixed(3)}) rotate(${f.helmet.ang.toFixed(1)})`}><LooseHelmet kit={c.kit} /></g>);
     for (const w of f.wounds) { const a = t - w.t; if (a < 0) continue; const q = woundLocal(f, w.part), wx = sx + c.dir * q[0] * s, wy = sy + q[1] * s;
       if (a < 0.35) fxN.push(<g key={"hp" + c.id + w.t} opacity={1 - a / 0.35}>{[0, 1, 2, 3].map((i) => <circle key={i} cx={wx + c.dir * (6 + 30 * a) * (0.5 + hash(i + w.t))} cy={wy - 10 * a * hash(i * 3 + w.t)} r={(2 + 8 * a) * (0.6 + hash(i + 1))} fill="#8e8574" />)}</g>);
       if (labels && a < 2.2) { const k = f.wounds.indexOf(w); tags.push(<g key={"tg" + c.id + w.t} opacity={a < 1.8 ? 1 : (2.2 - a) / 0.4}><rect x={wx - 26} y={sy - 125 * s - 26 - 18 * k} width={52} height={16} rx={3} fill="#2a2620" opacity={0.75} /><text x={wx} y={sy - 125 * s - 14 - 18 * k} textAnchor="middle" fontFamily="DejaVu Sans, Arial" fontSize={11} fill="#f2ead8">{PART_ID[w.part]}</text></g>); }
@@ -171,19 +164,12 @@ export function frameSVG(t: number, labels = true) {
       {im.kind === "ric" && a < 0.05 && <path d={`M${gx},${gy} l${-22},${-12}`} stroke="#ffe7b0" strokeWidth={1.6} />}</g>); }
   }
   // perlindungan di DEPAN prajurit
-  const fr = (x: number, node: React.ReactNode, k: string, gy: number) => el.push(<At key={k} x={x} px={px} X={X} gy={gy}>{node}</At>);
-  fr(HA, <HouseFront w={HA_W} seed={11} />, "haf", G0 - 6);
-  fr(4250, <Wire w={300} seed={2} />, "wire", L(0) + 4);
-  fr(4600, <Rubble w={130} h={70} seed={41} beam={false} />, "rG4", L(2) + 6);
-  fr(4840, <Rubble w={170} h={78} seed={43} />, "rG1", L(1) + 6);
-  fr(-500, <CraterLip w={270} h={58} seed={7} />, "lip", L(2) + 8);
-  fr(40, <Cart seed={4} />, "cart", L(1) + 6);
-  fr(900, <GardenWall w={280} h={100} seed={9} />, "gw", L(1) + 4);
+  el.push(...B.front(ctx));
   el.push(<g key="fx">{fxN}</g>, <g key="tr">{tracers}</g>);
   if (labels) el.push(<g key="tags">{tags}</g>);
   void front;
-  el.push(<text key="t1" x={18} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={15} fontWeight={700} fill="#24211b">Lab v4 · rig MAN · serbuan ke tepi kota (jarak awal ±68 m)</text>);
-  el.push(<text key="t2" x={18} y={49} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={11} fill="#38322a">padang terbuka → kawah/gerobak/tembok → Jerman di jendela & puing · suara ElevenLabs lisensi pending + peluru sintetis · LAB SAJA</text>);
+  el.push(<text key="t1" x={18} y={30} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={15} fontWeight={700} fill="#24211b">{`Lab v4 · rig MAN · serbuan · medan: ${BIOME.name} (jarak awal ±68 m)`}</text>);
+  el.push(<text key="t2" x={18} y={49} fontFamily="DejaVu Sans, Arial, sans-serif" fontSize={11} fill="#38322a">jalan → lari → cover → balas tembak · luka per bagian · helm bisa terpental · suara ElevenLabs lisensi pending + peluru sintetis · LAB SAJA</text>);
   return renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>{el}</svg>);
 }
 
@@ -201,7 +187,8 @@ function weaponAudio() {
   for (const c of CAST) if (c.weapon === "kar98k" || c.weapon === "mosin") for (const t of c.shots ?? []) { if (!fx(c.id, t).alive) continue; out.push(wpn(t, fx(c.id, t).x, c.weapon === "mosin" ? "rifle_mosin.mp3" : "rifle_kar98k.mp3", -4, { dur: 1.5 })); }
   return out;
 }
-const vo = (t: number, file: string, x: number, g: number) => { const p = place(t, x); return A(t, `comms/${file}`, "vo", g + p.att * 0.5, p.pan, { lp: p.lp }); };
+// komando: tidak diredam jarak (kejelasan suara > efek, aturan Nanda); hanya posisi stereo + redup frekuensi tinggi bila jauh
+const vo = (t: number, file: string, x: number, g: number) => { const p = place(t, x); return A(t, `comms/${file}`, "vo", g + 1, p.pan * 0.7, { lp: p.lp ? 6000 : undefined }); };
 export const SCENE = {
   _note: "Demo lab #2 serbuan tepi kota (assault2.tsx). Aset ElevenLabs = lisensi pending, LAB SAJA. Peluru melesat/retak/pantul = sintetis milik sendiri (lab/audio/bullets.py).",
   dur: DUR, fps: FPS,

@@ -33,7 +33,12 @@ const HELM_DE = (f: string, hi: string) => <g fill={f}><path d={smooth([[-13, 2]
 const HELM_SU = (f: string, hi: string) => <g fill={f}><path d={smooth([[-11.6, 1.4], [-11.8, -4.6], [-6, -10.4], [1, -12], [7.6, -9.2], [10.8, -3.8], [12, 0.8]])} /><path d={poly([[9.4, -1.8], [13.6, -0.6], [12.8, 1.6], [8.6, 1.2]])} /><path d="M-7,-8.6 Q0,-13 8,-8.6" stroke={hi} strokeWidth={0.8} fill="none" opacity={0.55} /></g>;
 
 /** Satu prajurit dalam koordinat lokal (pinggul di 0,0, menghadap +x, sebelum refleksi guling). Dibungkus matriks guling. */
-export function ManFigure({ b, kit, wounds, t, dead }: { b: Body; kit: Kit; wounds: { part: Part; t: number }[]; t: number; dead?: boolean }) {
+/** helm lepas (digambar terpisah di dunia, koordinat kepala lokal: pusat kubah ±(0,-6)) */
+export function LooseHelmet({ kit }: { kit: Kit }) {
+  const hi = mixHex(kit.tunic, "#efe6d2", 0.32);
+  return <g transform="translate(0,6)">{kit.side === "de" ? HELM_DE(kit.helmet, hi) : HELM_SU(kit.helmet, hi)}{kit.side === "su" && <Insignia side="su" cx={4.4} cy={-5.6} r={2.8} />}<path d="M-11,2 Q0,6 11,2" stroke={mixHex(kit.helmet, "#000000", 0.4)} strokeWidth={1.2} fill="none" /></g>;
+}
+export function ManFigure({ b, kit, wounds, t, dead, noHelmet }: { b: Body; kit: Kit; wounds: { part: Part; t: number }[]; t: number; dead?: boolean; noHelmet?: boolean }) {
   const { Pt, S, Sf } = b, swap = b.s < 0;
   const dk = (c: string, k = 0.22) => mixHex(c, "#14120e", k);
   const hi = mixHex(kit.tunic, "#efe6d2", 0.32), skinD = mixHex(kit.skin, "#4a3324", 0.28);
@@ -96,9 +101,10 @@ export function ManFigure({ b, kit, wounds, t, dead }: { b: Body; kit: Kit; woun
     <ellipse cx={-1.4} cy={1.6} rx={2.3} ry={3.2} fill={skinD} />
     {dead ? <path d="M4.8,-1.2 L8,-1" stroke="#2a2018" strokeWidth={0.8} /> : <circle cx={6.6} cy={-1.4} r={0.95} fill="#2a2018" />}
     <path d="M4.2,-3.6 L8.6,-3.4" stroke={skinD} strokeWidth={0.9} />
-    {kit.side === "de" ? HELM_DE(kit.helmet, hi) : HELM_SU(kit.helmet, hi)}
+    {noHelmet ? <path d="M-8.4,1 Q-9.6,-8 -3,-11.6 Q4,-13.4 8.6,-8 Q6,-9.6 2,-9.2 Q-2,-6 -4.6,0.6 Z" fill="#3a2c20" />
+      : <>{kit.side === "de" ? HELM_DE(kit.helmet, hi) : HELM_SU(kit.helmet, hi)}
     <path d={kit.side === "de" ? "M-5,2 L4,10.5" : "M-6,1.5 L4,10.5"} stroke={kit.strap} strokeWidth={0.8} opacity={0.8} />
-    {kit.side === "su" && <Insignia side="su" cx={4.4} cy={-5.6} r={2.8} />}
+    {kit.side === "su" && <Insignia side="su" cx={4.4} cy={-5.6} r={2.8} />}</>}
   </g>);
   // lengan jauh di depan dada saat memegang senjata
   if (held && !swap) out.push(<g key="fa">{farArm}</g>);

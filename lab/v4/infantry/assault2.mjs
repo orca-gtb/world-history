@@ -1,10 +1,10 @@
 // node lab/v4/infantry/assault2.mjs [--still 1,4.5,...] [--demo] [--clean]  -> lab/v4/out/inf/assault2/
 import { build } from "esbuild"; import { mkdirSync, rmSync, writeFileSync } from "fs"; import { createRequire } from "module"; import { execFileSync } from "child_process";
 const req = createRequire(import.meta.url); const { chromium } = req("/opt/node-tools/node_modules/playwright");
-const O = "lab/v4/out/inf/assault2", B = "/tmp/claude-0/lab-v4-assault2.cjs"; mkdirSync(O, { recursive: true });
+const O = "lab/v4/out/inf/assault2" + (process.env.BIOME && process.env.BIOME !== "kota" ? "_" + process.env.BIOME : ""), B = "/tmp/claude-0/lab-v4-assault2.cjs"; mkdirSync(O, { recursive: true });
 await build({ entryPoints: ["lab/v4/infantry/assault2.tsx"], bundle: true, platform: "node", format: "cjs", jsx: "automatic", outfile: B, logLevel: "error" });
 req(B); const A = globalThis.AS; const labels = !process.argv.includes("--clean");
-writeFileSync("lab/v4/infantry/assault2_scene.json", JSON.stringify(A.SCENE, null, 1));
+writeFileSync(process.env.BIOME && process.env.BIOME !== "kota" ? `${O}/scene.json` : "lab/v4/infantry/assault2_scene.json", JSON.stringify(A.SCENE, null, 1));
 const br = await chromium.launch(); const pg = await br.newPage(); await pg.setViewportSize({ width: 1280, height: 720 });
 const shot = async (t, path) => { await pg.setContent(`<html><body style="margin:0">${A.frameSVG(t, labels)}</body></html>`); await pg.screenshot({ path, clip: { x: 0, y: 0, width: 1280, height: 720 } }); };
 const si = process.argv.indexOf("--still");

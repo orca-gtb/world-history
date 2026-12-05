@@ -201,8 +201,15 @@ const addP = (p: Pose, d: Partial<Pose>): Pose => { const o: any = { ...p }; for
 // ───────── naskah + simulasi ─────────
 export type Clip = { t?: number; a: "walk" | "run" | "sprint" | "standAim" | "kneelAim" | "crouch" | "proneAim" | "stand"; toX?: number; wa?: number };
 export type Hit = { t: number; part: Part };
-export type Script = { id: string; weapon: string; dir: 1 | -1; x0: number; lane: number; phase?: number; stride?: number; lean?: number; clips: Clip[]; shots?: number[]; hits?: Hit[]; skin?: string };
-export type Frame = { t: number; x: number; body: Body; alive: boolean; life: number; wounds: { part: Part; t: number }[]; weapon: { x: number; y: number; ang: number; held: boolean }; firing: boolean };
+export type Script = { id: string; weapon: string; dir: 1 | -1; x0: number; lane: number; phase?: number; stride?: number; lean?: number; clips: Clip[]; shots?: number[]; hits?: Hit[]; skin?: string;
+  /** helm terpental saat kena kepala: true/false memaksa; kosong = acak deterministik dengan peluang HELMET_OFF_P */ helmetOff?: boolean };
+/** peluang helm terlepas saat peluru kena kepala (keputusan desain lab, bukan statistik sejarah) */
+export const HELMET_OFF_P = 0.4;
+/** bobot bagian tubuh untuk luka acak: kepala sengaja kecil (permintaan Nanda 5 Des 2026: headshot jangan terlalu sering).
+ *  Perkiraan luas sasaran yang terlihat + desain; bukan data medis. */
+export const HIT_WEIGHTS: Record<Part, number> = { head: 0.06, chest: 0.22, belly: 0.18, thigh: 0.18, knee: 0.08, shin: 0.12, arm: 0.16 };
+export function rollPart(seed: number): Part { let u = hash(seed * 7.13 + 0.5), acc = 0; for (const [k, w] of Object.entries(HIT_WEIGHTS)) { acc += w; if (u <= acc) return k as Part; } return "arm"; }
+export type Frame = { t: number; x: number; body: Body; alive: boolean; life: number; wounds: { part: Part; t: number }[]; weapon: { x: number; y: number; ang: number; held: boolean }; helmet: { on: boolean; x: number; y: number; ang: number }; firing: boolean };
 
 type Snap = Pose;
 export function simulate(sc: Script, dur: number, hz = 120): Frame[] {
@@ -213,6 +220,7 @@ export function simulate(sc: Script, dur: number, hz = 120): Frame[] {
   let react: null | { t0: number; snap: Snap; moving: boolean; fam: Fam; keys: { dt: number; p: Pose }[]; dieT: number; tau: number; deadT: number; S: number } = null;
   const wounds: { part: Part; t: number }[] = [];
   let wpn = { x: 0, y: 0, ang: 0, held: true, vx: 0, vy: 0, va: 0, rest: false };
+  let hel = { on: true, x: 0, y: 0, ang: 0, vx: 0, vy: 0, va: 0, rest: false };
   const out: Frame[] = [];
   const clips = sc.clips;
   for (let n = 0; n <= Math.ceil(dur * hz); n++) {
@@ -248,6 +256,11 @@ export function simulate(sc: Script, dur: number, hz = 120): Frame[] {
     let alive = true, life = 1;
     while (hits.length && t >= hits[0].t) {
       const h = hits.shift() as Hit; wounds.push({ part: h.part, t: h.t });
+      if (h.part === "head" && hel.on && (sc.helmetOff ?? hash(h.t * 3.7 + sc.x0 * 0.013) < HELMET_OFF_P)) {
+        // helm terpental: dorongan peluru ke belakang (menjauhi penembak di depan) + naik + berputar
+        const bh = solve(pose, sc.weapon), hq = reflect(bh, bh.head), k = hash(h.t + sc.x0);
+        hel = { on: false, x: sc.dir * (x + hq[0]), y: hq[1] - bh.lift - 6, ang: 0, vx: sc.dir * (v * 0.6 - 110 - 110 * k), vy: -130 - 70 * k, va: -sc.dir * (500 + 400 * k), rest: false };
+      }
       const S = wounds.reduce((s, w) => s + SEV[w.part], 0), instant = h.part === "head" || S >= 1, dying = !instant && (h.part === "chest" || S >= 0.55);
       if (!react) {
         const moving = Math.abs(v) > 90, b = solve(pose, sc.weapon), loc = (q: V): Arm => { const r = sub(q, [0, 0]); const u = upv(b.tor), f = frv(b.tor); return { m: "tf", t: r[0] * u[0] + r[1] * u[1], o: r[0] * f[0] + r[1] * f[1] }; };
@@ -336,8 +349,14 @@ export function simulate(sc: Script, dur: number, hz = 120): Frame[] {
       const low = -4 - Math.max(0, Math.sin(wpn.ang * R) * 110);
       if (wpn.y >= low) { wpn.y = low; wpn.vy = 0; wpn.vx *= Math.exp(-14 * dt); wpn.ang += (0 - wpn.ang) * (1 - Math.exp(-9 * dt)); if (Math.abs(wpn.ang) < 0.5 && Math.abs(wpn.vx) < 3) { wpn.rest = true; wpn.ang = 0; wpn.y = -4; } }
     }
+    if (!hel.on && !hel.rest) {
+      // helm jatuh: memantul kecil sekali, bergoyang, lalu diam (bisa terbalik)
+      hel.vy += 980 * dt; hel.x += hel.vx * dt; hel.y += hel.vy * dt; hel.ang += hel.va * dt; hel.vx *= Math.exp(-0.8 * dt);
+      if (hel.y >= -7) { hel.y = -7; if (hel.vy > 160) { hel.vy *= -0.3; hel.va *= 0.4; hel.vx *= 0.5; } else { hel.vy = 0; hel.vx *= Math.exp(-10 * dt); hel.va *= Math.exp(-8 * dt);
+        const tgt = Math.round(hel.ang / 180) * 180; hel.ang += (tgt - hel.ang) * (1 - Math.exp(-6 * dt)); if (Math.abs(hel.vx) < 2 && Math.abs(tgt - hel.ang) < 1) { hel.ang = tgt; hel.rest = true; } } }
+    }
     const fr = !react && pose.kick > 0.75;
-    out.push({ t, x: sc.x0 + sc.dir * x, body, alive, life, wounds: wounds.slice(), weapon: { x: sc.x0 + (wpn.held ? 0 : wpn.x), y: wpn.y, ang: wpn.ang, held: wpn.held }, firing: fr });
+    out.push({ t, x: sc.x0 + sc.dir * x, body, alive, life, wounds: wounds.slice(), weapon: { x: sc.x0 + (wpn.held ? 0 : wpn.x), y: wpn.y, ang: wpn.ang, held: wpn.held }, helmet: { on: hel.on, x: sc.x0 + hel.x, y: hel.y, ang: hel.ang }, firing: fr });
   }
   return out;
 }
