@@ -26,6 +26,6 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [x] R1 SC-07 rapikan (v2: jalan berkelok, bangkai sampai 11 m dari as jalan; v1 disimpan): bangkai menyebar, ada yang dekat kamera
 - [x] R2 SC-01 rel hutan malam: partisan siluet bertopi + sumbu menyala, 3 ledakan jauh (t 2,0/5,0/7,8) di balik pinus 3 lapis
 - [x] R3 SC-08b tepi Berezina: jembatan kayu darurat, truk + kereta kuda + pejalan kaki merayap ke barat, pantulan air, kabut sungai (overlay sketsa 1812 tidak dibuat: butuh gambar berlisensi)
-- [ ] R4 SC-06 rawa Pripyat (kabut, jalan balok kayu)
+- [x] R4 SC-06 rawa Pripyat: kabut per-kedalaman, jalan gelondong, 2 zeni memikul balok, regu infanteri + tank muncul dari kabut (tank = T-34/76 aset lab; T-70 belum ada)
 - [x] R5 Q1 via skill wikipedia:fetch: F0 cocok di 5 titik uji, tidak perlu ubah peta
 - [ ] R6 Laporan ke Nanda

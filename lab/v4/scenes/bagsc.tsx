@@ -18,12 +18,12 @@ import { GunView, Smoke, muzzle, gunState } from "../artillery/gun";
 import { BY_ID } from "../artillery/specs";
 import { Pine, Birch } from "../infantry/biome";
 import { ManFigure, KIT, SKIN_TONES } from "../infantry/man_draw";
-import { solve, staticPose, P0 } from "../infantry/man";
+import { solve, staticPose, P0, GAITS, gaitPose, gaitLift, wclass } from "../infantry/man";
 import { Plane } from "../aircraft/plane";
 import { PLANES } from "../aircraft/specs";
 import { hash } from "../../../src/ww2/v2/math";
 
-export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc04" | "sc07" | "sc08b" | "sc09";
+export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc04" | "sc06" | "sc07" | "sc08b" | "sc09";
 export const SCENE = { dur: 10, fps: 30 };
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -138,6 +138,49 @@ function sc04(t: number) {
     <Dust t={t} panX={t * 30} strength={0.6} lights={lights} n={60} />
     {crew}
     <RimSpill lights={lights} />
+  </g> };
+}
+
+// ───────────────────────── SC-06: rawa Pripyat berkabut (beat 2.4 / 4.1) ─────────────────────────
+// Zeni meletakkan balok (jalan gelondong/corduroy); dari kabut muncul regu infanteri lalu satu tank (T-34/76 aset lab:
+// blueprint menyebut "tank ringan", aset T-70 belum ada, dicatat jujur). Kabut = atmosfer per-kedalaman (opasitas naik dgn z).
+function sc06(t: number) {
+  const hz = 350, f = 950, cam = camera(f, W * 0.5, hz, 2.6 + 0.4 * sm(t / 10), 0.75), FOG = "#c9d0bf";
+  const roadX = (z: number) => -0.6 + 0.025 * z + 1.2 * Math.sin(z / 30);
+  const fogA = (z: number) => cl(1 - Math.exp(-z / 38));
+  const items: { z: number; n: React.ReactNode }[] = [];
+  // gelondong melintang (jalan corduroy) dari z 9 ke 140; ujung dekat masih kosong (zeni bekerja)
+  for (let z = 9.6; z < 140; z += 0.34) { const [a, b] = cam.P(roadX(z) - 1.7, 0.05, z), [c] = cam.P(roadX(z) + 1.7, 0.05, z), th = Math.max(0.5, 0.2 * cam.k(z));
+    items.push({ z, n: <rect key={"l" + z} x={F(a)} y={F(b - th)} width={F(c - a)} height={F(th)} rx={F(th / 2)} fill="#3a3226" stroke="#1c1712" strokeWidth={F(Math.min(1, th * 0.15))} /> }); }
+  // alang-alang & birch mati
+  for (let i = 0; i < 160; i++) { const z = 4 + 150 * Math.pow(hash(i * 3), 1.6), x = roadX(z) + (hash(i * 7) < 0.5 ? -1 : 1) * (2.4 + 18 * hash(i * 11)), [sx, sy] = cam.P(x, 0, z), k = cam.k(z);
+    if (z < 14 && sx > 250 && sx < 950) continue;
+    if (hash(i * 13) < 0.12) items.push({ z, n: <g key={"b" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(k / 100 * (0.7 + 0.5 * hash(i)))})`} filter="url(#b-reed)"><Birch h={1100} seed={i} /></g> });
+    else items.push({ z, n: <path key={"r" + i} d={Array.from({ length: 7 }, (_, j) => `M${F(sx + (j - 3) * 0.12 * k)},${F(sy)} q${F((hash(i + j) - 0.3) * 0.3 * k + 0.05 * k * Math.sin(t * 1.4 + i))},${F(-0.8 * k)} ${F((hash(i * j + 2) - 0.5) * 0.4 * k)},${F(-(1.4 + 0.8 * hash(i * j + 5)) * k)}`).join(" ")} stroke="#2a2e22" strokeWidth={F(Math.max(0.6, 0.03 * k))} fill="none" /> }); }
+  // zeni: dua orang membungkuk memikul satu balok ke ujung jalan, siklus 3,2 dtk
+  const cyc = (t % 3.2) / 3.2, carry = cyc < 0.7, zc = carry ? 7.5 + 2.0 * sm(cyc / 0.7) : 9.5 - 2.0 * sm((cyc - 0.7) / 0.3);
+  const bend = { ...P0, tor: 32, head: -10, hN: 40, kN: 35, hF: 10, kF: 20, armN: { m: "fk", s: 85, e: 30 }, armF: { m: "fk", s: 75, e: 40 } } as any;
+  [-1.0, 1.0].forEach((dx, j) => { const z = zc + 0.2 * j, [sx, sy] = cam.P(roadX(z) + dx, 0, z), kk = cam.k(z) / 100, b = solve({ ...bend, tor: bend.tor + 4 * Math.sin(t * 3 + j) }, "mosin");
+    items.push({ z: z - 0.01, n: <g key={"zp" + j} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g> }); });
+  if (carry) { const [a, b] = cam.P(roadX(zc) - 1.6, 0.85, zc), [c, d] = cam.P(roadX(zc) + 1.6, 0.85, zc); items.push({ z: zc - 0.02, n: <line key="log" x1={F(a)} y1={F(b)} x2={F(c)} y2={F(d)} stroke="#1a1510" strokeWidth={F(0.2 * cam.k(zc))} strokeLinecap="round" /> }); }
+  // regu infanteri muncul dari kabut (z 95 → 40), lalu tank (t > 5)
+  for (let i = 0; i < 9; i++) { const z = 72 - 5.2 * t + i * 4.2, u = t * 1.1 + i * 0.37; if (z < 14 || z > 140) continue;
+    const g = GAITS.walk, wc = wclass("mosin"), b = solve(gaitPose(g, u, wc), "mosin", gaitLift(g, u, wc, "mosin")), [sx, sy] = cam.P(roadX(z) + (i % 2 ? 0.7 : -0.7), 0.1, z), kk = cam.k(z) / 100;
+    items.push({ z, n: <g key={"inf" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
+  { const zt = t > 3.5 ? 105 - 9 * (t - 3.5) : 999; if (zt < 105) { const [sx, sy] = cam.P(roadX(zt), 0.1, zt), k = cam.k(zt);
+    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k * 0.82)},${F(k)})`} filter="url(#b-sil)"><Vehicle v={{ kind: "t34", wheel: t * 3 }} t={t} uid="tk" /></g> }); } }
+  items.sort((a, b) => b.z - a.z);
+  // gambar dengan lapisan kabut menurut kedalaman
+  const out: React.ReactNode[] = []; let last = 999;
+  for (const it of items) { for (const zf of [110, 70, 45, 28, 16]) if (last > zf && it.z <= zf) out.push(<rect key={"fog" + zf} width={W} height={H} fill={FOG} opacity={F(0.22 + 0.04 * Math.sin(t * 0.3 + zf))} />); last = it.z; out.push(it.n); }
+  const water = <rect y={hz} width={W} height={H - hz} fill="url(#b-marsh)" />;
+  return { lights: [] as Light[], T: 0, soot: 0, body: <g>
+    <rect width={W} height={H} fill="url(#b-mist)" />
+    {water}{out}
+    {Array.from({ length: 5 }, (_, i) => <rect key={i} x={F(-300 + ((t * (6 + 3 * i) + 500 * hash(i)) % 700))} y={F(hz - 60 + i * 22)} width={900} height={60} rx={30} fill="#e4e9dc" opacity={0.18} filter="url(#b-soft)" />)}
+    <g filter="url(#b-fgwater)"><rect y={H - BAR - 46} width={W} height={46} fill="#3c4436" opacity={0.85} />
+      {Array.from({ length: 30 }, (_, i) => <line key={i} x1={F(i * 45 + 20 * Math.sin(t + i))} x2={F(i * 45 + 30 + 20 * Math.sin(t + i))} y1={F(H - BAR - 40 + (i % 5) * 8)} y2={F(H - BAR - 40 + (i % 5) * 8)} stroke="#a9b49c" strokeWidth={2} opacity={0.4} />)}</g>
+    {Array.from({ length: 14 }, (_, i) => <circle key={"bug" + i} cx={F(300 + 500 * hash(i) + 40 * Math.sin(t * (3 + hash(i * 3) * 4) + i))} cy={F(250 + 200 * hash(i * 5) + 25 * Math.cos(t * (4 + hash(i) * 3) + i))} r={1.3} fill="#1b1d17" opacity={0.7} />)}
   </g> };
 }
 
@@ -266,7 +309,7 @@ function sc09(t: number) {
 }
 
 export function frameSVG(t: number) {
-  const r = MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
+  const r = MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
   const dutch = (r as any).dutch ?? 0;
   const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
     <defs>
@@ -287,6 +330,10 @@ export function frameSVG(t: number) {
       <filter id="b-ripple" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.09" numOctaves={2} seed={3} /><feDisplacementMap in="SourceGraphic" scale={14} /><feGaussianBlur stdDeviation={1.5} /></filter>
       <linearGradient id="b-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0.12" stopColor="#2c2a3c" /><stop offset="0.35" stopColor="#7a4e52" /><stop offset="0.44" stopColor="#d88a5a" /></linearGradient>
       <linearGradient id="b-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a8705a" /><stop offset="0.35" stopColor="#4a3434" /><stop offset="1" stopColor="#1a1416" /></linearGradient>
+      <filter id="b-reed"><feFlood floodColor="#2a2e22" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+      <filter id="b-fgwater" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation={4} /></filter>
+      <linearGradient id="b-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#aeb6aa" /><stop offset="0.5" stopColor="#d6dccd" /></linearGradient>
+      <linearGradient id="b-marsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bfc6b4" /><stop offset="0.3" stopColor="#6e7563" /><stop offset="1" stopColor="#2c3127" /></linearGradient>
       <filter id="b-burnt"><feColorMatrix type="matrix" values="0.35 0 0 0 0.03  0 0.33 0 0 0.03  0 0 0.3 0 0.02  0 0 0 1 0" /></filter>
       <filter id="b-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={6} /></filter>
       <filter id="b-fgblur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation={3.5} /></filter>

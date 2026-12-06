@@ -495,3 +495,6 @@ Koreksi Nanda: boom berat v3 (vierling 20 mm) kurang berat, tidak intimidatif. A
 | SC-07 | jalan pinggir hutan penuh 44 bangkai (Opel/ZiS-5, leFH 18/sFH 18 tertinggal, kereta kuda), kolom asap, Il-2 melintas rendah t 4,6–7,4; Dutch angle 0→17° (0,3–1,2 dtk) | bangkai menumpuk di tengah (jalan lurus ke kedalaman) |
 | SC-09 | satu prajurit Jerman siluet FG (tangan kosong) vs 2 lajur T-34-85 menyusut ke cakrawala, matahari rendah, debu | prajurit ±37% tinggi frame (blueprint minta 55%); T-34-85 = siluet sederhana proporsi nyata |
 Bug yang diperbaiki: `style transformOrigin` + atribut `transform` dobel memutar layer Dutch (sudut putih terbuka) → kini translate-rotate-scale-translate.
+| SC-01 | rel hutan malam: partisan siluet bertopi menyalakan sumbu, 3 ledakan jauh di balik pinus 3 lapis, bintang, kabut tanah | rel 1520 mm; bantalan agak "bertangga" di dekat kamera |
+| SC-06 | rawa Pripyat: kabut per-kedalaman, jalan gelondong, 2 zeni memikul balok (siklus 3,2 dtk), regu infanteri + tank muncul dari kabut | tank = T-34/76 (blueprint: tank ringan, aset T-70 belum ada); kaki zeni tampak sedikit melayang |
+| SC-08b | Berezina senja: jembatan kayu darurat, truk Opel + kereta kuda + pejalan kaki merayap ke barat, pantulan air beriak, kabut sungai | overlay sketsa 1812 tidak dibuat (butuh gambar berlisensi) |
