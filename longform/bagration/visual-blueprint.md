@@ -68,7 +68,10 @@ Bahasa visual:
 - Kepulan debu kecil (3–5 px, krem 35%) muncul acak di sepanjang garis F0 sektor terobosan, 40–60 per detik selama 6 dtk, lalu turun ke 10 per detik.
 - Kilat cakrawala: strip oranye tipis di tepi timur garis, opasitas berkedip 0,1–0,35 mengikuti salvo.
 
-### 1.5 Paket kode yang perlu dibuat (lab saja, belum ditulis)
+### 1.5 Kode (DIBANGUN 6 Des 2026)
+`lab/v4/map/isomap.tsx` + `isomap.mjs`. Render: `node lab/v4/map/isomap.mjs --still 0,12.8` atau `--demo --part k/N` lalu `--encode` → `lab/v4/out/map/isomap_silent.mp4` (44 dtk, 1280×720, 30 fps, F0–F11). Isinya: proyeksi affine ground plane, garis depan berinterpolasi (F0→F4→F8) dengan gigi, 10 panah 2.5D (bayangan jatuh) yang tumbuh ease-out lalu memudar, cincin Vitebsk dan Bobruisk, kantong Minsk berarsir, 5 menara Fester Platz runtuh jadi asap, debu dan guncangan gempuran, titik breakout Bobruisk, DoF tilt-shift, tekstur kertas/grain, kartu tanggal, label "Schematic map".
+
+### 1.5a Rencana awal (arsip)
 `lab/v4/map/isomap.tsx`, berisi:
 - `project(lat, lon, z)`
 - `FrontLine({key, t})` (interpolasi titik antar keyframe)

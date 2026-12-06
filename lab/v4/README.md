@@ -483,3 +483,6 @@ Koreksi Nanda: boom berat v3 (vierling 20 mm) kurang berat, tidak intimidatif. A
   - `AIR3=bnz` (18 dtk): boom-and-zoom generik See–Decide–Attack–Break. Bf 109 (siluet F-4 sebagai pengganti G-6) dari arah matahari, push-over, tukik 30°, pull-out ±4–5 G, rentetan ±0,75 dtk dari ±110 m, zoom climb. Yak-9 kena, berasap, turun. Tanpa nama pilot.
   - `AIR3=level` (24 dtk): Kette He 111 formasi V, 8 × SC 50 per pesawat berselang 0,12 dtk, ledakan berjalan (carpet). Grade senja. Ketinggian dipadatkan ke 700 m; Juni 1944 serangan bomber Jerman umumnya malam (ilustratif).
 - Batasan jujur: tampak samping 2.5D (bukan 3D penuh); recoil 0,12 m dilebihkan supaya terbaca; rim light = tumpahan cahaya radial, bukan normal per piksel.
+
+## Peta isometrik Bagration (6 Des 2026)
+`node lab/v4/map/isomap.mjs --still 0,12.8` atau `--demo --part k/N` + `--encode` → `lab/v4/out/map/isomap_silent.mp4` (44 dtk). Spesifikasi: `longform/bagration/visual-blueprint.md` §1. Garis depan skematis (status K) sampai Q1 dicocokkan dengan peta operasional.

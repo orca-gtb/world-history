@@ -12,3 +12,11 @@ Aturan: fakta bersumber (status V/K/I seperti `research/bagration-part1-script.m
 - [x] P6 Laporan ke Nanda
 - Hasil: 84 → 95/100 (lihat self-review.md). Sisa: peta isomap + layer SVG belum dibangun; gerbang Grossman; cocokkan garis depan F0.
 - Trigger 00.01: semua item selesai. Cukup cek ulang, tidak perlu mengerjakan ulang.
+
+## Fase 2 (perintah Nanda 6 Des 2026: kerjakan terus sampai limit; trigger 00.01 tetap aktif)
+Kalau sesi terhenti, lanjut dari item pertama yang belum dicentang.
+- [ ] Q1 (tertunda: Wikimedia rate-limit 429 pada 6 Des pagi; coba lagi nanti, cukup 1 permintaan thumbnail) Cocokkan garis depan F0 (22 Jun) dengan sumber peta → update `visual-blueprint.md` §1.3
+- [x] Q2 Bangun `lab/v4/map/isomap.tsx` + renderer still/demo (F0–F4)
+- [x] Q3 Lanjutkan isomap F5–F11 + guncangan gempuran + render video peta
+- [ ] Q4 Layer SVG latar baru (prioritas: SC-04 lini meriam, SC-07 kantong Bobruisk Dutch angle, SC-09 kontras skala)
+- [ ] Q5 Laporan ke Nanda
