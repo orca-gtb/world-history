@@ -25,8 +25,8 @@ def main():
         x = sample(f["file"], f.get("ss", 0.0), f.get("dur"), lvl=0.9) * 10 ** (f.get("gain_db", 0) / 20)
         if f.get("lp"): x = S.lp(x, f["lp"])
         place(bus[f["bus"]], fades(pan2(x, f.get("pan", 0.0)), f.get("fi", 0.01), f.get("fo", 0.15)), f["t"], 0.0)
-    bus["env"] += np.stack([S.wind(D, 6), S.wind(D, 9)]) * 0.05
-    if not sc.get("no_battle_far"): bus["env"] += pan2(S.battle_far(D, 7), 0.0) * 0.25   # di udara (dogfight) tanpa gemuruh pertempuran darat
+    if not sc.get("no_env"): bus["env"] += np.stack([S.wind(D, 6), S.wind(D, 9)]) * 0.05   # no_env: latar sudah dicampur & difilter pemanggil (pov.py)
+    if not sc.get("no_battle_far") and not sc.get("no_env"): bus["env"] += pan2(S.battle_far(D, 7), 0.0) * 0.25   # di udara (dogfight) tanpa gemuruh pertempuran darat
     # ducking latar saat komando (bukan transien senjata yang baru meledak: komando ditaruh di sela tembakan)
     vo = bus["vo"].mean(0); has_vo = bool(np.abs(vo).max() > 1e-4)
     if has_vo:

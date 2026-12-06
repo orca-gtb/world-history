@@ -399,3 +399,21 @@ Indeks berat (0 berat … 1 ringan) = rata-rata faktor puncak (4–20 dB) dan po
 | FlaK 37 game | 0,71 | 0,61 | 0,71 | 88,9 |
 
 6 metrik = LTAS, SHAPE, ATTACK, RHYTHM + AMPDIST (sebaran amplitudo) + BERAT. `aa_shot.py` sekarang memakai aa_grain.
+
+## Konvoi v2: POV musuh, 3 Stuka (6 Des 2026)
+Arahan Nanda: audiens = musuh yang diserang. Il-2 dikeluarkan dari adegan ini (versi lama tetap ada: `AIR3=konvoi_il2`).
+- Visual (`airscene3.tsx` KONVOI): kamera numpang truk ekor kolom Soviet. Satu Kette Ju 87 D-5 tukik landai 30° dari 470 m, lepas SC 250 di ±110 m, lewat di atas kepala. Bom menghantam kepala kolom (±160 m di depan) **1,50 dtk** setelah pesawat #1 lewat. Jeda antar-ledakan acak berbenih: **0,89 dtk** dan **1,25 dtk**. Jarak lateral dinamis (makin dekat makin besar).
+- Audio (`lab/audio/pov.py`):
+  - mesin Stuka khusus = eng_b pada pitch asli (~71 Hz lintas-bilah), dihaluskan + derau bernada (harmonik 1–4 + rengekan baling-baling);
+  - whoosh lewat kepala, gema tertinggal (pantulan pohon 0,35 dtk, ekor ±1,6 dtk);
+  - filter gelap di semua bunyi: bass +3 dB, treble −5 dB, LP 6,5 kHz, saturasi, reverb gelap, drone detik kecil 55/58,3 Hz + sub 38 Hz sampai bom pertama, "telinga budek" LP 700 Hz ±1,8 dtk.
+- Kemiripan timbre mesin dipoles vs eng_b ref (LTAS/MEL/F0):
+
+  | Versi | LTAS | MEL | F0 |
+  |---|---|---|---|
+  | Mentah | 0,962 | 0,928 | 1,00 |
+  | Dipoles 0,35 | 0,963 | 0,928 | 1,00 |
+
+  ENV tidak dipakai karena loop sengaja diratakan.
+- QC: konvoi −13,3 LUFS / −2,0 dBFS; trailer −13,8 LUFS / −1,5 dBFS.
+- Pakai: `python3 lab/audio/pov.py SCENE.json VIDEO_SENYAP.mp4 OUTDIR NAMA` (`pov.py score REF_DIR` untuk skor mesin).

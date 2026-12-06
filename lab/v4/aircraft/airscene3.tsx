@@ -20,7 +20,7 @@ import { RealDefs, RealGround, Foreground, Vehicle, Shadow } from "../fx/real";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 
 const FPS = 30, D2R = Math.PI / 180, F = (n: number) => Math.round(n * 10) / 10;
-export const MODE = ((globalThis as any).process?.env?.AIR3 || "staffel") as "konvoi" | "staffel";
+export const MODE = ((globalThis as any).process?.env?.AIR3 || "staffel") as "konvoi" | "konvoi_il2" | "staffel";
 const ease = (k: number) => { const x = Math.max(0, Math.min(1, k)); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const FN = 1256;   // lensa normal (±35 mm): FOV horizontal ±54°
@@ -45,8 +45,8 @@ const fbm = (x: number, sd: number) => pn(x, sd) * 0.65 + pn(x * 2.3, sd + 11) *
 /** getaran kamera genggam (px) — Perlin, bukan sinus */
 const hand = (t: number, a: number) => [a * 2.2 * fbm(t * 1.6, 3), a * 2.2 * fbm(t * 1.4, 41)];
 
-// ═════════ KONVOI (Il-2) ═════════
-const KONVOI = (): Sc => {
+// ═════════ KONVOI lama (Il-2), AIR3=konvoi_il2 ═════════
+const KONVOI_IL2 = (): Sc => {
   const v = 92, lead: Seg[] = [{ d: 1, v }, { d: 1, v, turn: -22 }, { d: 5.6, v }, { d: 1.6, v, turn: 13.6 }, { d: 1.8, v }, { d: 2, v, turn: 12 }, { d: 5, v }];
   const P1 = fly(-150, 252, 0, lead), P2 = fly(-215, 286, 0, lead);
   const rk = (P: St[], t: number, tx: number) => { const s = at(P, t), d = Math.hypot(tx - s.x, s.y); return { t: t + d / 380, kind: "rocket" as const, x: tx, y: 0, x0: s.x, y0: s.y - 0.6 }; };
@@ -68,6 +68,54 @@ const KONVOI = (): Sc => {
     bursts: [{ who: "0", t0: 5.2, t1: 6.0, rate: 9, to: [668, 0], v: 880, cal: "23" }, { who: "1", t0: 7.0, t1: 7.8, rate: 9, to: [757, 0], v: 880, cal: "23" },
       { who: "flak", from: [668, 1.6], t0: 3.6, t1: 6.3, rate: 4.5, target: "0", miss: [14, 8], v: 900, cal: "20" }],
     title: "Il-2 menyergap konvoi Opel Blitz", note: "skala nyata · Il-2 11,6 m : Opel Blitz 6,0 m" };
+};
+
+// ═════════ KONVOI v2: POV musuh (arahan Nanda 6 Des 2026) ═════════
+// Kamera di darat, ikut kolom truk Soviet. 3 Ju 87 D-5 (satu Kette) datang dari belakang dengan tukikan landai 30°,
+// lepas bom rendah (±110 m), melesat di atas kepala kamera, lalu bom menghantam kepala kolom ±1,5 dtk setelah pesawat #1 lewat.
+// Jarak antar-ledakan acak (benih tetap): satu 0,3–0,9 dtk, satu 1,1–1,6 dtk. Fisika: bom terbang searah pesawat & sedikit
+// tertinggal, jadi titik jatuh ±160 m di depan kamera (kamera di ekor kolom, bom di kepala kolom).
+const KONVOI = (): Sc => {
+  const REL = 110, seg0: Seg[] = [{ d: 2.0, v: 100 }, { d: 1.0, v: 112, turn: -30 }];
+  const P0a = fly(0, 470, 0, [...seg0, { d: 30, v: 130 }]), rel = tWhen(P0a, (s) => s.y <= REL, 2.5);
+  const segs: Seg[] = [...seg0, { d: rel - 3.0 + 0.25, v: 130 }, { d: 1.2, v: 128, turn: 25 }, { d: 2.2, v: 132 }, { d: 3, v: 134, turn: 3 }, { d: 20, v: 136, turn: 0.6 }];
+  const b0 = bombPath(fly(0, 470, 0, segs), rel), tImp0 = rel + b0.ti, xImp0 = b0.x(b0.ti);
+  // jadwal: pesawat #1 tepat di atas kamera 1,5 dtk sebelum ledakan pertama
+  const r1 = hash(61.7), r2 = hash(19.3), gs = r1 < 0.5 ? [0.3 + 0.6 * r2, 1.1 + 0.5 * r1] : [1.1 + 0.5 * r2, 0.3 + 0.6 * r1];
+  const dly = [0, gs[0], gs[0] + gs[1]], dxs = [0, 17, -13], lats = [-46, -30, -60];
+  const T0 = 4.0;   // geser waktu supaya ada ±4 dtk "tenang/incoming" di awal
+  const Ps = dly.map((d, k) => fly(-100 * (d + T0) + dxs[k], 470, 0, [{ d: d + T0, v: 100 }, ...segs]));   // jeda = segmen datar lebih panjang (bukan geser x)
+  const tImp = dly.map((d) => tImp0 + d + T0), xImp = dxs.map((dx) => xImp0 + dx);
+  const tPass = tImp[0] - 1.5, xc = at(Ps[0], tPass).x;   // posisi kamera (ekor kolom)
+  // kolom truk: 6 Opel/ZiS bergerak 7 m/s, berhenti saat bom pertama; truk dekat titik jatuh hancur
+  const vx = 7, road = [xImp0 - 30, xImp0 - 8, xImp0 + 14, xImp0 + 36, xc + 26, xc + 6];
+  const gnd: Gu[] = [{ v: "flak38", x: xc - 14, aimAt: "0" }, ...road.map((x, k) => { const hit = xImp.findIndex((xi) => Math.abs(xi - x) < 9);
+    return { v: (k % 2 ? "zis5" : "opel") as Gu["v"], x: x - vx * tImp[0], vx, stop: tImp[0], dead: hit >= 0 ? tImp[hit] : undefined }; })];
+  // jarak lateral dinamis: Kette datang dari kejauhan (lat besar = jauh di belakang bidang subjek) menuju atas kepala (lat negatif)
+  const latK = (k: number) => (t: number) => { const u = tPass + dly[k] - t; return u > 0 ? lats[k] + 650 * Math.pow(Math.min(u, 8) / 6, 1.3) : lats[k] - 4 * u; };
+  const carry = (t: number) => -vx * Math.max(0, tImp[0] - t);   // kamera menumpang truk ekor kolom
+  const yPass = at(Ps[0], tPass).y;
+  const cam = (t: number): Cam => {
+    // 1) tenang: dari truk ekor kolom memandang ke depan, deru mesin mendekat dari belakang (belum terlihat)
+    if (t < T0 + 1.6) return { cx: xc + 24 + carry(t), cy: 1.8, S: 30, hz: 480, shot: "POV kolom: tenang, deru mendekat", hand: 1.0 };
+    // 2) menoleh ke belakang & menengadah: Kette menukik landai ke arah kita, makin besar
+    if (t < tPass - 0.9) { const k = ease((t - T0 - 1.6) / 0.45), z = ease((t - T0 - 2) / (tPass - T0 - 3)), S = lerp(30, lerp(2.0, 3.4, z), k), f = 2200;
+      // ikuti pesawat #1 (menengadah: cakrawala turun keluar bingkai selama pesawat tinggi, kembali saat pesawat makin rendah)
+      const tt = t - 0.25, p = at(Ps[0], tt), zz = Math.max(0.15, (f / S + latK(0)(tt)) / (f / S)), hzT = Math.max(590, 300 + (p.y - 1.8) * S / zz);
+      return { cx: lerp(xc + 24 + carry(t), p.x - 40, k), cy: 1.8, S, f, hz: lerp(480, hzT, k), shot: "menoleh: 3 Stuka menukik ke arah kita", hand: 1.4 + 1.2 * z, blur: [14 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - T0 - 1.6) / 0.45))), 0] }; }
+    // 3) melesat di atas kepala: kamera menengadah penuh (cakrawala di bawah bingkai), pesawat lewat kiri ke kanan
+    if (t < tPass + 1.2) { const k = ease((t - tPass + 0.9) / 2.1); return { cx: xc - 30 + 70 * k + carry(t), cy: yPass - 20, S: 6, f: 900, hz: 700, shot: "melesat di atas kepala", hand: 2.8, blur: [5 * Math.sin(Math.PI * k), 0] }; }
+    // 4) whip-pan ke kepala kolom: ledakan beruntun
+    const mid = (xImp[1] + xImp[2]) / 2 + 2;
+    if (t < tImp[2] + 2.2) { const q = Math.min(1, (t - tPass - 1.2) / 0.3), k = ease(q); return { cx: lerp(xc + 60, mid, k), cy: lerp(yPass - 20, 2.5, k), S: lerp(6, 11, k), f: lerp(900, 1000, k), hz: lerp(700, 470, k), shot: "kepala kolom dihantam", hand: 2.0, blur: [24 * Math.sin(Math.PI * q), 0] }; }
+    // 5) sisa: asap & bangkai truk, deru Kette tertinggal di kejauhan
+    const k = ease((t - tImp[2] - 2.2) / 4); return { cx: mid + 6 * k, cy: 2.2, S: lerp(11, 8, k), f: 1000, hz: 480, shot: "sisa: deru tertinggal", hand: 1.2 };
+  };
+  const actors: Actor[] = Ps.map((P, k) => ({ id: "ju87d5", P, lat: latK(k), siren: true, gear: 1, brakes: [T0 + 1.4 + dly[k], rel + T0 + dly[k] + 0.8] as [number, number], trap: rel + T0 + dly[k], rpm: 1500 }));
+  return { dur: Math.ceil(tImp[2] + 7), actors, gnd, evs: [], cam,
+    bombs: Ps.map((_, k) => ({ who: String(k), t: rel + T0 + dly[k], kg: 250 })),
+    bursts: [{ who: "flak", from: [xc - 14, 1.6], t0: T0 + 2.2, t1: tImp[0] + 1.0, rate: 4.5, target: "0", miss: [18, 10], v: 900, cal: "20" }],
+    title: "POV kolom Soviet: Kette Ju 87 menyerang", note: `jeda ledakan ${gs[0].toFixed(2)} / ${gs[1].toFixed(2)} dtk · lewat-ke-ledakan 1,50 dtk · lepas ±${REL} m, tukik 30°` };
 };
 
 // ═════════ STAFFEL Ju 87 ═════════
@@ -149,7 +197,7 @@ const STAFFEL = (): Sc => {
     note: `skala nyata · giliran ${(K[1].roll - K[0].roll).toFixed(1)}/${(K[2].roll - K[1].roll).toFixed(1)} dtk · tukik #1 ${72}° #2 ${Math.round((K[1] as any).th)}° #3 ${Math.round((K[2] as any).th)}° · lepas ±650 m · Kette 2–4 dipadatkan` };
 };
 
-export const SC: Sc = MODE === "konvoi" ? KONVOI() : STAFFEL();
+export const SC: Sc = MODE === "konvoi" ? KONVOI() : MODE === "konvoi_il2" ? KONVOI_IL2() : STAFFEL();
 const sp = (id: string) => PLANES.find((p) => p.id === id)!;
 for (const b of SC.bombs) { const p = bombPath(SC.actors[+b.who].P, b.t); b.ti = p.ti; b.tx = p.x(p.ti); }
 const gx = (g: Gu, t: number) => g.x + (g.vx ?? 0) * Math.min(t, g.stop ?? 1e9, g.dead ?? 1e9);

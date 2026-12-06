@@ -24,6 +24,7 @@ from air2 import ENG, up, CR, C, siren_src as _unused  # noqa: F401  (ENG/up/CR/
 from mixer import _w
 
 SR = S.SR
+ENGINE_BY_ID = {}   # id pesawat -> fungsi(n, ratio, seed) pengganti mesin umum (dipakai pov.py: Stuka = eng_b dipoles)
 
 
 def geometry(tr, depth):
@@ -47,8 +48,8 @@ def engine_src(tr, n, seed, v):
     wind = S.bp(g.standard_normal(n), 250, 2200) * np.clip(vv / 150, 0, 1.3) ** 3 * 0.9       # raungan angin saat menukik
     body = tone + noise + sub + pop
     if os.environ.get("ENGINE_OLD") != "1":                                                   # karakter Jumo 211 referensi, pitch per tipe
-        ratio = f_prop / engine_ref.JUMO_BPF
-        ref = engine_ref.engine(n, ratio, seed); body = ref * np.sqrt(np.mean(body ** 2))       # level sama dengan versi lama
+        ratio = f_prop / engine_ref.JUMO_BPF; fn = ENGINE_BY_ID.get(tr["id"])
+        ref = fn(n, ratio, seed) if fn else engine_ref.engine(n, ratio, seed); body = ref * np.sqrt(np.mean(body ** 2))       # level sama dengan versi lama
     return body + wind
 
 
@@ -87,16 +88,12 @@ def load_wav(path, n):
     x = np.frombuffer(raw, np.float32).astype(float).reshape(-1, 2).T; y = np.zeros((2, n)); m = min(n, x.shape[1]); y[:, :m] = x[:, :m]; return y
 
 
-def main():
-    args = sys.argv[1:]; stuka = None
-    if "--stuka" in args: i = args.index("--stuka"); stuka = args[i + 1]; del args[i:i + 2]
-    vl = None
-    if "--vl" in args: i = args.index("--vl"); vl = args[i + 1]; del args[i:i + 2]
-    sc = json.load(open(args[0])); video, OUT, NAME = args[1], args[2], args[3]; os.makedirs(OUT, exist_ok=True)
+def build(sc, stuka=None, vl=None, track_bus=None):
+    """seluruh lapisan adegan -> out (2, n). track_bus: array (2, n) terpisah untuk mesin/sirene pesawat (dipakai pov.py)."""
     D = sc["dur"]; n = int(D * SR); out = np.zeros((2, n)); depth = float(sc["depth"]); camx, camy = sc["camx"], sc["camy"]
     camd = sc.get("camd") or [depth] * len(camx)
-    ju = np.zeros((2, n)) if stuka else out
-    for k, tr in enumerate(sc["tracks"]): render_track(ju if tr["id"] == "ju87d5" else out, tr, n, depth, k + 1)
+    ju = np.zeros((2, n)) if stuka else (out if track_bus is None else track_bus)
+    for k, tr in enumerate(sc["tracks"]): render_track(ju if tr["id"] == "ju87d5" else (out if track_bus is None else track_bus), tr, n, depth, k + 1)
     if stuka:                                                                   # ganti Ju 87 internal dengan StukaAudioEngine, RMS disamakan
         st = load_wav(stuka, n); g = np.sqrt((ju ** 2).mean() / max((st ** 2).mean(), 1e-12)); out += st * g
         print(f"stuka WAV dipakai, gain {g:.3f}")
@@ -136,6 +133,16 @@ def main():
     if vl:                                                                      # VL (lab/audio/vl.py): radio pilot ±setara RMS adegan, kru darat sudah -18 dB di dalam file
         v = load_wav(vl, n); act = np.abs(v).max(0) > 0.02 * np.abs(v).max()
         g = 1.1 * np.sqrt((out ** 2).mean()) / max(np.sqrt((v[:, act] ** 2).mean()), 1e-9); out += v * g; print(f"VL dipakai, gain {g:.3f}")
+    return out
+
+
+def main():
+    args = sys.argv[1:]; stuka = None
+    if "--stuka" in args: i = args.index("--stuka"); stuka = args[i + 1]; del args[i:i + 2]
+    vl = None
+    if "--vl" in args: i = args.index("--vl"); vl = args[i + 1]; del args[i:i + 2]
+    sc = json.load(open(args[0])); video, OUT, NAME = args[1], args[2], args[3]; os.makedirs(OUT, exist_ok=True)
+    D = sc["dur"]; out = build(sc, stuka, vl)
     wav = f"{OUT}/{NAME}_air.wav"; out = out / (np.abs(out).max() + 1e-9) * 0.9
     _w(wav, out)
     demo = {"dur": D, "audio": [{"file": os.path.abspath(wav), "stereo": True, "bus": "weapon", "t": 0}], "no_battle_far": sc["env"] == "above"}

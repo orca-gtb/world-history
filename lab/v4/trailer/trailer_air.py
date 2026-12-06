@@ -15,8 +15,10 @@ CUTS = [CARD("EASTERN FRONT", 1.6),
         (ST, 20.2, 1.9),  # tukik, sirene dive v2 mendekati puncak (bersambung ke garpu bom)
         (ST, 22.3, 2.2),  # garpu bom + pull-out
         (ST, 26.6, 2.0),  # T-34 kena
-        (KV, 4.6, 2.6),   # Il-2 menembak
-        (KV, 7.6, 2.4),   # konvoi Opel tepi jalan
+        CARD("NOW YOU ARE THE TARGET.", 1.4),
+        (KV, 9.6, 2.0),   # POV kolom Soviet: Kette menukik ke arah kita
+        (KV, 11.3, 1.9),  # melesat di atas kepala
+        (KV, 13.3, 2.9),  # bom beruntun di kepala kolom (jeda acak)
         (ST, 30.4, 2.8),  # bom #2 #3
         (ST, 37.0, 2.2),  # kabur rendah
         (ST, 52.0, 3.2),  # kumpul ulang V
