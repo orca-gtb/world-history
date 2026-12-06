@@ -435,3 +435,10 @@ Koreksi Nanda: tanah latar terlalu kosong, adegan AA kurang berkesan, formasi St
   5. kamera mengejar tiap ledakan;
   6. sisa pos terbakar.
 - QC: konvoi −14,3 LUFS / −2,0 dBFS; trailer −13,9 / −1,5.
+
+### AA satu tembakan (6 Des 2026, lab/audio/aa_single.py)
+- Permintaan Nanda: 1 tembakan saja (bukan rentetan): boom berat (vierling_hist, aa1) dan boom ringan (vierling_game, aa2). Rentetan dibuat SETELAH dua tembakan ini disetujui.
+- Referensi tidak punya tembakan terisolasi (jeda terpanjang 0,1 dtk). Dekonvolusi v1 gagal (h datar). Cetakan lama aa_grain ternyata tanpa serangan (datar ±120 ms).
+- v3 = boom parametrik 4 pita (0-250, 250-1k, 1k-4k, 4k+), dicocokkan dengan pencarian acak pada skor3 (LTAS, SHAPE, ATTACK, AMPDIST, BERAT) dengan tembakan diletakkan di onset referensi. Hanya angka disimpan (aa_single_params.json); audio referensi tidak di-commit.
+- Skor: ringan 89,9 (indeks berat 0,77 = ref 0,77). Berat 68,4 (indeks berat 0,53 vs ref 0,08: masih terlalu ringan, karena "berat" di referensi sebagian berasal dari bass yang terus menyala di rentetan).
+- Hasil WAV/MP3 di scratchpad (aa_single/), tidak di-commit.
