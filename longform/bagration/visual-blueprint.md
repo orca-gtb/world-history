@@ -41,6 +41,16 @@ layar = (W/2 + u − panU, H/2 + v − panV)
 | Vilnius | 54,69 | 25,28 | 13 Jul (Babak 5) |
 
 ### 1.3 Garis depan per keyframe (**skematis**, status K; cocokkan dengan peta Glantz & House/Zaloga sebelum render final)
+
+**Cek Q1 (6 Des 2026, Wikipedia "Operation Bagration", raw wikitext, bagian Vitebsk–Orsha, Mogilev, Bobruisk):** F0 di `isomap.tsx` cocok dengan deskripsi teks di resolusi peta skematis:
+| Titik uji | Deskripsi sumber | F0 kita | Hasil |
+|---|---|---|---|
+| Vitebsk | front membentuk salient mengelilingi Vitebsk, rawa di utara | busur 26–42 km di timur kota (55,35/30,6 → 55,1/30,85) | cocok |
+| Orsha | sektor di utara jalan Moskow–Minsk, dipegang 4th Army | ±40 km timur Orsha (54,55/31,05) | cocok |
+| Mogilev | 4th Army di ujung tonjolan, jembatan dangkal di timur Dnieper | ±40 km timur Mogilev (53,95/30,95) | cocok |
+| Rogachev | serangan Soviet 3rd Army **dari** Rogachev (kota di pihak Soviet) | garis lewat 53,05/29,93, Rogachev (30,05) di sisi timur | cocok |
+| Parichi | serangan kelompok 65th/28th Army dari arah Parichi | garis lewat 52,65/29,6 → 52,45/29,2 | cocok (skematis) |
+Status tetap **K** (sumber sekunder, teks bukan peta). Peta Commons `Operation bagration overview 22 june 1944 to 29 august 1944 ru.png` belum terbaca karena rate-limit Commons; lisensi belum dicek, hanya acuan.
 | Key | Tanggal | Garis depan / kejadian | Animasi |
 |---|---|---|---|
 | F0 | 22 Jun | Garis "balkon": (55,6/29,6) → timur Vitebsk (55,2/30,6) → timur Orsha (54,5/30,9) → timur Mogilev (53,9/30,7) → Rogachev (53,1/30,2) → Zhlobin (52,9/30,1) → rawa (52,4/29,4) | garis abu tebal 4 px, bergetar halus (noise 0,5 px) = tegang |

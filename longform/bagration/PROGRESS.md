@@ -15,8 +15,17 @@ Aturan: fakta bersumber (status V/K/I seperti `research/bagration-part1-script.m
 
 ## Fase 2 (perintah Nanda 6 Des 2026: kerjakan terus sampai limit; trigger 00.01 tetap aktif)
 Kalau sesi terhenti, lanjut dari item pertama yang belum dicentang.
-- [ ] Q1 (tertunda: Wikimedia rate-limit 429 pada 6 Des pagi; coba lagi nanti, cukup 1 permintaan thumbnail) — update 6 Des siang: pencarian lolos, kandidat peta di Commons: `Operation bagration overview 22 june 1944 to 29 august 1944 ru.png`, `Operation bagration battle wizebsk 1944 june 22-27.png`, `Operation bagration-bobruisk operation-june 24-27 1944.png`, `Operation bagration minsk pocket 1944 june 29-july 03.png`; permintaan imageinfo kedua kena 429 lagi. Lisensi belum dicek; peta ini hanya acuan, tidak masuk video. Cocokkan garis depan F0 (22 Jun) dengan sumber peta → update `visual-blueprint.md` §1.3
+- [x] Q1 (selesai via teks Wikipedia, lihat blueprint §1.3; sebelumnya tertunda: Wikimedia rate-limit 429 pada 6 Des pagi; coba lagi nanti, cukup 1 permintaan thumbnail) — update 6 Des siang: pencarian lolos, kandidat peta di Commons: `Operation bagration overview 22 june 1944 to 29 august 1944 ru.png`, `Operation bagration battle wizebsk 1944 june 22-27.png`, `Operation bagration-bobruisk operation-june 24-27 1944.png`, `Operation bagration minsk pocket 1944 june 29-july 03.png`; permintaan imageinfo kedua kena 429 lagi. Lisensi belum dicek; peta ini hanya acuan, tidak masuk video. Cocokkan garis depan F0 (22 Jun) dengan sumber peta → update `visual-blueprint.md` §1.3
 - [x] Q2 Bangun `lab/v4/map/isomap.tsx` + renderer still/demo (F0–F4)
 - [x] Q3 Lanjutkan isomap F5–F11 + guncangan gempuran + render video peta
 - [x] Q4 Layer SVG latar baru: `lab/v4/scenes/bagsc.tsx` (SC-04 lini meriam, SC-07 kantong Bobruisk Dutch angle 17°, SC-09 kontras skala), 3 video bisu 10 dtk di `lab/v4/out/scenes/<sc>/`
 - [ ] Q5 Laporan ke Nanda
+
+## Fase 3 (perintah Nanda 6 Des 2026 sore: lanjut sampai limit; trigger 00.01 tetap)
+Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25%, E rakit 0%). VO/cue butuh keputusan kredit Nanda.
+- [x] R1 SC-07 rapikan (v2: jalan berkelok, bangkai sampai 11 m dari as jalan; v1 disimpan): bangkai menyebar, ada yang dekat kamera
+- [x] R2 SC-01 rel hutan malam: partisan siluet bertopi + sumbu menyala, 3 ledakan jauh (t 2,0/5,0/7,8) di balik pinus 3 lapis
+- [x] R3 SC-08b tepi Berezina: jembatan kayu darurat, truk + kereta kuda + pejalan kaki merayap ke barat, pantulan air, kabut sungai (overlay sketsa 1812 tidak dibuat: butuh gambar berlisensi)
+- [ ] R4 SC-06 rawa Pripyat (kabut, jalan balok kayu)
+- [x] R5 Q1 via skill wikipedia:fetch: F0 cocok di 5 titik uji, tidak perlu ubah peta
+- [ ] R6 Laporan ke Nanda
