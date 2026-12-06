@@ -486,3 +486,12 @@ Koreksi Nanda: boom berat v3 (vierling 20 mm) kurang berat, tidak intimidatif. A
 
 ## Peta isometrik Bagration (6 Des 2026)
 `node lab/v4/map/isomap.mjs --still 0,12.8` atau `--demo --part k/N` + `--encode` → `lab/v4/out/map/isomap_silent.mp4` (44 dtk). Spesifikasi: `longform/bagration/visual-blueprint.md` §1. Garis depan skematis (status K) sampai Q1 dicocokkan dengan peta operasional.
+
+## Adegan 2.5D Bagration SC-04 / SC-07 / SC-09 (6 Des 2026) — `lab/v4/scenes/bagsc.tsx`
+`BSC=sc04|sc07|sc09 node lab/v4/scenes/bagsc.mjs --still 1.5,6` atau `--demo --part k/N` lalu `--encode` → `lab/v4/out/scenes/<sc>/<sc>_silent.mp4` (10 dtk, 30 fps, bisu).
+| Adegan | Isi | Catatan jujur |
+|---|---|---|
+| SC-04 | 15 M-30 telefoto (f 1800), terdekat besar di kiri, baris menyusut ke cakrawala; 3 gelombang salvo kiri→kanan; kilatan baterai jauh; kru tanpa senapan (pengisi jongkok + pembawa peluru) | asap masih "bola" di meriam jauh (blur ikut skala) |
+| SC-07 | jalan pinggir hutan penuh 44 bangkai (Opel/ZiS-5, leFH 18/sFH 18 tertinggal, kereta kuda), kolom asap, Il-2 melintas rendah t 4,6–7,4; Dutch angle 0→17° (0,3–1,2 dtk) | bangkai menumpuk di tengah (jalan lurus ke kedalaman) |
+| SC-09 | satu prajurit Jerman siluet FG (tangan kosong) vs 2 lajur T-34-85 menyusut ke cakrawala, matahari rendah, debu | prajurit ±37% tinggi frame (blueprint minta 55%); T-34-85 = siluet sederhana proporsi nyata |
+Bug yang diperbaiki: `style transformOrigin` + atribut `transform` dobel memutar layer Dutch (sudut putih terbuka) → kini translate-rotate-scale-translate.

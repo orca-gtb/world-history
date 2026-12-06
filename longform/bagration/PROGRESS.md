@@ -15,8 +15,8 @@ Aturan: fakta bersumber (status V/K/I seperti `research/bagration-part1-script.m
 
 ## Fase 2 (perintah Nanda 6 Des 2026: kerjakan terus sampai limit; trigger 00.01 tetap aktif)
 Kalau sesi terhenti, lanjut dari item pertama yang belum dicentang.
-- [ ] Q1 (tertunda: Wikimedia rate-limit 429 pada 6 Des pagi; coba lagi nanti, cukup 1 permintaan thumbnail) Cocokkan garis depan F0 (22 Jun) dengan sumber peta → update `visual-blueprint.md` §1.3
+- [ ] Q1 (tertunda: Wikimedia rate-limit 429 pada 6 Des pagi; coba lagi nanti, cukup 1 permintaan thumbnail) — update 6 Des siang: pencarian lolos, kandidat peta di Commons: `Operation bagration overview 22 june 1944 to 29 august 1944 ru.png`, `Operation bagration battle wizebsk 1944 june 22-27.png`, `Operation bagration-bobruisk operation-june 24-27 1944.png`, `Operation bagration minsk pocket 1944 june 29-july 03.png`; permintaan imageinfo kedua kena 429 lagi. Lisensi belum dicek; peta ini hanya acuan, tidak masuk video. Cocokkan garis depan F0 (22 Jun) dengan sumber peta → update `visual-blueprint.md` §1.3
 - [x] Q2 Bangun `lab/v4/map/isomap.tsx` + renderer still/demo (F0–F4)
 - [x] Q3 Lanjutkan isomap F5–F11 + guncangan gempuran + render video peta
-- [ ] Q4 Layer SVG latar baru (prioritas: SC-04 lini meriam, SC-07 kantong Bobruisk Dutch angle, SC-09 kontras skala)
+- [x] Q4 Layer SVG latar baru: `lab/v4/scenes/bagsc.tsx` (SC-04 lini meriam, SC-07 kantong Bobruisk Dutch angle 17°, SC-09 kontras skala), 3 video bisu 10 dtk di `lab/v4/out/scenes/<sc>/`
 - [ ] Q5 Laporan ke Nanda
