@@ -37,7 +37,7 @@ const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
 const LibVeh = ({ id, dist = 0 }: { id: string; dist?: number }) => { const v = VEHICLES.find((x) => x.id === id)!; setWheelDist(dist / 0.02); const n = <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; setWheelDist(0); return n; };
 
-export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10";
+export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10" | "p2d";
 export const SCENE = { dur: 10, fps: 30 };
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -379,6 +379,63 @@ const T3485 = ({ col = "#1a1b15" }: { col?: string }) => <g fill={col}>
   <path d="M-1.65,-1.6 L-1.75,-2.2 L-1.45,-2.62 L0.95,-2.72 L1.5,-2.35 L1.6,-1.6 Z" />
   <path d="M1.45,-2.18 L5.1,-2.12 L5.1,-2.0 L1.45,-1.98 Z" /><rect x={-1.0} y={-2.86} width={0.6} height={0.18} rx={0.06} />
 </g>;
+// P2D — pilot gaya 2D murni (spec Nanda 7 Des 2026): tanpa proyeksi perspektif. Multiplane 4 lapis (skala tetap, paralaks beda),
+// garis tegas + bayangan blok, palet terbatas flat, efek digerakkan "on twos" (12 fps), unit terukur pack v3 (T-34) + fleet (StuG).
+const PAL = { ink: "#14110d", sky1: "#3a2a24", sky2: "#7a3b22", sky3: "#c4642e", forest: "#231d17", mud: "#4f3f2c", mud2: "#3b2f21", olive: "#45492b", olive2: "#353921", feld: "#5b5f55", fire: "#f2a03a", fire2: "#ffd77a", smoke1: "#2a2622", smoke2: "#45403a" };
+const TONE2D = { body: PAL.olive2, side: PAL.olive, gear: "#201f16", tyre: "#141310", hi: "#6b6f45", link: "#2a291e" };
+function p2d(t: number) {
+  const tw = Math.floor(t * 12) / 12;                         // waktu "on twos" untuk FX & sekunder
+  const GY = 540, lights: Light[] = [];
+  // tank: maju, melambat (ease-out), berhenti t 3,6; tembak t 4,5 dan 7,6
+  const stopT = 3.6, xT = (u: number) => u < stopT ? 0.75 * (u * 260 - 130 * u * u / stopT) : 0.75 * (stopT * 130);
+  const camX = xT(t) * 0.85;
+  const shots = [4.5, 7.6], lastShot = shots.filter((s0) => t >= s0).pop();
+  const a = lastShot === undefined ? 99 : t - lastShot;
+  const rec = a < 0.1 ? 34 * (a / 0.1) : a < 0.7 ? 34 * (1 - sm((a - 0.1) / 0.6)) : 0;                 // laras mundur 3 frame, kembali ease-out
+  const pitch = a < 1.6 ? -2.2 * Math.exp(-3.2 * a) * Math.cos(9 * a) : 0;                              // hentak + pantul teredam (derajat)
+  const geo = { ...T34G, barrel: T34G.barrel.map(([x, y]) => [x - rec, y] as [number, number]), mantlet: T34G.mantlet };
+  const px = 0.62, tankX = 380 + xT(t) - camX, s = xT(t) / 0.75 * 100 / 0.62 * 0.0062;
+  const rearX = tankX - 290 * px;                              // poros hentak = titik kontak rantai belakang
+  const L = (k: number) => -camX * k;                           // offset paralaks per lapis
+  // L4 latar jauh: langit terbakar flat 3 pita + garis hutan bergerigi (0,1)
+  const forest = (y0: number, amp: number, seed: number, k: number, col: string) => { let d = `M${F(-60 + (L(k) % 40))},${H}`; for (let x = -60; x <= W + 60; x += 14) { const h = amp * (0.55 + 0.45 * hash(Math.floor((x - L(k)) / 14) * 7 + seed)); d += ` L${F(x + (L(k) % 14))},${F(y0 - h)} L${F(x + 7 + (L(k) % 14))},${F(y0 - h * 0.35)}`; } return <path d={d + ` L${W + 60},${H} Z`} fill={col} />; };
+  // L3 asap tangan: gumpalan berstrata 2 nada + garis tinta, "mendidih" tiap 2 frame
+  const smoke = (x0: number, y0: number, n: number, seed: number) => Array.from({ length: n }, (_, i) => { const u = ((tw * 0.11 + i / n) % 1), x = x0 + 60 * Math.sin(i * 2.1 + seed) * u + 90 * u, y = y0 - 420 * u, r = 26 + 70 * u + 6 * hash(Math.floor(tw * 12) + i);
+    return <g key={i}><circle cx={F(x)} cy={F(y)} r={F(r + 3)} fill={PAL.ink} /><circle cx={F(x)} cy={F(y)} r={F(r)} fill={i % 3 ? PAL.smoke1 : PAL.smoke2} /><circle cx={F(x - r * 0.3)} cy={F(y - r * 0.3)} r={F(r * 0.45)} fill={PAL.smoke2} /></g>; }).reverse();
+  // efek tembakan: kilat flat 2 frame, cincin asap moncong, debu dari rantai
+  const muz = geo.muzzle, mX = tankX + (muz[0] - rec) * px, mY = GY - muz[1] * px;
+  const fx: React.ReactNode[] = [];
+  if (a < 0.17) { lights.push({ x: mX, y: mY, r: 520, i: 1 }); fx.push(<g key="mf" transform={`translate(${F(mX)},${F(mY)})`}><path d="M0,-34 L70,-12 L150,0 L70,12 L0,34 L22,0 Z" fill={PAL.ink} transform="scale(1.06)" /><path d="M0,-30 L66,-10 L140,0 L66,10 L0,30 L20,0 Z" fill={PAL.fire} /><path d="M0,-14 L40,-4 L86,0 L40,4 L0,14 Z" fill={PAL.fire2} /></g>); }
+  if (a < 2.4) { const k = Math.floor(a * 12) / 12; for (let i = 0; i < 7; i++) { const u = k / 2.4, r = 18 + 90 * u * (0.6 + 0.4 * hash(i)), x = mX + 40 + 120 * u * (0.5 + hash(i * 3)) , y = mY - 20 * i * u - 10 * hash(i);
+      fx.push(<g key={"ms" + i} opacity={F(1 - u)}><circle cx={F(x)} cy={F(y)} r={F(r + 3)} fill={PAL.ink} /><circle cx={F(x)} cy={F(y)} r={F(r)} fill="#6e665a" /></g>); }
+    for (let i = 0; i < 16; i++) { const u = Math.min(1, Math.floor(a * 12) / 12 / 0.9), dir = hash(i * 5) < 0.5 ? -1 : 1, x = tankX + (-260 + 540 * hash(i)) * px + dir * 120 * u, y = GY - 140 * u * (1 - u) * (0.6 + hash(i * 7)) * 1.6;
+      if (u < 1) fx.push(<rect key={"d" + i} x={F(x)} y={F(y)} width={F(6 + 6 * hash(i))} height={F(5 + 5 * hash(i * 2))} fill={i % 2 ? PAL.mud : PAL.ink} transform={`rotate(${F(400 * u * dir)} ${F(x)} ${F(y)})`} />); } }
+  // StuG hancur di lapis tengah (aset fleet riset), terbakar
+  const wreckX = 900 + L(0.55);
+  const shake = a < 0.4 ? (1 - a / 0.4) * 5 * (Math.floor(a * 24) % 2 ? 1 : -1) : 0;
+  return { lights, T: a < 0.3 ? 1 - a / 0.3 : 0, soot: 0, body: <g transform={`translate(${F(shake + W / 2)},${H / 2}) scale(1.02) translate(${-W / 2},${-H / 2})`}>
+    <rect width={W} height={H} fill={PAL.sky1} /><rect y={150} width={W} height={200} fill={PAL.sky2} /><rect y={300} width={W} height={140} fill={PAL.sky3} />
+    {forest(470, 70, 3, 0.1, "#1d1813")}
+    {forest(500, 46, 9, 0.25, PAL.forest)}
+    <rect y={490} width={W} height={H - 490} fill={PAL.mud2} />
+    {/* L3: bangkai StuG + asap */}
+    {smoke(wreckX + 10, 460, 14, 2)}
+    <g transform={`translate(${F(wreckX)},${504}) scale(0.3)`} filter="url(#ink2d)"><g filter="url(#burnt2d)"><FleetVehicle S={STUG3G} px={0.3} /></g></g>
+    {[0, 1, 2].map((i) => <path key={"fl" + i} d={`M${F(wreckX + 20 + i * 26)},500 q${8 + 4 * hash(Math.floor(tw * 12) + i)},-${30 + 20 * hash(Math.floor(tw * 12) * 3 + i)} 18,0 Z`} fill={i % 2 ? PAL.fire : PAL.fire2} stroke={PAL.ink} strokeWidth={2} />)}
+    {/* L2: bidang aksi */}
+    <rect y={GY} width={W} height={H - GY} fill={PAL.mud} />
+    <path d={`M0,${GY} ${Array.from({ length: 40 }, (_, i) => `L${F(i * 34 + (L(1) % 34))},${F(GY + 4 * hash(i * 3))}`).join(" ")} L${W},${GY}`} stroke={PAL.ink} strokeWidth={3} fill="none" />
+    <ellipse cx={F(tankX)} cy={GY + 6} rx={F(330 * px)} ry={10} fill={PAL.ink} opacity={0.55} />
+    <g transform={`rotate(${F(pitch)} ${F(rearX)} ${GY})`} filter="url(#ink2d)"><SideVehicle g={geo as any} pose={poseSide(T34G, s * 100)} x={tankX} y={GY} px={px} tone={TONE2D} /></g>
+    {fx}
+    {/* L1: latar depan cepat (1,9) kabur: rumput basah + tiang kawat berduri */}
+    <g filter="url(#b-fgblur)">
+      {Array.from({ length: 16 }, (_, i) => { const x = ((i * 97 + 40 * hash(i) + L(1.9)) % (W + 200) + W + 200) % (W + 200) - 100; return <path key={i} d={`M${F(x)},${H - BAR + 4} q${F(-10 + 20 * hash(i))},-${F(30 + 30 * hash(i * 3))} ${F(-18 + 36 * hash(i * 5))},-${F(50 + 50 * hash(i * 7))}`} stroke="#0d0b08" strokeWidth={7} fill="none" />; })}
+      {(() => { const x = ((900 + L(1.9)) % (W + 600) + W + 600) % (W + 600) - 300; return <g><rect x={F(x)} y={380} width={16} height={H} fill="#0d0b08" /><path d={`M${F(x - 400)},430 Q${F(x)},460 ${F(x + 400)},420 M${F(x - 400)},500 Q${F(x)},520 ${F(x + 400)},490`} stroke="#0d0b08" strokeWidth={4} fill="none" strokeDasharray="14 6" /></g>; })()}
+    </g>
+  </g> };
+}
+
 // SC-03 / SC-03b ruang intel (chiaroscuro, lampu tunggal, tanpa wajah, tanpa teks).
 // sc03: Stavka/front Soviet, pin merah dipasang menumpuk di depan "balkon" Belarus.
 // sc03b: markas Jerman, kertas & pin menumpuk di selatan (mengira pukulan utama di Ukraina) — sudut sama, isi berlawanan.
@@ -545,7 +602,7 @@ function sc09(t: number) {
 }
 
 export function frameSVG(t: number) {
-  const r = MODE === "sc03" ? sc03(t, false) : MODE === "sc03b" ? sc03(t, true) : MODE === "sc09b" ? sc09b(t) : MODE === "sc10" ? sc10(t) : MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
+  const r = MODE === "p2d" ? p2d(t) : MODE === "sc03" ? sc03(t, false) : MODE === "sc03b" ? sc03(t, true) : MODE === "sc09b" ? sc09b(t) : MODE === "sc10" ? sc10(t) : MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
   const dutch = (r as any).dutch ?? 0;
   const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
     <defs>
@@ -576,6 +633,8 @@ export function frameSVG(t: number) {
       <linearGradient id="b-wetroad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9bfc0" stopOpacity={0.45} /><stop offset="0.4" stopColor="#4c4b46" stopOpacity={0.55} /><stop offset="1" stopColor="#3f3e3a" stopOpacity={0.5} /></linearGradient>
       <filter id="b-pow"><feFlood floodColor="#3e3d38" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <filter id="b-desat"><feColorMatrix type="saturate" values="0.65" /></filter>
+      <filter id="burnt2d"><feFlood floodColor="#2b2620" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+      <filter id="ink2d" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d" /><feFlood floodColor="#14110d" /><feComposite in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
       <filter id="b-ply"><feFlood floodColor="#b09268" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <filter id="b-day3"><feFlood floodColor="#5c5a52" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <linearGradient id="b-daysmoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#8f949a" /><stop offset="0.45" stopColor="#c4bba9" /></linearGradient>

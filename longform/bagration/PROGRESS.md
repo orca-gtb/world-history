@@ -45,3 +45,11 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
   3. R10 T-34-85: menunggu referensi 3-view dari Nanda.
 - Alur render: `BSC=<mode> node lab/v4/scenes/bagsc.mjs --still a,b` → cek still → `--demo --part k/6` ×6 paralel → `--encode`. Versi lama diganti nama `_vN`, jangan dihapus.
 - Keputusan Nanda yang masih terbuka: generate VO ElevenLabs (±15.400 karakter), cek kutipan Grossman ke buku, film 20 menit vs seri 4 bagian.
+
+## Fase 2D murni (spec Nanda 7 Des 2026) — acuan: `STYLE-2D.md`
+- [x] S1 Spec 2D dicatat + koreksi fakta (Hartmann, Stuka/sirene, kantong Orsha, Panther, T-34-85)
+- [x] S2 Pilot `p2d`: T-34 terukur menembak (recoil laras, hentak suspensi, debu), StuG fleet terbakar, multiplane 4 lapis, garis tinta, palet flat, FX on twos
+- [ ] S3 Persetujuan gaya pilot oleh Nanda
+- [ ] S4 Konversi SC-01…SC-10 ke 2D murni
+- [ ] S5 Peta top-down kertas staf (ganti isomap)
+- [ ] S6 Il-2 strafing side-scroll + Bf 109G dive-zoom (smear frames)
