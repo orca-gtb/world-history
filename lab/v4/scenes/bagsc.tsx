@@ -22,6 +22,14 @@ import { solve, staticPose, P0, GAITS, gaitPose, gaitLift, wclass } from "../inf
 import { Plane } from "../aircraft/plane";
 import { PLANES } from "../aircraft/specs";
 import { hash } from "../../../src/ww2/v2/math";
+import { FleetVehicle } from "../../v3/fleet/fleet_vehicle";
+import STUG3G from "../../v3/fleet/specs/stug3g.json";
+import SDKFZ251 from "../../v3/fleet/specs/sdkfz251.json";
+import { VEHICLES } from "../../../src/ww2/vehicles";
+// Unit hasil riset: StuG III G & Sd.Kfz. 251 = fleet lab v3 terukur (cm, depan ke kanan; StuG IoU 0,909, tinggi 217/216 cm);
+// SU-76M = pustaka src/ww2/vehicles.tsx (±2 cm/satuan). T-34-85 BELUM ada di pustaka riset → siluet sc09 masih buatan sendiri.
+const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
+const LibVeh = ({ id }: { id: string }) => { const v = VEHICLES.find((x) => x.id === id)!; return <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; };
 
 export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09";
 export const SCENE = { dur: 10, fps: 30 };
@@ -142,8 +150,8 @@ function sc04(t: number) {
 }
 
 // ───────────────────────── SC-06: rawa Pripyat berkabut (beat 2.4 / 4.1) ─────────────────────────
-// Zeni meletakkan balok (jalan gelondong/corduroy); dari kabut muncul regu infanteri lalu satu tank (T-34/76 aset lab:
-// blueprint menyebut "tank ringan", aset T-70 belum ada, dicatat jujur). Kabut = atmosfer per-kedalaman (opasitas naik dgn z).
+// Zeni meletakkan balok (jalan gelondong/corduroy); dari kabut muncul regu infanteri lalu SU-76M (pustaka riset,
+// sasis tank ringan; T-70 belum ada di pustaka). Kabut = atmosfer per-kedalaman (opasitas naik dgn z).
 function sc06(t: number) {
   const hz = 350, f = 950, cam = camera(f, W * 0.5, hz, 2.6 + 0.4 * sm(t / 10), 0.75), FOG = "#c9d0bf";
   const roadX = (z: number) => -0.6 + 0.025 * z + 1.2 * Math.sin(z / 30);
@@ -168,7 +176,7 @@ function sc06(t: number) {
     const g = GAITS.walk, wc = wclass("mosin"), b = solve(gaitPose(g, u, wc), "mosin", gaitLift(g, u, wc, "mosin")), [sx, sy] = cam.P(roadX(z) + (i % 2 ? 0.7 : -0.7), 0.1, z), kk = cam.k(z) / 100;
     items.push({ z, n: <g key={"inf" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
   { const zt = t > 3.5 ? 105 - 9 * (t - 3.5) : 999; if (zt < 105) { const [sx, sy] = cam.P(roadX(zt), 0.1, zt), k = cam.k(zt);
-    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k * 0.82)},${F(k)})`} filter="url(#b-sil)"><Vehicle v={{ kind: "t34", wheel: t * 3 }} t={t} uid="tk" /></g> }); } }
+    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} filter="url(#b-sil)"><LibVeh id="su76m" /></g> }); } }
   items.sort((a, b) => b.z - a.z);
   // gambar dengan lapisan kabut menurut kedalaman
   const out: React.ReactNode[] = []; let last = 999;
@@ -270,15 +278,7 @@ function sc08b(t: number) {
 }
 
 // ───────────────────────── SC-08: jalan hutan ke Berezina, siang (beat 4.2) ─────────────────────────
-// Kolom Jerman mundur ke barat (kanan→kiri) + satu StuG III Ausf. G (siluet proporsi nyata: lambung 6,77 m, tinggi 2,16 m;
-// Balkenkreuz hanya di sisi kendaraan). Il-2 menukik dangkal t 3,2–6,0, ledakan RS di jalan t 5,0. Tanpa korban digambar.
-const StuG = ({ col = "#3d3f33" }: { col?: string }) => <g>
-  <path fill={col} d="M-3.38,-0.05 Q-3.5,-0.5 -3.2,-0.7 L3.25,-0.7 Q3.5,-0.45 3.38,-0.05 L3.1,0 L-3.1,0 Z" />
-  <path fill={col} d="M-3.3,-0.7 L-3.3,-1.35 L-1.0,-1.35 L-0.55,-2.16 L1.55,-2.16 L2.55,-1.45 L3.3,-1.4 L3.3,-0.7 Z" />
-  <path fill={col} d="M2.3,-1.62 L4.95,-1.58 L4.95,-1.47 L2.3,-1.5 Z" /><rect x={4.85} y={-1.65} width={0.32} height={0.24} rx={0.05} fill={col} />
-  {Array.from({ length: 6 }, (_, i) => <circle key={i} cx={-2.6 + i * 1.02} cy={-0.32} r={0.3} fill="#26271f" />)}
-  <g transform="translate(-1.9,-1.02)"><rect x={-0.26} y={-0.26} width={0.52} height={0.52} fill="#e6e2d8" opacity={0.85} /><rect x={-0.06} y={-0.26} width={0.12} height={0.52} fill="#1a1a17" /><rect x={-0.26} y={-0.06} width={0.52} height={0.12} fill="#1a1a17" /></g>
-</g>;
+// Kolom Jerman mundur ke barat (kanan→kiri) + StuG III G dan Sd.Kfz. 251 dari fleet lab v3 terukur (tanpa marking). Il-2 menukik dangkal t 3,2–6,0, ledakan RS di jalan t 5,0. Tanpa korban digambar.
 function sc08(t: number) {
   const hz = 330, f = 1100, cam = camera(f, W * 0.5, hz, 0.8 * sm(t / 10), 3.2), Z = 48, lights: Light[] = [], items: { z: number; n: React.ReactNode }[] = [];
   const [, ry] = cam.P(0, 0, Z);
@@ -287,7 +287,7 @@ function sc08(t: number) {
     items.push({ z, n: <g key={"t" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(kk * (0.9 + 0.4 * hash(i * 5)))})`} filter={back ? "url(#b-day3)" : "url(#b-treedk)"}>{hash(i * 9) < 0.25 ? <Birch h={1500} seed={i} /> : <Pine h={1800} seed={i} />}</g> }); }
   // kolom: truk, kuda, StuG di posisi ke-4, prajurit berjalan
   for (let i = 0; i < 9; i++) { const x = 40 - i * 9 - 1.6 * t, [sx, sy] = cam.P(x, 0, Z), k = cam.k(Z);
-    const n = i === 3 ? <StuG /> : <g filter="url(#b-wreck)"><Vehicle v={{ kind: "opel", wheel: t * 2 }} t={t} uid={"c" + i} /></g>;
+    const n = i === 3 ? <Fleet S={STUG3G} /> : i === 6 ? <Fleet S={SDKFZ251} /> : <g filter="url(#b-wreck)"><Vehicle v={{ kind: "opel", wheel: t * 2 }} t={t} uid={"c" + i} /></g>;
     items.push({ z: Z, n: <g key={"cv" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`}>{n}</g> }); }
   for (let i = 0; i < 22; i++) { const x = 44 - i * 3.6 - 1.4 * t, u = t * 1.0 + i * 0.41, g = GAITS.walk, wc = wclass("kar98k"), b = solve(gaitPose(g, u, wc), "kar98k", gaitLift(g, u, wc, "kar98k")), [sx, sy] = cam.P(x, 0, Z - 3.2), kk = cam.k(Z - 3.2) / 100;
     items.push({ z: Z - 3.2, n: <g key={"w" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-wreck)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }

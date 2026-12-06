@@ -30,5 +30,7 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [x] R5 Q1 via skill wikipedia:fetch: F0 cocok di 5 titik uji, tidak perlu ubah peta
 - [x] R7 SC-08 jalan hutan siang: kolom Jerman mundur ke barat + StuG III G (Balkenkreuz di sisi), Il-2 menukik, ledakan RS di jalan
 - [x] R8 SC-04b parit Jerman: lampu minyak berayun (chiaroscuro), 7 gempuran, kilat dari bukaan, tanah jatuh, 2 prajurit merunduk
+- [x] R8b Koreksi: unit riset dipakai (StuG III G, Sd.Kfz. 251 fleet v3; SU-76M pustaka src/ww2). T-34-85 belum diriset → tugas baru R10
+- [ ] R10 T-34-85 ke fleet terukur (butuh referensi 3-view + spesifikasi seperti specs/*.measure.json), lalu ganti siluet SC-09
 - [ ] R9 Sisa adegan: SC-02 tank tiruan, SC-03/03b ruang intel, SC-09b hutan timur Minsk, SC-10 parade Moskow
 - [x] R6 Laporan ke Nanda (fase 3)
