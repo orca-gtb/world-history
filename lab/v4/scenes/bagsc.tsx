@@ -25,7 +25,7 @@ import { hash } from "../../../src/ww2/v2/math";
 import { FleetVehicle } from "../../v3/fleet/fleet_vehicle";
 import STUG3G from "../../v3/fleet/specs/stug3g.json";
 import SDKFZ251 from "../../v3/fleet/specs/sdkfz251.json";
-import { VEHICLES } from "../../../src/ww2/vehicles";
+import { VEHICLES, setWheelDist } from "../../../src/ww2/vehicles";
 import T34SPEC from "../../v3/vehicles/packs/ww2/t34_obr42.spec.json";
 import { solveSide, poseSide } from "../../v3/vehicles/core/solve-side";
 import { SideVehicle } from "../../v3/vehicles/core/render-side";
@@ -35,7 +35,7 @@ const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
 // Unit hasil riset: StuG III G & Sd.Kfz. 251 = fleet lab v3 terukur (cm, depan ke kanan; StuG IoU 0,909, tinggi 217/216 cm);
 // SU-76M = pustaka src/ww2/vehicles.tsx (±2 cm/satuan). T-34-85 BELUM ada di pustaka riset → siluet sc09 masih buatan sendiri.
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
-const LibVeh = ({ id }: { id: string }) => { const v = VEHICLES.find((x) => x.id === id)!; return <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; };
+const LibVeh = ({ id, dist = 0 }: { id: string; dist?: number }) => { const v = VEHICLES.find((x) => x.id === id)!; setWheelDist(dist / 0.02); const n = <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; setWheelDist(0); return n; };
 
 export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10";
 export const SCENE = { dur: 10, fps: 30 };
@@ -182,7 +182,7 @@ function sc06(t: number) {
     const g = GAITS.walk, wc = wclass("mosin"), b = solve(gaitPose(g, u, wc), "mosin", gaitLift(g, u, wc, "mosin")), [sx, sy] = cam.P(roadX(z) + (i % 2 ? 0.7 : -0.7), 0.1, z), kk = cam.k(z) / 100;
     items.push({ z, n: <g key={"inf" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
   { const zt = t > 3.5 ? 105 - 9 * (t - 3.5) : 999; if (zt < 105) { const [sx, sy] = cam.P(roadX(zt), 0.1, zt), k = cam.k(zt);
-    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} filter="url(#b-sil)"><LibVeh id="su76m" /></g> }); } }
+    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} filter="url(#b-sil)"><LibVeh id="su76m" dist={9 * Math.max(0, t - 3.5)} /></g> }); } }
   items.sort((a, b) => b.z - a.z);
   // gambar dengan lapisan kabut menurut kedalaman
   const out: React.ReactNode[] = []; let last = 999;
@@ -455,10 +455,11 @@ function sc10(t: number) {
     const pose = { ...gaitPose(g, u, wc), hold: null, armN: { m: "fk", s: 8 * Math.sin(u * 6.28), e: 12 }, armF: { m: "fk", s: -8 * Math.sin(u * 6.28), e: 12 } } as any, b = solve(pose, "kar98k", gaitLift(g, u, wc, "kar98k"));
     items.push({ z, n: <g key={"p" + r + "_" + c} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#b-pow)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[(r + c) % 4])} wounds={[]} t={t} /></g> }); }
   // truk penyiram di belakang ekor kolom
+  setWheelDist(2.2 * t * 50); const zisNode = VEHICLES.find((v) => v.id === "zis5_truck")!.draw("#4a4c44"); setWheelDist(0);
   const tx = -25 + 2.2 * t, tz = 20, [ttx, tty] = cam.P(tx, 0, tz), tk = cam.k(tz), wetEnd = tx - 3.5;
   const [wx0] = cam.P(-60, 0, tz), [wx1] = cam.P(wetEnd, 0, tz), [, wy0] = cam.P(0, 0, 14), [, wy1] = cam.P(0, 0, 30);
   const wet = <rect x={F(Math.max(0, wx0))} y={F(wy1)} width={F(Math.max(0, wx1 - Math.max(0, wx0)))} height={F(wy0 - wy1)} fill="url(#b-wetroad)" filter="url(#b-fgblur)" />;
-  if (ttx > -300) items.push({ z: tz, n: <g key="trk"><g transform={`translate(${F(ttx)},${F(tty)}) scale(${F(tk * 0.02)})`} filter="url(#b-pow)">{VEHICLES.find((v) => v.id === "zis5_truck")!.draw("#4a4c44")}<rect x={-128} y={-82} width={140} height={48} rx={24} fill="#4a4c44" /></g>
+  if (ttx > -300) items.push({ z: tz, n: <g key="trk"><g transform={`translate(${F(ttx)},${F(tty)}) scale(${F(tk * 0.02)})`} filter="url(#b-pow)">{zisNode}<rect x={-128} y={-82} width={140} height={48} rx={24} fill="#4a4c44" /></g>
     {Array.from({ length: 22 }, (_, i) => { const a = (t * 2.5 + i / 22) % 1; return <circle key={i} cx={F(ttx + (-2.7 - 1.2 * a) * tk)} cy={F(tty - (0.4 - 0.4 * a) * tk + (i % 2 ? 0.6 : -0.6) * a * tk)} r={F((0.05 + 0.1 * a) * tk)} fill="#dfe6e8" opacity={F(0.55 * (1 - a))} />; })}</g> });
   items.sort((p, q) => q.z - p.z);
   return { lights, T: 0, soot: 0, body: <g filter="url(#b-desat)">

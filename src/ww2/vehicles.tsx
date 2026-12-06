@@ -5,7 +5,10 @@ import type { Faction } from "./units";
 // KENDARAAN, ARTILERI, PESAWAT 1944. Tampak samping, depan ke kanan, tanah y=0, ±2 cm per satuan (kecuali pesawat: meter nyata).
 // GAZ-63 (usulan brief) DITOLAK: produksi mulai 1948. Diganti ZiS-5 dan Studebaker US6 (Lend-Lease, dipakai di Bagration).
 const TR = "#241f1a", WH = "#3a352c";
-const Wh = (x: number, y: number, r: number, f: string, k?: React.Key) => <g key={k} transform={`translate(${x},${y})`}><circle r={r} fill={WH} /><circle r={r * 0.62} fill="none" stroke={f} strokeWidth={r * 0.14} /><line x1={-r * 0.6} x2={r * 0.6} stroke={f} strokeWidth={r * 0.12} /><line y1={-r * 0.6} y2={r * 0.6} stroke={f} strokeWidth={r * 0.12} /><circle r={r * 0.2} fill={f} /></g>;
+// Jarak tempuh (unit sprite) untuk memutar roda saat dianimasikan; default 0 = output identik dengan sebelumnya.
+let WHEEL_DIST = 0;
+export const setWheelDist = (d: number) => { WHEEL_DIST = d; };
+const Wh = (x: number, y: number, r: number, f: string, k?: React.Key) => <g key={k} transform={`translate(${x},${y})${WHEEL_DIST ? ` rotate(${((WHEEL_DIST / r) * 57.2958).toFixed(2)})` : ""}`}><circle r={r} fill={WH} /><circle r={r * 0.62} fill="none" stroke={f} strokeWidth={r * 0.14} /><line x1={-r * 0.6} x2={r * 0.6} stroke={f} strokeWidth={r * 0.12} /><line y1={-r * 0.6} y2={r * 0.6} stroke={f} strokeWidth={r * 0.12} /><circle r={r * 0.2} fill={f} /></g>;
 const Pill = (x0: number, x1: number, yt: number, yb: number) => { const r = (yb - yt) / 2; return <path d={`M${x0},${yt} L${x1},${yt} A${r},${r} 0 0 1 ${x1},${yb} L${x0},${yb} A${r},${r} 0 0 1 ${x0},${yt} Z`} fill={TR} />; };
 const R = (x: number, y: number, w: number, h: number, f: string, r = 0, k?: React.Key) => <rect key={k} x={x} y={y} width={w} height={h} rx={r} fill={f} />;
 type P = [number, number];
