@@ -475,3 +475,11 @@ Koreksi Nanda: boom berat v3 (vierling 20 mm) kurang berat, tidak intimidatif. A
 **Audio (`lab/audio/generate_battle_audio.py`)**
 - 15 WAV 48 kHz/24-bit ke `audio_output/` (tidak di-commit), semuanya -14,8 ±0,2 LUFS dan TP <= -2,43 dBTP, diukur ulang dari file 24-bit (cek silang ffmpeg ebur128 cocok).
 - Baru: Flak 38 20 mm, M1 90 mm, AP ricochet, kolom T-34 lewat (diesel V-2 + rantai), api + cook-off, montase 22 dtk. Laju tembak = perkiraan (Wikipedia), belum sumber primer.
+
+## Order Bagration AV (6 Des 2026) — pelacak: `lab/v4/BAGRATION-AV-PLAN.md`, spesifikasi + cek fakta: `lab/v4/BAGRATION-AV-SPEC.md`
+- **Audio** `python3 lab/audio/bagration_sfx.py` -> `audio_output/bagration/` (10 WAV 48 kHz/24-bit, -14,8 LUFS, TP <= -2,3; laporan `laporan_loudness.json`). Sintesis sendiri, tanpa sampel.
+- **Atmosfer 2.5D** `lab/v4/fx/atmos.tsx`: vignette G (dihitung dari lintasan: n = v·dθ/dt/g + cos θ, dibagi cos roll), guncangan pull-up, debu 3 lapis, bunga api balistik, rim light hangat (blend screen), jelaga + abu foreground, recoil + selongsong 20/23 mm. Aktif di `AIR3=staffel|konvoi_il2|bnz|level` (`ATMOS=0` mematikan). Asap unit terbakar di adegan ini memakai `SmokeColumn` (volumetrik) dari `terrain.tsx`.
+- **Adegan baru**
+  - `AIR3=bnz` (18 dtk): boom-and-zoom generik See–Decide–Attack–Break. Bf 109 (siluet F-4 sebagai pengganti G-6) dari arah matahari, push-over, tukik 30°, pull-out ±4–5 G, rentetan ±0,75 dtk dari ±110 m, zoom climb. Yak-9 kena, berasap, turun. Tanpa nama pilot.
+  - `AIR3=level` (24 dtk): Kette He 111 formasi V, 8 × SC 50 per pesawat berselang 0,12 dtk, ledakan berjalan (carpet). Grade senja. Ketinggian dipadatkan ke 700 m; Juni 1944 serangan bomber Jerman umumnya malam (ilustratif).
+- Batasan jujur: tampak samping 2.5D (bukan 3D penuh); recoil 0,12 m dilebihkan supaya terbaca; rim light = tumpahan cahaya radial, bukan normal per piksel.

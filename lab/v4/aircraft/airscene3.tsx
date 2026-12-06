@@ -33,13 +33,13 @@ const FN = 1256;   // lensa normal (±35 mm): FOV horizontal ±54°
 type Cam = { cx: number; cy: number; S: number; hz: number; f?: number; roll?: number; /** serong pesawat terhadap kamera (°), untuk rig 2.5D */ yaw?: number; blur?: [number, number]; dof?: number; white?: number; hand?: number; shot: string };
 type Actor = { id: string; P: St[]; lat: (t: number) => number; siren?: boolean; brakes?: [number, number]; trap?: number; gear?: number; rpm?: number;
   /** muzzle relatif pusat pesawat (m, maju; m, naik) */ gun?: [number, number]; zv?: number; /** jendela pull-out (jejak embun ujung sayap) */ pull?: [number, number];
-  /** Ju 87 G: dua gondola meriam BK 3,7 di bawah sayap */ bk37?: boolean };
+  /** Ju 87 G: dua gondola meriam BK 3,7 di bawah sayap */ bk37?: boolean; /** mulai berasap (kena tembak), dtk */ smoke?: number };
 type Burst = { who: string; t0: number; t1: number; rate: number; target?: string; miss?: [number, number]; to?: [number, number]; v: number; cal: "37" | "23" | "20" | "12"; from?: [number, number]; airburst?: boolean };
 type Bomb = { who: string; t: number; kg: number; ti?: number; tx?: number };
 type Gu = { v: "opel" | "zis5" | "t34" | AAKind; x: number; vx?: number; stop?: number; dead?: number; aimAt?: string };
 type Ev = { t: number; kind: "rocket" | "boom" | "far"; x: number; y: number; x0?: number; y0?: number; lat?: number; size?: number; /** tank terbakar dari dalam (bukan ledakan tanah) */ brew?: boolean };
 type Sc = { dur: number; actors: Actor[]; bursts: Burst[]; bombs: Bomb[]; gnd: Gu[]; props?: Prop[]; evs: Ev[]; cam: (t: number) => Cam; title: string; note: string;
-  /** medan salju-lumpur + langit mendung */ snow?: boolean; /** unit darat yang mati saat peluru ke-n burst tiba: [indeks gnd, indeks burst, peluru ke-n] */ kills?: [number, number, number][] };
+  /** medan salju-lumpur + langit mendung */ snow?: boolean; /** posisi matahari di layar (px) */ sun?: [number, number]; /** senja (grade gelap-hangat) */ dusk?: boolean; /** unit darat yang mati saat peluru ke-n burst tiba: [indeks gnd, indeks burst, peluru ke-n] */ kills?: [number, number, number][] };
 
 function bombPath(P: St[], tr: number) { const s = at(P, tr), vx = s.v * Math.cos(s.h * D2R), vy = s.v * Math.sin(s.h * D2R);
   const ti = (vy + Math.sqrt(vy * vy + 2 * 9.8 * s.y)) / 9.8; return { s, vx, vy, ti, x: (a: number) => s.x + vx * a, y: (a: number) => s.y + vy * a - 4.9 * a * a }; }
@@ -201,6 +201,62 @@ const TANK = (): Sc => {
 };
 const SC_KILL: number[] = [];
 
+
+// ═════════ BNZ: pola boom-and-zoom generik "See–Decide–Attack–Break" (order Bagration F4, Nanda 6 Des 2026) ═════════
+// Ilustrasi taktik pemburu Jerman 1944 secara umum, TANPA nama pilot. Bf 109 G (siluet F-4 dipakai sebagai pengganti; G-6 punya
+// tonjolan kap MG 131) di atas & dari arah matahari, push-over (DB 605 injeksi langsung -> mesin tidak mati saat G negatif),
+// tukik 30°, pull-out ±4–5 G, tembak jarak dekat (±110 m, MG 151/20 + 2× MG 131), lalu zoom climb (tidak dogfight belok).
+// Sasaran: Yak-9 terbang datar, kena, berasap, turun. Angka laju tembak/kecepatan = pembulatan; lihat BAGRATION-AV-SPEC.md.
+const BNZ = (): Sc => {
+  const segT: Seg[] = [{ d: 10.6, v: 125 }, { d: 9, v: 118, turn: -3.2, roll: 35 }];
+  const PT = fly(0, 2000, 0, segT);
+  const seg: Seg[] = [{ d: 3.0, v: 150 }, { d: 3.0, v: 160, turn: -10 }, { d: 2.4, v: 190 }, { d: 1.6, v: 190, turn: 14 }, { d: 1.0, v: 185, turn: 1 }, { d: 4.0, v: 170, turn: 13 }, { d: 5, v: 135 }];
+  const tF = 10.0, raw = fly(0, 0, 0, seg), pr = at(raw, tF), pt = at(PT, tF);
+  const PB = shift(raw, pt.x - 110 - pr.x, pt.y + 22 - pr.y);
+  const actors: Actor[] = [{ id: "bf109f4", P: PB, lat: () => 0, gun: [2.0, 0.1], pull: [11.0, 15.0], rpm: 2600 }, { id: "yak9", P: PT, lat: () => 14, smoke: tF + 0.22, rpm: 2200 }];
+  const cam = (t: number): Cam => {
+    const b = at(PB, t), y = at(PT, t);
+    if (t < 3.0) return { cx: b.x - 2, cy: b.y + 1.5, S: 26, f: 3200, hz: 360, yaw: 14, shot: "SEE: Bf 109 tinggi, matahari di belakangnya (85 mm)", hand: 0.9 };
+    if (t < 5.0) return { cx: y.x + 1, cy: y.y, S: 12, f: 6000, dof: 1, hz: 360, yaw: 10, shot: "SEE: sasaran jauh di bawah, Yak-9 terbang datar, belum sadar", hand: 1.2 };
+    if (t < 8.4) { const k = ease((t - 5) / 3.4); return { cx: b.x - 4 + 3 * k, cy: b.y + 6 - 4 * k, S: lerp(13, 17, k), f: 2400, hz: 330, yaw: 20, roll: -4 * k, shot: "DECIDE: push-over, tukik 30° dari arah matahari", hand: 1.4 + 1.2 * k }; }
+    if (t < tF) { const k = ease((t - 8.4) / 1.6); return { cx: b.x + 2 + 30 * k, cy: b.y - 2 - 8 * k, S: lerp(18, 9, k), f: 2400, hz: 360, yaw: 18, shot: "ATTACK: pull-out ±4–5 G, menutup jarak dari belakang-atas", hand: 2.2 }; }
+    if (t < 11.3) { const mx = (b.x + y.x) / 2, my = (b.y + y.y) / 2; return { cx: mx + 6, cy: my, S: 7.2, f: 2400, hz: 360, yaw: 14, shot: "ATTACK: tembak jarak dekat ±110 m, rentetan singkat", hand: 1.8 }; }
+    if (t >= 13.6) { const k = ease((t - 13.6) / 1.2); return { cx: y.x - 4 - 8 * k, cy: y.y + 2, S: lerp(10, 16, k), f: 2400, hz: 360, yaw: 12, roll: -6 * k, shot: "BREAK: Yak-9 berasap turun; Bf 109 sudah jauh di atas", hand: 1.6 }; }
+    const k = ease((t - 11.3) / 2.5), mx = (b.x + y.x) / 2, my = (b.y + y.y) / 2, Sfit = Math.min(7.2, 0.62 * W / Math.max(1, Math.hypot(b.x - y.x, (b.y - y.y) * 1.8)));
+    return { cx: lerp(mx + 6, mx, k), cy: my, S: lerp(7.2, Sfit, k), f: 2000, hz: 360, yaw: 18, shot: "BREAK: zoom climb, energi disimpan; Yak-9 berasap turun", hand: 1.3 };
+  };
+  return { dur: 18, actors, bombs: [], gnd: [], evs: [], cam, sun: [210, 130],
+    bursts: [{ who: "0", t0: tF, t1: tF + 0.75, rate: 11, target: "1", miss: [2.6, 1.2], v: 800, cal: "20" }, { who: "0", t0: tF - 0.05, t1: tF + 0.75, rate: 14, target: "1", miss: [3.4, 1.6], v: 750, cal: "12" }],
+    title: "Boom-and-zoom generik: Bf 109 dari arah matahari vs Yak-9", note: "ilustrasi taktik 1944 · siluet Bf 109 F-4 pengganti G-6 · tanpa nama pilot" };
+};
+
+// ═════════ LEVEL: formasi V He 111 + bom beruntun (stick/carpet), order Bagration F4 ═════════
+// Kejujuran: Juni 1944 bomber Jerman di front tengah umumnya menyerang MALAM (simpul rel, gudang). Adegan ini senja & ilustratif.
+// He 111 H Kette (3) formasi V, 700 m (dipadatkan dari ketinggian nyata yang lebih tinggi supaya jatuh bom ±12 dtk muat di layar),
+// tiap pesawat melepas 8 × SC 50 berselang 0,12 dtk -> deret ledakan berjalan sepanjang sasaran (pos/kolom truk).
+const LEVEL = (): Sc => {
+  const v = 92, A = 700, segs: Seg[] = [{ d: 30, v }];
+  const Ps = [fly(-460, A, 0, segs), fly(-498, A + 10, 0, segs), fly(-515, A - 8, 0, segs)], lats = [0, -38, 34];
+  const tR = 5.0, bombs: Bomb[] = [];
+  Ps.forEach((_, k) => { for (let j = 0; j < 8; j++) bombs.push({ who: String(k), t: tR + 0.25 * k + j * 0.12, kg: 50 }); });
+  const ti = Math.sqrt(2 * A / 9.8), xImp = (k: number, j: number) => at(Ps[k], tR + 0.25 * k + j * 0.12).x + v * ti;
+  const x0 = xImp(0, 0), x1 = xImp(0, 7), tI = tR + ti;
+  const gnd: Gu[] = [{ v: "zis5", x: x0 - 10 }, { v: "zis5", x: x0 + 18, dead: tI + 0.4 }, { v: "t34", x: x0 + 52, dead: tI + 0.75 }, { v: "zis5", x: x1 + 14 }, { v: "zis5", x: x1 + 40 }];
+  const props: Prop[] = [];
+  for (let x = x0 - 160, i = 0; x < x1 + 220; x += 6 + 6 * hash(i * 1.9), i++) props.push({ k: hash(i * 3.3) < 0.6 ? "pine" : "birch", x, lat: 90 + 50 * hash(i * 7.7), h: 1.2 + 0.7 * hash(i * 5.1), seed: i });
+  props.push({ k: "izba", x: x0 - 40, lat: 60, w: 9, h: 1 }, { k: "izba", x: x1 + 70, lat: 66, w: 8, h: 1 }, { k: "trench", x: x0 + 30, lat: 9, w: 40 }, { k: "drums", x: x0 + 36, lat: 3, w: 4, dead: tI + 0.6 });
+  const cam = (t: number): Cam => {
+    const L = at(Ps[0], t);
+    if (t < 4.4) { const k = ease(t / 4.4); return { cx: L.x - 22 + 8 * k, cy: L.y - 16, S: 5.2, f: 2400, hz: 300, yaw: 16, shot: "formasi V He 111 (Kette), senja", hand: 0.7 }; }
+    if (t < 7.6) return { cx: L.x + 4, cy: L.y - 3, S: 15, f: 2400, hz: 330, yaw: 12, shot: "pintu bom terbuka: 8 × SC 50 dilepas beruntun (0,12 dtk)", hand: 1.0 };
+    if (t < tI - 0.8) { const k = ease((t - 7.6) / (tI - 8.4)), a = t - tR - 0.4, bx = at(Ps[0], tR + 0.4).x + v * a, by = A - 4.9 * a * a;
+      return { cx: bx + 3, cy: by + 1, S: lerp(14, 11, k), f: 2400, hz: lerp(330, 420, k), yaw: 8, shot: "bom jatuh: deret bom miring searah laju pesawat", hand: 1.2 }; }
+    const k = ease((t - tI + 0.8) / 7); return { cx: lerp(x0 + 4, (x0 + x1) / 2 + 14, k), cy: 1.8, S: lerp(9.5, 7.5, k), hz: 476, shot: "darat: ledakan berjalan sepanjang pos (carpet)", hand: 1.4 };
+  };
+  return { dur: Math.ceil(tI + 7), actors: Ps.map((P, k) => ({ id: "he111", P, lat: () => lats[k], rpm: 2300 })), bombs, gnd, props, evs: [], cam, dusk: true, sun: [1150, 300],
+    bursts: [], title: "Formasi V He 111: bom beruntun (ilustratif, senja)", note: "Juni 1944 umumnya serangan malam · ketinggian dipadatkan ke 700 m · SC 50 × 8 per pesawat" };
+};
+
 // ═════════ STAFFEL Ju 87 ═════════
 type Kp = { P: St[]; roll: number; rel: number; imp: number; ix: number };
 const STAFFEL = (): Sc => {
@@ -280,7 +336,7 @@ const STAFFEL = (): Sc => {
     note: `skala nyata · giliran ${(K[1].roll - K[0].roll).toFixed(1)}/${(K[2].roll - K[1].roll).toFixed(1)} dtk · tukik #1 ${72}° #2 ${Math.round((K[1] as any).th)}° #3 ${Math.round((K[2] as any).th)}° · lepas ±650 m · Kette 2–4 dipadatkan` };
 };
 
-export const SC: Sc = MODE === "konvoi" ? KONVOI() : MODE === "konvoi_il2" ? KONVOI_IL2() : MODE === "tank" ? TANK() : STAFFEL();
+export const SC: Sc = MODE === "konvoi" ? KONVOI() : MODE === "konvoi_il2" ? KONVOI_IL2() : MODE === "tank" ? TANK() : MODE === "bnz" ? BNZ() : MODE === "level" ? LEVEL() : STAFFEL();
 const sp = (id: string) => PLANES.find((p) => p.id === id)!;
 for (const b of SC.bombs) { const p = bombPath(SC.actors[+b.who].P, b.t); b.ti = p.ti; b.tx = p.x(p.ti); }
 const gx = (g: Gu, t: number) => g.x + (g.vx ?? 0) * Math.min(t, g.stop ?? 1e9, g.dead ?? 1e9);
@@ -376,6 +432,15 @@ function vapor(a: Actor, t: number, c: Cam, key: string) {
 /** asap knalpot dari leher knalpot (sisi badan), memudar; jejak jelaga sudah di tekstur badan */
 function exhaust(a: Actor, t: number, c: Cam, key: string) {
   const L = sp(a.id).len, o: React.ReactNode[] = [];
+  if (a.smoke != null && t >= a.smoke) {   // kena: asap minyak/glikol hitam-abu dari mesin, makin tebal, plus lidah api kecil
+    const q = Math.min(1, (t - a.smoke) / 0.8);
+    const sm: React.ReactNode[] = [];
+    for (let i = 0; i < 130; i++) { const age = i * 0.018, te = t - age; if (te < a.smoke) break; const s = at(a.P, te), h = s.h * D2R, fx = 0.3 * L;
+      const [x, y, z] = P2(c, s.x + Math.cos(h) * fx, s.y + Math.sin(h) * fx + age * 1.2, a.lat(te)), r = (0.7 + age * 2.4) * c.S / z;
+      sm.push(<circle key={"sm" + i} cx={F(x)} cy={F(y)} r={F(Math.max(0.8, r))} fill={mixHex("#1e1c1a", "#77726b", Math.min(1, age / 2))} opacity={F(q * Math.max(0, 0.32 - age * 0.13))} />); }
+    o.push(<g key="smk" filter="url(#tr-smoke)">{sm}</g>);
+    const s = at(a.P, t), h = s.h * D2R, [fx0, fy0, z0] = P2(c, s.x + Math.cos(h) * 0.3 * L, s.y + Math.sin(h) * 0.3 * L, a.lat(t));
+    o.push(<ellipse key="fl" cx={F(fx0)} cy={F(fy0)} rx={F(0.9 * c.S / z0 * (0.8 + 0.3 * Math.sin(t * 41)))} ry={F(0.45 * c.S / z0)} fill="#ff9d3c" opacity={F(0.8 * q)} filter="url(#bsoft)" />); }
   for (let i = 0; i < 18; i++) { const age = i * 0.018, te = t - age, s = at(a.P, te), h = s.h * D2R, fx = 0.18 * L, fy = 0.1;
     const wx = s.x + Math.cos(h) * fx - Math.sin(h) * fy, wy = s.y + Math.sin(h) * fx + Math.cos(h) * fy + age * 0.6;
     const [x, y, z] = P2(c, wx, wy, a.lat(te)), r = (0.1 + age * 1.3) * c.S / z;
@@ -402,10 +467,10 @@ export function frameSVG(t: number, labels = true) {
   if (ATM) { let best = 1e9; for (const a of SC.actors) { if (zOf(c0, a.lat(t)) > 1.6) continue; const s = at(a.P, t), [X, Y] = P2(c0, s.x, s.y, a.lat(t)), d = Math.hypot(X - W / 2, Y - H / 2);
       if (d >= best || X < 0 || X > W || Y < 0 || Y > H) continue; best = d; const s1 = at(a.P, t - 0.05), s2 = at(a.P, t + 0.05), dh = ((s2.h - s1.h + 540) % 360) - 180, cr = Math.cos(s.r * D2R);
       gN = gLoad(s.v, dh / 0.1, s.h) / (Math.abs(cr) < 0.3 ? 0.3 * Math.sign(cr || 1) : cr);
-      if (a.pull && (t < a.pull[0] - 0.2 || t > a.pull[1] + 0.4)) gN = Math.min(gN, 2.5); }   // di luar jendela pull-out: laju belok model lintasan bergaya, jangan dipakai
+      if (a.pull && MODE === "staffel" && (t < a.pull[0] - 0.2 || t > a.pull[1] + 0.4)) gN = Math.min(gN, 2.5); }   // di luar jendela pull-out: laju belok model lintasan bergaya, jangan dipakai
     gW = Math.max(0, Math.min(1, 1 - best / 520)); const [gx1, gy1] = gShake(gN, t, fbm); bx += gx1 * gW; by += gy1 * gW;
     // recoil kanon 23 mm (VYa-23) terasa di kamera dekat, lebih halus dari BK 3,7
-    for (const r of RD) { const a = t - r.t; if (r.b.from || r.b.cal !== "23" || a < 0 || a > 0.3) continue; const m = gunPos(SC.actors[+r.b.who], r.t);
+    for (const r of RD) { const a = t - r.t; if (r.b.from || (r.b.cal !== "23" && r.b.cal !== "20") || a < 0 || a > 0.3) continue; const m = gunPos(SC.actors[+r.b.who], r.t);
       const k = 0.5 * Math.min(7, 420 / Math.max(25, Math.hypot(m.x - c0.cx, m.y - c0.cy, Dof(c0)))) * Math.exp(-a / 0.05); bx += k * fbm(a * 60, r.t * 3) * 0.7; by += k * (0.5 + 0.5 * fbm(a * 55, r.t * 5 + 3)); tr += k / 30; } }
   const c = c0, G = c.hz + c.cy * c.S, o: React.ReactNode[] = [], bg: React.ReactNode[] = [];
   // sumber cahaya hangat (ledakan, tank terbakar, kendaraan membara) -> debu menyala + rim light
@@ -486,6 +551,10 @@ export function frameSVG(t: number, labels = true) {
       const [X, Y, z] = P2(c, s.x - Math.cos(h) * 1.0 + s.v * Math.cos(h) * e, s.y - 0.5 + s.v * Math.sin(h) * e - 2 * q - 4.9 * q * q, a.lat(t) + side);
       if (X < -20 || X > W + 20 || Y < -20 || Y > H + 20) continue;
       o.push(<Casing key={"cs" + r.t + i} x={X} y={Y} len={0.15 * c.S / z} rot={q * (900 + 900 * j) + 360 * j} op={Math.min(1, (1.1 - q) / 0.3)} />); } });
+  // peluru mengenai pesawat sasaran: kilatan kecil di badan (HE 20 mm) tepat saat tiba
+  if (ATM) for (const r of RD) { if (r.b.from || !r.b.target || !/^\d+$/.test(r.b.target)) continue; const ta = r.t + r.life / 1.15, q = t - ta; if (q < 0 || q > 0.07 || hash(r.t * 9.7) > 0.55) continue;
+    const tg = SC.actors[+r.b.target], s = at(tg.P, ta), [X, Y, z] = P2(c, s.x + (hash(r.t * 3.1) - 0.5) * 5, s.y + (hash(r.t * 4.3) - 0.5) * 1.2, tg.lat(t)), k = c.S / z;
+    o.push(<g key={"hit" + r.t + r.b.who}><circle cx={F(X)} cy={F(Y)} r={F(Math.max(2, 0.6 * k))} fill="#fff0b0" opacity={F(1 - q / 0.07)} /><Sparks x={X} y={Y} a={q * 4} m={k * 0.4} seed={r.t * 100} n={6} /></g>); }
   // bom jatuh
   for (const [j, b] of SC.bombs.entries()) { const a = t - b.t; if (a < 0 || a > b.ti!) continue; const p = bombPath(SC.actors[+b.who].P, b.t), [x, y, z] = P2(c, p.x(a), p.y(a), SC.actors[+b.who].lat(b.t)), ang = Math.atan2(-(p.vy - 9.8 * a), p.vx) / D2R, s = c.S / z;
     if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
@@ -518,9 +587,10 @@ export function frameSVG(t: number, labels = true) {
   const flash = bl.reduce((m, b) => { const a = t - b.t; return a >= 0 && a < 0.12 ? Math.max(m, 0.45 * (1 - a / 0.12) * Math.min(1, b.size / 2.6)) : m; }, 0);
   const blur = c.blur && (c.blur[0] > 0.3 || c.blur[1] > 0.3);
   const out = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
-    <defs><CineDefs /><RealDefs /><PostDefs /><BlastDefs />{(SC.snow || ATM) && <TerrainDefs />}{mbx > 0.4 && <filter id="mblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${F(mbx)} 0`} /></filter>}{TEX_ON && <TextureDefs t={t} fps={FPS} />}{ATM && <AtmosDefs />}{blur && <filter id="whip" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation={`${F(c.blur![0])} ${F(c.blur![1])}`} /></filter>}</defs>
+    <defs><CineDefs sun={SC.sun} /><RealDefs /><PostDefs /><BlastDefs />{(SC.snow || ATM) && <TerrainDefs />}{mbx > 0.4 && <filter id="mblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${F(mbx)} 0`} /></filter>}{TEX_ON && <TextureDefs t={t} fps={FPS} />}{ATM && <AtmosDefs />}{blur && <filter id="whip" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation={`${F(c.blur![0])} ${F(c.blur![1])}`} /></filter>}</defs>
     <g filter={SC.snow ? "url(#tr-grade)" : undefined}><g transform={`rotate(${F((c0.roll ?? 0) + 1.2 * tr * fbm(t * 9, 77))},${W / 2},${H / 2}) translate(${F(hx + bx)},${F(hy + by)}) scale(1.035) translate(-22.4,-12.6)`} filter={blur ? "url(#whip)" : undefined}>{o}</g></g>
     {SC.snow && <SnowGrade />}
+    {SC.dusk && <g><rect width={W} height={H} fill="#3a2f45" opacity={0.42} style={{ mixBlendMode: "multiply" }} /><rect width={W} height={H} fill="#ff9a52" opacity={0.12} style={{ mixBlendMode: "soft-light" }} /></g>}
     {ATM && <GVignette g={gN} w={gW} />}
     {c.white != null && c.white > 0 && <rect width={W} height={H} fill="#f3f4f2" opacity={F(c.white * 100) / 100} />}
     {TEX_ON && <TextureOverlay W={W} H={H} strength={0.8} />}

@@ -34,7 +34,7 @@ export function gLoad(v: number, dHdt_deg: number, h_deg: number) { return (v * 
 
 /** vignette G: mulai terasa >3 G, penuh (greyout) di ±6 G. Negatif G (dorong hidung) = sedikit kemerahan (redout ringan) */
 export function GVignette({ g, w = 1 }: { g: number; w?: number }) {
-  const k = cl((g - 3) / 3) * w, kr = cl((-g - 0.5) / 2) * w; if (k < 0.02 && kr < 0.02) return null;
+  const k = cl((g - 3) / 3) * w, kr = cl((-g - 2) / 2) * w; if (k < 0.02 && kr < 0.02) return null;
   return <g pointerEvents="none">
     {k > 0.02 && <rect width={W} height={H} fill="url(#at-vig)" opacity={F(0.25 + 0.75 * k)} />}
     {k > 0.02 && <rect width={W} height={H} fill="#5d5f5c" opacity={F(0.22 * k * k)} style={{ mixBlendMode: "saturation" } as any} />}
