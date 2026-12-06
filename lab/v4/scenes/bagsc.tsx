@@ -31,7 +31,7 @@ import { VEHICLES } from "../../../src/ww2/vehicles";
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
 const LibVeh = ({ id }: { id: string }) => { const v = VEHICLES.find((x) => x.id === id)!; return <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; };
 
-export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09";
+export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10";
 export const SCENE = { dur: 10, fps: 30 };
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -373,6 +373,96 @@ const T3485 = ({ col = "#1a1b15" }: { col?: string }) => <g fill={col}>
   <path d="M-1.65,-1.6 L-1.75,-2.2 L-1.45,-2.62 L0.95,-2.72 L1.5,-2.35 L1.6,-1.6 Z" />
   <path d="M1.45,-2.18 L5.1,-2.12 L5.1,-2.0 L1.45,-1.98 Z" /><rect x={-1.0} y={-2.86} width={0.6} height={0.18} rx={0.06} />
 </g>;
+// SC-03 / SC-03b ruang intel (chiaroscuro, lampu tunggal, tanpa wajah, tanpa teks).
+// sc03: Stavka/front Soviet, pin merah dipasang menumpuk di depan "balkon" Belarus.
+// sc03b: markas Jerman, kertas & pin menumpuk di selatan (mengira pukulan utama di Ukraina) — sudut sama, isi berlawanan.
+function sc03(t: number, german: boolean) {
+  const lights: Light[] = [{ x: 560, y: 150, r: 700, i: 0.55 }];
+  // peta skematik: garis depan Juni 1944 membentuk tonjolan (balkon) ke timur. Koordinat peta lokal 0..600 × 0..380.
+  const MX = 300, MY = 170, MW = 640, MH = 380;
+  const front = "M40,40 C120,50 170,40 230,70 C300,40 380,60 430,110 C470,170 450,230 400,260 C330,300 250,300 190,320 C140,340 90,345 40,350";
+  const pinsSov = Array.from({ length: 18 }, (_, i) => ({ x: 380 + 90 * hash(i * 3), y: 90 + 190 * hash(i * 5), at: 0.6 + i * 0.45 }));
+  const pinsDe = Array.from({ length: 18 }, (_, i) => ({ x: 120 + 330 * hash(i * 7), y: 340 + 30 * hash(i * 11), at: 0.6 + i * 0.45 }));
+  const pins = german ? pinsDe : pinsSov, col = german ? "#2f3f5c" : "#9c2a22";
+  const shown = pins.filter((p) => t > p.at);
+  const cur = pins.find((p) => t <= p.at) ?? pins[pins.length - 1], prev = shown[shown.length - 1] ?? cur;
+  const ph = shown.length ? Math.min(1, (t - prev.at) / 0.45) : 0, hx = prev.x + (cur.x - prev.x) * sm(ph), hy = prev.y + (cur.y - prev.y) * sm(ph);
+  const smoke = Array.from({ length: 14 }, (_, i) => { const a = (t * 0.25 + i / 14) % 1; return <circle key={i} cx={F(1030 + 40 * Math.sin(a * 6 + i) + 60 * a)} cy={F(560 - 420 * a)} r={F(8 + 40 * a)} fill="#c9c2b4" opacity={F(0.22 * (1 - a))} filter="url(#b-soft)" />; });
+  const cam = 1 + 0.03 * sm(t / 10);
+  return { lights, T: 0, soot: 0, body: <g transform={`translate(${W / 2},${H / 2}) scale(${F(cam)}) translate(${-W / 2},${-H / 2})`}>
+    <rect width={W} height={H} fill="#16130f" />
+    <g transform={`translate(${MX},${MY})`}>
+      <rect width={MW} height={MH} fill={german ? "#cfc4a6" : "#d4c8a8"} />
+      {Array.from({ length: 9 }, (_, i) => <line key={"g" + i} x1={i * 80} y1={0} x2={i * 80} y2={MH} stroke="#9c9070" strokeWidth={0.8} opacity={0.5} />)}
+      {Array.from({ length: 6 }, (_, i) => <line key={"h" + i} x1={0} y1={i * 76} x2={MW} y2={i * 76} stroke="#9c9070" strokeWidth={0.8} opacity={0.5} />)}
+      <path d="M0,120 C120,140 220,110 320,150 C420,190 520,170 640,200" stroke="#7d8ea0" strokeWidth={3} fill="none" opacity={0.6} />
+      <path d="M60,260 C180,240 260,280 380,250" stroke="#7d8ea0" strokeWidth={2} fill="none" opacity={0.5} />
+      <path d={front} stroke="#5a2a1e" strokeWidth={4} fill="none" strokeDasharray="10 5" />
+      {german && <g opacity={F(sm((t - 2) / 3))}>{[0, 1, 2].map((i) => <path key={i} d={`M${200 + i * 110},380 l0,-46 m-10,12 l10,-14 l10,14`} stroke="#2f3f5c" strokeWidth={5} fill="none" />)}</g>}
+      {shown.map((p, i) => <g key={i}><line x1={p.x} y1={p.y} x2={p.x - 4} y2={p.y - 14} stroke="#222" strokeWidth={1.4} /><circle cx={p.x - 4} cy={p.y - 14} r={5} fill={col} /></g>)}
+    </g>
+    {/* tangan (tanpa wajah) memasang pin */}
+    <g transform={`translate(${F(MX + hx + 10)},${F(MY + hy - 6)})`}><path d="M2,2 C30,30 90,120 170,330 L240,330 C170,120 80,10 18,-10 Z" fill="#0d0b08" /><path d="M150,300 L250,300 L262,330 L140,330 Z" fill="#1a1712" /><path d="M-6,-4 C-4,-14 8,-18 16,-12 L24,-2 C26,6 18,14 8,12 C0,10 -6,4 -6,-4 Z" fill="#0d0b08" /><path d="M-6,-6 L-14,-16" stroke="#0d0b08" strokeWidth={5} strokeLinecap="round" /></g>
+    {/* telepon medan di meja + asbak/rokok */}
+    <rect y={590} width={W} height={130} fill="#0d0b08" />
+    <g transform="translate(180,560)"><rect width={120} height={60} rx={6} fill="#1b1914" /><path d="M10,0 C10,-34 110,-34 110,0" stroke="#1b1914" strokeWidth={14} fill="none" /><circle cx={60} cy={34} r={14} fill="#2a2720" /></g>
+    <ellipse cx={1030} cy={584} rx={34} ry={8} fill="#24211b" /><rect x={1018} y={572} width={36} height={5} fill="#d9d2c4" /><circle cx={1054} cy={574} r={3} fill="#ff8a3a" />
+    {smoke}
+    <rect width={W} height={H} fill="url(#b-lamp3)" />
+    <Dust t={t} panX={t * 3} strength={0.5} lights={lights} n={40} />
+  </g> };
+}
+
+// SC-09b hutan timur Minsk (awal Juli 1944): kabut pagi, sunyi; senapan ditumpuk berdiri, kain putih di dahan. Tanpa tubuh/korban.
+function sc09b(t: number) {
+  const hz = 330, f = 1100, cam = camera(f, W * 0.5, hz, 0.25 * t, 1.6), items: { z: number; n: React.ReactNode }[] = [], lights: Light[] = [];
+  for (let i = 0; i < 70; i++) { const z = 10 + 120 * hash(i * 13), x = -40 + 80 * hash(i * 17), [sx, sy] = cam.P(x, 0, z), kk = cam.k(z) / 100; if (Math.abs(x - 0.25 * t) < 3 && z < 30) continue;
+    items.push({ z, n: <g key={"t" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(kk * (0.9 + 0.4 * hash(i * 5)))})`} filter="url(#b-day3)" opacity={F(Math.max(0.15, 1 - z / 120))}>{hash(i * 9) < 0.35 ? <Birch h={1500} seed={i} /> : <Pine h={1800} seed={i} />}</g> }); }
+  // tumpukan senapan (3 senapan saling bersandar membentuk kerucut), beberapa kelompok
+  const stack = (x: number, z: number, key: string) => { const [sx, sy] = cam.P(x, 0, z), k = cam.k(z); return { z, n: <g key={key} stroke="#2a251c" strokeWidth={F(Math.max(1, 0.05 * k))} strokeLinecap="round">{[-0.35, 0, 0.35].map((d, j) => <g key={j}><line x1={F(sx + d * k)} y1={F(sy)} x2={F(sx - d * 0.25 * k)} y2={F(sy - 1.3 * k)} /><line x1={F(sx + d * k)} y1={F(sy)} x2={F(sx + d * 0.72 * k)} y2={F(sy - 0.35 * k)} strokeWidth={F(Math.max(2, 0.12 * k))} /></g>)}</g> }; };
+  [[-4, 14], [-2.2, 17], [1.5, 13], [3.5, 19], [-6, 22], [5.5, 25]].forEach(([x, z], i) => items.push(stack(x, z, "s" + i)));
+  // kain putih di dahan, bergerak pelan kena angin
+  [[-1.2, 2.2, 12], [2.8, 2.6, 16], [-5.5, 2.4, 20]].forEach(([x, y, z], i) => { const [sx, sy] = cam.P(x, y, z), k = cam.k(z), w = Math.sin(t * 1.3 + i) * 0.08;
+    items.push({ z: z - 0.1, n: <g key={"c" + i}><line x1={F(sx - 0.6 * k)} y1={F(sy - 0.1 * k)} x2={F(sx + 0.7 * k)} y2={F(sy + 0.05 * k)} stroke="#3a3226" strokeWidth={F(0.05 * k)} /><path d={`M${F(sx)},${F(sy)} q${F((0.2 + w) * k)},${F(0.25 * k)} ${F((0.05 + w) * k)},${F(0.6 * k)} l${F(-0.4 * k)},${F(-0.05 * k)} q${F(0.05 * k)},${F(-0.3 * k)} ${F(-0.05 * k)},${F(-0.55 * k)} Z`} fill="#e9e6dc" opacity={0.92} /></g> }); });
+  items.sort((p, q) => q.z - p.z);
+  const fog = [90, 55, 32, 18].map((z, i) => { const [, y] = cam.P(0, 0, z); return <rect key={i} y={F(y - 120)} width={W} height={260} fill="#d9ddd6" opacity={0.18} filter="url(#b-soft)" />; });
+  return { lights, T: 0, soot: 0, body: <g>
+    <rect width={W} height={H} fill="url(#b-fogday)" />
+    <rect y={hz} width={W} height={H - hz} fill="url(#b-forestfloor)" />
+    {items.map((it, i) => <React.Fragment key={i}>{it.n}</React.Fragment>)}{fog}
+    <Dust t={t} panX={t * 4} strength={0.3} lights={lights} n={30} />
+  </g> };
+}
+
+// SC-10 / 10b parade tawanan Moskow 17 Juli 1944: kamera di tepi jalan menghadap seberang. Fasad skematik (tanpa landmark),
+// kerumunan di trotoar seberang, kolom tawanan lewat kiri→kanan (tanpa wajah, tanpa senjata); di belakangnya truk penyiram
+// (ZiS-5 dari pustaka riset + tangki air) mencuci aspal (10b). Flat, desaturasi.
+function sc10(t: number) {
+  const hz = 300, f = 1000, cam = camera(f, W * 0.5, hz, 0, 1.6), items: { z: number; n: React.ReactNode }[] = [], lights: Light[] = [];
+  const [, fy0] = cam.P(0, 0, 44), [, fy1] = cam.P(0, 22, 44);
+  const facade = <g><rect y={F(fy1)} width={W} height={F(fy0 - fy1)} fill="#9d9a92" />{Array.from({ length: 4 }, (_, r) => Array.from({ length: 22 }, (_, c) => { const [wx, wy] = cam.P(-46 + c * 4.4, 4 + r * 4.4, 44), k = cam.k(44); return <rect key={r * 22 + c} x={F(wx)} y={F(wy - 2.2 * k)} width={F(1.3 * k)} height={F(2.2 * k)} fill="#5d5b55" />; }))}<rect y={F(fy0 - 0.9 * cam.k(44))} width={W} height={F(0.9 * cam.k(44))} fill="#7a776f" /></g>;
+  for (let i = 0; i < 120; i++) { const z = 34 + 6 * hash(i * 3), x = -40 + 80 * hash(i * 7), [sx, sy] = cam.P(x, 0, z), k = cam.k(z), hh = (1.6 + 0.15 * hash(i * 5)) * k;
+    items.push({ z, n: <g key={"cr" + i} fill="#45433e"><rect x={F(sx - 0.22 * k)} y={F(sy - hh * 0.85)} width={F(0.44 * k)} height={F(hh * 0.85)} rx={F(0.1 * k)} /><circle cx={F(sx)} cy={F(sy - hh * 0.92)} r={F(0.13 * k)} /></g> }); }
+  // kolom: 10 baris kedalaman (z 16..27) × 20 banjar, bergerak ke kanan 1,4 m/s; ekor lewat ±t 4–8
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 20; c++) { const x = 14 - c * 1.3 + 1.4 * t + 0.3 * hash(r * 70 + c), z = 16 + r * 1.2; if (x > 40 || x < -40) continue;
+    const u = t * 0.9 + c * 0.17 + r * 0.29, g = GAITS.walk, wc = wclass("kar98k"), [sx, sy] = cam.P(x, 0, z), kk = cam.k(z) / 100;
+    const pose = { ...gaitPose(g, u, wc), hold: null, armN: { m: "fk", s: 8 * Math.sin(u * 6.28), e: 12 }, armF: { m: "fk", s: -8 * Math.sin(u * 6.28), e: 12 } } as any, b = solve(pose, "kar98k", gaitLift(g, u, wc, "kar98k"));
+    items.push({ z, n: <g key={"p" + r + "_" + c} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#b-pow)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[(r + c) % 4])} wounds={[]} t={t} /></g> }); }
+  // truk penyiram di belakang ekor kolom
+  const tx = -25 + 2.2 * t, tz = 20, [ttx, tty] = cam.P(tx, 0, tz), tk = cam.k(tz), wetEnd = tx - 3.5;
+  const [wx0] = cam.P(-60, 0, tz), [wx1] = cam.P(wetEnd, 0, tz), [, wy0] = cam.P(0, 0, 14), [, wy1] = cam.P(0, 0, 30);
+  const wet = <rect x={F(Math.max(0, wx0))} y={F(wy1)} width={F(Math.max(0, wx1 - Math.max(0, wx0)))} height={F(wy0 - wy1)} fill="url(#b-wetroad)" filter="url(#b-fgblur)" />;
+  if (ttx > -300) items.push({ z: tz, n: <g key="trk"><g transform={`translate(${F(ttx)},${F(tty)}) scale(${F(tk * 0.02)})`} filter="url(#b-pow)">{VEHICLES.find((v) => v.id === "zis5_truck")!.draw("#4a4c44")}<rect x={-128} y={-82} width={140} height={48} rx={24} fill="#4a4c44" /></g>
+    {Array.from({ length: 22 }, (_, i) => { const a = (t * 2.5 + i / 22) % 1; return <circle key={i} cx={F(ttx + (-2.7 - 1.2 * a) * tk)} cy={F(tty - (0.4 - 0.4 * a) * tk + (i % 2 ? 0.6 : -0.6) * a * tk)} r={F((0.05 + 0.1 * a) * tk)} fill="#dfe6e8" opacity={F(0.55 * (1 - a))} />; })}</g> });
+  items.sort((p, q) => q.z - p.z);
+  return { lights, T: 0, soot: 0, body: <g filter="url(#b-desat)">
+    <rect width={W} height={H} fill="#c4c6c4" />{facade}
+    <rect y={F(fy0)} width={W} height={H - fy0} fill="#6e6c66" />{wet}
+    {items.map((it, i) => <React.Fragment key={i}>{it.n}</React.Fragment>)}
+    <Dust t={t} panX={0} strength={0.2} lights={lights} n={20} />
+  </g> };
+}
+
 // SC-02 tank tiruan (maskirovka): papan kayu bergambar T-34 (siluet pustaka riset t34_76). Dari depan tampak tank asli;
 // kamera memutar 150° mengitari barisan (t 2,5–8,5) sampai ke belakang: triplek polos, reng, tiang penyangga. Regu menarik jaring.
 function sc02(t: number) {
@@ -447,7 +537,7 @@ function sc09(t: number) {
 }
 
 export function frameSVG(t: number) {
-  const r = MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
+  const r = MODE === "sc03" ? sc03(t, false) : MODE === "sc03b" ? sc03(t, true) : MODE === "sc09b" ? sc09b(t) : MODE === "sc10" ? sc10(t) : MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
   const dutch = (r as any).dutch ?? 0;
   const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
     <defs>
@@ -472,6 +562,12 @@ export function frameSVG(t: number) {
       <filter id="b-fgwater" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation={4} /></filter>
       <linearGradient id="b-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#aeb6aa" /><stop offset="0.5" stopColor="#d6dccd" /></linearGradient>
       <linearGradient id="b-marsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bfc6b4" /><stop offset="0.3" stopColor="#6e7563" /><stop offset="1" stopColor="#2c3127" /></linearGradient>
+      <radialGradient id="b-lamp3" cx="0.46" cy="0.2" r="0.75"><stop offset="0" stopColor="#ffd9a0" stopOpacity={0.18} /><stop offset="0.45" stopColor="#000" stopOpacity={0.15} /><stop offset="1" stopColor="#000" stopOpacity={0.85} /></radialGradient>
+      <linearGradient id="b-fogday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9c0bc" /><stop offset="0.5" stopColor="#dfe2dc" /></linearGradient>
+      <linearGradient id="b-forestfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8c8f80" /><stop offset="1" stopColor="#3a3b30" /></linearGradient>
+      <linearGradient id="b-wetroad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9bfc0" stopOpacity={0.45} /><stop offset="0.4" stopColor="#4c4b46" stopOpacity={0.55} /><stop offset="1" stopColor="#3f3e3a" stopOpacity={0.5} /></linearGradient>
+      <filter id="b-pow"><feFlood floodColor="#3e3d38" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+      <filter id="b-desat"><feColorMatrix type="saturate" values="0.65" /></filter>
       <filter id="b-ply"><feFlood floodColor="#b09268" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <filter id="b-day3"><feFlood floodColor="#5c5a52" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <linearGradient id="b-daysmoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#8f949a" /><stop offset="0.45" stopColor="#c4bba9" /></linearGradient>

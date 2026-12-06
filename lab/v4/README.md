@@ -504,3 +504,6 @@ Bug yang diperbaiki: `style transformOrigin` + atribut `transform` dobel memutar
 **Koreksi 6 Des (teguran Nanda): pakai unit hasil riset, bukan gambar ulang.** SC-08 kini memakai StuG III G + Sd.Kfz. 251 dari fleet lab v3 terukur (`lab/v3/fleet/fleet_vehicle.tsx`, dipisah dari `render_fleet.tsx` tanpa mengubah output: sha256 18 kendaraan identik). SC-06 memakai SU-76M dari `src/ww2/vehicles.tsx` (font Remotion di-stub saat bundling lab). T-34-85 belum ada di pustaka riset → siluet SC-09 masih buatan sendiri (perlu diukur dari referensi seperti fleet). Video lama disimpan `*_silent_v1.mp4`.
 
 | SC-02 | `sc02` | tank tiruan: papan bergambar T-34 (pustaka `t34_76`), kamera memutar 150° (t 2,5–8,5) sampai terlihat sisi belakang triplek, reng, tiang penyangga; regu menarik jaring kamuflase |
+| SC-03 / 03b | `sc03`, `sc03b` | ruang intel chiaroscuro, tangan tanpa wajah memasang pin: Soviet (merah, depan balkon Belarus) vs Jerman (biru + panah di selatan) |
+| SC-09b | `sc09b` | hutan berkabut timur Minsk: senapan ditumpuk berdiri, kain putih di dahan, kamera meluncur pelan |
+| SC-10 / 10b | `sc10` | parade tawanan Moskow: kolom 10×20 lewat kiri→kanan tanpa senjata, kerumunan, truk penyiram (ZiS-5 + tangki) mencuci aspal; desaturasi |

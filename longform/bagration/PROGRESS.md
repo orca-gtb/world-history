@@ -33,7 +33,7 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [x] R8b Koreksi: unit riset dipakai (StuG III G, Sd.Kfz. 251 fleet v3; SU-76M pustaka src/ww2). T-34-85 belum diriset → tugas baru R10
 - [ ] R10 T-34-85 ke fleet terukur (butuh referensi 3-view + spesifikasi seperti specs/*.measure.json), lalu ganti siluet SC-09
 - [x] R9a SC-02 tank tiruan (papan T-34 dari pustaka riset t34_76, kamera memutar 150° → sisi belakang triplek + reng + tiang penyangga; regu menarik jaring)
-- [ ] R9 Sisa adegan: SC-03/03b ruang intel, SC-09b hutan timur Minsk, SC-10 parade Moskow
+- [x] R9 Sisa adegan: SC-03 (pin merah menumpuk di depan balkon Belarus), SC-03b (markas Jerman: pin + panah di selatan, mengira pukulan di Ukraina), SC-09b (senapan ditumpuk + kain putih, kabut, tanpa korban), SC-10/10b (kolom tawanan lewat kiri→kanan, kerumunan, truk penyiram ZiS-5 mencuci aspal). Sumber fakta 03b/10: artikel Wikipedia Operation Bagration (ekspektasi OKH di Ukraina) dan parade tawanan Moskow 17 Juli 1944 (± 57.000 tawanan, jalan dicuci sesudahnya)
 - [x] R6 Laporan ke Nanda (fase 3)
 
 ## Serah-terima untuk sesi trigger 00.01 WIB (6 Des 2026)
