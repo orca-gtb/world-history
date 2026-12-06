@@ -19,10 +19,13 @@ import { CineDefs, Sky, Land, CineGrade, Cumulus, W, H, BAR } from "../fx/cine";
 import { RealDefs, RealGround, Foreground, Vehicle, Shadow } from "../fx/real";
 import { PostProp, PostDefs, type Prop } from "../fx/post";
 import { TerrainDefs, SmokeColumn, LongShadow, SnowGrade } from "../fx/terrain";
+import { AtmosDefs, GVignette, gLoad, gShake, Dust, Sparks, RimSpill, SootFG, Casing, type Light } from "../fx/atmos";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 
 const FPS = 30, D2R = Math.PI / 180, F = (n: number) => Math.round(n * 10) / 10;
-export const MODE = ((globalThis as any).process?.env?.AIR3 || "staffel") as "konvoi" | "konvoi_il2" | "staffel" | "tank";
+export const MODE = ((globalThis as any).process?.env?.AIR3 || "staffel") as "konvoi" | "konvoi_il2" | "staffel" | "tank" | "bnz" | "level";
+/** lapisan atmosfer Bagration (fx/atmos.tsx): aktif di adegan staffel, konvoi_il2, bnz, level; ATMOS=0 mematikan */
+const ATM = ["staffel", "konvoi_il2", "bnz", "level"].includes(MODE) && (globalThis as any).process?.env?.ATMOS !== "0";
 const ease = (k: number) => { const x = Math.max(0, Math.min(1, k)); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const FN = 1256;   // lensa normal (±35 mm): FOV horizontal ±54°
@@ -394,7 +397,26 @@ export function frameSVG(t: number, labels = true) {
   if (SC.snow) for (const r of RD) { const a = t - r.t; if (r.b.from || r.b.cal !== "37" || a < 0 || a > 0.35) continue; const m = gunPos(SC.actors[+r.b.who], r.t);
     const k = Math.min(7, 420 / Math.max(25, Math.hypot(m.x - c0.cx, m.y - c0.cy, Dof(c0)))) * Math.exp(-a / 0.05);
     bx += k * fbm(a * 60, r.t * 3) * 0.7; by += k * (0.6 + 0.6 * fbm(a * 55, r.t * 5 + 3)); tr += k / 30; }
+  // beban G pesawat yang sedang diikuti kamera (paling dekat pusat layar): vignette greyout + guncangan pull-up
+  let gN = 1, gW = 0;
+  if (ATM) { let best = 1e9; for (const a of SC.actors) { if (zOf(c0, a.lat(t)) > 1.6) continue; const s = at(a.P, t), [X, Y] = P2(c0, s.x, s.y, a.lat(t)), d = Math.hypot(X - W / 2, Y - H / 2);
+      if (d >= best || X < 0 || X > W || Y < 0 || Y > H) continue; best = d; const s1 = at(a.P, t - 0.05), s2 = at(a.P, t + 0.05), dh = ((s2.h - s1.h + 540) % 360) - 180, cr = Math.cos(s.r * D2R);
+      gN = gLoad(s.v, dh / 0.1, s.h) / (Math.abs(cr) < 0.3 ? 0.3 * Math.sign(cr || 1) : cr);
+      if (a.pull && (t < a.pull[0] - 0.2 || t > a.pull[1] + 0.4)) gN = Math.min(gN, 2.5); }   // di luar jendela pull-out: laju belok model lintasan bergaya, jangan dipakai
+    gW = Math.max(0, Math.min(1, 1 - best / 520)); const [gx1, gy1] = gShake(gN, t, fbm); bx += gx1 * gW; by += gy1 * gW;
+    // recoil kanon 23 mm (VYa-23) terasa di kamera dekat, lebih halus dari BK 3,7
+    for (const r of RD) { const a = t - r.t; if (r.b.from || r.b.cal !== "23" || a < 0 || a > 0.3) continue; const m = gunPos(SC.actors[+r.b.who], r.t);
+      const k = 0.5 * Math.min(7, 420 / Math.max(25, Math.hypot(m.x - c0.cx, m.y - c0.cy, Dof(c0)))) * Math.exp(-a / 0.05); bx += k * fbm(a * 60, r.t * 3) * 0.7; by += k * (0.5 + 0.5 * fbm(a * 55, r.t * 5 + 3)); tr += k / 30; } }
   const c = c0, G = c.hz + c.cy * c.S, o: React.ReactNode[] = [], bg: React.ReactNode[] = [];
+  // sumber cahaya hangat (ledakan, tank terbakar, kendaraan membara) -> debu menyala + rim light
+  const lights: Light[] = [];
+  if (ATM) { const add = (x: number, y: number, a: number, size: number, tau: number) => { if (a < 0 || a > 6 * tau) return; const [X, Y, z] = P2(c, x, y, 0), m = c.S / z;
+      lights.push({ x: X, y: Y, r: Math.min(900, (9 + 7 * size) * m), i: Math.exp(-a / tau) * Math.min(1, 0.4 + size / 3) }); };
+    for (const b of bl) add(b.x / 100, 2, t - b.t, b.size, 0.45);
+    for (const e of SC.evs) if (e.brew) add(e.x, 2, t - e.t, 2, 0.6);
+    SC.gnd.forEach((g, i) => { if (g.dead == null || t < g.dead) return; const [X, Y, z] = P2(c, gx(g, g.dead), 1.6, 0), m = c.S / z;
+      lights.push({ x: X, y: Y, r: Math.min(500, 7 * m), i: 0.22 + 0.08 * Math.sin(t * 23 + i * 3) + 0.06 * Math.sin(t * 41 + i) }); }); }
+  const tFire = Math.min(1e9, ...bl.map((b) => b.t), ...SC.gnd.map((g) => g.dead ?? 1e9));
   const proj = (x: number, y: number, lat: number) => P2(c, x, y, lat);
   // motion blur latar (rana 180° @30 fps = 1/60 dtk): kecepatan pan kamera pada kedalaman tanah tengah-bawah frame
   const mbx = SC.snow ? (() => { const c1 = SC.cam(Math.max(0, t - 0.02)), c2 = SC.cam(t + 0.02); if (c1.shot !== c2.shot) return 0;
@@ -437,7 +459,7 @@ export function frameSVG(t: number, labels = true) {
       o.push(SC.snow ? <LongShadow key={"sh" + i} x={x} y={G} w={6} k={m} /> : <Shadow key={"sh" + i} x={x} y={G} w={g.v in AA_INFO ? AA_INFO[g.v as AAKind].len * 0.85 : 6} k={m} />);
       o.push(<g key={"gu" + i} transform={`translate(${F(x)},${F(G)}) scale(${F(m * 100) / 100})`}><Vehicle v={{ kind: g.v, dead: g.dead, aim, wheel: wl, fire: fireAt(gx(g, t), t) }} t={t} uid={"v" + i} /></g>);
       if (g.dead != null && t >= g.dead) { const a = t - g.dead;   // terbakar: asap hitam tebal + api
-        if (SC.snow) o.push(<SmokeColumn key={"gsc" + i} key0={"gsc" + i} proj={proj} S={c.S} x={gx(g, g.dead)} lat={0} t={t} age={a} seed={i * 17 + 5} heavy={1} />);
+        if (SC.snow || ATM) o.push(<SmokeColumn key={"gsc" + i} key0={"gsc" + i} proj={proj} S={c.S} x={gx(g, g.dead)} lat={0} t={t} age={a} seed={i * 17 + 5} heavy={1} />);
         else for (let q = 0; q < 9; q++) { const age = (a + q * 0.55) % 5; o.push(<circle key={`gs${i}_${q}`} cx={F(x + (hash(q + i) - 0.5) * m + age * 0.8 * m)} cy={F(G - (2.2 + age * 3) * m)} r={F(m * (0.7 + age * 0.9))} fill={mixHex("#1c1a17", "#6d675e", age / 6)} opacity={F(0.55 * (1 - age / 5))} filter="url(#bsoft)" />); }
         o.push(<ellipse key={"gf" + i} cx={F(x)} cy={F(G - 1.6 * m)} rx={F(0.8 * m * (0.8 + 0.2 * Math.sin(t * 37 + i)))} ry={F(0.6 * m)} fill="#ff9a3a" opacity={0.85} filter="url(#bsoft)" />); } }
     bl.forEach((b, i) => o.push(<Scorch key={"sc" + i} b={b} c={bc} />));
@@ -453,7 +475,17 @@ export function frameSVG(t: number, labels = true) {
   o.push(<g key="propsF">{propNodes(true)}</g>);
   // pesawat dekat
   const near = SC.actors.map((a, i) => ({ a, i, z: zOf(c, a.lat(t)) })).filter((q) => q.z <= 1.6).sort((p, q) => q.z - p.z);
-  near.forEach(({ a, i }) => { o.push(exhaust(a, t, c, "ex" + i)); o.push(vapor(a, t, c, "vp" + i)); o.push(<PlaneAt key={"p" + i} a={a} t={t} c={c} k={"p" + i} />); });
+  near.forEach(({ a, i }) => { o.push(exhaust(a, t, c, "ex" + i)); o.push(vapor(a, t, c, "vp" + i));
+    // recoil: badan terdorong mundur sepanjang sumbu tiap tembakan kanon (0,12 m, dilebihkan agar terbaca), pulih dalam 80 ms
+    let rx = 0, ry = 0; if (ATM) for (const r of RD) { const q = t - r.t; if (r.b.from || r.b.who !== String(i) || q < 0 || q > 0.08) continue;
+      const s = at(a.P, t), sc = c.S / zOf(c, a.lat(t)), d = 0.12 * (1 - q / 0.08) * sc; rx = -Math.cos(s.h * D2R) * d; ry = Math.sin(s.h * D2R) * d; }
+    o.push(<g key={"p" + i} transform={rx || ry ? `translate(${F(rx)},${F(ry)})` : undefined}><PlaneAt a={a} t={t} c={c} k={"p" + i} /></g>);
+    // selongsong 20/23 mm keluar dari saluran bawah sayap: ikut laju pesawat lalu tertinggal (hambatan udara), jatuh berputar
+    if (ATM) for (const r of RD) { const q = t - r.t; if (r.b.from || r.b.who !== String(i) || (r.b.cal !== "23" && r.b.cal !== "20") || q < 0 || q > 1.1) continue;
+      const s = at(a.P, r.t), h = s.h * D2R, tau = 0.3, e = tau * (1 - Math.exp(-q / tau)), j = hash(r.t * 13.1), side = (j - 0.5) * 3;
+      const [X, Y, z] = P2(c, s.x - Math.cos(h) * 1.0 + s.v * Math.cos(h) * e, s.y - 0.5 + s.v * Math.sin(h) * e - 2 * q - 4.9 * q * q, a.lat(t) + side);
+      if (X < -20 || X > W + 20 || Y < -20 || Y > H + 20) continue;
+      o.push(<Casing key={"cs" + r.t + i} x={X} y={Y} len={0.15 * c.S / z} rot={q * (900 + 900 * j) + 360 * j} op={Math.min(1, (1.1 - q) / 0.3)} />); } });
   // bom jatuh
   for (const [j, b] of SC.bombs.entries()) { const a = t - b.t; if (a < 0 || a > b.ti!) continue; const p = bombPath(SC.actors[+b.who].P, b.t), [x, y, z] = P2(c, p.x(a), p.y(a), SC.actors[+b.who].lat(b.t)), ang = Math.atan2(-(p.vy - 9.8 * a), p.vx) / D2R, s = c.S / z;
     if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
@@ -479,13 +511,17 @@ export function frameSVG(t: number, labels = true) {
     const [x, y] = P2(c, e.x0! + (e.x - e.x0!) * k, e.y0! * (1 - k)), [tx, ty] = P2(c, e.x0! + (e.x - e.x0!) * kk, e.y0! * (1 - kk));
     o.push(<g key={"rk" + e.t}><line x1={F(tx)} y1={F(ty)} x2={F(x)} y2={F(y)} stroke="#d6d0c2" strokeWidth={F(c.S * 0.5)} opacity={0.45} strokeLinecap="round" filter="url(#bsoft)" /><circle cx={F(x)} cy={F(y)} r={F(c.S * 0.35)} fill="#ffe08a" /></g>); }
   if (c.cy <= 60) o.push(<g key="blasts" filter="url(#rl-smoke)">{bl.map((b, i) => <Blast key={"bl" + i} b={b} c={bc} />)}</g>);
+  if (ATM) { bl.forEach((b, i) => { const a = t - b.t; if (a < 0 || a > 1.4) return; const [X, Y, z] = P2(c, b.x / 100, 0.5, 0); o.push(<Sparks key={"spk" + i} x={X} y={Y} a={a} m={c.S / z} seed={i * 31 + 7} big={Math.min(1.6, b.size / 2)} />); });
+    o.push(<RimSpill key="rim" lights={lights} />); o.push(<Dust key="dust" t={t} panX={c.cx * c.S} strength={c.cy <= 60 ? 1 : 0.35} lights={lights} />); }
   if (c.cy <= 60) o.push(<Foreground key="fg" c={c} z={Math.max(0.12, 7 / Dof(c))} />);
+  if (ATM) o.push(<SootFG key="soot" t={t} panX={c.cx * c.S} k={Math.max(0, Math.min(1, (t - tFire) / 2)) * (c.cy <= 60 ? 1 : 0.35)} />);
   const flash = bl.reduce((m, b) => { const a = t - b.t; return a >= 0 && a < 0.12 ? Math.max(m, 0.45 * (1 - a / 0.12) * Math.min(1, b.size / 2.6)) : m; }, 0);
   const blur = c.blur && (c.blur[0] > 0.3 || c.blur[1] > 0.3);
   const out = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
-    <defs><CineDefs /><RealDefs /><PostDefs /><BlastDefs />{SC.snow && <TerrainDefs />}{mbx > 0.4 && <filter id="mblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${F(mbx)} 0`} /></filter>}{TEX_ON && <TextureDefs t={t} fps={FPS} />}{blur && <filter id="whip" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation={`${F(c.blur![0])} ${F(c.blur![1])}`} /></filter>}</defs>
+    <defs><CineDefs /><RealDefs /><PostDefs /><BlastDefs />{(SC.snow || ATM) && <TerrainDefs />}{mbx > 0.4 && <filter id="mblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${F(mbx)} 0`} /></filter>}{TEX_ON && <TextureDefs t={t} fps={FPS} />}{ATM && <AtmosDefs />}{blur && <filter id="whip" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation={`${F(c.blur![0])} ${F(c.blur![1])}`} /></filter>}</defs>
     <g filter={SC.snow ? "url(#tr-grade)" : undefined}><g transform={`rotate(${F((c0.roll ?? 0) + 1.2 * tr * fbm(t * 9, 77))},${W / 2},${H / 2}) translate(${F(hx + bx)},${F(hy + by)}) scale(1.035) translate(-22.4,-12.6)`} filter={blur ? "url(#whip)" : undefined}>{o}</g></g>
     {SC.snow && <SnowGrade />}
+    {ATM && <GVignette g={gN} w={gW} />}
     {c.white != null && c.white > 0 && <rect width={W} height={H} fill="#f3f4f2" opacity={F(c.white * 100) / 100} />}
     {TEX_ON && <TextureOverlay W={W} H={H} strength={0.8} />}
     <CineGrade flash={flash} />
