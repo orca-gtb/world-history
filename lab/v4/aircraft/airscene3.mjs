@@ -5,7 +5,7 @@ const M = process.env.AIR3 || "staffel", O = `lab/v4/out/air/cine3_${M}`, B = `/
 await build({ entryPoints: ["lab/v4/aircraft/airscene3.tsx"], bundle: true, platform: "node", format: "cjs", jsx: "automatic", outfile: B, logLevel: "error" });
 req(B); const A = globalThis.AIRSC; const labels = !process.argv.includes("--clean");
 writeFileSync(`${O}/audio_scene.json`, JSON.stringify(A.audioScene()));
-const br = await chromium.launch(); const pg = await br.newPage(); await pg.setViewportSize({ width: 1280, height: 720 });
+const br = await chromium.launch(); const pg = await br.newPage(); pg.setDefaultTimeout(180000); await pg.setViewportSize({ width: 1280, height: 720 });
 const shot = async (t, path) => { await pg.setContent(`<html><body style="margin:0">${A.frameSVG(t, labels)}</body></html>`); await pg.screenshot({ path, clip: { x: 0, y: 0, width: 1280, height: 720 } }); };
 const si = process.argv.indexOf("--still");
 if (si > 0) for (const t of process.argv[si + 1].split(",").map(Number)) await shot(t, `${O}/still_${t.toFixed(2)}.png`);
