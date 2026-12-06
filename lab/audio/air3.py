@@ -24,6 +24,7 @@ from air2 import ENG, up, CR, C, siren_src as _unused  # noqa: F401  (ENG/up/CR/
 from mixer import _w
 
 SR = S.SR
+AIR_GUN = {}       # kaliber -> fungsi(seed, jarak) untuk meriam PESAWAT (dipakai tank_hunt.py: BK 3,7 dari flak_heavy)
 ENGINE_BY_ID = {}   # id pesawat -> fungsi(n, ratio, seed) pengganti mesin umum (dipakai pov.py: Stuka = eng_b dipoles)
 
 
@@ -114,7 +115,8 @@ def build(sc, stuka=None, vl=None, track_bus=None):
         p = rel(rd["who"], rd["t"], rd.get("from"))
         if p is not None:
             r = float(np.sqrt(sum(c * c for c in p))); gun = shot if os.environ.get("AA_OLD") == "1" else (lambda a, c, d: aa_shot(a, c, d, ground=not str(rd["who"]).isdigit()))
-            place(gun(j, rd["cal"], r) * (1.6 if rd["cal"] == "37" else 1.0), rd["t"], p, 30)
+            if str(rd["who"]).isdigit() and rd["cal"] in AIR_GUN: place(AIR_GUN[rd["cal"]](j, r), rd["t"], p, 30)
+            else: place(gun(j, rd["cal"], r) * (1.6 if rd["cal"] == "37" else 1.0), rd["t"], p, 30)
         if rd.get("airburst") and rd.get("end"):                                     # ledakan udara 37 mm di ujung lintasan
             te = rd["t"] + rd.get("life", 1.0); e = rel(None, te, rd["end"])
             place(boom(400 + j, float(np.sqrt(sum(c * c for c in e))), 0.35), te, e, 40, 40)

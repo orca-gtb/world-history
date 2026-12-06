@@ -21,19 +21,21 @@ import { PostProp, PostDefs, type Prop } from "../fx/post";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 
 const FPS = 30, D2R = Math.PI / 180, F = (n: number) => Math.round(n * 10) / 10;
-export const MODE = ((globalThis as any).process?.env?.AIR3 || "staffel") as "konvoi" | "konvoi_il2" | "staffel";
+export const MODE = ((globalThis as any).process?.env?.AIR3 || "staffel") as "konvoi" | "konvoi_il2" | "staffel" | "tank";
 const ease = (k: number) => { const x = Math.max(0, Math.min(1, k)); return x * x * (3 - 2 * x); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const FN = 1256;   // lensa normal (±35 mm): FOV horizontal ±54°
 
 type Cam = { cx: number; cy: number; S: number; hz: number; f?: number; roll?: number; /** serong pesawat terhadap kamera (°), untuk rig 2.5D */ yaw?: number; blur?: [number, number]; dof?: number; white?: number; hand?: number; shot: string };
 type Actor = { id: string; P: St[]; lat: (t: number) => number; siren?: boolean; brakes?: [number, number]; trap?: number; gear?: number; rpm?: number;
-  /** muzzle relatif pusat pesawat (m, maju; m, naik) */ gun?: [number, number]; zv?: number; /** jendela pull-out (jejak embun ujung sayap) */ pull?: [number, number] };
+  /** muzzle relatif pusat pesawat (m, maju; m, naik) */ gun?: [number, number]; zv?: number; /** jendela pull-out (jejak embun ujung sayap) */ pull?: [number, number];
+  /** Ju 87 G: dua gondola meriam BK 3,7 di bawah sayap */ bk37?: boolean };
 type Burst = { who: string; t0: number; t1: number; rate: number; target?: string; miss?: [number, number]; to?: [number, number]; v: number; cal: "37" | "23" | "20" | "12"; from?: [number, number]; airburst?: boolean };
 type Bomb = { who: string; t: number; kg: number; ti?: number; tx?: number };
 type Gu = { v: "opel" | "zis5" | "t34" | AAKind; x: number; vx?: number; stop?: number; dead?: number; aimAt?: string };
-type Ev = { t: number; kind: "rocket" | "boom" | "far"; x: number; y: number; x0?: number; y0?: number; lat?: number; size?: number };
-type Sc = { dur: number; actors: Actor[]; bursts: Burst[]; bombs: Bomb[]; gnd: Gu[]; props?: Prop[]; evs: Ev[]; cam: (t: number) => Cam; title: string; note: string };
+type Ev = { t: number; kind: "rocket" | "boom" | "far"; x: number; y: number; x0?: number; y0?: number; lat?: number; size?: number; /** tank terbakar dari dalam (bukan ledakan tanah) */ brew?: boolean };
+type Sc = { dur: number; actors: Actor[]; bursts: Burst[]; bombs: Bomb[]; gnd: Gu[]; props?: Prop[]; evs: Ev[]; cam: (t: number) => Cam; title: string; note: string;
+  /** medan salju-lumpur + langit mendung */ snow?: boolean; /** unit darat yang mati saat peluru ke-n burst tiba: [indeks gnd, indeks burst, peluru ke-n] */ kills?: [number, number, number][] };
 
 function bombPath(P: St[], tr: number) { const s = at(P, tr), vx = s.v * Math.cos(s.h * D2R), vy = s.v * Math.sin(s.h * D2R);
   const ti = (vy + Math.sqrt(vy * vy + 2 * 9.8 * s.y)) / 9.8; return { s, vx, vy, ti, x: (a: number) => s.x + vx * a, y: (a: number) => s.y + vy * a - 4.9 * a * a }; }
@@ -135,6 +137,64 @@ const KONVOI = (): Sc => {
     title: "POV pos pertahanan Soviet: Kette Ju 87 menyerang", note: `giliran tukik ${gs[0].toFixed(2)} / ${gs[1].toFixed(2)} dtk · lewat-ke-ledakan 1,50 dtk · formasi echelon ${SP} m · tukik 30°` };
 };
 
+
+// ═════════ TANK: Ju 87 G "Kanonenvogel" memburu kolom T-34 (arahan Nanda 6 Des 2026) ═════════
+// Medan: no man's land musim dingin, salju tipis berlumpur, kawah, pohon patah, kawat berduri, bangkai kendaraan Jerman
+// (Panzer IV, Sd.Kfz. 251, Opel Blitz) yang ditinggal saat mundur; kolom 5 T-34 maju di jalan lumpur untuk memukul mundur lagi.
+// Kette 3 Ju 87 G datang dari belakang kolom (dari kiri) dalam echelon, menukik landai 20° bergiliran, menembak BK 3,7 dari
+// ±420 m sampai ±160 m (sumber: akurasi menuntut jarak dekat, < ±400 yard; hanya beberapa tembakan per lintasan), lalu
+// menarik naik di atas sasaran. Tiap pesawat mengincar T-34 berbeda (sasaran ditentukan oleh giliran, formasi tidak pecah).
+// Perkiraan (belum bersumber primer): sudut tukik 20°, kecepatan peluru ±1.100 m/s, kecepatan kolom 5 m/s di lumpur.
+const TANK = (): Sc => {
+  const VT = 5, SPC = 40, NT = 5, tank0 = (j: number) => -SPC * j;   // T-34 ke-j (0 = kepala kolom) di t=0
+  const H0 = 260, V0 = 95, GL = 20, YPU = 46, T1 = 7.0;
+  const segs = (Tl: number, Tg: number): Seg[] => [{ d: Tl, v: V0 }, { d: 1.0, v: 98, turn: -GL }, { d: Tg, v: 104 }, { d: 1.3, v: 102, turn: 26 }, { d: 1.6, v: 100 }, { d: 1.4, v: 98, turn: -4.5 }, { d: 30, v: 98 }];
+  const Pp = fly(0, H0, 0, [{ d: T1, v: V0 }, { d: 1.0, v: 98, turn: -GL }, { d: 30, v: 104 }]), tpu0 = tWhen(Pp, (s) => s.y <= YPU, T1 + 1), Tg = tpu0 - T1 - 1.0;
+  const HD = YPU / Math.tan(GL * D2R);   // jarak datar saat menarik naik
+  const tgt = [NT - 1, 2, 0];   // #1 -> T-34 paling belakang, #2 -> tengah, #3 -> kepala kolom
+  const dly = tgt.map((j, k) => (tank0(j) - tank0(tgt[0]) + 25 * k) / (V0 - VT));   // giliran: segmen datar lebih panjang
+  const xp0 = at(fly(0, H0, 0, segs(T1, Tg)), tpu0).x, X0 = tank0(tgt[0]) + VT * tpu0 - HD - xp0;
+  const Ps = dly.map((d, k) => fly(X0 - 25 * k, H0 + 5 * k, 0, segs(T1 + d, Tg)));
+  const tPU = dly.map((d) => tpu0 + d), lats0 = [-30, -14, 2];
+  const latK = (k: number) => (t: number) => lats0[k] * (1 - ease((t - T1 - dly[k] - 0.2) / 1.6)) + (t > tPU[k] + 1.5 ? 12 * k * ease((t - tPU[k] - 1.5) / 3) : 0);
+  // jendela tembak per pesawat: jarak miring 420 -> 160 m ke sasaran
+  const sl = (k: number, t: number) => { const s = at(Ps[k], t), x = tank0(tgt[k]) + VT * t; return Math.hypot(s.x - x, s.y - 2); };
+  const fw = tgt.map((_, k) => { const a = tWhen(Ps[k], () => false, 0); let t0 = 0, t1 = 0; for (let t = T1 + dly[k]; t < tPU[k] + 0.5; t += 0.01) { const d = sl(k, t); if (!t0 && d <= 420) t0 = t; if (d >= 160) t1 = t; } void a; return [t0, Math.min(t1, tPU[k] - 0.15)]; });
+  const gnd: Gu[] = Array.from({ length: NT }, (_, j) => ({ v: "t34" as const, x: tank0(j), vx: VT }));
+  const bursts: Burst[] = tgt.map((j, k) => ({ who: String(k), t0: fw[k][0], t1: fw[k][1], rate: 2.6, target: "g" + j, miss: [3.2, 1.4] as [number, number], v: 1100, cal: "37" as const }));
+  const kills: [number, number, number][] = tgt.map((j, k) => [j, k, 3]);   // tembakan ke-4 (pasangan ke-2) menembus dek mesin
+  const props: Prop[] = [];
+  const X1 = tank0(NT - 1) - 160, X2 = VT * 24 + 140;
+  // bangkai Jerman (tanpa marka), dekat & jauh, miring di lumpur
+  for (const [k, x, lat, h] of [["wpz4", -84, -7, -6], ["wtruck", -128, -3, 9], ["wpz4", -95, 9, -4], ["wht", -20, -5, 5], ["wtruck", 52, 14, 8], ["wpz4", 118, -3, 3], ["wht", 175, 22, -6], ["wtruck", -150, 26, 10],
+    ["wpz4", -230, 38, -5], ["wpz4", 245, 46, 4], ["wht", 80, 64, 7], ["wtruck", 300, 30, -3], ["wht", -300, 12, 6], ["wpz4", 30, 95, 2]] as const)
+    props.push({ k, x, lat, h, seed: x * 0.13 });
+  for (let x = X1, i = 0; x < X2; x += 14 + 22 * hash(i * 2.3), i++) props.push({ k: "crater", x, lat: (i % 3 ? -9 + 14 * hash(i * 1.7) : 10 + 60 * hash(i * 4.1)), w: 3 + 4 * hash(i * 6.7), seed: i });
+  for (let x = X1, i = 0; x < X2; x += 9 + 14 * hash(i * 3.9), i++) props.push({ k: hash(i * 1.1) < 0.55 ? "stump" : "bare", x, lat: 30 + 110 * hash(i * 8.3), h: 0.8 + 0.8 * hash(i * 5.5), seed: i });
+  for (let x = X1; x < X2; x += 30) props.push({ k: "wire", x, lat: 18, w: 24, seed: x });
+  for (let x = X1, i = 0; x < X2; x += 11 + 15 * hash(i * 7.1), i++) props.push({ k: "snow", x, lat: -6 + 40 * hash(i * 9.2), w: 2 + 4 * hash(i * 2.2), h: 0.6 + 0.6 * hash(i), seed: i });
+  const tx = (j: number, t: number) => tank0(j) + VT * t;
+  const kt = (k: number) => SC_KILL[k] ?? 99;
+  const cam = (t: number): Cam => {
+    // 1) establishing rendah: no man's land, bangkai Jerman di depan, kolom T-34 merayap di lumpur
+    if (t < 4.0) { const k = ease(t / 4); return { cx: lerp(-112, -96, k), cy: 1.3, S: lerp(20, 23, k), hz: 470, shot: "no man's land: kolom T-34 maju melewati bangkai Jerman", hand: 0.8 }; }
+    // 2) telefoto udara: Kette Ju 87 G echelon, gondola BK 3,7 di bawah sayap
+    if (t < T1 + 0.7) { const p = at(Ps[0], t); return { cx: p.x + 6 - 0.6 * (t - 4), cy: p.y - 1.5, S: 21, hz: 380, f: 3200, yaw: 16, shot: "Kette Ju 87 G (Kanonenvogel) dari belakang kolom", hand: 0.9 }; }
+    // 3) ikut #1 menukik & menembak (kamera di samping-belakang)
+    if (t < kt(0) - 0.85) { const p = at(Ps[0], t), k = ease((t - T1 - 0.7) / 1.2); return { cx: p.x + lerp(6, 2, k), cy: p.y - lerp(1.5, 4, k), S: lerp(21, 15, k), hz: lerp(380, 300, k), f: 2400, yaw: 20, roll: -3 * k, shot: "#1 menukik 20°, BK 3,7 menembak", hand: 1.4 }; }
+    // 4) darat dekat: T-34 paling belakang dihantam dari belakang, terbakar
+    if (t < kt(0) + 1.9) { const x = tx(tgt[0], Math.min(t, kt(0))); return { cx: x + 4, cy: 1.4, S: 30, hz: 472, shot: "T-34 belakang dihantam dari belakang", hand: 1.6 }; }
+    // 5) lebar dari samping kolom, menengadah: #2 & #3 menukik bergiliran, dua T-34 lagi terbakar
+    if (t < kt(2) + 1.6) { const k = ease((t - kt(0) - 1.9) / 0.6), m = lerp(tx(2, t), tx(1, t), 0.5) + 6; return { cx: lerp(tx(tgt[0], kt(0)) + 4, m, k), cy: 1.6, S: lerp(30, 5.6, k), hz: lerp(472, 610, k), shot: "kolom dihantam bergiliran, pesawat menarik naik", hand: 1.4 }; }
+    // 6) sisa: dorong pelan melewati T-34 terbakar di antara bangkai Jerman; Kette menjauh rendah
+    const k = ease((t - kt(2) - 1.6) / 5); return { cx: lerp(tx(1, t), tx(0, kt(2)) - 2, k), cy: 1.5, S: lerp(11, 14, k), hz: lerp(520, 470, k), shot: "sisa: tiga T-34 terbakar di antara bangkai Jerman", hand: 1.0 };
+  };
+  const actors: Actor[] = Ps.map((P, k) => ({ id: "ju87d5", P, lat: latK(k), gear: 1, rpm: 1500, bk37: true, gun: [5.75, -0.9] as [number, number] }));
+  return { dur: Math.ceil(tPU[2] + 8), actors, bursts, bombs: [], gnd, props, evs: [], cam, snow: true, kills,
+    title: "Ju 87 G (BK 3,7) memburu kolom T-34 di no man's land", note: `skala nyata · giliran ${dly[1].toFixed(2)}/${(dly[2] - dly[1]).toFixed(2)} dtk · tukik 20° · tembak 420→160 m` };
+};
+const SC_KILL: number[] = [];
+
 // ═════════ STAFFEL Ju 87 ═════════
 type Kp = { P: St[]; roll: number; rel: number; imp: number; ix: number };
 const STAFFEL = (): Sc => {
@@ -214,7 +274,7 @@ const STAFFEL = (): Sc => {
     note: `skala nyata · giliran ${(K[1].roll - K[0].roll).toFixed(1)}/${(K[2].roll - K[1].roll).toFixed(1)} dtk · tukik #1 ${72}° #2 ${Math.round((K[1] as any).th)}° #3 ${Math.round((K[2] as any).th)}° · lepas ±650 m · Kette 2–4 dipadatkan` };
 };
 
-export const SC: Sc = MODE === "konvoi" ? KONVOI() : MODE === "konvoi_il2" ? KONVOI_IL2() : STAFFEL();
+export const SC: Sc = MODE === "konvoi" ? KONVOI() : MODE === "konvoi_il2" ? KONVOI_IL2() : MODE === "tank" ? TANK() : STAFFEL();
 const sp = (id: string) => PLANES.find((p) => p.id === id)!;
 for (const b of SC.bombs) { const p = bombPath(SC.actors[+b.who].P, b.t); b.ti = p.ti; b.tx = p.x(p.ti); }
 const gx = (g: Gu, t: number) => g.x + (g.vx ?? 0) * Math.min(t, g.stop ?? 1e9, g.dead ?? 1e9);
@@ -225,7 +285,9 @@ const zOf = (c: Cam, lat: number) => Math.max(0.15, (Dof(c) + lat) / Dof(c));
 const P2 = (c: Cam, x: number, y: number, lat = 0): [number, number, number] => { const z = zOf(c, lat); return [W / 2 + (x - c.cx) * c.S / z, c.hz - (y - c.cy) * c.S / z, z]; };
 const gunPos = (a: Actor, t: number) => { const s = at(a.P, t), [gf, gu] = a.gun ?? [2.2, -0.3], h = s.h * D2R, cr = Math.cos(s.r * D2R);
   return { x: s.x + Math.cos(h) * gf - Math.sin(h) * gu * cr, y: s.y + Math.sin(h) * gf + Math.cos(h) * gu * cr }; };
-const posOf = (who: string, t: number) => { if (/^\d+$/.test(who)) { const s = at(SC.actors[+who].P, t); return { x: s.x, y: s.y }; } return { x: 0, y: 0 }; };
+const posOf = (who: string, t: number) => { if (/^\d+$/.test(who)) { const s = at(SC.actors[+who].P, t); return { x: s.x, y: s.y }; }
+  if (/^g\d+$/.test(who)) { const g = SC.gnd[+who.slice(1)]; return { x: gx(g, t) - 1.8, y: 1.3 }; }   // dek mesin (belakang lambung)
+  return { x: 0, y: 0 }; };
 
 // ───────── proyektil ─────────
 type Rd = { t: number; x0: number; y0: number; vx: number; vy: number; tr: boolean; life: number; b: Burst };
@@ -234,7 +296,7 @@ const fireAt = (x: number, t: number) => { let f = 0;
   for (const b of SC.bursts) { if (!b.from || Math.abs(b.from[0] - x) > 0.5 || t < b.t0 || t > b.t1 + 0.1) continue; const n = Math.round((b.t1 - b.t0) * b.rate), i = Math.min(n - 1, Math.floor((t - b.t0) * b.rate));
     if (i >= 0) f = Math.max(f, 1 - (t - b.t0 - i / b.rate) / 0.06); }
   return Math.max(0, f); };
-export const RD: Rd[] = (() => { const o: Rd[] = [];
+const mkRD = (): Rd[] => { const o: Rd[] = [];
   for (const b of SC.bursts) for (let i = 0, n = Math.round((b.t1 - b.t0) * b.rate); i < n; i++) {
     const t = b.t0 + i / b.rate, j = hash(i * 7.3 + b.t0); let x0: number, y0: number;
     if (b.from) { x0 = b.from[0]; y0 = b.from[1]; } else { const g = gunPos(SC.actors[+b.who], t); x0 = g.x; y0 = g.y; }
@@ -243,7 +305,12 @@ export const RD: Rd[] = (() => { const o: Rd[] = [];
     else { const p0 = posOf(b.target!, t), d0 = Math.hypot(p0.x - x0, p0.y - y0), tg = posOf(b.target!, t + d0 / b.v); tx = tg.x + (b.miss ? b.miss[0] * (j - 0.3) : 0); ty = tg.y + (b.miss ? b.miss[1] * (0.6 + j - 0.8) : 0); }
     const d = Math.hypot(tx - x0, ty - y0), life = b.to ? d / b.v : Math.min(4, d / b.v * 1.15);
     o.push({ t, x0, y0, vx: ((tx - x0) / d) * b.v, vy: ((ty - y0) / d) * b.v, tr: i % 2 === 0 || b.cal === "12" || b.cal === "37", life, b }); }
-  return o; })();
+  return o; };
+export let RD: Rd[] = mkRD();
+// TANK: unit darat mati saat peluru ke-n dari burst-nya tiba; lintasan dihitung ulang supaya peluru berikutnya mengincar bangkai yang berhenti
+if (SC.kills) { for (const [j, bi, nth] of SC.kills) { const rs = RD.filter((r) => r.b === SC.bursts[bi]), r = rs[Math.min(nth, rs.length - 1)], ta = r.t + r.life / 1.15;
+    SC.gnd[j].dead = ta; SC_KILL[bi] = ta; SC.evs.push({ t: ta + 0.06, kind: "boom", x: gx(SC.gnd[j], ta), y: 0, size: 1.4, brew: true }); }
+  RD = mkRD(); }
 
 // ───────── pesawat ─────────
 function PlaneAt({ a, t, c, k }: { a: Actor; t: number; c: Cam; k: string }) {
@@ -261,6 +328,15 @@ function PlaneAt({ a, t, c, k }: { a: Actor; t: number; c: Cam; k: string }) {
     o.push(<line key="arm" x1={pvx} y1={-pvz} x2={F(bx)} y2={F(-bz)} stroke="#25251f" strokeWidth={0.07} />);
     if (t < a.trap) o.push(<g key="bomb" transform={`translate(${F(bx)},${F(-bz + 0.05)})`}><ellipse rx={0.82} ry={0.19} fill="#3a3d33" /><ellipse rx={0.82} ry={0.19} fill="url(#rl-vsh)" />
       <path d="M0.75,0 L1.15,-0.22 L1.15,0.22 Z" fill="#30332a" /><rect x={-0.3} y={-0.19} width={0.06} height={0.38} fill="#8a6f2a" /></g>); }
+  // Ju 87 G: gondola BK 3,7 di bawah sayap (luar roda), laras + rem moncong hampir sejajar spinner; kilatan saat menembak
+  if (a.bk37) { const g = "#3c4035", fl = RD.some((r) => r.b.who === String(SC.actors.indexOf(a)) && t - r.t >= 0 && t - r.t < 0.05);
+    o.push(<g key="bk">
+      <rect x={3.55} y={0.52} width={1.2} height={0.26} fill="#2c2f27" />
+      <path d="M2.25,0.92 Q2.25,0.74 2.55,0.73 L5.35,0.73 Q5.75,0.76 5.85,0.92 Q5.75,1.09 5.35,1.12 L2.55,1.12 Q2.25,1.1 2.25,0.92 Z" fill={g} stroke="#1d1f19" strokeWidth={0.025} />
+      <path d="M2.25,0.92 Q2.25,0.74 2.55,0.73 L5.35,0.73 Q5.75,0.76 5.85,0.92 Q5.75,1.09 5.35,1.12 L2.55,1.12 Q2.25,1.1 2.25,0.92 Z" fill="url(#rl-vsh)" />
+      <rect x={2.8} y={0.82} width={0.9} height={0.05} fill="#2a2c25" opacity={0.7} />
+      <rect x={0.25} y={0.875} width={2.05} height={0.09} fill="#25271f" /><rect x={0.0} y={0.84} width={0.32} height={0.16} rx={0.03} fill="#1f211b" />
+      {fl && <path d="M0.0,0.92 L-1.6,0.6 L-2.3,0.92 L-1.6,1.24 Z" fill="#ffe7a6" opacity={0.95} />}</g>); }
   // pesawat utama + rim light + kilau kanopi
   const glint = Math.max(0, Math.sin((s.h + 20) * D2R * 3 + t * 0.3)) ** 8;
   const glintN = M.canopy && glint > 0.05 ? (() => { const cc = M.canopy[0], gx0 = cc.reduce((m, p) => m + p[0], 0) / cc.length, gz = Math.max(...cc.map((p) => p[1])) - 0.1;
@@ -305,18 +381,21 @@ function exhaust(a: Actor, t: number, c: Cam, key: string) {
 export function frameSVG(t: number, labels = true) {
   const c0 = SC.cam(t), [hx, hy] = hand(t, c0.hand ?? 0);
   const bl: BlastEv[] = [...SC.bombs.filter((b) => b.ti! + b.t < SC.dur + 1).map((b) => ({ t: b.t + b.ti!, x: b.tx! * 100, y: 0, kind: "bomb" as const, size: b.kg >= 250 ? 3.6 : 1.7, mat: "dirt" as const, from: -1 as const })),
-    ...SC.evs.filter((e) => e.kind === "rocket" || e.kind === "boom").map((e) => ({ t: e.t, x: e.x * 100, y: 0, kind: "shell" as const, size: e.kind === "rocket" ? 1.1 : 0.9, mat: "dirt" as const, from: -1 as const }))];
+    ...SC.evs.filter((e) => (e.kind === "rocket" || e.kind === "boom") && !e.brew).map((e) => ({ t: e.t, x: e.x * 100, y: 0, kind: "shell" as const, size: e.size ?? (e.kind === "rocket" ? 1.1 : 0.9), mat: (SC.snow ? "dirt" : "dirt") as "dirt", from: -1 as const }))];
   // guncangan ledakan sebanding jarak kamera (S besar = dekat)
   let bx = 0, by = 0, tr = 0; for (const b of bl) { const a = t - b.t; if (a < 0 || a > 1.2) continue; const k = Math.min(18, 0.5 * b.size * c0.S) * Math.exp(-a / 0.2) / (1 + Math.abs(b.x / 100 - c0.cx) / 40);
     bx += k * fbm(a * 22, b.x * 0.01) * 0.9; by += k * fbm(a * 25, b.x * 0.01 + 7); tr += k / 18; }   // trauma meluruh (Perlin)
+  for (const e of SC.evs) { const a = t - e.t; if (!e.brew || a < 0 || a > 1) continue; const k = Math.min(12, 0.35 * c0.S) * Math.exp(-a / 0.18) / (1 + Math.abs(e.x - c0.cx) / 40);
+    bx += k * fbm(a * 22, e.x) * 0.9; by += k * fbm(a * 25, e.x + 7); tr += k / 18; }
   const c = c0, G = c.hz + c.cy * c.S, o: React.ReactNode[] = [], bg: React.ReactNode[] = [];
   const bc = { X: (xcm: number) => W / 2 + (xcm / 100 - c.cx) * c.S, px: c.S / 100, L: () => G, t };
   // langit + awan berlapis (paralaks)
   bg.push(<Sky key="sky" />);
+  if (SC.snow) bg.push(<rect key="ovc" width={W} height={H} fill="#a7adb0" opacity={0.62} />);   // mendung musim dingin
   for (const [z, alt, n, w, op] of [[40, 3600, 6, 340, 0.75], [14, 2600, 5, 420, 0.9], [5, 1500, 4, 520, 0.95]] as const) { const k = c.S / Math.max(z, Dof(c) > 600 ? z * 0.3 : z) , span = (W + 1400) / k;
     for (let i = 0; i < n; i++) { const wx = (i + hash(i * 5 + z) * 0.6) * span / n, rel = ((wx - c.cx) % span + span * 1.5) % span - span / 2, sx = W / 2 + rel * k, sy = c.hz - (alt + 160 * hash(i * 7 + z) - c.cy) * k, ww = w * (0.7 + 0.6 * hash(i * 3 + z));
-      if (sx < -ww || sx > W + ww || sy < -ww || sy > H + ww) continue; bg.push(<Cumulus key={`cl${z}-${i}`} x={sx} y={sy} w={ww} seed={i * 13 + z} op={op} dark={z < 8} />); } }
-  bg.push(<RealGround key="rg" c={c} t={t} road={c.cy < 60} poles={c.cy < 60 && !SC.props} village={c.cy < 60} />);
+      if (sx < -ww || sx > W + ww || sy < -ww || sy > H + ww) continue; bg.push(<Cumulus key={`cl${z}-${i}`} x={sx} y={sy} w={ww} seed={i * 13 + z} op={op} dark={SC.snow || z < 8} />); } }
+  bg.push(<RealGround key="rg" c={c} t={t} road={c.cy < 60} poles={c.cy < 60 && !SC.props} village={c.cy < 60 && !SC.snow} snow={!!SC.snow} />);
   o.push(<g key="bg" filter={c.dof ? "url(#rl-dof)" : undefined}>{bg}</g>);
   // pesawat jauh (z besar) di belakang tanah dekat
   const far = SC.actors.map((a, i) => ({ a, i, z: zOf(c, a.lat(t)) })).filter((q) => q.z > 1.6).sort((p, q) => q.z - p.z);
@@ -344,7 +423,16 @@ export function frameSVG(t: number, labels = true) {
       if (g.dead != null && t >= g.dead) { const a = t - g.dead;   // terbakar: asap hitam tebal + api
         for (let q = 0; q < 9; q++) { const age = (a + q * 0.55) % 5; o.push(<circle key={`gs${i}_${q}`} cx={F(x + (hash(q + i) - 0.5) * m + age * 0.8 * m)} cy={F(G - (2.2 + age * 3) * m)} r={F(m * (0.7 + age * 0.9))} fill={mixHex("#1c1a17", "#6d675e", age / 6)} opacity={F(0.55 * (1 - age / 5))} filter="url(#bsoft)" />); }
         o.push(<ellipse key={"gf" + i} cx={F(x)} cy={F(G - 1.6 * m)} rx={F(0.8 * m * (0.8 + 0.2 * Math.sin(t * 37 + i)))} ry={F(0.6 * m)} fill="#ff9a3a" opacity={0.85} filter="url(#bsoft)" />); } }
-    bl.forEach((b, i) => o.push(<Scorch key={"sc" + i} b={b} c={bc} />)); }
+    bl.forEach((b, i) => o.push(<Scorch key={"sc" + i} b={b} c={bc} />));
+    // tank terbakar dari dalam: kilat, bola api dari dek mesin & palka, semburan bunga api, lalu asap hitam (asap lanjut di blok unit mati)
+    for (const e of SC.evs) { const a = t - e.t; if (!e.brew || a < 0 || a > 2.2) continue; const x = W / 2 + (e.x - c.cx) * m, y = G, sd = e.x;
+      const q: React.ReactNode[] = [];
+      if (a < 0.08) q.push(<circle key="fl" cx={F(x)} cy={F(y - 1.8 * m)} r={F(4.5 * m)} fill="#fff1c4" opacity={F(0.9 * (1 - a / 0.08))} />);
+      for (let j = 0; j < 7; j++) { const aa = a - j * 0.04; if (aa < 0 || aa > 1.6) continue; const r = (0.6 + 1.9 * Math.sqrt(aa)) * m, cx = x + ((hash(sd + j) - 0.5) * 2.4 - 1.2) * m, cy = y - (1.8 + 3.2 * aa + 0.8 * hash(sd + j * 3)) * m;
+        q.push(<circle key={"fb" + j} cx={F(cx)} cy={F(cy)} r={F(r)} fill={mixHex("#ffd27a", "#2a221b", Math.min(1, aa / 0.9))} opacity={F(0.9 * (1 - aa / 1.6))} />); }
+      for (let j = 0; j < 14; j++) { const aa = a; if (aa > 0.9) break; const ang = -Math.PI / 2 + (hash(sd + j * 7) - 0.5) * 2.2, v = (6 + 10 * hash(sd + j * 5)) * m;
+        const px = x + Math.cos(ang) * v * aa, py = y - 2 * m + Math.sin(ang) * v * aa + 4.9 * m * aa * aa; q.push(<circle key={"sp" + j} cx={F(px)} cy={F(py)} r={F(Math.max(1, 0.12 * m))} fill="#ffcf6a" opacity={F(1 - aa / 0.9)} />); }
+      o.push(<g key={"brew" + e.t} filter="url(#bsoft)">{q}</g>); } }
   o.push(<g key="propsF">{propNodes(true)}</g>);
   // pesawat dekat
   const near = SC.actors.map((a, i) => ({ a, i, z: zOf(c, a.lat(t)) })).filter((q) => q.z <= 1.6).sort((p, q) => q.z - p.z);
@@ -362,6 +450,10 @@ export function frameSVG(t: number, labels = true) {
     if (a <= r.life) o.push(<line key={"r" + r.t + r.b.who} x1={F(x0)} y1={F(y0)} x2={F(x1)} y2={F(y1)} stroke={r.tr ? (r.b.from ? "#ffd2a0" : "#fff1c0") : "#e9e2cf"} strokeWidth={big ? 2.6 : r.tr ? 1.7 : 1} opacity={r.tr ? 0.95 : 0.5} strokeLinecap="round" />);
     if (r.b.airburst && a > r.life - 0.02 && a < r.life + 1.8) { const [ex, ey] = P2(c, r.x0 + r.vx * r.life, r.y0 + r.vy * r.life, 0), q = a - r.life, rr = (1.2 + 3 * Math.sqrt(Math.max(0, q))) * c.S / Math.max(1, Dof(c) / 120);
       o.push(<g key={"ab" + r.t + r.b.who} filter="url(#bsoft)">{q < 0.06 && <circle cx={F(ex)} cy={F(ey)} r={F(rr * 1.2)} fill="#ffe0a0" />}<circle cx={F(ex)} cy={F(ey)} r={F(rr)} fill="#3b3833" opacity={F(0.6 * (1 - q / 1.8))} /></g>); }
+    if (air && r.b.cal === "37" && a > r.life / 1.15 && a < r.life / 1.15 + 0.9) {   // hantaman: percik bunga api + semburan lumpur/salju
+      const q = a - r.life / 1.15, ex = r.x0 + r.vx * r.life / 1.15, ey = Math.max(0.2, r.y0 + r.vy * r.life / 1.15), [px, py, pz] = P2(c, ex, ey, 0), k = c.S / pz;
+      o.push(<g key={"im" + r.t + r.b.who} filter="url(#bsoft)">{q < 0.07 && <circle cx={F(px)} cy={F(py)} r={F(Math.max(2, 0.9 * k))} fill="#fff0b8" />}
+        <circle cx={F(px - 0.3 * k)} cy={F(py - (0.6 + 1.6 * q) * k)} r={F(Math.max(1.5, (0.5 + 1.4 * Math.sqrt(q)) * k))} fill={SC.snow ? "#5b4f42" : "#4a4034"} opacity={F(0.7 * (1 - q / 0.9))} /></g>); }
     if (a < 0.04 && air) { const m = gunPos(SC.actors[+r.b.who], t), [mx, my] = P2(c, m.x, m.y, lat), s = at(SC.actors[+r.b.who].P, t);
       o.push(<g key={"mf" + r.t + r.b.who} transform={`translate(${F(mx)},${F(my)}) rotate(${F(-s.h)})`}><path d={`M0,0 L${F(c.S * 1.6)},${F(-c.S * 0.25)} L${F(c.S * 2.2)},0 L${F(c.S * 1.6)},${F(c.S * 0.25)} Z`} fill="#ffe7a6" opacity={0.95} /><circle r={F(c.S * 0.35)} fill="#fff6d8" /></g>); }
     if (a < 0.05 && !air && !SC.gnd.some((g) => Math.abs(gx(g, r.t) - r.x0) < 0.6)) { const [mx, my] = P2(c, r.x0, r.y0, 0); o.push(<circle key={"gmf" + r.t + r.b.who} cx={F(mx)} cy={F(my)} r={F(c.S * 0.5)} fill="#ffe7a6" opacity={0.9} />); } }   // unit darat punya kilatan moncong sendiri (AAUnit)
@@ -397,7 +489,8 @@ export function audioScene() {
       end: [F(r.x0 + r.vx * r.life), F(r.y0 + r.vy * r.life)], whiz: best < 45 ? { t: +tb.toFixed(3), d: +best.toFixed(1), dir: Math.sign(r.vx) || 1, x: +xb.toFixed(1) } : null }; });
   const bombs = SC.bombs.map((b) => ({ t: b.t, who: b.who, ti: b.ti, x: b.tx, kg: b.kg }));
   const evs = SC.evs.map((e) => e.kind === "far" ? { ...e, kind: "boom", far: e.lat } : e);
-  return { mode: MODE, dur: SC.dur, fps: FPS, depth: 40, tracks, rounds, bombs, evs, camx, camy, camd, cut, env: "land" };
+  const gnd = SC.gnd.map((g) => ({ v: g.v, x: g.x, vx: g.vx ?? 0, stop: g.stop ?? null, dead: g.dead ?? null }));
+  return { mode: MODE, dur: SC.dur, fps: FPS, depth: 40, tracks, rounds, bombs, evs, camx, camy, camd, cut, env: "land", gnd };
 }
 export const SCENE = { dur: SC.dur, fps: FPS };
 (globalThis as any).AIRSC = { frameSVG, audioScene, SCENE, MODE };

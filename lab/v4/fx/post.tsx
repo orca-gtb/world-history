@@ -6,7 +6,8 @@ import React from "react";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 
 const F = (n: number) => Math.round(n * 100) / 100;
-export type PropKind = "sandbag" | "trench" | "bunker" | "net" | "tent" | "drums" | "crates" | "izba" | "pine" | "birch" | "ring";
+export type PropKind = "sandbag" | "trench" | "bunker" | "net" | "tent" | "drums" | "crates" | "izba" | "pine" | "birch" | "ring"
+  | "wpz4" | "wht" | "wtruck" | "crater" | "stump" | "wire" | "snow" | "bare";
 export type Prop = { k: PropKind; x: number; lat: number; w?: number; h?: number; dead?: number; seed?: number };
 
 /** filter tekstur yang dipotong ke bentuk benda (feComposite in), beda dengan rl-* yang mengisi kotak batas */
@@ -75,6 +76,63 @@ export function PostProp({ p, t, fade = 0 }: { p: Prop; t: number; fade?: number
       for (let i = 0; i < 6; i++) o.push(<rect key={"bk" + i} x={-0.11} y={F(-H2 * (0.1 + i * 0.12))} width={0.13} height={0.07} fill={col("#2a2620")} />);
       for (let i = 0; i < 6; i++) o.push(<ellipse key={"cr" + i} cx={F((hash(sd + i) - 0.5) * 3 * h)} cy={F(-H2 * (0.65 + 0.3 * hash(sd + i * 3)))} rx={F(1.6 * h)} ry={F(1.3 * h)} fill={col(mixHex("#56683a", "#3f522b", hash(sd + i * 5)))} />);
       break; }
+    // ── no man's land bersalju-berlumpur (arahan Nanda 6 Des 2026): bangkai kendaraan Jerman yang ditinggal mundur ──
+    // bangkai terbakar: karat-hitam, tanpa marka (cat & lambang hangus), salju tipis di bidang atas. h = sudut miring (°)
+    case "wpz4": {   // Panzer IV (lambung 5,9 m, tinggi 2,7 m), kubah bergeser, laras 7,5 cm L/48 menunduk
+      const rust = (j: number) => col(mixHex("#2e2a26", "#4e3626", j)), dk = col("#1c1814");
+      const hull = "M-2.95,-0.55 L-2.95,-1.55 L-2.7,-1.75 L2.3,-1.75 L2.95,-1.35 L2.95,-0.55 Z";
+      o.push(<path key="tr" d="M-3.0,-0.1 Q-3.1,-0.55 -2.7,-0.75 L2.75,-0.75 Q3.1,-0.55 2.95,-0.1 Q2.8,0 2.5,0 L-2.6,0 Q-2.9,0 -3.0,-0.1 Z" fill={dk} />);
+      for (let i = 0; i < 8; i++) o.push(<circle key={"rw" + i} cx={F(-2.35 + i * 0.66)} cy={-0.33} r={0.27} fill={col("#2a241e")} stroke={dk} strokeWidth={0.04} />);
+      o.push(<path key="h" d={hull} fill={rust(hash(sd))} stroke={dk} strokeWidth={0.03} />, sh(hull, "hs"), <path key="hw" d={hull} filter="url(#ps-weather)" opacity={0.8} />);
+      o.push(<g key="tu" transform={`translate(${F(-0.2 + 0.6 * hash(sd + 2))},-1.75) rotate(${F(-8 - 10 * hash(sd + 3))})`}>
+        <path d="M-1.3,0 L-1.15,-0.85 L1.0,-0.85 L1.35,-0.35 L1.4,0 Z" fill={rust(hash(sd + 1))} stroke={dk} strokeWidth={0.03} /><path d="M-1.3,0 L-1.15,-0.85 L1.0,-0.85 L1.35,-0.35 L1.4,0 Z" fill="url(#rl-vsh)" />
+        <rect x={-1.55} y={-1.05} width={0.6} height={0.2} fill={dk} /><path d={`M1.35,-0.45 L4.2,${F(-0.1 + 0.5 * hash(sd + 4))} L4.2,${F(0.0 + 0.5 * hash(sd + 4))} L1.35,-0.3 Z`} fill={dk} /></g>);
+      o.push(<path key="sn" d="M-2.7,-1.75 L2.3,-1.75 L2.3,-1.69 L-2.7,-1.66 Z" fill={col("#dfe2df")} opacity={0.85} />);
+      o.push(<path key="mud" d="M-3.1,0 L-3.1,-0.4 Q0,-0.65 3.1,-0.4 L3.1,0 Z" fill={col("#3b3024")} opacity={0.85} />);
+      return <g transform={`rotate(${F(p.h ?? 0)})`}>{o}</g>; }
+    case "wht": {   // Sd.Kfz. 251 (5,8 m, tinggi 1,75 m), terbuka di atas, roda depan + rantai
+      const rust = col(mixHex("#302b26", "#4b3525", hash(sd))), dk = col("#1c1814");
+      const body = "M-2.9,-0.55 L-2.9,-1.75 L0.9,-1.75 L1.5,-1.3 L2.75,-1.05 L2.9,-0.7 L2.9,-0.55 Z";
+      o.push(<path key="tr" d="M-2.9,-0.08 L-2.9,-0.6 L0.6,-0.6 L0.6,-0.08 Z" fill={dk} />);
+      for (let i = 0; i < 6; i++) o.push(<circle key={"rw" + i} cx={F(-2.55 + i * 0.6)} cy={-0.32} r={0.3} fill={col("#2a241e")} />);
+      o.push(<circle key="fw" cx={2.1} cy={-0.42} r={0.42} fill={dk} />, <path key="b" d={body} fill={rust} stroke={dk} strokeWidth={0.03} />, sh(body, "bs"), <path key="bw" d={body} filter="url(#ps-weather)" opacity={0.8} />);
+      o.push(<rect key="open" x={-2.7} y={-1.8} width={3.4} height={0.12} fill={dk} />, <path key="sn" d="M1.5,-1.3 L2.75,-1.05 L2.7,-1.0 L1.5,-1.24 Z" fill={col("#dfe2df")} opacity={0.85} />);
+      o.push(<path key="mud" d="M-3.0,0 L-3.0,-0.35 Q0,-0.55 3.0,-0.35 L3.0,0 Z" fill={col("#3b3024")} opacity={0.85} />);
+      return <g transform={`rotate(${F(p.h ?? 0)})`}>{o}</g>; }
+    case "wtruck": {   // Opel Blitz terbakar: rangka + kabin hangus, terpal habis (hanya busur), satu roda lepas
+      const dk = col("#1c1814"), rust = col(mixHex("#2f2a25", "#4d3626", hash(sd)));
+      o.push(<rect key="ch" x={-3.0} y={-1.05} width={6.0} height={0.28} fill={dk} />);
+      [-2.3, -1.4, -0.5].forEach((q, j) => o.push(<path key={"bow" + j} d={`M${q},-1.6 Q${F(q + 0.1)},-2.6 ${F(q + 0.25)},-2.55`} stroke={dk} strokeWidth={0.05} fill="none" />));
+      const cab = "M0.5,-1.0 L0.5,-2.2 L1.55,-2.24 L1.82,-1.58 L2.75,-1.5 Q2.98,-1.45 3.0,-1.15 L3.0,-1.0 Z";
+      o.push(<path key="bed" d="M-3.0,-1.05 L-3.0,-1.6 L0.35,-1.6 L0.35,-1.05 Z" fill={rust} />, <path key="cab" d={cab} fill={rust} stroke={dk} strokeWidth={0.03} />, sh(cab, "cs"), <path key="cw" d={cab} filter="url(#ps-weather)" opacity={0.8} />);
+      o.push(<rect key="win" x={0.68} y={-2.06} width={0.8} height={0.42} fill="#0e0d0b" />);
+      for (const [x, j] of [[-2.15, 0], [2.3, 1]] as const) o.push(<circle key={"w" + j} cx={x} cy={-0.46} r={0.46} fill={dk} />);
+      o.push(<ellipse key="lw" cx={-0.9} cy={-0.1} rx={0.48} ry={0.14} fill={dk} />, <path key="sn" d="M-3.0,-1.6 L0.35,-1.6 L0.35,-1.55 L-3.0,-1.55 Z" fill={col("#dfe2df")} opacity={0.8} />);
+      return <g transform={`rotate(${F(p.h ?? 6)})`}>{o}</g>; }
+    case "crater": {   // kawah peluru: bibir tanah terlempar + salju kotor, lubang berair memantulkan langit kelabu
+      const d = `M${F(-w / 2 - 0.8)},0 Q${F(-w / 2)},-0.45 ${F(-w / 4)},-0.38 L${F(w / 4)},-0.4 Q${F(w / 2)},-0.48 ${F(w / 2 + 0.8)},0 Z`;
+      o.push(<path key="lip" d={d} fill={col("#4a3d2c")} />, <path key="lipw" d={d} filter="url(#ps-dirt)" opacity={0.9} />,
+        <path key="ls" d={`M${F(-w / 2)},-0.3 Q${F(-w / 4)},-0.5 ${F(-w / 8)},-0.38`} stroke={col("#cfd3cf")} strokeWidth={0.1} fill="none" opacity={0.7} />,
+        <ellipse key="wt" cx={0} cy={-0.06} rx={F(w * 0.32)} ry={0.07} fill={col("#8c949a")} opacity={0.8} />); break; }
+    case "stump": {   // pohon patah kena tembakan: batang gundul, ujung terbelah
+      const H2 = h * 5; o.push(<path key="s" d={`M-0.22,0 L-0.15,${F(-H2)} L-0.02,${F(-H2 - 0.6)} L0.05,${F(-H2 + 0.1)} L0.12,${F(-H2 - 0.35)} L0.2,0 Z`} fill={col("#2f2820")} />);
+      if (hash(sd) > 0.5) o.push(<path key="br" d={`M0,${F(-H2 * 0.6)} L${F(1.1 * h)},${F(-H2 * 0.75)}`} stroke={col("#2f2820")} strokeWidth={0.08} />); break; }
+    case "wire": {   // kawat berduri pada tiang kayu, kendur dan putus di sana-sini
+      const n = Math.max(2, Math.round(w / 3)); for (let i = 0; i <= n; i++) { const x = -w / 2 + i * w / n, lean = (hash(sd + i) - 0.5) * 0.5;
+        o.push(<line key={"p" + i} x1={F(x)} y1={0} x2={F(x + lean)} y2={-1.2} stroke={col("#3a3026")} strokeWidth={0.07} />);
+        if (i < n && hash(sd + i * 3) > 0.2) for (const yy of [-0.45, -0.9]) o.push(<path key={`w${i}${yy}`} d={`M${F(x + lean * -yy / 1.2)},${yy} Q${F(x + w / n / 2)},${F(yy + 0.25)} ${F(x + w / n)},${yy}`} stroke={col("#2a2724")} strokeWidth={0.025} fill="none" strokeDasharray="0.06 0.05" />); }
+      break; }
+    case "bare": {   // pohon gundul musim dingin (birch/poplar), dahan bercabang, sebagian patah oleh tembakan
+      const H2 = h * 11, tc = col(hash(sd) < 0.5 ? "#cfcabb" : "#3b342b"), bc = col("#3a332a");
+      o.push(<path key="tr" d={`M-0.14,0 L-0.06,${F(-H2)} L0.06,${F(-H2)} L0.14,0 Z`} fill={tc} />);
+      const br = (x: number, y: number, a: number, L: number, d: number, key: string): void => { if (d > 3 || L < 0.4) return; const x2 = x + Math.sin(a) * L, y2 = y - Math.cos(a) * L;
+        o.push(<line key={key} x1={F(x)} y1={F(y)} x2={F(x2)} y2={F(y2)} stroke={bc} strokeWidth={F(Math.max(0.02, 0.09 - d * 0.025))} />);
+        br(x2, y2, a - 0.45 - 0.2 * hash(sd + key.length), L * 0.68, d + 1, key + "l"); if (hash(sd + d + x) > 0.25) br(x2, y2, a + 0.4 + 0.2 * hash(sd + y), L * 0.66, d + 1, key + "r"); };
+      for (let i = 0; i < 5; i++) { const y = -H2 * (0.45 + i * 0.12); br(0, y, (i % 2 ? 1 : -1) * (0.6 + 0.3 * hash(sd + i)), H2 * 0.22, 0, "b" + i); }
+      br(0, -H2, 0.1, H2 * 0.15, 1, "top"); break; }
+    case "snow": {   // gundukan salju kotor
+      const d = `M${F(-w / 2)},0 Q${F(-w / 4)},${F(-h * 0.5)} 0,${F(-h * 0.45)} Q${F(w / 4)},${F(-h * 0.55)} ${F(w / 2)},0 Z`;
+      o.push(<path key="s" d={d} fill={col("#d9dcd8")} />, <path key="ss" d={d} fill="url(#rl-vsh)" />, <path key="sd" d={d} filter="url(#ps-dirt)" opacity={0.35} />); break; }
   }
-  return <g filter={p.k === "pine" || p.k === "birch" || p.k === "izba" ? "url(#rl-paint)" : undefined}>{o}</g>;
+  return <g filter={p.k === "pine" || p.k === "birch" || p.k === "izba" || p.k === "stump" || p.k === "bare" ? "url(#rl-paint)" : undefined}>{o}</g>;
 }

@@ -442,3 +442,17 @@ Koreksi Nanda: tanah latar terlalu kosong, adegan AA kurang berkesan, formasi St
 - v3 = boom parametrik 4 pita (0-250, 250-1k, 1k-4k, 4k+), dicocokkan dengan pencarian acak pada skor3 (LTAS, SHAPE, ATTACK, AMPDIST, BERAT) dengan tembakan diletakkan di onset referensi. Hanya angka disimpan (aa_single_params.json); audio referensi tidak di-commit.
 - Skor: ringan 89,9 (indeks berat 0,77 = ref 0,77). Berat 68,4 (indeks berat 0,53 vs ref 0,08: masih terlalu ringan, karena "berat" di referensi sebagian berasal dari bass yang terus menyala di rentetan).
 - Hasil WAV/MP3 di scratchpad (aa_single/), tidak di-commit.
+
+## AA berat: Flak 88 satu tembakan (6 Des 2026, `lab/audio/flak_heavy.py`)
+Koreksi Nanda: boom berat v3 (vierling 20 mm) kurang berat, tidak intimidatif. Acuan baru = 8,8 cm Flak.
+- Tidak ada rekaman referensi 88 → disintesis dari fisika (bukan dicocokkan): pulsa Friedlander + saturasi, dentum sinus 62→31 Hz + sub 24 Hz, badan 110–700 Hz (supaya terdengar di speaker HP), retak supersonik, hentak recoil + blok sungsang, selongsong, gemuruh ±2,5 dtk, gema medan 0,42/1,1/1,9 dtk.
+- Pita energi 1 dtk pertama: <120 Hz −2,3 dB, 120–600 −5,3, 0,6–3k −9,5, >3k −22,9. Ekor: 0,3–1 dtk −14,5 dB, 1–2,5 dtk −24,4 dB.
+- File dipisah: `FLAK88_satu_tembakan` (berat) dan `VIERLING_RINGAN_satu_tembakan` (ringan, tetap v3). Rentetan menunggu persetujuan.
+- Sumber spesifikasi: Wikipedia "8.8 cm Flak 18/36/37/41" (820–840 m/s, 15–20 tembakan/menit).
+
+## Ju 87 G memburu kolom T-34 (6 Des 2026, `AIR3=tank`)
+- Medan no man's land musim dingin (`RealGround snow`): salju tipis berlumpur, langit mendung, kawah, pohon gundul/patah, kawat berduri, bangkai Jerman tanpa marka (Panzer IV, Sd.Kfz. 251, Opel Blitz; `post.tsx` wpz4/wht/wtruck).
+- Kolom 5 T-34 maju 5 m/s. Kette 3 Ju 87 G (gondola BK 3,7 di bawah sayap) datang dari belakang dalam echelon, tukik landai 20° bergiliran (1,17 dtk), tembak 420→160 m, 2,6 tembakan/dtk; tiap pesawat mengincar T-34 berbeda (belakang, tengah, kepala). Tembakan ke-4 menembus dek mesin → tank terbakar dari dalam (bola api, bunga api, asap hitam).
+- Audio `lab/audio/tank_hunt.py`: mesin eng_b dipoles (tanpa sirene), BK 3,7 dari `flak_heavy.BK37`, hantaman AP ke baja/lumpur, diesel V-2 + rantai T-34, api + letupan amunisi.
+- Perkiraan tanpa sumber primer: sudut tukik 20°, kec. peluru ±1.100 m/s, laju tembak. Sumber jarak tembak dekat & "beberapa tembakan per lintasan": The Armory Life "Tank-Busting Stuka: The Ju 87G". Jumlah peluru per laras diperdebatkan (6 vs 12).
+- Render: `AIR3=tank node lab/v4/aircraft/airscene3.mjs --demo --clean --part k/4` lalu `--encode --clean`; suara `python3 lab/audio/tank_hunt.py lab/v4/out/air/cine3_tank/audio_scene.json lab/v4/out/air/cine3_tank/tank_silent.mp4 lab/v4/out/air/cine3_tank tank_cine3`.
