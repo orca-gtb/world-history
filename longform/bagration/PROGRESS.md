@@ -28,4 +28,7 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [x] R3 SC-08b tepi Berezina: jembatan kayu darurat, truk + kereta kuda + pejalan kaki merayap ke barat, pantulan air, kabut sungai (overlay sketsa 1812 tidak dibuat: butuh gambar berlisensi)
 - [x] R4 SC-06 rawa Pripyat: kabut per-kedalaman, jalan gelondong, 2 zeni memikul balok, regu infanteri + tank muncul dari kabut (tank = T-34/76 aset lab; T-70 belum ada)
 - [x] R5 Q1 via skill wikipedia:fetch: F0 cocok di 5 titik uji, tidak perlu ubah peta
-- [ ] R6 Laporan ke Nanda
+- [x] R7 SC-08 jalan hutan siang: kolom Jerman mundur ke barat + StuG III G (Balkenkreuz di sisi), Il-2 menukik, ledakan RS di jalan
+- [x] R8 SC-04b parit Jerman: lampu minyak berayun (chiaroscuro), 7 gempuran, kilat dari bukaan, tanah jatuh, 2 prajurit merunduk
+- [ ] R9 Sisa adegan: SC-02 tank tiruan, SC-03/03b ruang intel, SC-09b hutan timur Minsk, SC-10 parade Moskow
+- [x] R6 Laporan ke Nanda (fase 3)

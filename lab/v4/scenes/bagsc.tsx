@@ -23,7 +23,7 @@ import { Plane } from "../aircraft/plane";
 import { PLANES } from "../aircraft/specs";
 import { hash } from "../../../src/ww2/v2/math";
 
-export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc04" | "sc06" | "sc07" | "sc08b" | "sc09";
+export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09";
 export const SCENE = { dur: 10, fps: 30 };
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -269,6 +269,94 @@ function sc08b(t: number) {
   </g> };
 }
 
+// ───────────────────────── SC-08: jalan hutan ke Berezina, siang (beat 4.2) ─────────────────────────
+// Kolom Jerman mundur ke barat (kanan→kiri) + satu StuG III Ausf. G (siluet proporsi nyata: lambung 6,77 m, tinggi 2,16 m;
+// Balkenkreuz hanya di sisi kendaraan). Il-2 menukik dangkal t 3,2–6,0, ledakan RS di jalan t 5,0. Tanpa korban digambar.
+const StuG = ({ col = "#3d3f33" }: { col?: string }) => <g>
+  <path fill={col} d="M-3.38,-0.05 Q-3.5,-0.5 -3.2,-0.7 L3.25,-0.7 Q3.5,-0.45 3.38,-0.05 L3.1,0 L-3.1,0 Z" />
+  <path fill={col} d="M-3.3,-0.7 L-3.3,-1.35 L-1.0,-1.35 L-0.55,-2.16 L1.55,-2.16 L2.55,-1.45 L3.3,-1.4 L3.3,-0.7 Z" />
+  <path fill={col} d="M2.3,-1.62 L4.95,-1.58 L4.95,-1.47 L2.3,-1.5 Z" /><rect x={4.85} y={-1.65} width={0.32} height={0.24} rx={0.05} fill={col} />
+  {Array.from({ length: 6 }, (_, i) => <circle key={i} cx={-2.6 + i * 1.02} cy={-0.32} r={0.3} fill="#26271f" />)}
+  <g transform="translate(-1.9,-1.02)"><rect x={-0.26} y={-0.26} width={0.52} height={0.52} fill="#e6e2d8" opacity={0.85} /><rect x={-0.06} y={-0.26} width={0.12} height={0.52} fill="#1a1a17" /><rect x={-0.26} y={-0.06} width={0.52} height={0.12} fill="#1a1a17" /></g>
+</g>;
+function sc08(t: number) {
+  const hz = 330, f = 1100, cam = camera(f, W * 0.5, hz, 0.8 * sm(t / 10), 3.2), Z = 48, lights: Light[] = [], items: { z: number; n: React.ReactNode }[] = [];
+  const [, ry] = cam.P(0, 0, Z);
+  // pohon: lapis belakang & depan jalan
+  for (let i = 0; i < 60; i++) { const back = i < 60, z = back ? 70 + 120 * hash(i * 3) : 18 + 14 * hash(i * 3), x = -90 + (back ? i * 3 : (i - 60) * 6.5) + 3 * hash(i), [sx, sy] = cam.P(x, 0, z), kk = cam.k(z) / 100;
+    items.push({ z, n: <g key={"t" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(kk * (0.9 + 0.4 * hash(i * 5)))})`} filter={back ? "url(#b-day3)" : "url(#b-treedk)"}>{hash(i * 9) < 0.25 ? <Birch h={1500} seed={i} /> : <Pine h={1800} seed={i} />}</g> }); }
+  // kolom: truk, kuda, StuG di posisi ke-4, prajurit berjalan
+  for (let i = 0; i < 9; i++) { const x = 40 - i * 9 - 1.6 * t, [sx, sy] = cam.P(x, 0, Z), k = cam.k(Z);
+    const n = i === 3 ? <StuG /> : <g filter="url(#b-wreck)"><Vehicle v={{ kind: "opel", wheel: t * 2 }} t={t} uid={"c" + i} /></g>;
+    items.push({ z: Z, n: <g key={"cv" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`}>{n}</g> }); }
+  for (let i = 0; i < 22; i++) { const x = 44 - i * 3.6 - 1.4 * t, u = t * 1.0 + i * 0.41, g = GAITS.walk, wc = wclass("kar98k"), b = solve(gaitPose(g, u, wc), "kar98k", gaitLift(g, u, wc, "kar98k")), [sx, sy] = cam.P(x, 0, Z - 3.2), kk = cam.k(Z - 3.2) / 100;
+    items.push({ z: Z - 3.2, n: <g key={"w" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-wreck)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
+  // ledakan RS-82 di jalan (t 5,0) + kolom asap sesudahnya
+  const ex = -6, a = t - 5.0;
+  if (a > 0) { const [bx, by] = cam.P(ex, 0, Z + 1), k = cam.k(Z); if (a < 0.6) lights.push({ x: bx, y: by - 2 * k, r: 18 * k, i: 0.9 * (1 - a / 0.6) });
+    items.push({ z: Z + 0.5, n: <SmokeColumn key="ex" key0="ex" proj={cam.P as any} S={f} x={ex} lat={Z + 1} t={t} age={a} seed={77} heavy={1} /> });
+    if (a < 1.2) items.push({ z: Z - 4, n: <Sparks key="sp" x={bx} y={by - k} a={a} m={k * 0.8} seed={5} n={30} big={1.2} /> }); }
+  items.sort((p, q) => q.z - p.z);
+  // Il-2 menukik dari kanan-atas, tarik naik
+  const ip = cl((t - 3.2) / 2.8); let il2: React.ReactNode = null;
+  if (ip > 0 && ip < 1) { const sp = PLANES.find((p) => p.id === "il2")!, z = 120, x = 60 - 110 * ip, y = 42 - 95 * ip + 80 * ip * ip, [px, py] = cam.P(x, y, z), k = cam.k(z), pitch = -28 + 50 * ip;
+    il2 = <g transform={`translate(${F(px)},${F(py)}) rotate(${F(-pitch)}) scale(${F(k)},${F(k)}) translate(${F(-sp.len * 0.5)},0)`} filter="url(#b-sil3)"><Plane sp={sp} t={t} rpm={2300} uid="il2b" /></g>; }
+  const T = a > 0 && a < 0.8 ? 1 - a / 0.8 : 0, shx = T * T * 8 * n1(t * 41, 3), shy = T * T * 8 * n1(t * 37, 6);
+  return { lights, T, soot: a > 0 ? 0.5 : 0, body: <g transform={`translate(${F(shx)},${F(shy)})`}>
+    <rect width={W} height={H} fill="url(#b-daysmoke)" />
+    {Array.from({ length: 4 }, (_, i) => <ellipse key={i} cx={F(200 + i * 330 + 20 * t)} cy={F(170 + 30 * hash(i))} rx={260} ry={50} fill="#8d8478" opacity={0.25} filter="url(#b-soft)" />)}
+    <rect y={hz} width={W} height={H - hz} fill="url(#b-forestgnd)" />
+    <rect y={F(ry - 0.6 * cam.k(Z))} width={W} height={F(2.4 * cam.k(Z))} fill="#8a7658" opacity={0.6} />
+    {items.map((it) => it.n)}
+    {il2}
+    <rect y={F(ry - 50)} width={W} height={60} fill="#c9b48e" opacity={0.18} filter="url(#b-soft)" />
+    <Dust t={t} panX={t * 14} strength={0.6} lights={lights} n={60} />
+    <RimSpill lights={lights} />
+  </g> };
+}
+
+// ───────────────────────── SC-04b: parit Jerman di bawah gempuran (beat 3.2) ─────────────────────────
+// Chiaroscuro: satu lampu minyak berayun (key:fill ≈ 8:1), kilat dari luar tiap gempuran, tanah jatuh dari atap balok.
+// Prajurit merunduk = siluet tanpa wajah, tanpa lambang.
+function sc04b(t: number) {
+  const hits = [0.9, 2.6, 3.4, 5.2, 6.1, 7.7, 8.9], lights: Light[] = [];
+  let T = 0, flash = 0; for (const h of hits) { const a = t - h; if (a >= 0 && a < 1) { T = Math.max(T, Math.exp(-a * 3.5)); flash = Math.max(flash, Math.exp(-a * 9)); } }
+  const sw = 14 * Math.sin(t * 1.7) * (0.4 + 0.6 * T) + 6 * T * n1(t * 9, 1), Lx = 760 + 120 * Math.sin(sw * Math.PI / 180), Ly = 300 + 120 * (1 - Math.cos(sw * Math.PI / 180));
+  const flick = 0.85 + 0.15 * n1(t * 23, 2);
+  lights.push({ x: Lx, y: Ly + 20, r: 520, i: 0.75 * flick });
+  const b = solve({ ...P0, tor: 38, head: -25, hN: 100, kN: 125, hF: 85, kF: 130, armN: { m: "fk", s: 165, e: 140 }, armF: { m: "fk", s: 155, e: 150 } } as any, "kar98k");
+  const b2 = solve({ ...P0, tor: 20, head: -15, hN: 70, kN: 95, hF: 60, kF: 100, armN: { m: "fk", s: 60, e: 80 }, armF: { m: "fk", s: 40, e: 90 } } as any, "kar98k");
+  const dirt = Array.from({ length: 40 }, (_, i) => { const h = hits[i % hits.length], a = t - h - 0.05 * hash(i); if (a < 0 || a > 1.6) return null; const x = 300 + 700 * hash(i * 3), y = 160 + 400 * a * a + 30 * a;
+    return <rect key={i} x={F(x)} y={F(y)} width={F(2 + 4 * hash(i))} height={F(2 + 4 * hash(i * 5))} fill="#2a2018" opacity={F(1 - a / 1.6)} />; });
+  const shx = T * T * 9 * n1(t * 43, 1), shy = T * T * 9 * n1(t * 39, 4);
+  return { lights, T, soot: 0.6, body: <g transform={`translate(${F(shx)},${F(shy)})`}>
+    <rect width={W} height={H} fill="#0b0907" />
+    {/* bukaan parit ke langit (kilat gempuran masuk dari sini) */}
+    <path d="M0,92 L1280,92 L1280,150 Q900,175 640,165 Q300,158 0,170 Z" fill={flash > 0.02 ? "#ffcf8a" : "#2a2420"} opacity={F(0.25 + 0.75 * flash)} />
+    {/* dinding parit: papan revetment + tanah */}
+    <rect x={0} y={150} width={W} height={430} fill="url(#b-trench)" />
+    {Array.from({ length: 22 }, (_, i) => <rect key={i} x={0} y={170 + i * 19} width={W} height={16} fill="#2c2219" opacity={F(0.5 + 0.3 * hash(i))} transform={`rotate(${F((hash(i * 3) - 0.5) * 1.6)},640,${170 + i * 19})`} />)}
+    {Array.from({ length: 7 }, (_, i) => <rect key={"p" + i} x={60 + i * 190 + 10 * hash(i)} y={150} width={16} height={430} fill="#1c140d" transform={`rotate(${F((hash(i * 7) - 0.5) * 4)},${68 + i * 190},580)`} />)}
+    {/* balok atap + kabel putus */}
+    <rect x={0} y={150} width={W} height={26} fill="#120d09" />
+    <path d={`M180,176 q160,70 330,30 M900,176 q70,${F(60 + 20 * Math.sin(t * 2))} 120,${F(110 + 10 * Math.sin(t * 2.3))}`} stroke="#0e0b08" strokeWidth={3} fill="none" />
+    {/* lampu minyak berayun */}
+    <line x1={760} y1={176} x2={F(Lx)} y2={F(Ly)} stroke="#0b0805" strokeWidth={2} />
+    <circle cx={F(Lx)} cy={F(Ly + 18)} r={F(260 * flick)} fill="url(#b-lamp)" style={{ mixBlendMode: "screen" } as any} />
+    <rect x={F(Lx - 9)} y={F(Ly)} width={18} height={26} rx={4} fill="#ffd27a" opacity={F(0.9 * flick)} />
+    {/* lantai papan */}
+    <rect x={0} y={560} width={W} height={H - 560} fill="#0d0a07" />
+    {/* prajurit merunduk */}
+    <g transform={`translate(430,${F(588 - b.lift * 1.6)}) scale(1.6)`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[1])} wounds={[]} t={t} /></g>
+    <g transform={`translate(1010,${F(588 - b2.lift * 1.35)}) scale(-1.35,1.35)`} filter="url(#b-sil)"><ManFigure b={b2} kit={KIT.de(SKIN_TONES[2])} wounds={[]} t={t} /></g>
+    {dirt}
+    {Array.from({ length: hits.length }, (_, i) => { const a = t - hits[i]; return a > 0 && a < 2 ? <ellipse key={"d" + i} cx={F(300 + 600 * hash(i * 13))} cy={F(250 + 120 * a)} rx={F(200 + 200 * a)} ry={F(60 + 60 * a)} fill="#5a4a3a" opacity={F(0.35 * (1 - a / 2))} filter="url(#b-soft)" /> : null; })}
+    <rect width={W} height={H} fill="#ffb060" opacity={F(0.12 * flash)} />
+    <RimSpill lights={lights.map((l) => ({ ...l, i: l.i * 0.4 }))} />
+    <Dust t={t} panX={t * 4} strength={0.9} lights={lights} n={80} />
+  </g> };
+}
+
 // ───────────────────────── SC-09: kontras skala ─────────────────────────
 const T3485 = ({ col = "#1a1b15" }: { col?: string }) => <g fill={col}>
   <path d="M-3.05,-0.1 Q-3.15,-0.6 -2.8,-0.85 L2.75,-0.85 Q3.15,-0.6 3.05,-0.1 Q2.9,0 2.6,0 L-2.7,0 Q-3,0 -3.05,-0.1 Z" />
@@ -309,7 +397,7 @@ function sc09(t: number) {
 }
 
 export function frameSVG(t: number) {
-  const r = MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
+  const r = MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
   const dutch = (r as any).dutch ?? 0;
   const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
     <defs>
@@ -334,6 +422,11 @@ export function frameSVG(t: number) {
       <filter id="b-fgwater" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation={4} /></filter>
       <linearGradient id="b-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#aeb6aa" /><stop offset="0.5" stopColor="#d6dccd" /></linearGradient>
       <linearGradient id="b-marsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bfc6b4" /><stop offset="0.3" stopColor="#6e7563" /><stop offset="1" stopColor="#2c3127" /></linearGradient>
+      <filter id="b-day3"><feFlood floodColor="#5c5a52" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+      <linearGradient id="b-daysmoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#8f949a" /><stop offset="0.45" stopColor="#c4bba9" /></linearGradient>
+      <linearGradient id="b-forestgnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a5440" /><stop offset="1" stopColor="#24221a" /></linearGradient>
+      <linearGradient id="b-trench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1e1711" /><stop offset="1" stopColor="#0e0a07" /></linearGradient>
+      <radialGradient id="b-lamp"><stop offset="0" stopColor="#ffc46a" stopOpacity={0.75} /><stop offset="0.35" stopColor="#d47a2a" stopOpacity={0.3} /><stop offset="1" stopColor="#d47a2a" stopOpacity={0} /></radialGradient>
       <filter id="b-burnt"><feColorMatrix type="matrix" values="0.35 0 0 0 0.03  0 0.33 0 0 0.03  0 0 0.3 0 0.02  0 0 0 1 0" /></filter>
       <filter id="b-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={6} /></filter>
       <filter id="b-fgblur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation={3.5} /></filter>

@@ -498,3 +498,5 @@ Bug yang diperbaiki: `style transformOrigin` + atribut `transform` dobel memutar
 | SC-01 | rel hutan malam: partisan siluet bertopi menyalakan sumbu, 3 ledakan jauh di balik pinus 3 lapis, bintang, kabut tanah | rel 1520 mm; bantalan agak "bertangga" di dekat kamera |
 | SC-06 | rawa Pripyat: kabut per-kedalaman, jalan gelondong, 2 zeni memikul balok (siklus 3,2 dtk), regu infanteri + tank muncul dari kabut | tank = T-34/76 (blueprint: tank ringan, aset T-70 belum ada); kaki zeni tampak sedikit melayang |
 | SC-08b | Berezina senja: jembatan kayu darurat, truk Opel + kereta kuda + pejalan kaki merayap ke barat, pantulan air beriak, kabut sungai | overlay sketsa 1812 tidak dibuat (butuh gambar berlisensi) |
+| SC-08 | jalan hutan siang berasap: kolom Jerman (truk, prajurit, StuG III G siluet proporsi nyata) mundur ke barat; Il-2 menukik t 3,2–6,0; ledakan RS t 5,0 + kolom asap | prajurit berjalan memanggul senapan; lantai depan kosong |
+| SC-04b | parit Jerman: lampu minyak berayun (satu sumber, gelap 85–95%), 7 gempuran dengan kilat dari bukaan atap, tanah jatuh, kabel putus, 2 prajurit merunduk | latar papan agak rata/berulang |
