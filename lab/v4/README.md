@@ -456,3 +456,10 @@ Koreksi Nanda: boom berat v3 (vierling 20 mm) kurang berat, tidak intimidatif. A
 - Audio `lab/audio/tank_hunt.py`: mesin eng_b dipoles (tanpa sirene), BK 3,7 dari `flak_heavy.BK37`, hantaman AP ke baja/lumpur, diesel V-2 + rantai T-34, api + letupan amunisi.
 - Perkiraan tanpa sumber primer: sudut tukik 20°, kec. peluru ±1.100 m/s, laju tembak. Sumber jarak tembak dekat & "beberapa tembakan per lintasan": The Armory Life "Tank-Busting Stuka: The Ju 87G". Jumlah peluru per laras diperdebatkan (6 vs 12).
 - Render: `AIR3=tank node lab/v4/aircraft/airscene3.mjs --demo --clean --part k/4` lalu `--encode --clean`; suara `python3 lab/audio/tank_hunt.py lab/v4/out/air/cine3_tank/audio_scene.json lab/v4/out/air/cine3_tank/tank_silent.mp4 lab/v4/out/air/cine3_tank tank_cine3`.
+
+### Update 6 Des 2026: flatting + resep SFX Nanda (`lab/audio/ww2_sfx.py`)
+- Ju 87 G setelah menembak: pull-out ke datar ±18–20 m dan terbang rendah di atas kolom dengan liuk kecil (sebelumnya naik lagi).
+- `ww2_sfx.py`: generator per resep Nanda: `generate_stuka_flyby`, `generate_bk37_cannon`, `generate_german_flak88`, `generate_soviet_aa`, `generate_allied_bofors`, plus `stuka_engine_hook` untuk adegan. Master BS.1770-4 (K-weighting + gating) ke −14,8 LUFS, limiter look-ahead pada puncak oversampling 4x, TP ≤ −2,3 dBTP. Semua 7 file demo lolos (−14,8…−15,0 LUFS, TP −2,4…−2,9).
+- Adegan tank dua versi: A (mesin eng_b cocok-referensi + BK37 flak_heavy) dan B (resep). `SFX=resep python3 lab/audio/tank_hunt.py ...`; master akhir lewat `ww2_sfx.master`.
+- Catatan: encoder AAC menaikkan puncak 1–4 dB pada materi yang dilimit keras, jadi ceiling sebelum encode diturunkan (A −6,5, B −3,5) supaya MP4 akhir ≤ −2,3 (A −14,9 LUFS / −2,8 dBTP, B −14,9 / −3,0).
+- Karakter AA "per faksi" (Soviet kering-metalik, Sekutu bulat) = pilihan desain suara supaya mudah dibedakan, bukan klaim akustik historis.

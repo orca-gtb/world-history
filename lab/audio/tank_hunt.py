@@ -73,7 +73,15 @@ def fire_loop(n, seed):
 def main():
     sc = json.load(open(sys.argv[1])); video, OUT, NAME = sys.argv[2], sys.argv[3], sys.argv[4]; os.makedirs(OUT, exist_ok=True)
     D = sc["dur"]; n = int(D * SR); camx, camy, camd = sc["camx"], sc["camy"], sc["camd"]
-    air3.ENGINE_BY_ID["ju87d5"] = pov.stuka_engine; air3.AIR_GUN["37"] = bk37
+    if os.environ.get("SFX") == "resep":                    # versi B: resep Nanda (ww2_sfx.py)
+        import ww2_sfx as WS
+        air3.ENGINE_BY_ID["ju87d5"] = WS.stuka_engine_hook
+        def bk_r(seed, dist):
+            y = WS.bk37_shot(seed % 6); ref = old_shot(seed, "37", 0); y = y * np.sqrt(np.sum(ref ** 2) / (np.sum(y ** 2) + 1e-12)) * 2.4
+            return S.lp(y, 14000 - 10000 * float(np.clip(dist / 700, 0, 1)))
+        air3.AIR_GUN["37"] = bk_r
+    else:
+        air3.ENGINE_BY_ID["ju87d5"] = pov.stuka_engine; air3.AIR_GUN["37"] = bk37
     for tr in sc["tracks"]: tr["siren"] = False
     planes = np.zeros((2, n)); rest = air3.build(sc, track_bus=planes)
     out = rest + 1.6 * planes
@@ -108,6 +116,13 @@ def main():
     wav = f"{OUT}/{NAME}_air.wav"; _w(wav, mix)
     js = f"{OUT}/{NAME}_mix.json"; json.dump({"dur": D, "audio": [{"file": os.path.abspath(wav), "stereo": True, "bus": "weapon", "t": 0}]}, open(js, "w"))
     subprocess.run([sys.executable, os.path.join(HERE, "demo_arty.py"), js, video, OUT, NAME], check=True)
+    # master proyek: -14.8 LUFS / true peak <= -2.3 dBTP (ww2_sfx.master), lalu remux ke video
+    import ww2_sfx as WS
+    mp4 = f"{OUT}/{NAME}.mp4"; tmp = f"{OUT}/{NAME}_pre.wav"; fin = f"{OUT}/{NAME}_master.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-vn", "-ar", "48000", "-ac", "2", "-c:a", "pcm_f32le", tmp], check=True)
+    from scipy.io import wavfile as WF
+    _, x = WF.read(tmp); y, rep = WS.master(x.T.astype(float)); WS.write(fin, y); print("master", rep)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp4, "-i", fin, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", f"{OUT}/{NAME}_final.mp4"], check=True)
 
 
 if __name__ == "__main__":

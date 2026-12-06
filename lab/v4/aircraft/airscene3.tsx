@@ -147,8 +147,10 @@ const KONVOI = (): Sc => {
 // Perkiraan (belum bersumber primer): sudut tukik 20°, kecepatan peluru ±1.100 m/s, kecepatan kolom 5 m/s di lumpur.
 const TANK = (): Sc => {
   const VT = 5, SPC = 40, NT = 5, tank0 = (j: number) => -SPC * j;   // T-34 ke-j (0 = kepala kolom) di t=0
-  const H0 = 260, V0 = 95, GL = 20, YPU = 46, T1 = 7.0;
-  const segs = (Tl: number, Tg: number): Seg[] => [{ d: Tl, v: V0 }, { d: 1.0, v: 98, turn: -GL }, { d: Tg, v: 104 }, { d: 1.3, v: 102, turn: 26 }, { d: 1.6, v: 100 }, { d: 1.4, v: 98, turn: -4.5 }, { d: 30, v: 98 }];
+  // setelah menembak: pull-out ke DATAR ±19 m di atas kolom (flatting / terbang rendah), liuk kecil, tidak naik lagi (koreksi Nanda 6 Des 2026)
+  const H0 = 260, V0 = 95, GL = 20, YPU = 35, T1 = 7.0;
+  const segs = (Tl: number, Tg: number): Seg[] => [{ d: Tl, v: V0 }, { d: 1.0, v: 98, turn: -GL }, { d: Tg, v: 104 }, { d: 0.9, v: 106, turn: GL / 0.9 }, { d: 2.6, v: 108 },
+    { d: 0.8, v: 108, turn: 1.5 }, { d: 0.8, v: 108, turn: -1.5 }, { d: 0.8, v: 108, turn: 1.5 }, { d: 0.8, v: 108, turn: -1.5 }, { d: 30, v: 106 }];
   const Pp = fly(0, H0, 0, [{ d: T1, v: V0 }, { d: 1.0, v: 98, turn: -GL }, { d: 30, v: 104 }]), tpu0 = tWhen(Pp, (s) => s.y <= YPU, T1 + 1), Tg = tpu0 - T1 - 1.0;
   const HD = YPU / Math.tan(GL * D2R);   // jarak datar saat menarik naik
   const tgt = [NT - 1, 2, 0];   // #1 -> T-34 paling belakang, #2 -> tengah, #3 -> kepala kolom
@@ -185,13 +187,13 @@ const TANK = (): Sc => {
     // 4) darat dekat: T-34 paling belakang dihantam dari belakang, terbakar
     if (t < kt(0) + 1.9) { const x = tx(tgt[0], Math.min(t, kt(0))); return { cx: x + 4, cy: 1.4, S: 30, hz: 472, shot: "T-34 belakang dihantam dari belakang", hand: 1.6 }; }
     // 5) lebar dari samping kolom, menengadah: #2 & #3 menukik bergiliran, dua T-34 lagi terbakar
-    if (t < kt(2) + 1.6) { const k = ease((t - kt(0) - 1.9) / 0.6), m = lerp(tx(2, t), tx(1, t), 0.5) + 6; return { cx: lerp(tx(tgt[0], kt(0)) + 4, m, k), cy: 1.6, S: lerp(30, 5.6, k), hz: lerp(472, 610, k), shot: "kolom dihantam bergiliran, pesawat menarik naik", hand: 1.4 }; }
+    if (t < kt(2) + 1.6) { const k = ease((t - kt(0) - 1.9) / 0.6), m = lerp(tx(2, t), tx(1, t), 0.5) + 6; return { cx: lerp(tx(tgt[0], kt(0)) + 4, m, k), cy: 1.6, S: lerp(30, 6.5, k), hz: lerp(472, 540, k), shot: "kolom dihantam bergiliran, pesawat mendatar rendah di atas kolom", hand: 1.4 }; }
     // 6) sisa: dorong pelan melewati T-34 terbakar di antara bangkai Jerman; Kette menjauh rendah
     const k = ease((t - kt(2) - 1.6) / 5); return { cx: lerp(tx(1, t), tx(0, kt(2)) - 2, k), cy: 1.5, S: lerp(11, 14, k), hz: lerp(520, 470, k), shot: "sisa: tiga T-34 terbakar di antara bangkai Jerman", hand: 1.0 };
   };
   const actors: Actor[] = Ps.map((P, k) => ({ id: "ju87d5", P, lat: latK(k), gear: 1, rpm: 1500, bk37: true, gun: [5.75, -0.9] as [number, number] }));
   return { dur: Math.ceil(tPU[2] + 8), actors, bursts, bombs: [], gnd, props, evs: [], cam, snow: true, kills,
-    title: "Ju 87 G (BK 3,7) memburu kolom T-34 di no man's land", note: `skala nyata · giliran ${dly[1].toFixed(2)}/${(dly[2] - dly[1]).toFixed(2)} dtk · tukik 20° · tembak 420→160 m` };
+    title: "Ju 87 G (BK 3,7) memburu kolom T-34 di no man's land", note: `skala nyata · giliran ${dly[1].toFixed(2)}/${(dly[2] - dly[1]).toFixed(2)} dtk · tukik 20° · tembak 420→160 m · lalu terbang rendah ±${Math.round(at(Ps[0], tPU[0] + 2).y)} m` };
 };
 const SC_KILL: number[] = [];
 
