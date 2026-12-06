@@ -291,18 +291,27 @@ function sc08(t: number) {
     items.push({ z: Z, n: <g key={"cv" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`}>{n}</g> }); }
   for (let i = 0; i < 22; i++) { const x = 44 - i * 3.6 - 1.4 * t, u = t * 1.0 + i * 0.41, g = GAITS.walk, wc = wclass("kar98k"), b = solve(gaitPose(g, u, wc), "kar98k", gaitLift(g, u, wc, "kar98k")), [sx, sy] = cam.P(x, 0, Z - 3.2), kk = cam.k(Z - 3.2) / 100;
     items.push({ z: Z - 3.2, n: <g key={"w" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-wreck)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
-  // ledakan RS-82 di jalan (t 5,0) + kolom asap sesudahnya
-  const ex = -6, a = t - 5.0;
-  if (a > 0) { const [bx, by] = cam.P(ex, 0, Z + 1), k = cam.k(Z); if (a < 0.6) lights.push({ x: bx, y: by - 2 * k, r: 18 * k, i: 0.9 * (1 - a / 0.6) });
-    items.push({ z: Z + 0.5, n: <SmokeColumn key="ex" key0="ex" proj={cam.P as any} S={f} x={ex} lat={Z + 1} t={t} age={a} seed={77} heavy={1} /> });
-    if (a < 1.2) items.push({ z: Z - 4, n: <Sparks key="sp" x={bx} y={by - k} a={a} m={k * 0.8} seed={5} n={30} big={1.2} /> }); }
+  // ── Il-2: tukik dangkal 30° (≈98 m/s) di z 260 m, 4 × RS-82 dilepas t 3,55–3,70 (≈350 m/s), tarik keluar 3,7–4,5 di ±36 m, lalu menanjak ──
+  // posisi diintegrasi dari kecepatan supaya lintasan, sudut badan, dan titik lepas roket konsisten.
+  const ZP = 260, sp2 = PLANES.find((p) => p.id === "il2")!;
+  const vyAt = (u: number) => u < 3.7 ? -49 : -49 + 74 * sm((u - 3.7) / 0.8);   // m/s vertikal
+  const plane = (u: number) => { let x = 111, y = 80; const n = 60, du = (u - 3.0) / n; for (let q = 0; q < n; q++) { const uu = 3.0 + (q + 0.5) * du; x += -85 * du; y += vyAt(uu) * du; } return { x, y }; };
+  const ROK = [3.55, 3.6, 3.65, 3.7].map((r, q) => { const p0 = plane(r), tx = -7 + 4.5 * q + 2 * hash(q * 3), tz = Z + 1 + 2 * hash(q * 5); return { r, p0, tx, tz, imp: r + 0.6 }; });
+  for (const R0 of ROK) { const fl = (t - R0.r) / 0.6;
+    if (fl > 0 && fl < 1) { const e = (q: number) => cam.P(R0.p0.x + (R0.tx - R0.p0.x) * q, R0.p0.y * (1 - q), ZP + (R0.tz - ZP) * q), [hx, hy] = e(fl), [sx0, sy0] = e(Math.max(0, fl - 0.45));
+      items.push({ z: Z - 6, n: <g key={"rk" + R0.r}><line x1={F(sx0)} y1={F(sy0)} x2={F(hx)} y2={F(hy)} stroke="#d8d2c4" strokeWidth={2.2} opacity={0.55} strokeLinecap="round" /><circle cx={F(hx)} cy={F(hy)} r={3} fill="#ffd27a" /></g> });
+      lights.push({ x: hx, y: hy, r: 60, i: 0.5 }); }
+    const ae = t - R0.imp; if (ae > 0) { const [bx, by] = cam.P(R0.tx, 0, R0.tz), k = cam.k(R0.tz);
+      if (ae < 0.5) { lights.push({ x: bx, y: by - 2 * k, r: 16 * k, i: 0.9 * (1 - ae / 0.5) }); items.push({ z: R0.tz - 0.3, n: <g key={"fb" + R0.r}><circle cx={F(bx)} cy={F(by - 1.5 * k)} r={F((2.5 + 6 * ae) * k)} fill="url(#b-flash)" opacity={F(1 - ae / 0.5)} /></g> }); }
+      if (ae < 1.3) items.push({ z: R0.tz - 3, n: <Sparks key={"sp" + R0.r} x={bx} y={by - k} a={ae} m={k * 0.8} seed={R0.r * 100} n={22} big={1.1} /> });
+      items.push({ z: R0.tz + 0.5, n: <SmokeColumn key={"ex" + R0.r} key0={"ex" + R0.r} proj={cam.P as any} S={f} x={R0.tx} lat={R0.tz} t={t} age={ae} seed={77 + R0.r * 10} heavy={0.6} /> }); } }
   items.sort((p, q) => q.z - p.z);
-  // Il-2 menukik dari kanan-atas, tarik naik
-  const ip = cl((t - 3.2) / 2.8); let il2: React.ReactNode = null;
-  if (ip > 0 && ip < 1) { const sp = PLANES.find((p) => p.id === "il2")!, z = 120, x = 60 - 110 * ip, y = 42 - 95 * ip + 80 * ip * ip, [px, py] = cam.P(x, y, z), k = cam.k(z), pitch = -28 + 50 * ip;
-    il2 = <g transform={`translate(${F(px)},${F(py)}) rotate(${F(-pitch)}) scale(${F(k)},${F(k)}) translate(${F(-sp.len * 0.5)},0)`} filter="url(#b-sil3)"><Plane sp={sp} t={t} rpm={2300} uid="il2b" /></g>; }
+  let il2: React.ReactNode = null;
+  if (t > 3.0 && t < 6.4) { const p = plane(t), q = plane(t + 0.02), [px, py] = cam.P(p.x, p.y, ZP), [qx, qy] = cam.P(q.x, q.y, ZP), k = cam.k(ZP), ang = Math.atan2(qy - py, qx - px) * 57.3 - 180;
+    il2 = <g transform={`translate(${F(px)},${F(py)}) rotate(${F(ang)}) scale(${F(k)},${F(k)}) translate(${F(-sp2.len * 0.5)},0)`} filter="url(#b-airhaze)"><Plane sp={sp2} t={t} rpm={2300} uid="il2b" /></g>; }
+  const a = t - ROK[0].imp;
   const T = a > 0 && a < 0.8 ? 1 - a / 0.8 : 0, shx = T * T * 8 * n1(t * 41, 3), shy = T * T * 8 * n1(t * 37, 6);
-  return { lights, T, soot: a > 0 ? 0.5 : 0, body: <g transform={`translate(${F(shx)},${F(shy)})`}>
+  return { lights, T, soot: a > 0 ? 0.5 : 0, body: <g transform={`translate(${F(shx + W / 2)},${F(shy + H / 2)}) scale(${F(1 + 0.02 * T)}) translate(${F(-W / 2)},${F(-H / 2)})`}>
     <rect width={W} height={H} fill="url(#b-daysmoke)" />
     {Array.from({ length: 4 }, (_, i) => <ellipse key={i} cx={F(200 + i * 330 + 20 * t)} cy={F(170 + 30 * hash(i))} rx={260} ry={50} fill="#8d8478" opacity={0.25} filter="url(#b-soft)" />)}
     <rect y={hz} width={W} height={H - hz} fill="url(#b-forestgnd)" />
@@ -427,6 +436,7 @@ export function frameSVG(t: number) {
       <linearGradient id="b-forestgnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a5440" /><stop offset="1" stopColor="#24221a" /></linearGradient>
       <linearGradient id="b-trench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1e1711" /><stop offset="1" stopColor="#0e0a07" /></linearGradient>
       <radialGradient id="b-lamp"><stop offset="0" stopColor="#ffc46a" stopOpacity={0.75} /><stop offset="0.35" stopColor="#d47a2a" stopOpacity={0.3} /><stop offset="1" stopColor="#d47a2a" stopOpacity={0} /></radialGradient>
+      <filter id="b-airhaze"><feColorMatrix type="matrix" values="0.72 0 0 0 0.16  0 0.72 0 0 0.16  0 0 0.72 0 0.16  0 0 0 1 0" /></filter>
       <filter id="b-burnt"><feColorMatrix type="matrix" values="0.35 0 0 0 0.03  0 0.33 0 0 0.03  0 0 0.3 0 0.02  0 0 0 1 0" /></filter>
       <filter id="b-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={6} /></filter>
       <filter id="b-fgblur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation={3.5} /></filter>
