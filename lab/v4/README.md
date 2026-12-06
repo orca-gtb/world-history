@@ -463,3 +463,15 @@ Koreksi Nanda: boom berat v3 (vierling 20 mm) kurang berat, tidak intimidatif. A
 - Adegan tank dua versi: A (mesin eng_b cocok-referensi + BK37 flak_heavy) dan B (resep). `SFX=resep python3 lab/audio/tank_hunt.py ...`; master akhir lewat `ww2_sfx.master`.
 - Catatan: encoder AAC menaikkan puncak 1–4 dB pada materi yang dilimit keras, jadi ceiling sebelum encode diturunkan (A −6,5, B −3,5) supaya MP4 akhir ≤ −2,3 (A −14,9 LUFS / −2,8 dBTP, B −14,9 / −3,0).
 - Karakter AA "per faksi" (Soviet kering-metalik, Sekutu bulat) = pilihan desain suara supaya mudah dibedakan, bukan klaim akustik historis.
+
+### Update 6 Des 2026 (2): sinematografi medan + generator audio tempur
+**Visual (`lab/v4/fx/terrain.tsx`, `terrain_tex.py`; aktif hanya di mode `snow`/AIR3=tank)**
+- Tanah "anti-flat": petak ladang diganti tekstur PBR yang dibake (`python3 lab/v4/fx/terrain_tex.py`): fBm periodik multi-skala sebagai peta tinggi -> normal -> difus matahari rendah (azimut 325°, elevasi 16°) + specular Blinn-Phong dari roughness. Lumpur basah berkilau, salju/debu matte. Ditempel sebagai pattern dunia (meter) di ±60 pita kedalaman (rasio 1,09) dengan foreshortening nyata, LOD jauh, dan detail dekat (kerak salju, gumpal, rumput kering stepa) via soft-light.
+- Catatan teknis: filter lighting SVG langsung (feDiffuseLighting) GAGAL di sini karena skala anisotropik pita perspektif (normal dihitung per piksel layar -> garis-garis). Jadi shading dibake di Python.
+- Detail mikro dunia: kawah (bibir, lumpur, genangan), jejak rantai tank, semak, rumpun hutan gundul dari udara (siluet garis hutan dimatikan saat kamera > 60 m).
+- Atmosfer: haze satu gradien kontinu, 3 lapis kabut tipis hanyut (paralaks), cahaya rendah hangat menembus mendung, bayangan panjang tank/bangkai.
+- Asap: kolom asap hitam bervolume (30 puff gradien lembut + displacement turbulensi, angin ke kanan) untuk T-34 terbakar dan ±3 bangkai Jerman yang masih membara (terlihat juga dari udara).
+- Kamera: getaran mendadak per tembakan BK 3,7 (sebanding jarak kamera ke moncong), handheld naik saat menukik, motion blur latar dari kecepatan pan (rana 180°), DoF tipis di shot telefoto, motion blur bilah baling-baling (8 sampel sudut, sapuan ±97° pada 1.500 rpm). Grade dokumenter: desaturasi ±45 %, dingin.
+**Audio (`lab/audio/generate_battle_audio.py`)**
+- 15 WAV 48 kHz/24-bit ke `audio_output/` (tidak di-commit), semuanya -14,8 ±0,2 LUFS dan TP <= -2,43 dBTP, diukur ulang dari file 24-bit (cek silang ffmpeg ebur128 cocok).
+- Baru: Flak 38 20 mm, M1 90 mm, AP ricochet, kolom T-34 lewat (diesel V-2 + rantai), api + cook-off, montase 22 dtk. Laju tembak = perkiraan (Wikipedia), belum sumber primer.

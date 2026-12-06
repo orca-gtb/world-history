@@ -7,6 +7,7 @@ import React from "react";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 import { W, H } from "./cine";
 import { AAUnit, AAKind } from "./aa";
+import { SteppeGround, FogLayers } from "./terrain";
 
 const F = (n: number) => Math.round(n * 10) / 10;
 export type RCam = { cx: number; cy: number; S: number; hz: number; f?: number };
@@ -65,9 +66,10 @@ export function RealGround({ c, t, road = true, poles = true, village = true, sn
     {snow ? <><stop offset="0" stopColor="#c4c8c6" /><stop offset="0.25" stopColor="#b3b4ad" /><stop offset="0.7" stopColor="#9a968a" /><stop offset="1" stopColor="#7c7363" /></>
       : <><stop offset="0" stopColor="#b9bfae" /><stop offset="0.25" stopColor="#8f9468" /><stop offset="0.7" stopColor="#6e7442" /><stop offset="1" stopColor="#5d5f36" /></>}</linearGradient></defs>);
   o.push(<rect key="base" x={0} y={F(c.hz - 1)} width={W} height={F(H - c.hz + 1)} fill="url(#rl-land)" />);
+  if (snow) o.push(<SteppeGround key="steppe" c={c} D={D} VIS={VIS} />);   // tekstur relief + material (terrain.tsx) menggantikan petak; digambar sebelum garis hutan
   // lapisan jauh
   o.push(treeline(c, Z(4500), 26, hz2(snow ? "#5d6260" : "#3e4a36", 4500), 3, 0.05, "t900"));
-  o.push(treeline(c, Z(2000), 22, hz2(snow ? "#4f5350" : "#38452f", 2000), 7, snow ? 0.45 : 0.15, "t420"));
+  if (!(snow && c.cy > 60)) o.push(treeline(c, Z(2000), 22, hz2(snow ? "#4f5350" : "#38452f", 2000), 7, snow ? 0.45 : 0.15, "t420"));
   if (village) { const z = Z(1100), k = c.S / z;   // desa: izba atap pelana + asap
     for (let i = -3; i <= 3; i++) { const sp = 40 * z, wx = Math.round(c.cx / sp) * sp + i * sp + 0.3 * sp * hash(i * 2.3), w = 9 + 4 * hash(i), hh = 3.2, sx = rx(c, wx, z), sy = ry(c, 0, z), dk = hz2("#4a3e33", 1100);
       if (hash(i * 5.1 + 1) < 0.35 || sx < -80 || sx > W + 80) continue;
@@ -75,7 +77,7 @@ export function RealGround({ c, t, road = true, poles = true, village = true, sn
         <path d={`M${F(sx - 0.6 * k)},${F(sy - hh * k)} L${F(sx + w * k / 2)},${F(sy - (hh + 3.6) * k)} L${F(sx + (w + 0.6) * k)},${F(sy - hh * k)} Z`} fill={hz2("#5b4f3c", 1100)} /></g>);
       if (hash(i * 9.7) < 0.5) for (let q = 0; q < 8; q++) { const a = ((t * 0.12 + q / 8) % 1), r = (2 + a * 14) * k;
         o.push(<circle key={`vs${i}_${q}`} cx={F(sx + w * k / 2 + a * 22 * k)} cy={F(sy - (hh + 4 + a * 40) * k)} r={F(r)} fill={hz2("#4c4842", 1100)} opacity={F(0.45 * (1 - a))} filter="url(#rl-dof)" />); } } }
-  o.push(treeline(c, Z(650), snow ? 11 : 17, hz2(snow ? "#3e3f3b" : "#33402a", 650), 11, snow ? 0.7 : 0.4, "t110"));
+  if (!(snow && c.cy > 60)) o.push(treeline(c, Z(650), snow ? 11 : 17, hz2(snow ? "#3e3f3b" : "#33402a", 650), 11, snow ? 0.7 : 0.4, "t110"));
   // ladang berperspektif: pita kedalaman, tekstur rumput, petak terang/gelap (bayang awan)
   // baris petak dari cakrawala ke bawah frame; dari udara (cy besar) baris bawah frame jauh lebih dalam
   const zBot = Math.max(1.35, c.cy * c.S / Math.max(40, H - c.hz)), zTop = Math.max(Z(4000), zBot * 40), zs: number[] = [];
@@ -84,7 +86,7 @@ export function RealGround({ c, t, road = true, poles = true, village = true, sn
       : ["#b9bbb5", "#a9a79d", "#8f877a", "#c6c8c3", "#7a6e5e", "#b0aea4", "#6b5f4f", "#cfd1cc"])
     : c.cy > 60 ? ["#6f7744", "#7a7a4a", "#5d6a38", "#8a845a", "#3f4a2c", "#76724a", "#34402a", "#9a8f64"]   // dari udara: petak ladang + hutan gelap + tanah bajak
     : ["#6f7744", "#7a7a4a", "#66703e", "#7f7d52", "#6b7543", "#76724a"];
-  for (let j = 0; j < zs.length - 1; j++) { const y0 = ry(c, 0, zs[j]), y1 = Math.min(H, ry(c, 0, zs[j + 1])); if (y0 > H) break; if (y1 - y0 < 0.5) continue;
+  if (!snow) for (let j = 0; j < zs.length - 1; j++) { const y0 = ry(c, 0, zs[j]), y1 = Math.min(H, ry(c, 0, zs[j + 1])); if (y0 > H) break; if (y1 - y0 < 0.5) continue;
     const zm = Math.sqrt(zs[j] * zs[j + 1]), k = c.S / zm, pw = (60 + 50 * hash(j * 1.3)) * Math.min(6, Math.max(1, zm * D / 300));
     const xa = Math.floor((c.cx - W / 2 / k) / pw) - 1, xb = Math.ceil((c.cx + W / 2 / k) / pw) + 1;
     const z0 = zs[j], z1 = Math.max(zs[j + 1], 1e-3), off = pw * hash(j * 4.7), sk = (hash(j * 2.9) - 0.5) * 0.6 * pw;   // petak sawah berbentuk trapesium perspektif, batas tiap baris digeser
@@ -92,9 +94,10 @@ export function RealGround({ c, t, road = true, poles = true, village = true, sn
       const pts = [[rx(c, xL, z0), y0], [rx(c, xR, z0), y0], [rx(c, xR + sk, z1), y1 + 0.8], [rx(c, xL + sk, z1), y1 + 0.8]].map(([x, y]) => `${F(x)},${F(y)}`).join(" ");
       o.push(<polygon key={`f${j}_${i}`} points={pts} fill={cl} stroke={cl} strokeWidth={0.8} />);
       if (hash(i * 3.3 + j) > 0.55 && y1 - y0 > 3) o.push(<line key={`fl${j}_${i}`} x1={F(rx(c, xL, z0))} y1={F(y0)} x2={F(rx(c, xL + sk, z1))} y2={F(y1)} stroke={hz2("#4c5232", zm * D)} strokeWidth={F(Math.max(0.6, 2.2 * k))} opacity={0.6} />); } }
-  if (snow) o.push(<rect key="sdirt" x={0} y={F(c.hz)} width={W} height={F(H - c.hz)} filter="url(#rl-dirt)" opacity={0.3} style={{ mixBlendMode: "multiply" }} />);
+  if (snow && process.env.NOFOG !== "1") o.push(<FogLayers key="fog" c={c} t={t} D={D} />);
+  if (false) o.push(<rect key="sdirt" x={0} y={F(c.hz)} width={W} height={F(H - c.hz)} filter="url(#rl-dirt)" opacity={0.3} style={{ mixBlendMode: "multiply" }} />);
   const gT = ry(c, 0, Z(400));
-  if (gT < H) { o.push(<rect key="grass" x={0} y={F(gT)} width={W} height={F(H - gT)} filter={snow ? "url(#rl-dirt)" : "url(#rl-grass)"} opacity={snow ? 0.55 : 0.85} style={{ mixBlendMode: "multiply" }} />);
+  if (gT < H) { o.push(<rect key="grass" x={0} y={F(gT)} width={W} height={F(H - gT)} filter={snow ? "url(#rl-dirt)" : "url(#rl-grass)"} opacity={snow ? 0.3 : 0.85} style={{ mixBlendMode: "multiply" }} />);
     o.push(<rect key="grain" x={0} y={F(gT)} width={W} height={F(H - gT)} filter="url(#rl-grain)" opacity={0.35} style={{ mixBlendMode: "overlay" }} />); }
   // kabut cakrawala
   o.push(<rect key="hz" x={0} y={F(c.hz - 26)} width={W} height={40} fill={HAZE} opacity={0.5} filter="url(#rl-dof)" />);
@@ -109,10 +112,10 @@ export function RealGround({ c, t, road = true, poles = true, village = true, sn
     if (ya < H && yb - ya > 1) { o.push(<rect key="rd" x={0} y={F(ya)} width={W} height={F(yb - ya)} fill="url(#rl-road)" />);
       if (snow) o.push(<rect key="rdm" x={0} y={F(ya)} width={W} height={F(yb - ya)} fill="#4a3b2a" opacity={0.55} />);
       o.push(<rect key="rdt" x={0} y={F(ya)} width={W} height={F(yb - ya)} filter="url(#rl-dirt)" opacity={0.9} style={{ mixBlendMode: "multiply" }} />);
-      for (const zz of [Z(D + 3.4), Z(D + 2), Z(D - 0.9), Z(D - 2.2)]) { const y = ry(c, 0, zz); o.push(<rect key={"rut" + zz} x={0} y={F(y - 0.06 * c.S)} width={W} height={F(Math.max(1, 0.12 * c.S / zz))} fill="#4f4130" opacity={0.45} />); }
+      for (const zz of [Z(D + 3.4), Z(D + 2), Z(D - 0.9), Z(D - 2.2)]) { const y = ry(c, 0, zz); o.push(<rect key={"rut" + zz} x={0} y={F(y - 0.06 * c.S)} width={W} height={F(Math.max(1, 0.12 * c.S / zz))} fill="#4f4130" opacity={F(0.45 * Math.min(1, 6 / c.cy))} />); }
       for (let i = -2; i < 4; i++) { const wx = Math.round(c.cx / 37) * 37 + i * 37 + 11 * hash(i * 4.1); if (hash(i * 2.9 + 0.3) < 0.5) continue; const sx = rx(c, wx, 0.95), y = ry(c, 0, 0.95);
         o.push(<ellipse key={"pd" + i} cx={F(sx)} cy={F(y)} rx={F(2.4 * c.S)} ry={F(0.12 * c.S)} fill="#a9b7bd" opacity={0.55} />); }
-      o.push(<rect key="rde" x={0} y={F(ya - 0.1 * c.S)} width={W} height={F(Math.max(1.5, 0.2 * c.S))} fill={snow ? "#cdd0cb" : "#5a6034"} opacity={0.6} filter="url(#rl-paint)" />); } }
+      o.push(<rect key="rde" x={0} y={F(ya - 0.1 * c.S)} width={W} height={F(Math.max(1.5, 0.2 * c.S))} fill={snow ? "#cdd0cb" : "#5a6034"} opacity={F(0.6 * Math.min(1, 6 / c.cy))} filter="url(#rl-paint)" />); } }
   return <g>{o}</g>;
 }
 

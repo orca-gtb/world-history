@@ -137,7 +137,10 @@ export function Ju87Rig({ sp, v }: { sp: PlaneSpec; v: RigView }) {
   // baling-baling: cakram kabur + spinner (cakram di bidang y-z: tampak samping = elips tipis)
   { const e = M.engines[0], px = XS(e.prop.x), pr = e.prop.r, ell = Math.min(pr, Math.hypot(Math.sin(v.el * D2R), Math.sin(yw * D2R)) * pr + 0.12);
     o.push(<g key="prop"><ellipse cx={F(px)} cy={F(-(e.prop.y))} rx={F(ell)} ry={F(pr)} fill="#2a2a26" opacity={0.18} />
-      {[0, 1, 2].map((j) => { const a = v.t * v.rpm / 60 * 2 * Math.PI * 0.645 + j * 2.094, zz = Math.cos(a) * pr; return <line key={j} x1={F(px)} y1={F(-e.prop.y)} x2={F(px + Math.sin(a) * ell)} y2={F(-(e.prop.y + zz))} stroke="#1f1f1c" strokeWidth={0.09} opacity={0.35} strokeLinecap="round" />; })}
+      {/* motion blur bilah: rana 180° @30 fps (1/60 dtk) = sapuan ±97° pada 1.500 rpm mesin (reduksi 0,645) -> 3 bilah x 8 sampel sudut */}
+      {[0, 1, 2].flatMap((j) => { const w = v.rpm / 60 * 2 * Math.PI * 0.645, sweep = Math.min(2.2, w / 60), NS = 8;
+        return Array.from({ length: NS }, (_, q) => { const a = v.t * w - sweep * q / (NS - 1) + j * 2.094, zz = Math.cos(a) * pr;
+          return <line key={j + "_" + q} x1={F(px)} y1={F(-e.prop.y)} x2={F(px + Math.sin(a) * ell)} y2={F(-(e.prop.y + zz))} stroke="#1f1f1c" strokeWidth={0.1} opacity={F(0.5 * (1 - q / NS) / NS * 2.2)} strokeLinecap="round" />; }); })}
       {e.spinner && <path d={smooth(e.spinner.map((q) => [XS(q[0]), q[1]] as [number, number]))} fill="#2d3029" />}</g>); }
   for (const f of front.sort((p, q) => p.d - q.d)) o.push(<g key={"f" + o.length}>{f.n}</g>);
   return <g>{o}</g>;
