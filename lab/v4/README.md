@@ -417,3 +417,21 @@ Arahan Nanda: audiens = musuh yang diserang. Il-2 dikeluarkan dari adegan ini (v
   ENV tidak dipakai karena loop sengaja diratakan.
 - QC: konvoi −13,3 LUFS / −2,0 dBFS; trailer −13,8 LUFS / −1,5 dBFS.
 - Pakai: `python3 lab/audio/pov.py SCENE.json VIDEO_SENYAP.mp4 OUTDIR NAMA` (`pov.py score REF_DIR` untuk skor mesin).
+
+## Konvoi v3: pos pertahanan Soviet + formasi utuh (6 Des 2026)
+Koreksi Nanda: tanah latar terlalu kosong, adegan AA kurang berkesan, formasi Stuka pecah.
+- Target darat jadi pos pertahanan (`lab/v4/fx/post.tsx`, prosedural):
+  - truk ZiS-5 parkir di bawah jaring kamuflase, T-34 parkir;
+  - bunker kayu-tanah, parit + karung pasir, tenda, drum BBM, peti;
+  - cincin karung pasir untuk 61-K & DShK;
+  - izba + hutan cemara/birch berlapis di belakang.
+  - Opel Blitz (truk Jerman) dikeluarkan dari pihak Soviet.
+- Formasi: Kette echelon rapat 25 m sampai giliran. #1 mendorong hidung dulu, #2 menyusul 0,89 dtk kemudian, #3 menyusul 1,25 dtk setelah #2. Titik tukik ikut bergeser, jadi tiap bom kena sasaran berbeda: truk parkir, bunker, pos AA belakang.
+- Shot:
+  1. establishing pos;
+  2. close-up 61-K menembak (pos AA depan, kamera di sini);
+  3. dongak ke Kette + tracer & ledakan 37 mm;
+  4. lewat di atas kepala;
+  5. kamera mengejar tiap ledakan;
+  6. sisa pos terbakar.
+- QC: konvoi −14,3 LUFS / −2,0 dBFS; trailer −13,9 / −1,5.

@@ -17,6 +17,7 @@ import { Blast, Scorch, BlastDefs, type BlastEv } from "../infantry/fx_blast";
 import { TextureDefs, TextureOverlay, TEX_ON } from "../fx/texture";
 import { CineDefs, Sky, Land, CineGrade, Cumulus, W, H, BAR } from "../fx/cine";
 import { RealDefs, RealGround, Foreground, Vehicle, Shadow } from "../fx/real";
+import { PostProp, PostDefs, type Prop } from "../fx/post";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 
 const FPS = 30, D2R = Math.PI / 180, F = (n: number) => Math.round(n * 10) / 10;
@@ -32,7 +33,7 @@ type Burst = { who: string; t0: number; t1: number; rate: number; target?: strin
 type Bomb = { who: string; t: number; kg: number; ti?: number; tx?: number };
 type Gu = { v: "opel" | "zis5" | "t34" | AAKind; x: number; vx?: number; stop?: number; dead?: number; aimAt?: string };
 type Ev = { t: number; kind: "rocket" | "boom" | "far"; x: number; y: number; x0?: number; y0?: number; lat?: number; size?: number };
-type Sc = { dur: number; actors: Actor[]; bursts: Burst[]; bombs: Bomb[]; gnd: Gu[]; evs: Ev[]; cam: (t: number) => Cam; title: string; note: string };
+type Sc = { dur: number; actors: Actor[]; bursts: Burst[]; bombs: Bomb[]; gnd: Gu[]; props?: Prop[]; evs: Ev[]; cam: (t: number) => Cam; title: string; note: string };
 
 function bombPath(P: St[], tr: number) { const s = at(P, tr), vx = s.v * Math.cos(s.h * D2R), vy = s.v * Math.sin(s.h * D2R);
   const ti = (vy + Math.sqrt(vy * vy + 2 * 9.8 * s.y)) / 9.8; return { s, vx, vy, ti, x: (a: number) => s.x + vx * a, y: (a: number) => s.y + vy * a - 4.9 * a * a }; }
@@ -70,52 +71,68 @@ const KONVOI_IL2 = (): Sc => {
     title: "Il-2 menyergap konvoi Opel Blitz", note: "skala nyata · Il-2 11,6 m : Opel Blitz 6,0 m" };
 };
 
-// ═════════ KONVOI v2: POV musuh (arahan Nanda 6 Des 2026) ═════════
-// Kamera di darat, ikut kolom truk Soviet. 3 Ju 87 D-5 (satu Kette) datang dari belakang dengan tukikan landai 30°,
-// lepas bom rendah (±110 m), melesat di atas kepala kamera, lalu bom menghantam kepala kolom ±1,5 dtk setelah pesawat #1 lewat.
-// Jarak antar-ledakan acak (benih tetap): satu 0,3–0,9 dtk, satu 1,1–1,6 dtk. Fisika: bom terbang searah pesawat & sedikit
-// tertinggal, jadi titik jatuh ±160 m di depan kamera (kamera di ekor kolom, bom di kepala kolom).
+// ═════════ KONVOI v3: POV musuh, pos pertahanan Soviet (arahan Nanda 6 Des 2026) ═════════
+// Target darat = pos pertahanan Soviet: truk ZiS-5 parkir di bawah jaring kamuflase, bunker kayu-tanah, parit karung pasir,
+// tenda, drum BBM, meriam AA 61-K 37 mm + DShK di cincin karung pasir; hutan cemara/birch & izba di belakang (latar berlapis).
+// Kette Ju 87 D-5 TETAP dalam formasi echelon rapat (25 m) sampai giliran menukik: #1 mendorong hidung dulu, #2 mulai
+// tepat saat #1 baru selesai mendorong hidung (jeda acak 0,x dtk), #3 menyusul (jeda acak 1,x dtk). Tukik landai 30°,
+// lepas ±110 m, lewat di atas kepala kamera (pos AA depan); bom #1 meledak 1,50 dtk setelah #1 lewat. Tiap pesawat
+// mengincar sasaran berbeda di pos (truk parkir, bunker, pos AA belakang) karena titik tukiknya bergeser bersama giliran.
 const KONVOI = (): Sc => {
-  const REL = 110, seg0: Seg[] = [{ d: 2.0, v: 100 }, { d: 1.0, v: 112, turn: -30 }];
+  const REL = 110, SP = 25, seg0: Seg[] = [{ d: 2.0, v: 100 }, { d: 1.0, v: 112, turn: -30 }];
   const P0a = fly(0, 470, 0, [...seg0, { d: 30, v: 130 }]), rel = tWhen(P0a, (s) => s.y <= REL, 2.5);
   const segs: Seg[] = [...seg0, { d: rel - 3.0 + 0.25, v: 130 }, { d: 1.2, v: 128, turn: 25 }, { d: 2.2, v: 132 }, { d: 3, v: 134, turn: 3 }, { d: 20, v: 136, turn: 0.6 }];
-  const b0 = bombPath(fly(0, 470, 0, segs), rel), tImp0 = rel + b0.ti, xImp0 = b0.x(b0.ti);
-  // jadwal: pesawat #1 tepat di atas kamera 1,5 dtk sebelum ledakan pertama
+  const b0 = bombPath(fly(0, 470, 0, segs), rel), tImp0 = rel + b0.ti;
   const r1 = hash(61.7), r2 = hash(19.3), gs = r1 < 0.5 ? [0.3 + 0.6 * r2, 1.1 + 0.5 * r1] : [1.1 + 0.5 * r2, 0.3 + 0.6 * r1];
-  const dly = [0, gs[0], gs[0] + gs[1]], dxs = [0, 17, -13], lats = [-46, -30, -60];
-  const T0 = 4.0;   // geser waktu supaya ada ±4 dtk "tenang/incoming" di awal
-  const Ps = dly.map((d, k) => fly(-100 * (d + T0) + dxs[k], 470, 0, [{ d: d + T0, v: 100 }, ...segs]));   // jeda = segmen datar lebih panjang (bukan geser x)
-  const tImp = dly.map((d) => tImp0 + d + T0), xImp = dxs.map((dx) => xImp0 + dx);
-  const tPass = tImp[0] - 1.5, xc = at(Ps[0], tPass).x;   // posisi kamera (ekor kolom)
-  // kolom truk: 6 Opel/ZiS bergerak 7 m/s, berhenti saat bom pertama; truk dekat titik jatuh hancur
-  const vx = 7, road = [xImp0 - 30, xImp0 - 8, xImp0 + 14, xImp0 + 36, xc + 26, xc + 6];
-  const gnd: Gu[] = [{ v: "flak38", x: xc - 14, aimAt: "0" }, ...road.map((x, k) => { const hit = xImp.findIndex((xi) => Math.abs(xi - x) < 9);
-    return { v: (k % 2 ? "zis5" : "opel") as Gu["v"], x: x - vx * tImp[0], vx, stop: tImp[0], dead: hit >= 0 ? tImp[hit] : undefined }; })];
-  // jarak lateral dinamis: Kette datang dari kejauhan (lat besar = jauh di belakang bidang subjek) menuju atas kepala (lat negatif)
+  const dly = [0, gs[0], gs[0] + gs[1]], lats = [-46, -36, -26];
+  const T0 = 4.0;
+  const Ps = dly.map((d, k) => fly(-100 * T0 - SP * k, 470 + 4 * k, 0, [{ d: d + T0, v: 100 }, ...segs]));   // formasi rapat; giliran = segmen datar lebih panjang
+  const tImp = dly.map((d) => tImp0 + d + T0), xImp = Ps.map((P, k) => { const b = bombPath(P, rel + T0 + dly[k]); return b.x(b.ti); }), X0 = xImp[0];
+  const tPass = tImp[0] - 1.5, xc = at(Ps[0], tPass).x;   // kamera di pos AA depan
+  const gnd: Gu[] = [{ v: "k61", x: xc + 18, aimAt: "0" }, { v: "dshk", x: xc - 10, aimAt: "1" },
+    { v: "zis5", x: X0 - 22 }, { v: "zis5", x: X0 - 3, dead: tImp[0] }, { v: "zis5", x: X0 + 13, dead: tImp[0] + 0.12 }, { v: "t34", x: X0 + 38 },
+    { v: "dshk", x: xImp[1] - 14, aimAt: "2", dead: tImp[1] + 0.05 }, { v: "zis5", x: xImp[1] + 26 }, { v: "zis5", x: xImp[1] + 46 },
+    { v: "zis5", x: xImp[2] - 18 }, { v: "k61", x: xImp[2] + 2, aimAt: "0", dead: tImp[2] }];
+  const props: Prop[] = [
+    { k: "net", x: X0 - 22, lat: -0.3, w: 7, h: 3.3 }, { k: "net", x: X0 - 3, lat: -0.3, w: 7, h: 3.3, dead: tImp[0] }, { k: "net", x: xImp[1] + 26, lat: -0.3, w: 7, h: 3.3 }, { k: "net", x: xImp[1] + 46, lat: -0.3, w: 7, h: 3.3 },
+    { k: "bunker", x: xImp[1], lat: 4, w: 6, h: 1.1, dead: tImp[1] }, { k: "bunker", x: xc + 60, lat: 6, w: 5, h: 1.0 },
+    { k: "drums", x: X0 + 6, lat: 3, w: 4, dead: tImp[0] }, { k: "crates", x: X0 + 50, lat: 2, w: 5 }, { k: "crates", x: xc + 34, lat: 1, w: 4 }, { k: "drums", x: xImp[2] - 34, lat: 2, w: 3 },
+    { k: "tent", x: X0 + 26, lat: 16, w: 5, h: 1.2 }, { k: "tent", x: X0 - 52, lat: 18, w: 5, h: 1.2 }, { k: "tent", x: xImp[2] + 30, lat: 20, w: 5, h: 1.2 },
+    { k: "izba", x: X0 - 44, lat: 62, w: 9, h: 1 }, { k: "izba", x: X0 + 84, lat: 70, w: 8, h: 1 }, { k: "izba", x: xImp[2] + 36, lat: 58, w: 9, h: 1 }, { k: "izba", x: xc + 44, lat: 64, w: 8, h: 1 },
+    { k: "ring", x: xc + 18, lat: -2.5, w: 5.5 }, { k: "ring", x: xc - 10, lat: -2.2, w: 3.5 }, { k: "ring", x: xImp[2] + 2, lat: -2.5, w: 5.5, dead: tImp[2] }, { k: "ring", x: xImp[1] - 14, lat: -2.2, w: 3.5 },
+    { k: "sandbag", x: xc + 2, lat: -5, w: 10, h: 0.9 }];
+  for (let x = Math.min(xc, X0) - 120; x < xImp[2] + 60; x += 40) props.push({ k: "trench", x, lat: 9, w: 34 });
+  for (let x = Math.min(xc, X0) - 220, i = 0; x < xImp[2] + 340; x += 5 + 5 * hash(i * 1.9), i++)
+    props.push({ k: hash(i * 3.3) < 0.62 ? "pine" : "birch", x, lat: 95 + 45 * hash(i * 7.7), h: 1.2 + 0.7 * hash(i * 5.1), seed: i });
   const latK = (k: number) => (t: number) => { const u = tPass + dly[k] - t; return u > 0 ? lats[k] + 650 * Math.pow(Math.min(u, 8) / 6, 1.3) : lats[k] - 4 * u; };
-  const carry = (t: number) => -vx * Math.max(0, tImp[0] - t);   // kamera menumpang truk ekor kolom
-  const yPass = at(Ps[0], tPass).y;
+  const yPass = at(Ps[0], tPass).y, mid = (X0 + xImp[2]) / 2;
   const cam = (t: number): Cam => {
-    // 1) tenang: dari truk ekor kolom memandang ke depan, deru mesin mendekat dari belakang (belum terlihat)
-    if (t < T0 + 1.6) return { cx: xc + 24 + carry(t), cy: 1.8, S: 30, hz: 480, shot: "POV kolom: tenang, deru mendekat", hand: 1.0 };
-    // 2) menoleh ke belakang & menengadah: Kette menukik landai ke arah kita, makin besar
-    if (t < tPass - 0.9) { const k = ease((t - T0 - 1.6) / 0.45), z = ease((t - T0 - 2) / (tPass - T0 - 3)), S = lerp(30, lerp(2.0, 3.4, z), k), f = 2200;
-      // ikuti pesawat #1 (menengadah: cakrawala turun keluar bingkai selama pesawat tinggi, kembali saat pesawat makin rendah)
-      const tt = t - 0.25, p = at(Ps[0], tt), zz = Math.max(0.15, (f / S + latK(0)(tt)) / (f / S)), hzT = Math.max(590, 300 + (p.y - 1.8) * S / zz);
-      return { cx: lerp(xc + 24 + carry(t), p.x - 40, k), cy: 1.8, S, f, hz: lerp(480, hzT, k), shot: "menoleh: 3 Stuka menukik ke arah kita", hand: 1.4 + 1.2 * z, blur: [14 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - T0 - 1.6) / 0.45))), 0] }; }
-    // 3) melesat di atas kepala: kamera menengadah penuh (cakrawala di bawah bingkai), pesawat lewat kiri ke kanan
-    if (t < tPass + 1.2) { const k = ease((t - tPass + 0.9) / 2.1); return { cx: xc - 30 + 70 * k + carry(t), cy: yPass - 20, S: 6, f: 900, hz: 700, shot: "melesat di atas kepala", hand: 2.8, blur: [5 * Math.sin(Math.PI * k), 0] }; }
-    // 4) whip-pan ke kepala kolom: ledakan beruntun
-    const mid = (xImp[1] + xImp[2]) / 2 + 2;
-    if (t < tImp[2] + 2.2) { const q = Math.min(1, (t - tPass - 1.2) / 0.3), k = ease(q); return { cx: lerp(xc + 60, mid, k), cy: lerp(yPass - 20, 2.5, k), S: lerp(6, 11, k), f: lerp(900, 1000, k), hz: lerp(700, 470, k), shot: "kepala kolom dihantam", hand: 2.0, blur: [24 * Math.sin(Math.PI * q), 0] }; }
-    // 5) sisa: asap & bangkai truk, deru Kette tertinggal di kejauhan
-    const k = ease((t - tImp[2] - 2.2) / 4); return { cx: mid + 6 * k, cy: 2.2, S: lerp(11, 8, k), f: 1000, hz: 480, shot: "sisa: deru tertinggal", hand: 1.2 };
+    // 1) establishing: pos pertahanan, truk parkir di bawah jaring, deru mesin mulai terdengar
+    if (t < 3.6) { const k = ease(t / 3.6); return { cx: lerp(X0 - 26, X0 - 8, k), cy: 1.8, S: lerp(17, 19, k), hz: 476, shot: "pos pertahanan Soviet: truk parkir di bawah jaring, bunker, parit", hand: 0.8 }; }
+    // 2) pos AA depan: 61-K & DShK mengangkat laras lalu menembak ke langit
+    if (t < 6.2) { const k = ease((t - 3.6) / 2.6); return { cx: xc + 16 + 2 * k, cy: 1.3, S: lerp(52, 62, k), hz: 500, shot: "pos AA depan: 61-K menembak", hand: 1.2 + 1.6 * k }; }
+    // 3) menoleh & menengadah: Kette echelon, flak meledak di sekitarnya, menukik bergiliran
+    if (t < tPass - 0.9) { const k = ease((t - 6.2) / 0.45), z = ease((t - 6.6) / (tPass - 7.6)), S = lerp(30, lerp(3.4, 5.2, z), k), f = 3200;
+      const tt = t - 0.25, p = at(Ps[1], tt), zz = Math.max(0.15, (f / S + latK(1)(tt)) / (f / S)), hzT = Math.max(590, 300 + (p.y - 1.8) * S / zz);
+      return { cx: lerp(xc + 14, p.x + 10, k), cy: 1.8, S, f, hz: lerp(480, hzT, k), shot: "menoleh: Kette echelon menukik bergiliran", hand: 1.4 + 1.2 * z, blur: [14 * Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 6.2) / 0.45))), 0] }; }
+    // 4) melesat di atas kepala
+    if (t < tPass + 1.2) { const k = ease((t - tPass + 0.9) / 2.1); return { cx: xc - 30 + 70 * k, cy: yPass - 20, S: 6, f: 900, hz: 700, shot: "melesat di atas kepala", hand: 2.8, blur: [5 * Math.sin(Math.PI * k), 0] }; }
+    // 5) whip-pan ke pos: bom beruntun menghantam truk parkir, bunker, pos AA belakang
+    // kamera mengejar tiap ledakan (pan cepat ke sasaran berikutnya, tiba sesaat sebelum bom jatuh)
+    const fol = (t: number) => { let x = X0 + 4; for (let k = 1; k < 3; k++) { const a = tImp[k - 1] + 0.3, b = tImp[k] - 0.08; x = lerp(x, xImp[k] + 4, ease((t - a) / (b - a))); } return x; };
+    if (t < tImp[2] + 2.0) { const q = Math.min(1, (t - tPass - 1.2) / 0.3), k = ease(q); return { cx: lerp(xc + 60, fol(t), k), cy: lerp(yPass - 20, 2.2, k), S: lerp(6, 10, k), f: lerp(900, 1256, k), hz: lerp(700, 470, k), shot: "pos dihantam", hand: 2.0, blur: [24 * Math.sin(Math.PI * q) + 10 * Math.max(0, Math.abs(fol(t + 0.03) - fol(t)) / 3 - 0.2), 0] }; }
+    // 6) sisa: dorong pelan ke truk & bunker terbakar, deru Kette tertinggal
+    const k = ease((t - tImp[2] - 2.0) / 4.5); return { cx: lerp(xImp[2] + 4, mid, k), cy: 2.2, S: lerp(10, 6.5, k), hz: 476, shot: "sisa: pos terbakar, deru tertinggal", hand: 1.2 };
   };
   const actors: Actor[] = Ps.map((P, k) => ({ id: "ju87d5", P, lat: latK(k), siren: true, gear: 1, brakes: [T0 + 1.4 + dly[k], rel + T0 + dly[k] + 0.8] as [number, number], trap: rel + T0 + dly[k], rpm: 1500 }));
-  return { dur: Math.ceil(tImp[2] + 7), actors, gnd, evs: [], cam,
+  return { dur: Math.ceil(tImp[2] + 7), actors, gnd, props, evs: [], cam,
     bombs: Ps.map((_, k) => ({ who: String(k), t: rel + T0 + dly[k], kg: 250 })),
-    bursts: [{ who: "flak", from: [xc - 14, 1.6], t0: T0 + 2.2, t1: tImp[0] + 1.0, rate: 4.5, target: "0", miss: [18, 10], v: 900, cal: "20" }],
-    title: "POV kolom Soviet: Kette Ju 87 menyerang", note: `jeda ledakan ${gs[0].toFixed(2)} / ${gs[1].toFixed(2)} dtk · lewat-ke-ledakan 1,50 dtk · lepas ±${REL} m, tukik 30°` };
+    bursts: [
+      { who: "k61a", from: [xc + 18, 2.0], t0: 4.3, t1: tImp[0] + 0.6, rate: 2.0, target: "0", miss: [45, 35], v: 880, cal: "37", airburst: true },
+      { who: "dshka", from: [xc - 10, 1.6], t0: 4.9, t1: tImp[0] + 1.0, rate: 9, target: "1", miss: [30, 20], v: 850, cal: "12" },
+      { who: "k61b", from: [xImp[2] + 2, 2.0], t0: 5.6, t1: tImp[2] - 0.1, rate: 2.0, target: "1", miss: [55, 40], v: 880, cal: "37", airburst: true },
+      { who: "dshkb", from: [xImp[1] - 14, 1.6], t0: 5.3, t1: tImp[1], rate: 9, target: "2", miss: [35, 25], v: 850, cal: "12" }],
+    title: "POV pos pertahanan Soviet: Kette Ju 87 menyerang", note: `giliran tukik ${gs[0].toFixed(2)} / ${gs[1].toFixed(2)} dtk · lewat-ke-ledakan 1,50 dtk · formasi echelon ${SP} m · tukik 30°` };
 };
 
 // ═════════ STAFFEL Ju 87 ═════════
@@ -299,7 +316,7 @@ export function frameSVG(t: number, labels = true) {
   for (const [z, alt, n, w, op] of [[40, 3600, 6, 340, 0.75], [14, 2600, 5, 420, 0.9], [5, 1500, 4, 520, 0.95]] as const) { const k = c.S / Math.max(z, Dof(c) > 600 ? z * 0.3 : z) , span = (W + 1400) / k;
     for (let i = 0; i < n; i++) { const wx = (i + hash(i * 5 + z) * 0.6) * span / n, rel = ((wx - c.cx) % span + span * 1.5) % span - span / 2, sx = W / 2 + rel * k, sy = c.hz - (alt + 160 * hash(i * 7 + z) - c.cy) * k, ww = w * (0.7 + 0.6 * hash(i * 3 + z));
       if (sx < -ww || sx > W + ww || sy < -ww || sy > H + ww) continue; bg.push(<Cumulus key={`cl${z}-${i}`} x={sx} y={sy} w={ww} seed={i * 13 + z} op={op} dark={z < 8} />); } }
-  bg.push(<RealGround key="rg" c={c} t={t} road={c.cy < 60} poles={c.cy < 60} village={c.cy < 60} />);
+  bg.push(<RealGround key="rg" c={c} t={t} road={c.cy < 60} poles={c.cy < 60 && !SC.props} village={c.cy < 60} />);
   o.push(<g key="bg" filter={c.dof ? "url(#rl-dof)" : undefined}>{bg}</g>);
   // pesawat jauh (z besar) di belakang tanah dekat
   const far = SC.actors.map((a, i) => ({ a, i, z: zOf(c, a.lat(t)) })).filter((q) => q.z > 1.6).sort((p, q) => q.z - p.z);
@@ -309,6 +326,16 @@ export function frameSVG(t: number, labels = true) {
     o.push(<g key={"far" + e.t} filter="url(#bsoft)">{a < 0.15 && <circle cx={F(x)} cy={F(y - 2 * k)} r={F(4 * k)} fill="#ffcf7a" />}
       {[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={F(x + (hash(j + e.t) - 0.5) * 6 * k + a * 1.5 * k)} cy={F(y - (2 + j * 3 + a * 2.2) * k)} r={F((2 + 1.5 * j + a) * k)} fill="#3a352e" opacity={F(0.6 * (1 - a / 9))} />)}</g>); }
   // unit darat + bayangan
+  // properti pos (lat > 0 di belakang unit, lat <= 0 di depan), plus asap untuk yang kena bom
+  const propNodes = (front: boolean) => { const q: React.ReactNode[] = []; if (!SC.props || c.cy > 60) return q;
+    const L = SC.props.map((p, i) => ({ p, i })).filter(({ p }) => (p.lat <= 0) === front).sort((a, b) => b.p.lat - a.p.lat);
+    for (const { p, i } of L) { const z = zOf(c, p.lat), k = c.S / z, x = W / 2 + (p.x - c.cx) * k, y = c.hz + c.cy * k; if (x < -40 * k || x > W + 40 * k || y < 0) continue;
+      const fade = Math.min(0.8, 1 - Math.exp(-(Dof(c) * z) / 2600));
+      q.push(<g key={"pr" + i} transform={`translate(${F(x)},${F(y)}) scale(${F(k * 100) / 100})`}><PostProp p={p} t={t} fade={fade} /></g>);
+      if (p.dead != null && t >= p.dead) { const a = t - p.dead; for (let s = 0; s < 7; s++) { const age = (a + s * 0.6) % 4.5;
+        q.push(<circle key={`ps${i}_${s}`} cx={F(x + (hash(s + i) - 0.5) * k + age * 0.8 * k)} cy={F(y - (1.8 + age * 3) * k)} r={F(k * (0.7 + age * 0.9))} fill={mixHex("#1c1a17", "#6d675e", age / 5)} opacity={F(0.5 * (1 - age / 4.5))} filter="url(#bsoft)" />); } } }
+    return q; };
+  o.push(<g key="propsB">{propNodes(false)}</g>);
   if (c.cy <= 60) { const m = c.S;
     for (const [i, g] of SC.gnd.entries()) { const x = W / 2 + (gx(g, t) - c.cx) * m; if (x < -12 * m || x > W + 12 * m) continue;
       const tg = g.aimAt ? posOf(g.aimAt, t) : null, aim = tg ? Math.atan2(tg.y - 2, tg.x - gx(g, t)) / D2R : 45, wl = (g.vx ?? 0) * Math.min(t, g.stop ?? 1e9, g.dead ?? 1e9);
@@ -318,6 +345,7 @@ export function frameSVG(t: number, labels = true) {
         for (let q = 0; q < 9; q++) { const age = (a + q * 0.55) % 5; o.push(<circle key={`gs${i}_${q}`} cx={F(x + (hash(q + i) - 0.5) * m + age * 0.8 * m)} cy={F(G - (2.2 + age * 3) * m)} r={F(m * (0.7 + age * 0.9))} fill={mixHex("#1c1a17", "#6d675e", age / 6)} opacity={F(0.55 * (1 - age / 5))} filter="url(#bsoft)" />); }
         o.push(<ellipse key={"gf" + i} cx={F(x)} cy={F(G - 1.6 * m)} rx={F(0.8 * m * (0.8 + 0.2 * Math.sin(t * 37 + i)))} ry={F(0.6 * m)} fill="#ff9a3a" opacity={0.85} filter="url(#bsoft)" />); } }
     bl.forEach((b, i) => o.push(<Scorch key={"sc" + i} b={b} c={bc} />)); }
+  o.push(<g key="propsF">{propNodes(true)}</g>);
   // pesawat dekat
   const near = SC.actors.map((a, i) => ({ a, i, z: zOf(c, a.lat(t)) })).filter((q) => q.z <= 1.6).sort((p, q) => q.z - p.z);
   near.forEach(({ a, i }) => { o.push(exhaust(a, t, c, "ex" + i)); o.push(vapor(a, t, c, "vp" + i)); o.push(<PlaneAt key={"p" + i} a={a} t={t} c={c} k={"p" + i} />); });
@@ -336,7 +364,7 @@ export function frameSVG(t: number, labels = true) {
       o.push(<g key={"ab" + r.t + r.b.who} filter="url(#bsoft)">{q < 0.06 && <circle cx={F(ex)} cy={F(ey)} r={F(rr * 1.2)} fill="#ffe0a0" />}<circle cx={F(ex)} cy={F(ey)} r={F(rr)} fill="#3b3833" opacity={F(0.6 * (1 - q / 1.8))} /></g>); }
     if (a < 0.04 && air) { const m = gunPos(SC.actors[+r.b.who], t), [mx, my] = P2(c, m.x, m.y, lat), s = at(SC.actors[+r.b.who].P, t);
       o.push(<g key={"mf" + r.t + r.b.who} transform={`translate(${F(mx)},${F(my)}) rotate(${F(-s.h)})`}><path d={`M0,0 L${F(c.S * 1.6)},${F(-c.S * 0.25)} L${F(c.S * 2.2)},0 L${F(c.S * 1.6)},${F(c.S * 0.25)} Z`} fill="#ffe7a6" opacity={0.95} /><circle r={F(c.S * 0.35)} fill="#fff6d8" /></g>); }
-    if (a < 0.05 && !air) { const [mx, my] = P2(c, r.x0, r.y0, 0); o.push(<circle key={"gmf" + r.t + r.b.who} cx={F(mx)} cy={F(my)} r={F(c.S * 0.5)} fill="#ffe7a6" opacity={0.9} />); } }
+    if (a < 0.05 && !air && !SC.gnd.some((g) => Math.abs(gx(g, r.t) - r.x0) < 0.6)) { const [mx, my] = P2(c, r.x0, r.y0, 0); o.push(<circle key={"gmf" + r.t + r.b.who} cx={F(mx)} cy={F(my)} r={F(c.S * 0.5)} fill="#ffe7a6" opacity={0.9} />); } }   // unit darat punya kilatan moncong sendiri (AAUnit)
   // roket RS-82 (jejak asap mulai dari rel bawah sayap, ikut pesawat di awal)
   for (const e of SC.evs) { if (e.kind !== "rocket") continue; const T0 = e.t - Math.hypot(e.x - e.x0!, e.y0!) / 380; if (t < T0 || t > e.t) continue; const k = (t - T0) / (e.t - T0), kk = Math.max(0, k - 0.3);
     const [x, y] = P2(c, e.x0! + (e.x - e.x0!) * k, e.y0! * (1 - k)), [tx, ty] = P2(c, e.x0! + (e.x - e.x0!) * kk, e.y0! * (1 - kk));
@@ -346,7 +374,7 @@ export function frameSVG(t: number, labels = true) {
   const flash = bl.reduce((m, b) => { const a = t - b.t; return a >= 0 && a < 0.12 ? Math.max(m, 0.45 * (1 - a / 0.12) * Math.min(1, b.size / 2.6)) : m; }, 0);
   const blur = c.blur && (c.blur[0] > 0.3 || c.blur[1] > 0.3);
   const out = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
-    <defs><CineDefs /><RealDefs /><BlastDefs />{TEX_ON && <TextureDefs t={t} fps={FPS} />}{blur && <filter id="whip" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation={`${F(c.blur![0])} ${F(c.blur![1])}`} /></filter>}</defs>
+    <defs><CineDefs /><RealDefs /><PostDefs /><BlastDefs />{TEX_ON && <TextureDefs t={t} fps={FPS} />}{blur && <filter id="whip" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation={`${F(c.blur![0])} ${F(c.blur![1])}`} /></filter>}</defs>
     <g transform={`rotate(${F((c0.roll ?? 0) + 1.2 * tr * fbm(t * 9, 77))},${W / 2},${H / 2}) translate(${F(hx + bx)},${F(hy + by)}) scale(1.035) translate(-22.4,-12.6)`} filter={blur ? "url(#whip)" : undefined}>{o}</g>
     {c.white != null && c.white > 0 && <rect width={W} height={H} fill="#f3f4f2" opacity={F(c.white * 100) / 100} />}
     {TEX_ON && <TextureOverlay W={W} H={H} strength={0.8} />}

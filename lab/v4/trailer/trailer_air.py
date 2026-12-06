@@ -16,7 +16,8 @@ CUTS = [CARD("EASTERN FRONT", 1.6),
         (ST, 22.3, 2.2),  # garpu bom + pull-out
         (ST, 26.6, 2.0),  # T-34 kena
         CARD("NOW YOU ARE THE TARGET.", 1.4),
-        (KV, 9.6, 2.0),   # POV kolom Soviet: Kette menukik ke arah kita
+        (KV, 4.6, 1.5),   # pos AA depan: 61-K menembak
+        (KV, 9.6, 2.0),   # POV pos Soviet: Kette echelon menukik bergiliran
         (KV, 11.3, 1.9),  # melesat di atas kepala
         (KV, 13.3, 2.9),  # bom beruntun di kepala kolom (jeda acak)
         (ST, 30.4, 2.8),  # bom #2 #3
