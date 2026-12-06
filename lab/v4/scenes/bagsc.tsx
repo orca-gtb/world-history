@@ -26,6 +26,12 @@ import { FleetVehicle } from "../../v3/fleet/fleet_vehicle";
 import STUG3G from "../../v3/fleet/specs/stug3g.json";
 import SDKFZ251 from "../../v3/fleet/specs/sdkfz251.json";
 import { VEHICLES } from "../../../src/ww2/vehicles";
+import T34SPEC from "../../v3/vehicles/packs/ww2/t34_obr42.spec.json";
+import { solveSide, poseSide } from "../../v3/vehicles/core/solve-side";
+import { SideVehicle } from "../../v3/vehicles/core/render-side";
+import { t34Input } from "../../v3/vehicles/packs/ww2/t34_obr42";
+// T-34 terukur (pack riset v3): turret heksagonal + kubah komandan = konfigurasi sah untuk Jun 1944 (B2_02 §4/§5)
+const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
 // Unit hasil riset: StuG III G & Sd.Kfz. 251 = fleet lab v3 terukur (cm, depan ke kanan; StuG IoU 0,909, tinggi 217/216 cm);
 // SU-76M = pustaka src/ww2/vehicles.tsx (±2 cm/satuan). T-34-85 BELUM ada di pustaka riset → siluet sc09 masih buatan sendiri.
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
@@ -504,6 +510,7 @@ function sc02(t: number) {
     <Dust t={t} panX={th * 300} strength={0.4} lights={lights} n={40} />
   </g> };
 }
+const TONE_NEAR = { body: "#2b2c1e", side: "#343525", gear: "#15150f", tyre: "#0f0f0b", hi: "#5a5a40", link: "#22221a" }, TONE_FAR = { body: "#3a3a2c", side: "#424232", gear: "#26261e", tyre: "#1e1e18", hi: "#5d5d48", link: "#2e2e24" };
 function sc09(t: number) {
   const hz = 455, f = 1200, cam = camera(f, W * 0.5, hz, 0.6 * t * 0.1, 1.6);
   const items: React.ReactNode[] = [], lights: Light[] = [{ x: 820, y: hz - 20, r: 520, i: 0.35 }];
@@ -514,7 +521,7 @@ function sc09(t: number) {
     const bob = Math.sin(t * 9 + i) * 0.015;
     items.push(<g key={i} opacity={F(Math.max(0.25, 1 - z / 2400))}>
       <ellipse cx={F(sx + 2.5 * k)} cy={F(sy)} rx={F(9 * k)} ry={F(1.2 * k)} fill="#d8b98a" opacity={0.35} filter="url(#b-soft)" />
-      <g transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)}) translate(0,${F(bob)})`}><T3485 col={z < 200 ? "#16170f" : "#2a2a20"} /></g>
+      <g transform={`translate(0,${F(bob * k)})`}><SideVehicle g={T34G} pose={poseSide(T34G, (4.5 * t + 7 * i) * 100)} x={sx} y={sy} px={k / 100} flip tone={z < 200 ? TONE_NEAR : TONE_FAR} /></g>
     </g>);
   }
   // debu kolom (pita panjang menuju cakrawala)

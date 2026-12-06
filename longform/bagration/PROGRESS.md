@@ -31,6 +31,7 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [x] R7 SC-08 jalan hutan siang: kolom Jerman mundur ke barat + StuG III G (Balkenkreuz di sisi), Il-2 menukik, ledakan RS di jalan
 - [x] R8 SC-04b parit Jerman: lampu minyak berayun (chiaroscuro), 7 gempuran, kilat dari bukaan, tanah jatuh, 2 prajurit merunduk
 - [x] R8b Koreksi: unit riset dipakai (StuG III G, Sd.Kfz. 251 fleet v3; SU-76M pustaka src/ww2). T-34-85 belum diriset → tugas baru R10
+- [x] R10a SC-09 kini memakai T-34 terukur pack v3 (`t34_obr42`, turret heksagonal + kubah = sah Jun 1944 per B2_02), roda/rantai beranimasi lewat poseSide
 - [ ] R10 T-34-85 ke fleet terukur (butuh referensi 3-view + spesifikasi seperti specs/*.measure.json), lalu ganti siluet SC-09
 - [x] R9a SC-02 tank tiruan (papan T-34 dari pustaka riset t34_76, kamera memutar 150° → sisi belakang triplek + reng + tiang penyangga; regu menarik jaring)
 - [x] R9 Sisa adegan: SC-03 (pin merah menumpuk di depan balkon Belarus), SC-03b (markas Jerman: pin + panah di selatan, mengira pukulan di Ukraina), SC-09b (senapan ditumpuk + kain putih, kabut, tanpa korban), SC-10/10b (kolom tawanan lewat kiri→kanan, kerumunan, truk penyiram ZiS-5 mencuci aspal). Sumber fakta 03b/10: artikel Wikipedia Operation Bagration (ekspektasi OKH di Ukraina) dan parade tawanan Moskow 17 Juli 1944 (± 57.000 tawanan, jalan dicuci sesudahnya)
