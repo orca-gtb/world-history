@@ -356,3 +356,17 @@ Metrik (segmen target, mono, RMS disamakan): LTAS (korelasi pita 1/3 oktaf), MEL
 Kalibrasi kejujuran: stuka_dive.wav v1 vs segmen yang sama 24–59; rekaman asli vs rekaman asli lain 53; rekaman yang sama digeser 0,3 dtk MEL 0,92–0,95 (plafon MEL). Uji hold-out (ref3 25–35, tidak dipakai fitting): LTAS 0,972, MEL 0,900, F0 94,6 %, tapi ENV −0,41 → timbre dan nada terbawa, kontur volume spesifik segmen. ref2 hold-out gagal (LTAS 0,52, ganti adegan).
 
 Temuan: nada dasar sirene di rekaman ±205→255 Hz (harmonik sampai ±2,5 kHz), bukan 200→1150 Hz seperti brief v1. Ada sirene kedua ±0,7–0,8× (pesawat lain) dan denyut amplitudo 50–77 Hz.
+
+## Tembakan AA cocok-referensi (6 Des 2026) — `lab/audio/aa_match.py`, `aa_shot.py`
+Referensi dari Nanda (film Flakvierling 38 + cuplikan game; TIDAK di-commit, hanya diukur). Yang di-commit hanya parameter ringkas `aa_match_params.json`.
+
+| Segmen | Skor (sama onset) | Generator (waktu tembak sendiri) | Plafon orakel |
+|---|---|---|---|
+| Flakvierling 38, film | 95,8 | 94,7 | 95,0 |
+| 2 cm FlaK 38, game | 89,6 | 88,9 | 89,6 |
+| 2 cm Flakvierling, game | 94,8 | 94,3 | 93,7 |
+| 3,7 cm FlaK 37, game | 90,2 | 88,1 | 86,9 |
+
+Kalibrasi: `air.shot` lama 33–56; rekaman senjata lain 58–88. Hold-out: model dari paruh-1 Flakvierling game vs paruh-2 = 85,8; paruh-1 asli vs paruh-2 asli = 84,6.
+Target 97 tidak tercapai: model sudah setara plafon orakel. Melewatinya butuh menyalin sampel audio referensi (aset game/berhak cipta), jadi tidak dilakukan.
+Pemetaan di `air3.py`: "37" ← FlaK 37, "20" dari darat ← FlaK 38. DShK 12,7 mm dan meriam pesawat tetap `air.shot` lama (tidak ada referensi). `AA_OLD=1` = versi lama untuk A/B.

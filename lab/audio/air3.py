@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import synth as S
 from bullets import boom, add, incoming_shell
 from air import shot, whoosh, clank
+from aa_shot import aa_shot   # tembakan AA cocok-referensi (5 Des 2026); AA_OLD=1 -> air.shot lama
 from air2 import ENG, up, CR, C, siren_src as _unused  # noqa: F401  (ENG/up/CR/C dipakai ulang)
 from mixer import _w
 
@@ -110,7 +111,8 @@ def main():
     for j, rd in enumerate(sc["rounds"]):
         p = rel(rd["who"], rd["t"], rd.get("from"))
         if p is not None:
-            r = float(np.sqrt(sum(c * c for c in p))); place(shot(j, rd["cal"], r) * (1.6 if rd["cal"] == "37" else 1.0), rd["t"], p, 30)
+            r = float(np.sqrt(sum(c * c for c in p))); gun = shot if os.environ.get("AA_OLD") == "1" else (lambda a, c, d: aa_shot(a, c, d, ground=not str(rd["who"]).isdigit()))
+            place(gun(j, rd["cal"], r) * (1.6 if rd["cal"] == "37" else 1.0), rd["t"], p, 30)
         if rd.get("airburst") and rd.get("end"):                                     # ledakan udara 37 mm di ujung lintasan
             te = rd["t"] + rd.get("life", 1.0); e = rel(None, te, rd["end"])
             place(boom(400 + j, float(np.sqrt(sum(c * c for c in e))), 0.35), te, e, 40, 40)
