@@ -9,5 +9,6 @@ Aturan: fakta bersumber (status V/K/I seperti `research/bagration-part1-script.m
 - [x] P3 Cue sheet radio Wehrmacht / teriakan Red Army + prompt ElevenLabs + rantai filter -> `cue-sheet.md`
 - [x] P4 Blueprint peta strategis 2.5D + breakdown layer per adegan kunci -> `visual-blueprint.md`
 - [x] P5 Self-review jujur (rubrik 4 × 25) + perbaikan -> `self-review.md`
-- [ ] P6 Laporan ke Nanda
+- [x] P6 Laporan ke Nanda
 - Hasil: 84 → 95/100 (lihat self-review.md). Sisa: peta isomap + layer SVG belum dibangun; gerbang Grossman; cocokkan garis depan F0.
+- Trigger 00.01: semua item selesai. Cukup cek ulang, tidak perlu mengerjakan ulang.
