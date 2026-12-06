@@ -34,3 +34,12 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [ ] R10 T-34-85 ke fleet terukur (butuh referensi 3-view + spesifikasi seperti specs/*.measure.json), lalu ganti siluet SC-09
 - [ ] R9 Sisa adegan: SC-02 tank tiruan, SC-03/03b ruang intel, SC-09b hutan timur Minsk, SC-10 parade Moskow
 - [x] R6 Laporan ke Nanda (fase 3)
+
+## Serah-terima untuk sesi trigger 00.01 WIB (6 Des 2026)
+- Status terakhir: SC-08 v3 disetujui Nanda ("bagus sekali"), commit d7eca7e. Progres brief Dio ±63% (A 100, B 100, C ±70, D ±25, E 0).
+- Langkah berikut, urut:
+  1. R9 SC-02 tank tiruan (blueprint baris SC-02): mode baru `sc02` di `lab/v4/scenes/bagsc.tsx`, siang pucat, jaring kamuflase, tank kayu pipih yang terungkap saat kamera melintas. Cek pustaka unit riset dulu (fleet v3 `lab/v3/fleet/specs`, `src/ww2/vehicles.tsx`) sebelum menggambar apa pun.
+  2. SC-03/03b ruang intel, SC-09b hutan timur Minsk, SC-10 parade Moskow.
+  3. R10 T-34-85: menunggu referensi 3-view dari Nanda.
+- Alur render: `BSC=<mode> node lab/v4/scenes/bagsc.mjs --still a,b` → cek still → `--demo --part k/6` ×6 paralel → `--encode`. Versi lama diganti nama `_vN`, jangan dihapus.
+- Keputusan Nanda yang masih terbuka: generate VO ElevenLabs (±15.400 karakter), cek kutipan Grossman ke buku, film 20 menit vs seri 4 bagian.
