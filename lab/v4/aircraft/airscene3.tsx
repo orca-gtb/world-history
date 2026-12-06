@@ -468,7 +468,8 @@ export function frameSVG(t: number, labels = true) {
       if (d >= best || X < 0 || X > W || Y < 0 || Y > H) continue; best = d; const s1 = at(a.P, t - 0.05), s2 = at(a.P, t + 0.05), dh = ((s2.h - s1.h + 540) % 360) - 180, cr = Math.cos(s.r * D2R);
       gN = gLoad(s.v, dh / 0.1, s.h) / (Math.abs(cr) < 0.3 ? 0.3 * Math.sign(cr || 1) : cr);
       if (a.pull && MODE === "staffel" && (t < a.pull[0] - 0.2 || t > a.pull[1] + 0.4)) gN = Math.min(gN, 2.5); }   // di luar jendela pull-out: laju belok model lintasan bergaya, jangan dipakai
-    gW = Math.max(0, Math.min(1, 1 - best / 520)); const [gx1, gy1] = gShake(gN, t, fbm); bx += gx1 * gW; by += gy1 * gW;
+    gW = c0.cy > 60 ? Math.max(0, Math.min(1, 1 - best / 520)) : 0;   // kamera darat tidak merasakan G
+    const [gx1, gy1] = gShake(gN, t, fbm); bx += gx1 * gW; by += gy1 * gW;
     // recoil kanon 23 mm (VYa-23) terasa di kamera dekat, lebih halus dari BK 3,7
     for (const r of RD) { const a = t - r.t; if (r.b.from || (r.b.cal !== "23" && r.b.cal !== "20") || a < 0 || a > 0.3) continue; const m = gunPos(SC.actors[+r.b.who], r.t);
       const k = 0.5 * Math.min(7, 420 / Math.max(25, Math.hypot(m.x - c0.cx, m.y - c0.cy, Dof(c0)))) * Math.exp(-a / 0.05); bx += k * fbm(a * 60, r.t * 3) * 0.7; by += k * (0.5 + 0.5 * fbm(a * 55, r.t * 5 + 3)); tr += k / 30; } }
