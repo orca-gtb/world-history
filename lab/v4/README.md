@@ -507,3 +507,5 @@ Bug yang diperbaiki: `style transformOrigin` + atribut `transform` dobel memutar
 | SC-03 / 03b | `sc03`, `sc03b` | ruang intel chiaroscuro, tangan tanpa wajah memasang pin: Soviet (merah, depan balkon Belarus) vs Jerman (biru + panah di selatan) |
 | SC-09b | `sc09b` | hutan berkabut timur Minsk: senapan ditumpuk berdiri, kain putih di dahan, kamera meluncur pelan |
 | SC-10 / 10b | `sc10` | parade tawanan Moskow: kolom 10×20 lewat kiri→kanan tanpa senjata, kerumunan, truk penyiram (ZiS-5 + tangki) mencuci aspal; desaturasi |
+| Babak 1 dual-mode | `b11` `b12` `b13` `b13b` `b14` | 2D murni (war2d.tsx): rel malam · front 1941–43 + 25 divisi X · harapan OKH ke selatan + balkon + Feste Plätze · desa terbakar diam · montase (sementara) + judul I. THE LIE |
+| Transisi | `trzoom` `trzoomv` `trflash` | A→B Blueprint-to-Reality Zoom (ke parit / ke Khatyn) · B→A Artillery Flash Wipe (ke front awal Juli) |

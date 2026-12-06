@@ -238,3 +238,4 @@ export function frameSVG(t: number) {
   return renderToStaticMarkup(svg);
 }
 (globalThis as any).ISOMAP = { SCENE, frameSVG };
+export { km, CITY, FORT, RIVERS, MARSH, HIGHWAY, F0, F4, F8, resample, mix }; export type { LL, XY };

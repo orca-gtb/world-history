@@ -1,0 +1,311 @@
+// lab/v4/scenes/war2d.tsx — Dual-Mode 2D (spec Dio "Hybrid 2D Cinematic System" + STYLE-2D.md). LAB SAJA.
+// MODE A "War-Room": peta staf top-down (kertas kalkir krem, grid koordinat slate, garis front tinta merayap, kotak divisi, mesin tik).
+// MODE B "Graphic Novel Ink": siluet hitam pekat, pita langit flat, multiplane L1–L4 skala tetap, FX on twos.
+// Transisi: trzoom (A→B, Blueprint-to-Reality Zoom) · trflash (B→A, Artillery Flash Wipe).
+// Kejujuran: garis front 1941/42/43/44 = SKEMATIS (status K), posisi kotak divisi = ilustrasi jumlah, bukan posisi unit nyata.
+// Geodata kota/sungai/front Jun 1944 dari map/isomap.tsx (V/K seperti di sana). Tanpa simbol Nazi; tanpa wajah; tanpa korban digambar.
+import React from "react";
+import { W, H, BAR } from "../fx/cine";
+import { hash } from "../../../src/ww2/v2/math";
+import { km, CITY, FORT, RIVERS, MARSH, F0, F8, resample, type LL, type XY } from "../map/isomap";
+import { ManFigure, KIT, SKIN_TONES } from "../infantry/man_draw";
+import { solve, staticPose } from "../infantry/man";
+
+const F = (n: number) => Math.round(n * 100) / 100;
+const cl = (x: number) => Math.max(0, Math.min(1, x));
+const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
+export const A = { paper: "#e8dfc8", paper2: "#d9cfb4", fold: "#c9bd9e", slate: "#3d5367", slate2: "#7488a0", charcoal: "#22272c", red: "#8e2a1f", ink: "#1b1f24", grey: "#6a6d6f" };
+const MONO = "DejaVu Sans Mono, monospace";
+const Y0 = BAR, Y1 = H - BAR;                                   // area gambar di dalam letterbox 2.39
+
+// ---------------- geodata tambahan (V: posisi kota) ----------------
+const XC: Record<string, LL> = { Moscow: [55.75, 37.62], Rzhev: [56.26, 34.33], Vyazma: [55.21, 34.30], Kursk: [51.73, 36.19], Kalinin: [56.86, 35.92], Tula: [54.19, 37.62],
+  Orel: [52.97, 36.07], Bryansk: [53.24, 34.36], Gomel: [52.44, 30.98], Kiev: [50.45, 30.52], "Vel. Luki": [56.34, 30.53], Kovel: [51.21, 24.71], Rovno: [50.62, 26.25], Lvov: [49.84, 24.03] };
+export const KHATYN: LL = [54.334, 27.943];
+// garis depan SKEMATIS (K) — urutan utara→selatan
+const F41: LL[] = [[57.6, 33.6], [56.86, 35.75], [56.33, 36.6], [55.95, 37.05], [55.6, 36.85], [55.38, 36.62], [54.9, 36.9], [54.35, 37.35], [53.8, 37.25], [53.1, 36.7], [52.3, 36.35], [51.5, 36.1]];
+const F42: LL[] = [[57.6, 31.2], [56.9, 30.9], [56.35, 30.8], [56.0, 31.6], [55.85, 32.9], [56.15, 33.7], [56.3, 34.35], [56.05, 34.95], [55.6, 35.05], [55.2, 35.0], [54.75, 35.3], [54.2, 35.6], [53.5, 35.7], [52.7, 36.1], [51.9, 36.5]];
+const F43: LL[] = [[57.6, 29.7], [56.9, 30.1], [56.2, 30.2], [55.85, 29.6], ...F0, [51.6, 28.7], [50.9, 28.5], [50.2, 28.9]];
+const F44S: LL[] = [[52.05, 27.4], [51.85, 26.3], [51.45, 25.3], [51.15, 24.9], [50.6, 24.8], [50.0, 25.3], [49.4, 25.9], [48.8, 26.6], [48.2, 27.3], [47.6, 27.8]];
+
+// ---------------- kamera peta ----------------
+export type View = { lo: number; la: number; s: number };       // pusat (derajat) + skala px/km
+export const vmix = (a: View, b: View, k: number): View => ({ lo: a.lo + (b.lo - a.lo) * k, la: a.la + (b.la - a.la) * k, s: a.s * Math.pow(b.s / a.s, k) });
+const projector = (v: View) => { const [cx, cy] = km([v.la, v.lo]); const xy = ([x, y]: XY): [number, number] => [W / 2 + (x - cx) * v.s, H / 2 - (y - cy) * v.s]; return { xy, ll: (p: LL) => xy(km(p)) }; };
+const V_WIDE: View = { lo: 32.4, la: 54.4, s: 0.74 }, V_BALC: View = { lo: 29.4, la: 54.0, s: 1.45 }, V_SOUTH: View = { lo: 28.0, la: 51.9, s: 0.9 };
+
+export function War2dDefs() {
+  return <>
+    <filter id="a-ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves={2} seed={4} /><feDisplacementMap in="SourceGraphic" scale={2.6} /></filter>
+    <filter id="a-paper"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={3} seed={9} /><feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0.22 0" /></filter>
+    <filter id="a-blot"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={3} seed={2} /><feColorMatrix type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.48  0 0 0 0 0.34  0 0 0 -1.4 0.82" /></filter>
+    <filter id="a-mud" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves={4} seed={7} /><feColorMatrix type="matrix" values="0 0 0 0 0.17  0 0 0 0 0.13  0 0 0 0 0.09  0 0 0 -3.2 2.05" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+    <filter id="a-gn"><feComponentTransfer><feFuncR type="gamma" exponent={0.55} /><feFuncG type="gamma" exponent={0.55} /><feFuncB type="gamma" exponent={0.55} /></feComponentTransfer><feColorMatrix type="matrix" values="0.33 0.55 0.12 0 0  0.31 0.53 0.11 0 0  0.27 0.47 0.1 0 0  0 0 0 1 0" /><feComponentTransfer><feFuncR type="discrete" tableValues="0.04 0.16 0.42 0.8" /><feFuncG type="discrete" tableValues="0.035 0.14 0.37 0.74" /><feFuncB type="discrete" tableValues="0.03 0.12 0.3 0.62" /></feComponentTransfer></filter>
+    <pattern id="a-marsh" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M2,6 L9,6 M11,3 L16,3" stroke={A.slate2} strokeWidth={1} /></pattern>
+    <pattern id="a-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke={A.slate} strokeWidth={1.3} opacity={0.5} /></pattern>
+    <radialGradient id="a-lamp" cx="0.42" cy="0.28" r="0.85"><stop offset="0" stopColor="#ffe2a8" stopOpacity={0.2} /><stop offset="0.5" stopColor="#000" stopOpacity={0.08} /><stop offset="1" stopColor="#000" stopOpacity={0.62} /></radialGradient>
+    <radialGradient id="a-glow"><stop offset="0" stopColor="#ffb25a" stopOpacity={0.95} /><stop offset="0.4" stopColor="#d2581c" stopOpacity={0.5} /><stop offset="1" stopColor="#7a2a10" stopOpacity={0} /></radialGradient>
+  </>;
+}
+
+// ---------------- MODE A: peta staf ----------------
+type Front = { p: LL[]; d: number; col: string; w: number; op?: number; tag?: string; dash?: string };
+type Div = { at: [number, number]; k: number; kind: "inf" | "pz"; app: number; blink: number; dead: number };
+const typeT = (t: number, txt: string, t0: number, cps = 24) => txt.slice(0, Math.max(0, Math.floor((t - t0) * cps)));
+const caretT = (t: number, txt: string, t0: number, cps = 24) => { const n = Math.floor((t - t0) * cps); return n >= 0 && n < txt.length + 10 && Math.floor(t * 4) % 2 ? "_" : ""; };
+
+export function DivBox({ at: [x, y], k, kind, app, blink, dead, t }: Div & { t: number }) {
+  if (app <= 0) return null;
+  const w = 1.7 * k, h = 1.1 * k, flick = blink > 0 && blink < 1 && Math.floor(t * 12) % 2 ? 0.2 : 1;
+  const pop = app < 1 ? 1.35 - 0.35 * sm(app) : 1;                  // cap stempel: besar → mantap
+  return <g transform={`translate(${F(x)},${F(y)}) scale(${F(pop)})`} opacity={F(cl(app * 3) * flick)}>
+    <rect x={F(-w / 2)} y={F(-h / 2)} width={F(w)} height={F(h)} fill={A.paper} fillOpacity={0.9} stroke={A.slate} strokeWidth={F(Math.max(1.2, k * 0.09))} opacity={F(1 - 0.55 * dead)} />
+    {kind === "inf" ? <path d={`M${F(-w / 2)},${F(-h / 2)} L${F(w / 2)},${F(h / 2)} M${F(-w / 2)},${F(h / 2)} L${F(w / 2)},${F(-h / 2)}`} stroke={A.slate} strokeWidth={F(Math.max(1, k * 0.07))} opacity={F(1 - 0.55 * dead)} />
+      : <ellipse rx={F(w * 0.32)} ry={F(h * 0.25)} fill="none" stroke={A.slate} strokeWidth={F(Math.max(1, k * 0.08))} opacity={F(1 - 0.55 * dead)} />}
+    {dead > 0 && <path d={`M${F(-w * 0.62)},${F(-h * 0.7)} L${F(w * 0.62)},${F(h * 0.7)} M${F(-w * 0.62)},${F(h * 0.7)} L${F(w * 0.62)},${F(-h * 0.7)}`} stroke="#0c0d0f" strokeWidth={F(k * 0.26)} strokeLinecap="square"
+      pathLength={2} strokeDasharray="1 1" strokeDashoffset={F(1 - sm(dead))} filter="url(#a-ink)" />}
+  </g>;
+}
+
+export function StaffMap({ t, v, fronts = [], divs = [], cities = true, extra, lampK = 1, label }: { t: number; v: View; fronts?: Front[]; divs?: Div[]; cities?: boolean; extra?: React.ReactNode; lampK?: number; label?: string }) {
+  const P = projector(v), on = (x: number, y: number, m = 40) => x > -m && x < W + m && y > Y0 - m && y < Y1 + m;
+  // grid derajat (garis lurus: proyeksi linier)
+  const [lx0, ly0] = [Math.floor(v.lo - W / 2 / v.s / 65.43) - 1, Math.floor(v.la - H / 2 / v.s / 111) - 1];
+  const grid: React.ReactNode[] = [];
+  const step = v.s > 6 ? 0.25 : v.s > 2.5 ? 0.5 : 1;
+  for (let lo = lx0; lo < v.lo + W / 2 / v.s / 65.43 + 1; lo += step) { const [x] = P.ll([v.la, lo]); if (x < 0 || x > W) continue;
+    grid.push(<line key={"gx" + lo} x1={F(x)} y1={0} x2={F(x)} y2={H} stroke={A.slate} strokeWidth={0.7} opacity={0.32} />);
+    grid.push(<text key={"tx" + lo} x={F(x + 3)} y={Y1 - 7} fontFamily={MONO} fontSize={11} fill={A.slate} opacity={0.8}>{`${lo.toFixed(step < 1 ? 2 : 0)}°E`}</text>); }
+  for (let la = ly0; la < v.la + H / 2 / v.s / 111 + 1; la += step) { const [, y] = P.ll([la, v.lo]); if (y < Y0 || y > Y1) continue;
+    grid.push(<line key={"gy" + la} x1={0} y1={F(y)} x2={W} y2={F(y)} stroke={A.slate} strokeWidth={0.7} opacity={0.32} />);
+    grid.push(<text key={"ty" + la} x={8} y={F(y - 4)} fontFamily={MONO} fontSize={11} fill={A.slate} opacity={0.8}>{`${la.toFixed(step < 1 ? 2 : 0)}°N`}</text>); }
+  // lipatan kertas (melekat ke kertas → ikut zoom)
+  const folds = [P.ll([54.3, 27.6])[0], P.ll([54.3, 33.4])[0]], foldY = P.ll([53.9, 30])[1];
+  const rv = RIVERS.map((r) => ({ ...r, d: "M" + r.p.map((q) => P.ll(q).map(F).join(",")).join(" L") }));
+  const marsh = "M" + MARSH.map((q) => P.ll(q).map(F).join(",")).join(" L") + " Z";
+  const cityList: [string, LL, boolean][] = [...Object.entries(CITY).map(([n, q]) => [n, q, FORT.includes(n)] as [string, LL, boolean]), ...Object.entries(XC).map(([n, q]) => [n, q, false] as [string, LL, boolean])];
+  const fs = Math.max(11, Math.min(16, 9 + v.s * 2.2));
+  return <g>
+    <rect width={W} height={H} fill={A.paper} />
+    <rect width={W} height={H} filter="url(#a-blot)" opacity={0.55} />
+    {folds.map((x, i) => <g key={"f" + i}><rect x={F(x)} y={0} width={F(60 * Math.min(2, v.s))} height={H} fill="#000" opacity={0.035} /><line x1={F(x)} y1={0} x2={F(x)} y2={H} stroke={A.fold} strokeWidth={2.2} /><line x1={F(x - 1.5)} y1={0} x2={F(x - 1.5)} y2={H} stroke="#f6efdc" strokeWidth={1} /></g>)}
+    <line x1={0} y1={F(foldY)} x2={W} y2={F(foldY)} stroke={A.fold} strokeWidth={2} /><line x1={0} y1={F(foldY - 1.5)} x2={W} y2={F(foldY - 1.5)} stroke="#f6efdc" strokeWidth={1} />
+    {grid}
+    <path d={marsh} fill="url(#a-marsh)" stroke={A.slate2} strokeWidth={0.8} strokeDasharray="3 4" opacity={0.8} />
+    {rv.map((r) => <path key={r.n} d={r.d} fill="none" stroke={A.slate2} strokeWidth={F(r.w * Math.min(2.2, 0.55 * Math.sqrt(v.s)) + 0.3)} strokeLinejoin="round" strokeLinecap="round" />)}
+    {rv.filter((r) => ["Dnieper", "Berezina", "W. Dvina"].includes(r.n)).map((r) => { const q = P.ll(r.p[Math.floor(r.p.length * 0.55)]); return on(q[0], q[1]) && <text key={"rn" + r.n} x={F(q[0] + 6)} y={F(q[1])} fontFamily={MONO} fontStyle="italic" fontSize={F(fs * 0.8)} fill={A.slate2}>{r.n}</text>; })}
+    {label && <text x={W - 24} y={Y0 + 26} textAnchor="end" fontFamily={MONO} fontSize={12} fill={A.slate} letterSpacing={2}>{label}</text>}
+    {fronts.map((f, i) => <FrontLine key={"fr" + i} f={f} P={P} fs={fs} />)}
+    {cities && cityList.map(([n, q, fort]) => { const [x, y] = P.ll(q); if (!on(x, y)) return null;
+      return <g key={"c" + n}>{n === "Moscow" ? <><circle cx={F(x)} cy={F(y)} r={6} fill="none" stroke={A.charcoal} strokeWidth={1.6} /><circle cx={F(x)} cy={F(y)} r={2.6} fill={A.charcoal} /></> : fort ? <rect x={F(x - 3.5)} y={F(y - 3.5)} width={7} height={7} fill={A.charcoal} /> : <circle cx={F(x)} cy={F(y)} r={3} fill={A.charcoal} />}
+        <text x={F(x + 7)} y={F(y - 6)} fontFamily={MONO} fontSize={F(fs)} fill={A.charcoal}>{n.toUpperCase()}</text></g>; })}
+    {divs.map((d, i) => <DivBox key={"d" + i} {...d} t={t} />)}
+    {extra}
+    <rect width={W} height={H} fill="url(#a-lamp)" opacity={F(lampK)} />
+    <Dust t={t} />
+  </g>;
+}
+function FrontLine({ f, P, fs }: { f: Front; P: ReturnType<typeof projector>; fs: number }) {
+  if (f.d <= 0) return null;
+  const R = resample(f.p, 120).map(P.xy), d = "M" + R.map((q) => q.map(F).join(",")).join(" L");
+  const tip = R[Math.min(R.length - 1, Math.floor(f.d * (R.length - 1)))];
+  return <g opacity={F(f.op ?? 1)}>
+    <path d={d} fill="none" stroke={f.col} strokeWidth={f.w} strokeLinecap="round" strokeLinejoin="round" filter="url(#a-ink)" pathLength={f.dash ? undefined : 1} strokeDasharray={f.dash ? undefined : "1 1"} strokeDashoffset={f.dash ? undefined : F(1 - f.d)} style={f.dash ? { strokeDasharray: f.dash } as any : undefined} />
+    {f.d < 1 && <circle cx={F(tip[0])} cy={F(tip[1])} r={F(f.w * 1.25)} fill={f.col} filter="url(#a-ink)" />}
+    {f.tag && f.d > 0.35 && <text x={F(R[Math.floor(R.length * 0.3)][0] + 12)} y={F(R[Math.floor(R.length * 0.3)][1])} fontFamily={MONO} fontWeight={700} fontSize={F(fs * 1.05)} fill={f.col}>{f.tag}</text>}
+  </g>;
+}
+// debu di berkas lampu meja (L-A4)
+function Dust({ t }: { t: number }) {
+  return <g>{Array.from({ length: 34 }, (_, i) => { const x = (hash(i * 7) * W + t * (6 + 10 * hash(i * 3))) % W, y = Y0 + ((hash(i * 11) * (Y1 - Y0) - t * (3 + 5 * hash(i * 5))) % (Y1 - Y0) + (Y1 - Y0)) % (Y1 - Y0);
+    return <circle key={i} cx={F(x)} cy={F(y)} r={F(0.7 + 1.4 * hash(i * 13))} fill="#fff4d8" opacity={F(0.12 + 0.25 * Math.abs(Math.sin(t * (0.8 + hash(i)) + i)))} />; })}</g>;
+}
+const divsAlong = (pts: LL[], n: number, P: ReturnType<typeof projector>, off: number) => {   // titik sepanjang front, digeser ke sisi Jerman (barat)
+  const R = resample(pts, n + 2).slice(1, -1);
+  return R.map((q, i) => { const a = R[Math.max(0, i - 1)], b = R[Math.min(R.length - 1, i + 1)], tx = b[0] - a[0], ty = b[1] - a[1], L = Math.hypot(tx, ty) || 1;
+    let nx = ty / L, ny = -tx / L; if (nx > 0) { nx = -nx; ny = -ny; } return P.xy([q[0] + nx * off, q[1] + ny * off]); });
+};
+
+// 1.2 — pola 1941/1942/1943 → 25 divisi hilang (12 dtk)
+export function b12(t: number) {
+  const v = vmix(V_WIDE, V_BALC, sm((t - 5.0) / 2.2)), P = projector(v);
+  const yrs = [{ p: F41, t0: 1.0, tag: "1941" }, { p: F42, t0: 2.6, tag: "1942" }, { p: F43, t0: 4.2, tag: "1943" }];
+  const fronts: Front[] = yrs.map((y, i) => ({ p: y.p, d: sm((t - y.t0) / 1.3), col: i < 2 ? A.charcoal : A.red, w: i < 2 ? 3.4 : 4.2, dash: i < 2 && t > yrs[i + 1].t0 ? "10 6" : undefined, op: i < 2 && t > yrs[i + 1].t0 ? 0.42 : 1, tag: y.tag }));
+  const k = 9 * v.s / V_BALC.s + 3, at = divsAlong(F0, 25, P, 16);
+  const divs: Div[] = at.map((q, i) => ({ at: q, k, kind: i % 6 === 3 ? "pz" : "inf", app: sm((t - 5.9 - i * 0.05) / 0.25), blink: cl((t - 7.4) / 0.8), dead: sm((t - 8.2 - i * 0.045) / 0.25) }));
+  const txt = "25 DIVISIONS · ~300,000 MEN · 13 DAYS";
+  return { body: <g>
+    <StaffMap t={t} v={v} fronts={fronts} divs={divs} label="SCHEMATIC · ARMY GROUP CENTRE FRONTS" />
+    {t > 9.9 && <g><rect x={0} y={Y1 - 92} width={W} height={60} fill={A.charcoal} opacity={F(0.9 * sm((t - 9.9) / 0.2))} />
+      <text x={W / 2} y={Y1 - 52} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={30} fill={A.paper} letterSpacing={1}>{typeT(t, txt, 10.1, 30)}{caretT(t, txt, 10.1, 30)}</text></g>}
+  </g> };
+}
+
+// 1.3 — harapan Jerman ke selatan, balkon, Feste Plätze (12 dtk)
+export function b13(t: number) {
+  const v = t < 8 ? vmix(V_BALC, V_SOUTH, sm((t - 0.4) / 2.6)) : vmix(V_SOUTH, V_BALC, sm((t - 8.0) / 2.2)), P = projector(v);
+  const fronts: Front[] = [{ p: F0, d: 1, col: A.red, w: 4.2, tag: "JUNE 1944" }, { p: F44S, d: sm((t - 2.6) / 1.2), col: A.red, w: 4.2 }];
+  const k = 9 * v.s / V_BALC.s + 3;
+  const north = divsAlong(F0, 14, P, 16).map((q, i): Div => ({ at: q, k, kind: i % 5 === 2 ? "pz" : "inf", app: 1, blink: 0, dead: 0 }));
+  const south = divsAlong(F44S, 9, P, 26).map((q, i): Div => ({ at: q, k: k * 1.05, kind: i % 3 === 2 ? "inf" : "pz", app: sm((t - 3.6 - i * 0.12) / 0.3), blink: 0, dead: 0 }));
+  // panah tebal "harapan Jerman" → Ukraina (kontur berongga, berkedip)
+  const a0 = P.ll([53.6, 29.1]), a1 = P.ll([50.9, 27.0]), dx = a1[0] - a0[0], dy = a1[1] - a0[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux, wA = 22 * v.s / V_SOUTH.s;
+  const grow = sm((t - 5.0) / 1.0), e = [a0[0] + dx * grow, a0[1] + dy * grow], hb = [e[0] - ux * wA * 2.2, e[1] - uy * wA * 2.2];
+  const arrow = `M${F(a0[0] + nx * wA * 0.5)},${F(a0[1] + ny * wA * 0.5)} L${F(hb[0] + nx * wA * 0.5)},${F(hb[1] + ny * wA * 0.5)} L${F(hb[0] + nx * wA * 1.2)},${F(hb[1] + ny * wA * 1.2)} L${F(e[0])},${F(e[1])} L${F(hb[0] - nx * wA * 1.2)},${F(hb[1] - ny * wA * 1.2)} L${F(hb[0] - nx * wA * 0.5)},${F(hb[1] - ny * wA * 0.5)} L${F(a0[0] - nx * wA * 0.5)},${F(a0[1] - ny * wA * 0.5)} Z`;
+  const blinkA = t > 6.1 && t < 8.4 && Math.floor(t * 3) % 2 ? 0.35 : 1;
+  // balkon: area antara F0 dan tali busur Polotsk–Pinsk diarsir
+  const bal = "M" + resample(F0, 60).map(P.xy).map((q) => q.map(F).join(",")).join(" L") + ` L${P.ll([52.0, 26.6]).map(F).join(",")} L${P.ll([55.6, 27.6]).map(F).join(",")} Z`;
+  const extra = <g>
+    {t > 5.0 && t < 9.2 && <g opacity={F(blinkA * (1 - sm((t - 8.6) / 0.6)))}><path d={arrow} fill={A.red} fillOpacity={0.22} stroke={A.charcoal} strokeWidth={3.4} strokeLinejoin="round" filter="url(#a-ink)" />
+      <text x={F(a1[0] + 24)} y={F(a1[1] + 6)} fontFamily={MONO} fontWeight={700} fontSize={17} fill={A.charcoal}>{typeT(t, "OKH EXPECTS THE MAIN BLOW: UKRAINE", 5.6, 28)}</text></g>}
+    {t > 3.9 && t < 8.8 && <text x={F(P.ll([50.2, 26.9])[0])} y={F(P.ll([50.2, 26.9])[1])} fontFamily={MONO} fontSize={14} fill={A.slate} opacity={F(sm((t - 3.9) / 0.4) * (1 - sm((t - 8.2) / 0.6)))}>PANZER RESERVES · ARMY GROUP NORTH UKRAINE</text>}
+    {t > 9.0 && <path d={bal} fill="url(#a-hatch)" opacity={F(sm((t - 9.0) / 0.8))} />}
+    {t > 9.4 && <text x={F(P.ll([55.95, 29.8])[0])} y={F(P.ll([55.95, 29.8])[1])} fontFamily={MONO} fontWeight={700} fontSize={18} fill={A.slate} letterSpacing={3}>{typeT(t, "THE BALCONY", 9.4, 20)}</text>}
+    {FORT.map((n, i) => { const [x, y] = P.ll(CITY[n]), a = sm((t - 10.0 - i * 0.22) / 0.25); if (a <= 0) return null; const r = 13 * (1.6 - 0.6 * a);
+      return <g key={n} opacity={F(a)}><circle cx={F(x)} cy={F(y)} r={F(r)} fill="none" stroke={A.red} strokeWidth={2.4} strokeDasharray="4 3" filter="url(#a-ink)" />
+        <text x={F(x + 16)} y={F(y + 18)} fontFamily={MONO} fontSize={11} fill={A.red} fontWeight={700}>FESTER PLATZ</text></g>; })}
+  </g>;
+  return { body: <StaffMap t={t} v={v} fronts={fronts} divs={[...north, ...south]} extra={extra} label="SCHEMATIC · JUNE 1944" /> };
+}
+
+// ---------------- MODE B: tinta novel grafis ----------------
+const jag = (y0: number, amp: number, seed: number, off: number, col: string, step = 14) => {   // pita hutan bergerigi (pinus)
+  let d = `M${-60},${H}`; for (let x = -60 - (off % step); x <= W + 60; x += step) { const i = Math.floor((x + off) / step), h = amp * (0.5 + 0.5 * hash(i * 7 + seed));
+    d += ` L${F(x)},${F(y0 - h * 0.3)} L${F(x + step * 0.5)},${F(y0 - h)} L${F(x + step)},${F(y0 - h * 0.3)}`; } return <path d={d + ` L${W + 60},${H} Z`} fill={col} />;
+};
+const blob = (cx: number, cy: number, r: number, seed: number, col: string, op = 1, key?: string) => {   // gumpal asap tangan (tepi bergelombang)
+  let d = ""; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI * 2, rr = r * (0.82 + 0.3 * hash(seed * 13 + i)); d += (i ? " L" : "M") + F(cx + Math.cos(a) * rr) + "," + F(cy + Math.sin(a) * rr * 0.86); }
+  return <path key={key} d={d + " Z"} fill={col} opacity={op} />;
+};
+
+// 1.1 — rel kereta di hutan malam, ledakan jauh (Rail War) (10 dtk)
+export function b11(t: number) {
+  const tw = Math.floor(t * 12) / 12, camX = 22 * t, L = (k: number) => camX * k, HZ = 372;
+  const booms = [{ t: 1.2, x: 300, s: 1 }, { t: 4.3, x: 980, s: 0.8 }, { t: 7.0, x: 610, s: 1.1 }];
+  const glow = booms.map((b) => { const a = tw - b.t; return a < 0 ? 0 : Math.exp(-a * 1.6) * (a < 0.12 ? a / 0.12 : 1); });
+  const gsum = Math.min(1, glow.reduce((s0, g) => s0 + g, 0));
+  const near = 8.3, an = tw - near;                              // ledakan rel jarak menengah (L2)
+  const sleepers: React.ReactNode[] = [], poles: React.ReactNode[] = [];
+  for (let i = -2; i < 70; i++) { const x = i * 26 - (L(1) % 26); sleepers.push(<rect key={i} x={F(x)} y={489} width={15} height={7} fill="#0b0a09" />); }
+  for (let i = -1; i < 7; i++) { const x = i * 300 - (L(1) % 300) + 120; poles.push(<g key={"p" + i}><rect x={F(x)} y={300} width={6} height={196} fill="#070606" /><rect x={F(x - 18)} y={310} width={42} height={5} fill="#070606" /></g>); }
+  const wires = Array.from({ length: 6 }, (_, i) => { const x0 = i * 300 - (L(1) % 300) - 180, x1 = x0 + 300; return [0, 1].map((j) => <path key={i + "w" + j} d={`M${F(x0 + 3)},${312 + j * 1} Q${F(x0 + 153)},${330 + j * 2} ${F(x1 + 3)},${312 + j * 1}`} fill="none" stroke="#070606" strokeWidth={1.2} />); });
+  const railFly = an > 0 ? { x: 1010 - L(1) + 22 * near, y: 486 - 260 * an + 330 * an * an, r: -140 * an } : null;
+  return { body: <g>
+    {/* L4 langit flat 3 pita + cahaya ledakan di balik hutan */}
+    <rect width={W} height={H} fill="#07080c" /><rect y={200} width={W} height={120} fill="#0e0f15" /><rect y={300} width={W} height={80} fill="#1b1416" />
+    {booms.map((b, i) => glow[i] > 0.01 && <ellipse key={i} cx={F(b.x - L(0.12))} cy={HZ} rx={F(260 * b.s)} ry={F(150 * b.s)} fill="url(#a-glow)" opacity={F(glow[i])} />)}
+    {jag(HZ + 4, 70, 3, L(0.12), "#0a0909", 12)}
+    {/* L3 hutan dekat + asap hitam dari ledakan sebelumnya */}
+    {booms.map((b, i) => tw > b.t + 0.3 && [0, 1, 2].map((j) => blob(b.x - L(0.3) + j * 30 + 14 * (tw - b.t), HZ - 60 - j * 46 - 16 * (tw - b.t), 34 + j * 12 + 6 * (tw - b.t), i * 5 + j + Math.floor(tw * 4) % 2, "#141113", 0.85, "s" + i + j)))}
+    {jag(HZ + 40, 120, 11, L(0.3), "#050505", 22)}
+    {/* L2 tanggul rel, bantalan, rel, tiang telegraf */}
+    <path d={`M-20,${H} L-20,500 L${W + 20},500 L${W + 20},${H} Z`} fill="#0d0c0b" /><rect y={480} width={W} height={20} fill="#151311" />
+    {poles}{wires}{sleepers}
+    <rect y={484} width={W} height={4} fill="#1a1c22" /><rect y={484} width={W} height={1.4} fill="#7d8796" opacity={0.75} />
+    <rect y={484} width={W} height={2} fill="#ffb060" opacity={F(0.6 * gsum)} />
+    {an > -0.2 && an < 2.2 && <g>
+      {an > 0 && <ellipse cx={F(1010 - L(1) + 22 * near)} cy={470} rx={F(180 + 120 * an)} ry={F(110 + 60 * an)} fill="url(#a-glow)" opacity={F(Math.exp(-an * 2.2))} />}
+      {an > 0 && an < 0.25 && <path d={`M${F(1010 - L(1) + 22 * near)},486 l-40,-70 l28,22 l12,-80 l18,74 l32,-40 l-14,64 Z`} fill="#ffe3a0" />}
+      {an > 0.05 && [0, 1, 2, 3].map((j) => blob(1010 - L(1) + 22 * near + (j - 1.5) * 34, 470 - 60 * Math.min(1, an) - j * 30 * an, 30 + 40 * an + j * 6, 40 + j + Math.floor(tw * 6) % 2, "#0f0d0d", 0.95, "n" + j))}
+      {railFly && <rect x={F(railFly.x - 60)} y={F(railFly.y - 3)} width={120} height={6} fill="#0b0a09" transform={`rotate(${F(railFly.r)},${F(railFly.x)},${F(railFly.y)})`} />}
+      {an > 0 && [0, 1, 2, 3, 4, 5].map((j) => { const vx = (hash(j * 3) - 0.5) * 420, vy = -300 - 260 * hash(j * 5), x = 1010 - L(1) + 22 * near + vx * an, y = 486 + vy * an + 520 * an * an;
+        return y < H && <rect key={"ch" + j} x={F(x)} y={F(y)} width={14} height={6} fill="#0a0908" transform={`rotate(${F(400 * an * (j % 2 ? 1 : -1))},${F(x + 7)},${F(y + 3)})`} />; })}
+    </g>}
+    {/* L1 rumput depan (kabur) */}
+    <g filter="url(#b-fgblur)">{Array.from({ length: 22 }, (_, i) => { const x = (i * 71 - L(1.9)) % (W + 120), xx = x < -60 ? x + W + 120 : x, h = 80 + 90 * hash(i * 9), sw = 6 * Math.sin(tw * 1.3 + i);
+      return <path key={i} d={`M${F(xx)},${H} Q${F(xx + 4 + sw)},${F(H - h * 0.6)} ${F(xx + 10 + 2 * sw)},${F(H - h)} L${F(xx + 14)},${H} Z`} fill="#030303" />; })}</g>
+    {/* teks layar detik 0 */}
+    <text x={70} y={Y0 + 70} fontFamily="DejaVu Sans, sans-serif" fontWeight={700} fontSize={40} letterSpacing={8} fill="#e9e2cf" opacity={F(1 - sm((t - 3.2) / 0.8))}>22 JUNE 1944</text>
+  </g> };
+}
+
+// parit Wehrmacht saat fajar (target trzoom); siluet tanpa simbol, tanpa wajah
+export function trench(t: number) {
+  const tw = Math.floor(t * 12) / 12, L = (k: number) => 8 * t * k, GY = 486;
+  const b = solve(staticPose("stand", "rifle", t, 0), "kar98k"), sc = 3.4;
+  const bags = Array.from({ length: 30 }, (_, i) => { const x = i * 50 - (L(1) % 50) - 40, row = i % 2; return <g key={i}><rect x={F(x)} y={GY - 26} width={54} height={26} rx={11} fill="#0d0b09" /><rect x={F(x + 25)} y={GY - 48} width={52} height={24} rx={10} fill="#0d0b09" opacity={row ? 1 : 0} /></g>; });
+  return { body: <g>
+    <rect width={W} height={H} fill="#262a31" /><rect y={230} width={W} height={90} fill="#4a4848" /><rect y={318} width={W} height={60} fill="#8a6c4e" />
+    {jag(384, 46, 5, L(0.15), "#1d1c1d", 12)}
+    {[0, 1].map((i) => <g key={i}>{[0, 1, 2, 3].map((j) => blob(330 + 560 * i - L(0.5) + j * 18 + 6 * tw, 350 - j * 42 - 4 * tw, 26 + j * 10, i * 9 + j + Math.floor(tw * 6) % 2, "#141315", 0.9, "k" + i + j))}</g>)}
+    {jag(432, 34, 13, L(0.35), "#0f0f10", 16)}
+    <rect y={430} width={W} height={60} fill="#16130f" />
+    <g transform={`translate(${F(600 - L(1) * 0.2)},${GY + 34}) scale(${sc})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[1])} wounds={[]} t={t} /></g>
+    {bags}
+    {[150, 980].map((x, i) => <rect key={"st" + i} x={F(x - L(1))} y={GY - 110} width={9} height={110} fill="#0a0908" />)}
+    <rect y={GY} width={W} height={H - GY} fill="#0a0807" />
+    {/* L1 kawat berduri depan (kabur) */}
+    <g filter="url(#b-fgblur)" stroke="#050404" strokeWidth={4} fill="none">{[-80, 420, 900].map((x0, i) => <g key={i}><path d={`M${F(x0 - L(1.9))},${H} L${F(x0 + 90 - L(1.9))},${H - 190} M${F(x0 + 90 - L(1.9))},${H} L${F(x0 - L(1.9))},${H - 190}`} strokeWidth={9} />
+      {[0, 1, 2].map((j) => <path key={j} d={`M${F(x0 - 260 - L(1.9))},${H - 70 - j * 40} Q${F(x0 + 45 - L(1.9))},${H - 30 - j * 40} ${F(x0 + 350 - L(1.9))},${H - 70 - j * 40}`} />)}</g>)}</g>
+  </g> };
+}
+
+// 1.3b — desa Belarus yang sudah terbakar, DIAM (tanpa animasi api), lalu potong ke cerobong yang tersisa (8 dtk)
+export function b13b(t: number) {
+  const cut = t >= 4.0, push = 1 + 0.025 * (cut ? (t - 4) / 4 : t / 4);
+  const chim = [{ x: 170, s: 0.55, far: 1 }, { x: 420, s: 0.62, far: 1 }, { x: 760, s: 0.5, far: 1 }, { x: 1080, s: 0.58, far: 1 }, { x: 300, s: 1, far: 0 }, { x: 640, s: 1.18, far: 0 }, { x: 980, s: 0.92, far: 0 }];
+  const C1 = (x: number, s: number, col: string, k: number) => { const h = 240 * s, w = 34 * s, base = 520; return <g key={"ch" + k}>
+    <path d={`M${F(x - w / 2)},${base} L${F(x - w * 0.42)},${F(base - h)} L${F(x + w * 0.42)},${F(base - h)} L${F(x + w / 2)},${base} Z`} fill={col} />
+    <rect x={F(x - w * 0.55)} y={F(base - h - 12 * s)} width={F(w * 1.1)} height={F(12 * s)} fill={col} />
+    <path d={`M${F(x - w * 1.7)},${base} L${F(x - w * 0.5)},${F(base - h * 0.32)} L${F(x - w * 0.5)},${base} Z`} fill={col} /></g>; };
+  const scene = <g>
+    <rect width={W} height={H} fill="#3d3b38" /><rect y={250} width={W} height={120} fill="#6e655a" /><rect y={360} width={W} height={60} fill="#9a8a72" />
+    {jag(420, 40, 21, 0, "#4a4741", 10)}
+    {[0, 1, 2].map((i) => <g key={"sm" + i} opacity={0.75}>{[0, 1, 2, 3, 4].map((j) => blob(260 + i * 380 + j * 22, 400 - j * 52, 30 + j * 12, i * 11 + j, "#5c5852", 0.8, "q" + i + j))}</g>)}
+    <rect y={510} width={W} height={H - 510} fill="#1c1916" />
+    {chim.filter((c) => c.far).map((c, k) => C1(c.x, c.s, "#3a3530", k))}
+    {[[200, 70], [520, 90], [860, 60], [1150, 80]].map(([x, w], i) => <path key={"bm" + i} d={`M${x},522 L${x + w},${470 + 10 * hash(i)} L${x + w + 8},${476 + 10 * hash(i)} L${x + 10},526 Z`} fill="#120f0d" />)}
+    {chim.filter((c) => !c.far).map((c, k) => C1(c.x, c.s, "#110f0d", 10 + k))}
+    {[90, 1210].map((x, i) => <path key={"tr" + i} d={`M${x},530 L${x + 6},300 L${x + 14},300 L${x + 18},530 Z M${x + 8},380 L${x - 30},330 L${x - 26},326 L${x + 10},370 Z`} fill="#0c0a09" />)}
+    <g filter="url(#b-fgblur)">{Array.from({ length: 18 }, (_, i) => { const x = i * 77, h = 60 + 70 * hash(i * 3); return <path key={i} d={`M${x},${H} Q${x + 5},${H - h * 0.6} ${x + 11},${H - h} L${x + 15},${H} Z`} fill="#0a0908" />; })}</g>
+  </g>;
+  const tr = cut ? `translate(640,${H / 2}) scale(${F(1.9 * push)}) translate(-640,${-H / 2 + 60})` : `translate(${W / 2},${H / 2}) scale(${F(push)}) translate(${-W / 2},${-H / 2})`;
+  return { body: <g transform={tr}>{scene}</g> };
+}
+
+// ---------------- TRANSISI ----------------
+// A→B Blueprint-to-Reality Zoom: zoom ke simbol divisi/kota → garis skema terisi hitam pekat + lumpur → silang-larut ke siluet MODE B
+export function trzoom(t: number, target: "trench" | "village") {
+  const tgt: LL = target === "trench" ? [55.12, 30.55] : KHATYN, Bfn = target === "trench" ? trench : b13b;
+  const z = sm((t - 0.3) / 2.4), v: View = { lo: V_BALC.lo + (tgt[1] - V_BALC.lo) * sm(z * 1.6), la: V_BALC.la + (tgt[0] - V_BALC.la) * sm(z * 1.6), s: V_BALC.s * Math.pow(140, Math.pow(z, 1.5)) };
+  const P = projector(v), [bx, by] = P.ll(tgt), k = 11 * v.s / V_BALC.s;
+  const fill = sm((t - 1.3) / 0.9), mud = sm((t - 1.6) / 0.9), xB = sm((t - 2.6) / 0.9);
+  const sym = target === "trench" ? <g><DivBox at={[bx, by]} k={k} kind="inf" app={1} blink={0} dead={0} t={t} />
+      <rect x={F(bx - 0.85 * k)} y={F(by - 0.55 * k)} width={F(1.7 * k)} height={F(1.1 * k)} fill="#0d0c0b" opacity={F(fill)} /></g>
+    : <g><circle cx={F(bx)} cy={F(by)} r={F(k * 0.5)} fill="none" stroke={A.charcoal} strokeWidth={F(Math.max(1.5, k * 0.06))} /><circle cx={F(bx)} cy={F(by)} r={F(k * 0.5)} fill="#0d0c0b" opacity={F(fill)} />
+      <text x={F(bx + k * 0.6)} y={F(by - k * 0.4)} fontFamily={MONO} fontSize={F(Math.min(60, 12 * k / 11))} fill={A.charcoal} opacity={F(1 - fill)}>KHATYN</text></g>;
+  const B = Bfn(Math.max(0, t - 2.6));
+  return { body: <g>
+    {xB < 1 && <g><StaffMap t={t} v={v} fronts={[{ p: F0, d: 1, col: A.red, w: 4.2 * Math.min(3, v.s / V_BALC.s) }]} extra={sym} />
+      <rect width={W} height={H} fill="#24190f" filter="url(#a-mud)" opacity={F(0.55 * mud)} />
+      <rect width={W} height={H} fill="#0d0c0b" opacity={F(sm((t - 2.0) / 0.6))} /></g>}
+    {xB > 0 && <g opacity={F(xB)} transform={`translate(${W / 2},${H / 2}) scale(${F(1.08 - 0.08 * xB)}) translate(${-W / 2},${-H / 2})`}>{B.body}</g>}
+  </g> };
+}
+// B→A Artillery Flash Wipe: kilatan putih menelan adegan, pudar ke peta dengan front sudah runtuh puluhan–ratusan km ke barat
+export function trflash(t: number, Bscene: (u: number) => { body: React.ReactNode }) {
+  const fT = 1.8, wht = t < fT ? 0 : t < fT + 0.15 ? (t - fT) / 0.15 : t < 2.6 ? 1 : 1 - sm((t - 2.6) / 1.0);
+  const v: View = { lo: 28.6, la: 54.0, s: 1.12 }, P = projector(v);
+  const after = t > 2.6;
+  const ghost = divsAlong(F0, 14, P, 16).map((q): Div => ({ at: q, k: 9, kind: "inf", app: 1, blink: 0, dead: 1 }));
+  const A0 = resample(F0, 9).slice(1, -1), A8 = resample(F8, 9).slice(1, -1);
+  const arrows = A0.map((a, i) => { const p = P.xy(a), q = P.xy(A8[i]), d = sm((t - 3.7 - i * 0.08) / 0.9), e = [p[0] + (q[0] - p[0]) * d, p[1] + (q[1] - p[1]) * d];
+    return d > 0 && <g key={i}><line x1={F(p[0])} y1={F(p[1])} x2={F(e[0])} y2={F(e[1])} stroke={A.red} strokeWidth={2.4} strokeDasharray="7 5" /><path d={`M${F(e[0])},${F(e[1])} l11,-6 l0,12 Z`} fill={A.red} /></g>; });
+  return { body: <g>
+    {!after && Bscene(t + 2.7).body}
+    {after && <StaffMap t={t} v={v} divs={ghost} label="SCHEMATIC · FRONT, EARLY JULY 1944"
+      fronts={[{ p: F0, d: 1, col: A.grey, w: 2.6, op: 0.7, tag: "22 JUNE", dash: "8 6" }, { p: F8, d: sm((t - 3.1) / 1.1), col: A.red, w: 4.6, tag: "EARLY JULY" }]} extra={<g>{arrows}</g>} />}
+    <rect width={W} height={H} fill="#fffaf0" opacity={F(wht)} />
+  </g> };
+}
+
+// 1.4 — montase janji (SEMENTARA: kartu dari adegan 2.5D lama lewat filter posterize "a-gn" sampai SC-02/04/07/10 dikonversi 2D) + R-01 statis → judul babak
+export function b14(t: number, cards: { f: (u: number) => { body: React.ReactNode }; off: number; ink: boolean }[]) {
+  const i = Math.floor(t / 2), u = t - i * 2;
+  if (i < cards.length) { const c = cards[i]; return { body: <g><g filter={c.ink ? "url(#a-gn)" : undefined}>{c.f(c.off + u).body}</g><rect width={W} height={H} fill="#000" opacity={F(u < 0.08 ? 1 - u / 0.08 : u > 1.92 ? (u - 1.92) / 0.08 : 0)} /></g> }; }
+  const s = t - cards.length * 2;                                 // R-01: radio pecah → statis → peta bersih + judul
+  if (s < 1.2) return { body: <g><rect width={W} height={H} fill="#111" />{Array.from({ length: 90 }, (_, k) => <rect key={k} x={0} y={F(Y0 + hash(k * 7 + Math.floor(s * 24) * 131) * (Y1 - Y0))} width={W} height={F(1 + 4 * hash(k * 3 + Math.floor(s * 24)))} fill="#d8d4c8" opacity={F(0.15 + 0.5 * hash(k + Math.floor(s * 24) * 17))} />)}</g> };
+  const tt = "I. THE LIE";
+  return { body: <StaffMap t={t} v={V_BALC} fronts={[{ p: F0, d: 1, col: A.red, w: 4.2 }]} cities={false}
+    extra={<text x={W / 2} y={H / 2 + 16} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} letterSpacing={10} fill={A.charcoal}>{typeT(t, tt, cards.length * 2 + 1.5, 12)}</text>} /> };
+}

@@ -48,3 +48,14 @@ Menggantikan arahan "realistic animation 2.5D" untuk film ini. Adegan 2.5D lama 
 
 ## 5. Status
 - Pilot `p2d` (T-34 menembak, StuG terbakar, 4 lapis): `lab/v4/out/scenes/p2d/p2d_silent.mp4`. Menunggu persetujuan gaya dari Nanda sebelum konversi SC-01…SC-10.
+
+## 6. Babak 1 terkonversi (7 Des 2026)
+| Beat | Mode | Klip lab | Catatan jujur |
+|---|---|---|---|
+| 1.1 | B | `b11` | Rel malam 2D, ledakan di balik hutan + satu rel putus (Rail War, tanpa orang) |
+| 1.2 | A | `b12` | Front 1941/1942/1943 SKEMATIS (K); 25 kotak = ilustrasi jumlah, bukan posisi unit |
+| 1.3 | A | `wra` → `b13` | Panah "OKH expects the main blow: Ukraine"; Feste Plätze Vitebsk, Orsha, Mogilev, Bobruisk, Minsk (FACTCHECK #9, V) |
+| 1.3 → 1.3b | A→B | `trzoomv` | Zoom ke Khatyn → desa terbakar |
+| 1.3b | B | `b13b` | Diam (tanpa animasi api), hanya dorong kamera 2,5% + potong ke cerobong; tanpa korban |
+| 1.4 | B | `b14` | SEMENTARA (lihat PROGRESS D9) |
+| contoh A→B / B→A | | `trzoom`, `trflash` | trflash memberi label "EARLY JULY" (bukan tanggal pasti) karena F8 isomap skematis |

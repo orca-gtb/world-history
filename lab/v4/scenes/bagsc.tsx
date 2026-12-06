@@ -31,6 +31,7 @@ import { solveSide, poseSide } from "../../v3/vehicles/core/solve-side";
 import { SideVehicle } from "../../v3/vehicles/core/render-side";
 import { svgPath } from "../../v3/vehicles/core/geom";
 import { t34Input } from "../../v3/vehicles/packs/ww2/t34_obr42";
+import { War2dDefs, b11, b12, b13, b13b, b14, trench, trzoom, trflash } from "./war2d";
 // T-34 terukur (pack riset v3): turret heksagonal + kubah komandan = konfigurasi sah untuk Jun 1944 (B2_02 §4/§5)
 const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
 // Unit hasil riset: StuG III G & Sd.Kfz. 251 = fleet lab v3 terukur (cm, depan ke kanan; StuG IoU 0,909, tinggi 217/216 cm);
@@ -38,8 +39,9 @@ const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
 const LibVeh = ({ id, dist = 0 }: { id: string; dist?: number }) => { const v = VEHICLES.find((x) => x.id === id)!; setWheelDist(dist / 0.02); const n = <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; setWheelDist(0); return n; };
 
-export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10" | "p2d" | "wra";
-export const SCENE = { dur: 10, fps: 30 };
+export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10" | "p2d" | "wra" | "b11" | "b12" | "b13" | "b13b" | "b14" | "trzoom" | "trzoomv" | "trflash" | "trench";
+const DUR: Record<string, number> = { b12: 12, b13: 12, b13b: 8, b14: 12, trzoom: 6, trzoomv: 6, trflash: 6 };
+export const SCENE = { dur: DUR[MODE] ?? 10, fps: 30 };
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const sm = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
@@ -643,11 +645,12 @@ function sc09(t: number) {
 }
 
 export function frameSVG(t: number) {
-  const r = MODE === "wra" ? wra(t) : MODE === "p2d" ? p2d(t) : MODE === "sc03" ? sc03(t, false) : MODE === "sc03b" ? sc03(t, true) : MODE === "sc09b" ? sc09b(t) : MODE === "sc10" ? sc10(t) : MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
+  const X = (o: { body: React.ReactNode }) => ({ lights: [] as Light[], T: 0, soot: 0, ...o });
+  const r = MODE === "b11" ? X(b11(t)) : MODE === "b12" ? X(b12(t)) : MODE === "b13" ? X(b13(t)) : MODE === "b13b" ? X(b13b(t)) : MODE === "trench" ? X(trench(t)) : MODE === "trzoom" ? X(trzoom(t, "trench")) : MODE === "trzoomv" ? X(trzoom(t, "village")) : MODE === "trflash" ? X(trflash(t, p2d)) : MODE === "b14" ? X(b14(t, [{ f: sc02, off: 6, ink: true }, { f: sc04, off: 5, ink: true }, { f: p2d, off: 4.2, ink: false }, { f: sc10, off: 5, ink: true }])) : MODE === "wra" ? wra(t) : MODE === "p2d" ? p2d(t) : MODE === "sc03" ? sc03(t, false) : MODE === "sc03b" ? sc03(t, true) : MODE === "sc09b" ? sc09b(t) : MODE === "sc10" ? sc10(t) : MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
   const dutch = (r as any).dutch ?? 0;
   const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
     <defs>
-      <TextureDefs t={t} /><AtmosDefs /><TerrainDefs /><RealDefs /><BlastDefs />
+      <TextureDefs t={t} /><War2dDefs /><AtmosDefs /><TerrainDefs /><RealDefs /><BlastDefs />
       {silh("b-sil")}{silh("b-sil2", "#1b1814")}{silh("b-sil3", "#2a241e")}{silh("b-treedk", "#1d1a14")}
       <filter id="b-dark"><feColorMatrix type="matrix" values="0.2 0.02 0 0 0.03  0.01 0.18 0.01 0 0.024  0 0.02 0.15 0 0.02  0 0 0 1 0" /></filter>
       <filter id="b-hazesil"><feFlood floodColor="#b98866" /><feComposite in2="SourceAlpha" operator="in" /></filter>
