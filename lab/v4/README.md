@@ -502,3 +502,5 @@ Bug yang diperbaiki: `style transformOrigin` + atribut `transform` dobel memutar
 | SC-04b | parit Jerman: lampu minyak berayun (satu sumber, gelap 85–95%), 7 gempuran dengan kilat dari bukaan atap, tanah jatuh, kabel putus, 2 prajurit merunduk | latar papan agak rata/berulang |
 
 **Koreksi 6 Des (teguran Nanda): pakai unit hasil riset, bukan gambar ulang.** SC-08 kini memakai StuG III G + Sd.Kfz. 251 dari fleet lab v3 terukur (`lab/v3/fleet/fleet_vehicle.tsx`, dipisah dari `render_fleet.tsx` tanpa mengubah output: sha256 18 kendaraan identik). SC-06 memakai SU-76M dari `src/ww2/vehicles.tsx` (font Remotion di-stub saat bundling lab). T-34-85 belum ada di pustaka riset → siluet SC-09 masih buatan sendiri (perlu diukur dari referensi seperti fleet). Video lama disimpan `*_silent_v1.mp4`.
+
+| SC-02 | `sc02` | tank tiruan: papan bergambar T-34 (pustaka `t34_76`), kamera memutar 150° (t 2,5–8,5) sampai terlihat sisi belakang triplek, reng, tiang penyangga; regu menarik jaring kamuflase |

@@ -31,7 +31,7 @@ import { VEHICLES } from "../../../src/ww2/vehicles";
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
 const LibVeh = ({ id }: { id: string }) => { const v = VEHICLES.find((x) => x.id === id)!; return <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; };
 
-export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09";
+export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09";
 export const SCENE = { dur: 10, fps: 30 };
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -373,6 +373,47 @@ const T3485 = ({ col = "#1a1b15" }: { col?: string }) => <g fill={col}>
   <path d="M-1.65,-1.6 L-1.75,-2.2 L-1.45,-2.62 L0.95,-2.72 L1.5,-2.35 L1.6,-1.6 Z" />
   <path d="M1.45,-2.18 L5.1,-2.12 L5.1,-2.0 L1.45,-1.98 Z" /><rect x={-1.0} y={-2.86} width={0.6} height={0.18} rx={0.06} />
 </g>;
+// SC-02 tank tiruan (maskirovka): papan kayu bergambar T-34 (siluet pustaka riset t34_76). Dari depan tampak tank asli;
+// kamera memutar 150° mengitari barisan (t 2,5–8,5) sampai ke belakang: triplek polos, reng, tiang penyangga. Regu menarik jaring.
+function sc02(t: number) {
+  const hz = 300, f = 1150, Zc = 40, th = 2.6 * sm((t - 2.5) / 6), ct = Math.cos(th), st = Math.sin(th);
+  const cam = camera(f, W * 0.5, hz, 0, 2.2), lights: Light[] = [];
+  const rot = (x: number, z: number): [number, number] => [x * ct - (z - Zc) * st, x * st + (z - Zc) * ct + Zc];
+  const Q = (x: number, y: number, z: number) => { const [rx, rz] = rot(x, z); return cam.P(rx, y, rz); };
+  const items: { z: number; n: React.ReactNode }[] = [];
+  const v = VEHICLES.find((x) => x.id === "t34_76")!, BW = 6.7;  // panjang badan T-34 ≈ 6,7 m
+  const pull = 4.5 * sm((t - 0.5) / 7);
+  for (let i = 0; i < 5; i++) {
+    const x0 = -20 + i * 10, z0 = Zc + (i % 2) * 3, [, rz] = rot(x0, z0); if (rz < 7) continue;
+    const [lx, ly] = Q(x0 - BW / 2, 0, z0), [rx2, ry] = Q(x0 + BW / 2, 0, z0), [, uy] = Q(x0, 1, z0), [cx0, cy0] = Q(x0, 0, z0);
+    const back = rx2 < lx, ax = (rx2 - lx) / 330, ay = (ry - ly) / 330, up = cy0 - uy, kz = cam.k(rz);
+    const struts: React.ReactNode[] = [];
+    for (const u of [-2.6, 0, 2.6]) { const [p1x, p1y] = Q(x0 + u, 1.8, z0 + 0.05), [p2x, p2y] = Q(x0 + u, 0, z0 + 2); struts.push(<line key={u} x1={F(p1x)} y1={F(p1y)} x2={F(p2x)} y2={F(p2y)} stroke="#6e5a38" strokeWidth={F(Math.max(1, 0.1 * kz))} />); }
+    const battens = back ? [0.5, 1.4].map((h) => { const [a1x, a1y] = Q(x0 - BW / 2 + 0.3, h, z0 + 0.06), [a2x, a2y] = Q(x0 + BW / 2 - 0.6, h, z0 + 0.06); return <line key={h} x1={F(a1x)} y1={F(a1y)} x2={F(a2x)} y2={F(a2y)} stroke="#6e5a38" strokeWidth={F(Math.max(1, 0.07 * kz))} />; }) : null;
+    const board = <g transform={`matrix(${F(ax)},${F(ay)},0,${F(up / 52)},${F(cx0)},${F(cy0)})`} filter={back ? "url(#b-ply)" : undefined}>{v.draw(back ? "#b39468" : "#3d4430")}</g>;
+    items.push({ z: rz, n: <g key={"d" + i}>
+      <ellipse cx={F(cx0)} cy={F(cy0)} rx={F(Math.abs(rx2 - lx) / 2 + 4)} ry={F(2 + 0.2 * kz)} fill="#2a2416" opacity={0.2} filter="url(#b-soft)" />
+      {back ? <>{board}{battens}{struts}</> : <>{struts}{board}</>}
+    </g> });
+  }
+  // jaring kamuflase menutup papan ke-2, ditarik ke kiri oleh regu
+  { const x = -10 - pull, z = Zc + 3, pts = [[x - 4.2, 0, z - 1.6], [x - 3, 2.7, z], [x + 3, 2.7, z], [x + 4.2, 0, z - 1.6]].map(([a, b, c]) => Q(a, b, c)), [, rz] = rot(x, z - 1.6);
+    if (rz > 7) items.push({ z: rz - 0.6, n: <path key="net" d={`M${pts.map((p) => F(p[0]) + "," + F(p[1])).join(" L")} Z`} fill="url(#b-net)" stroke="#4c4a2c" strokeWidth={1.2} opacity={0.9} /> }); }
+  for (let j = 0; j < 3; j++) { const x = -16 - pull - j * 1.5, u = t * 0.9 + j * 0.37, g = GAITS.walk, wc = wclass("mosin"), b = solve(gaitPose(g, u, wc), "mosin", gaitLift(g, u, wc, "mosin")), [, rz] = rot(x, Zc + 1); if (rz < 6) continue;
+    const [sx, sy] = Q(x, 0, Zc + 1), kk = cam.k(rz) / 100, flip = st < 0 ? 1 : (ct > 0 ? -1 : 1);
+    items.push({ z: rz, n: <g key={"c" + j} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(flip * kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-day3)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g> }); }
+  for (let i = 0; i < 160; i++) { const gx = -60 + 120 * hash(i * 7), gz = 8 + 70 * hash(i * 11), [, rz] = rot(gx, gz); if (rz < 5) continue; const [sx, sy] = Q(gx, 0, gz), k = cam.k(rz);
+    items.push({ z: rz, n: <path key={"g" + i} d={`M${F(sx)},${F(sy)} l${F(-0.1 * k)},${F(-0.5 * k)} M${F(sx)},${F(sy)} l${F(0.12 * k)},${F(-0.42 * k)}`} stroke="#6f6440" strokeWidth={F(Math.max(0.6, 0.02 * k))} /> }); }
+  items.sort((p, q) => q.z - p.z);
+  return { lights, T: 0, soot: 0, body: <g>
+    <rect width={W} height={H} fill="url(#b-paleday)" />
+    <rect y={hz - 14} width={W} height={18} fill="#8f8a6e" opacity={0.6} />
+    <rect y={hz} width={W} height={H - hz} fill="url(#b-meadow)" />
+    {items.map((it) => it.n)}
+    <rect y={hz - 40} width={W} height={70} fill="url(#b-haze2)" opacity={0.6} />
+    <Dust t={t} panX={th * 300} strength={0.4} lights={lights} n={40} />
+  </g> };
+}
 function sc09(t: number) {
   const hz = 455, f = 1200, cam = camera(f, W * 0.5, hz, 0.6 * t * 0.1, 1.6);
   const items: React.ReactNode[] = [], lights: Light[] = [{ x: 820, y: hz - 20, r: 520, i: 0.35 }];
@@ -406,7 +447,7 @@ function sc09(t: number) {
 }
 
 export function frameSVG(t: number) {
-  const r = MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
+  const r = MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
   const dutch = (r as any).dutch ?? 0;
   const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
     <defs>
@@ -431,6 +472,7 @@ export function frameSVG(t: number) {
       <filter id="b-fgwater" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation={4} /></filter>
       <linearGradient id="b-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#aeb6aa" /><stop offset="0.5" stopColor="#d6dccd" /></linearGradient>
       <linearGradient id="b-marsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bfc6b4" /><stop offset="0.3" stopColor="#6e7563" /><stop offset="1" stopColor="#2c3127" /></linearGradient>
+      <filter id="b-ply"><feFlood floodColor="#b09268" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <filter id="b-day3"><feFlood floodColor="#5c5a52" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <linearGradient id="b-daysmoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#8f949a" /><stop offset="0.45" stopColor="#c4bba9" /></linearGradient>
       <linearGradient id="b-forestgnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a5440" /><stop offset="1" stopColor="#24221a" /></linearGradient>
@@ -448,6 +490,9 @@ export function frameSVG(t: number) {
       <linearGradient id="b-burnsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#1a1512" /><stop offset="0.35" stopColor="#3a2a20" /><stop offset="0.46" stopColor="#8a4a26" /></linearGradient>
       <linearGradient id="b-mud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a3024" /><stop offset="1" stopColor="#17130e" /></linearGradient>
       <linearGradient id="b-evening" x1="0" y1="0" x2="0" y2="1"><stop offset="0.12" stopColor="#5a6470" /><stop offset="0.45" stopColor="#c99a6c" /><stop offset="0.62" stopColor="#f0c088" /></linearGradient>
+      <linearGradient id="b-paleday" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#a9b3b8" /><stop offset="0.5" stopColor="#dcd8c8" /></linearGradient>
+      <linearGradient id="b-meadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9a9468" /><stop offset="0.3" stopColor="#7c7650" /><stop offset="1" stopColor="#4a4630" /></linearGradient>
+      <pattern id="b-net" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="14" height="14" fill="#5d5c38" opacity="0.35" /><path d="M0,0 L14,0 M0,0 L0,14" stroke="#3f3e24" strokeWidth="1.6" /><circle cx="7" cy="7" r="3" fill="#6b6a3c" /></pattern>
       <linearGradient id="b-steppe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a1845d" /><stop offset="0.25" stopColor="#6a5638" /><stop offset="1" stopColor="#2a2216" /></linearGradient>
       <linearGradient id="b-haze2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f2cf98" stopOpacity={0} /><stop offset="0.5" stopColor="#f2cf98" stopOpacity={0.45} /><stop offset="1" stopColor="#f2cf98" stopOpacity={0} /></linearGradient>
     </defs>
