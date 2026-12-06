@@ -1,5 +1,6 @@
-"""lab/audio/aa_shot.py — satu tembakan AA sintetis dari parameter hasil aa_match.py (cetakan spektro-temporal + klik). LAB SAJA.
-Tidak memuat sampel referensi: hanya angka di aa_match_params.json. Bunyi latar (bed) referensi dibuang.
+"""lab/audio/aa_shot.py — satu tembakan AA sintetis dari parameter aa_grain.py (butir per tembakan + dentuman + saturasi). LAB SAJA.
+(v2, 6 Des 2026: dulu aa_match.py; diganti setelah koreksi telinga Nanda "vierling terdengar seperti mesin".)
+Tidak memuat sampel referensi: hanya angka di aa_grain_params.json. Bunyi latar (bed) referensi dibuang.
 Pemetaan kaliber -> cetakan:
   "37" (61-K 37 mm Soviet)  <- flak37  (3,7 cm, kaliber terdekat yang ada referensinya)
   "20" dari sumber darat    <- flak38  (2 cm FlaK 38)
@@ -9,6 +10,7 @@ Energi tiap tembakan disamakan dengan air.shot lama untuk kaliber yang sama, sup
 import json, os
 import numpy as np
 import aa_match as A
+import aa_grain as AG
 import synth as S
 from air import shot as old_shot
 
@@ -18,16 +20,15 @@ _P = None; _CACHE = {}
 
 def _params():
     global _P
-    if _P is None: _P = json.load(open(A.PARAMS))
+    if _P is None: _P = json.load(open(AG.PARAMS))
     return _P
 
 
 def _base(name, seed):
     key = (name, seed % 8)                       # 8 varian derau per senjata, cukup untuk variasi tanpa biaya besar
     if key not in _CACHE:
-        P = dict(_params()[name]); P["on"] = [0.002]; P["amp"] = [1.0]
-        P["bed"] = (np.full_like(np.asarray(P["bed"]), -300.0)).tolist()
-        y = A.synth(P, int(0.6 * A.SR), seed=1000 + seed % 8); _CACHE[key] = y / (np.sqrt(np.mean(y ** 2)) + 1e-12)
+        P = dict(_params()[name], bed_on=False)
+        y = AG.synth(P, AG.GL, seed=1000 + seed % 8, on=[0.0], amp=[1.0]); _CACHE[key] = y / (np.sqrt(np.mean(y ** 2)) + 1e-12)
     return _CACHE[key]
 
 

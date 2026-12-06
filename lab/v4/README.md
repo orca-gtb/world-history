@@ -384,3 +384,18 @@ Mesin umum = loop eng_a diputar dengan laju = rasio frekuensi lintas-bilah pesaw
 Geser harmonik dengan EQ bodi tetap diuji dan lebih jauh dari referensi (eng_b −12%: 86,4), jadi tidak dipakai.
 `air3.py`: semua mesin pakai `engine_ref` (level sama dengan versi lama, angin tukik tetap). `ENGINE_OLD=1` = versi lama.
 Staffel: `ju_engine_ref.py` → `siren_v2.py ... stuka_engine_v3.wav ju_engine_ref.wav` (argumen ke-6 = mesin pengganti) → `air3.py --stuka stuka_engine_v3.wav`.
+
+### AA v2 "butir" (6 Des 2026, koreksi telinga Nanda) — `lab/audio/aa_grain.py`
+Keluhan: grafik cocok tapi bunyi beda; vierling film = "boom boom" berat dan sangat cepat, vierling game = ringan, sedangkan versi aa_match terdengar seperti mesin.
+Penyebab: satu aliran derau kontinu untuk semua tembakan, sehingga bentuk gelombang versi kita untuk film dan game hampir identik, tanpa saturasi.
+Perbaikan: tiap tembakan jadi butir sendiri (derau baru + cetakan), dentuman koheren opsional, dan saturasi tanh yang dicocokkan ke sebaran amplitudo.
+Indeks berat (0 berat … 1 ringan) = rata-rata faktor puncak (4–20 dB) dan porsi waktu bass < 250 Hz menyala (0,8–0,2). Indeks pertama berbasis pusat frekuensi gagal memisahkan (0,23 vs 0,27).
+
+| Segmen | Berat asli | aa_match | aa_grain | Skor aa_grain (6 metrik) |
+|---|---|---|---|---|
+| Flakvierling film | 0,08 | 0,55 | 0,11 | 93,3 (aa_match 74,9) |
+| Flakvierling game | 0,77 | 0,68 | 0,71 | 89,8 |
+| FlaK 38 game | 0,81 | 0,82 | 0,81 | 79,7 |
+| FlaK 37 game | 0,71 | 0,61 | 0,71 | 88,9 |
+
+6 metrik = LTAS, SHAPE, ATTACK, RHYTHM + AMPDIST (sebaran amplitudo) + BERAT. `aa_shot.py` sekarang memakai aa_grain.
