@@ -98,7 +98,7 @@ def echo(x, n):
 
 
 def main():
-    sc_p, with_p, no_p, out_p = sys.argv[1:5]
+    sc_p, with_p, no_p, out_p = sys.argv[1:5]        # argumen ke-6 opsional: WAV mesin pengganti
     sc = json.load(open(sc_p)); n = int(sc["dur"] * SR)
     cache = out_p + ".sir.npz"
     if os.path.exists(cache) and os.environ.get("SIREN_CACHE") == "1":
@@ -119,6 +119,8 @@ def main():
     w1, w2 = win(12, 37), win(37, L / SR)
     g1 = rms(old[:, w1]) / rms(k1[:, w1]) * 10 ** (KETTE1_DB / 20)
     g2 = rms(old[:, w2]) / rms(bg[:, w2])
+    if len(sys.argv) > 5:                             # mesin pengganti (mis. mesin Ju 87 cocok-referensi), RMS disamakan dengan N
+        E = load(sys.argv[5])[:, :L]; N = E * rms(N) / rms(E); print("mesin pengganti:", sys.argv[5])
     mix = N + k1 * g1 + bg * g2
     mix = mix / np.abs(mix).max() * 0.9
     wavfile.write(out_p, SR, (mix.T * 32767).astype(np.int16))

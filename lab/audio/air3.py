@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import synth as S
 from bullets import boom, add, incoming_shell
 from air import shot, whoosh, clank
-from aa_shot import aa_shot   # tembakan AA cocok-referensi (5 Des 2026); AA_OLD=1 -> air.shot lama
+from aa_shot import aa_shot
+import engine_ref   # mesin umum dari model mesin Ju 87 cocok-referensi (6 Des 2026); ENGINE_OLD=1 -> sintesis lama   # tembakan AA cocok-referensi (5 Des 2026); AA_OLD=1 -> air.shot lama
 from air2 import ENG, up, CR, C, siren_src as _unused  # noqa: F401  (ENG/up/CR/C dipakai ulang)
 from mixer import _w
 
@@ -44,7 +45,11 @@ def engine_src(tr, n, seed, v):
     pop = (np.sin(ph_f) > 0.985) * (g.random(n) < 0.35) * g.standard_normal(n)                 # letupan knalpot
     pop = S.bp(pop, 300, 3000) * 2.5
     wind = S.bp(g.standard_normal(n), 250, 2200) * np.clip(vv / 150, 0, 1.3) ** 3 * 0.9       # raungan angin saat menukik
-    return tone + noise + sub + pop + wind
+    body = tone + noise + sub + pop
+    if os.environ.get("ENGINE_OLD") != "1":                                                   # karakter Jumo 211 referensi, pitch per tipe
+        ratio = f_prop / engine_ref.JUMO_BPF
+        ref = engine_ref.engine(n, ratio, seed); body = ref * np.sqrt(np.mean(body ** 2))       # level sama dengan versi lama
+    return body + wind
 
 
 def siren_src(n, seed, v):

@@ -370,3 +370,17 @@ Referensi dari Nanda (film Flakvierling 38 + cuplikan game; TIDAK di-commit, han
 Kalibrasi: `air.shot` lama 33–56; rekaman senjata lain 58–88. Hold-out: model dari paruh-1 Flakvierling game vs paruh-2 = 85,8; paruh-1 asli vs paruh-2 asli = 84,6.
 Target 97 tidak tercapai: model sudah setara plafon orakel. Melewatinya butuh menyalin sampel audio referensi (aset game/berhak cipta), jadi tidak dilakukan.
 Pemetaan di `air3.py`: "37" ← FlaK 37, "20" dari darat ← FlaK 38. DShK 12,7 mm dan meriam pesawat tetap `air.shot` lama (tidak ada referensi). `AA_OLD=1` = versi lama untuk A/B.
+
+## Mesin umum dari mesin Ju 87 cocok-referensi (6 Des 2026) — `lab/audio/engine_match.py`, `engine_ref.py`, `ju_engine_ref.py`
+Referensi = 3 short Stuka yang sama dengan referensi sirene (tidak di-commit). Jendela tanpa sirene & tanpa narasi:
+eng_a ref2 0,15–4,4 dtk (f0 ≈ 91 Hz), eng_b ref3 3,3–9,0 dtk (f0 ≈ 71 Hz). Dikecualikan: nada tetap 270/311/498 Hz yang identik di dua video (kemungkinan musik latar) dan bagian bernarasi.
+
+| Uji (metrik sirene: LTAS, MEL, F0, ENV) | eng_a | eng_b |
+|---|---|---|
+| Fit penuh (termasuk kontur level referensi) | 98,1 | 95,9 |
+| Loop generik, timbre (rata-rata LTAS+MEL) | 96,6 | 94,5 |
+
+Mesin umum = loop eng_a diputar dengan laju = rasio frekuensi lintas-bilah pesawat terhadap Jumo 211J (83,9 Hz): Yak-9 1,034, Bf 109F 0,962, Il-4 0,945, La-7 0,904, Il-2 0,895, Fw 190A 0,773. Suaranya sama, hanya pitch beda.
+Geser harmonik dengan EQ bodi tetap diuji dan lebih jauh dari referensi (eng_b −12%: 86,4), jadi tidak dipakai.
+`air3.py`: semua mesin pakai `engine_ref` (level sama dengan versi lama, angin tukik tetap). `ENGINE_OLD=1` = versi lama.
+Staffel: `ju_engine_ref.py` → `siren_v2.py ... stuka_engine_v3.wav ju_engine_ref.wav` (argumen ke-6 = mesin pengganti) → `air3.py --stuka stuka_engine_v3.wav`.
