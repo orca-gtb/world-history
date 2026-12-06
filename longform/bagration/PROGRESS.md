@@ -53,3 +53,12 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [ ] S4 Konversi SC-01…SC-10 ke 2D murni
 - [ ] S5 Peta top-down kertas staf (ganti isomap)
 - [ ] S6 Il-2 strafing side-scroll + Bf 109G dive-zoom (smear frames)
+
+## Dual-Mode (arahan Dio 7 Des 2026: Mode A War-Room + Mode B Graphic Novel Ink)
+- [x] D1 `script-dualmode.md`: naskah VO lengkap 00:00–20:17 (teks VO tidak diubah) + penanda [VISUAL: MODE A/B] per beat, layer 2D, transisi, cue suara. 34 beat MODE A, sisanya MODE B / A→B
+- [x] D2 Pilot MODE A `wra`: kertas staf + grid, angka mesin tik (5.818 vs 495, label 'Soviet figures'), skema garis putih T-34 dari geometri terukur, garis ukur 5,92 m
+- [x] D3 Pilot MODE B `p2d` (lihat bagian 2D murni)
+- [ ] D4 Persetujuan Nanda atas dua pilot → konversi semua beat
+- [ ] D5 Transisi Blueprint-to-Reality Zoom + Artillery Flash Wipe
+- [ ] D6 Audio: SFX mesin tik, cue radio (dramatisasi berlabel), VO ElevenLabs menunggu keputusan Nanda
+- Catatan: 'guyuran hujan' saat parade tidak bersumber → tidak dipakai

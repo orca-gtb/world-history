@@ -29,6 +29,7 @@ import { VEHICLES, setWheelDist } from "../../../src/ww2/vehicles";
 import T34SPEC from "../../v3/vehicles/packs/ww2/t34_obr42.spec.json";
 import { solveSide, poseSide } from "../../v3/vehicles/core/solve-side";
 import { SideVehicle } from "../../v3/vehicles/core/render-side";
+import { svgPath } from "../../v3/vehicles/core/geom";
 import { t34Input } from "../../v3/vehicles/packs/ww2/t34_obr42";
 // T-34 terukur (pack riset v3): turret heksagonal + kubah komandan = konfigurasi sah untuk Jun 1944 (B2_02 §4/§5)
 const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
@@ -37,7 +38,7 @@ const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
 const LibVeh = ({ id, dist = 0 }: { id: string; dist?: number }) => { const v = VEHICLES.find((x) => x.id === id)!; setWheelDist(dist / 0.02); const n = <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; setWheelDist(0); return n; };
 
-export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10" | "p2d";
+export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10" | "p2d" | "wra";
 export const SCENE = { dur: 10, fps: 30 };
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -379,6 +380,46 @@ const T3485 = ({ col = "#1a1b15" }: { col?: string }) => <g fill={col}>
   <path d="M-1.65,-1.6 L-1.75,-2.2 L-1.45,-2.62 L0.95,-2.72 L1.5,-2.35 L1.6,-1.6 Z" />
   <path d="M1.45,-2.18 L5.1,-2.12 L5.1,-2.0 L1.45,-1.98 Z" /><rect x={-1.0} y={-2.86} width={0.6} height={0.18} rx={0.06} />
 </g>;
+// WRA — pilot MODE A "Strategic War-Room" (arahan Dio 7 Des 2026): kertas kalkir staf, grid koordinat, angka mesin tik,
+// skema garis putih T-34 dari geometri terukur pack v3. Angka = figur sumber (FACTCHECK baris 1.3, status K → diberi label "SOVIET FIGURES").
+function wra(t: number) {
+  const C = { paper: "#e8dfc8", paper2: "#d9cfb4", slate: "#3d5367", charcoal: "#22272c", red: "#8e2a1f", ink: "#1b1f24" };
+  const type = (txt: string, t0: number, cps = 22) => txt.slice(0, Math.max(0, Math.floor((t - t0) * cps)));
+  const caret = (txt: string, t0: number, cps = 22) => { const n = Math.floor((t - t0) * cps); return n >= 0 && n < txt.length + 8 && Math.floor(t * 4) % 2 ? "_" : ""; };
+  const lines = [
+    { x: 120, y: 200, s: 26, c: C.red, txt: "SOVIET FIGURES, 22 JUNE 1944", t0: 0.4 },
+    { x: 110, y: 250, s: 34, c: C.ink, txt: "5,818 TANKS & SP GUNS", t0: 1.8 },
+    { x: 690, y: 200, s: 26, c: C.slate, txt: "ARMY GROUP CENTRE, READY", t0: 3.4 },
+    { x: 690, y: 250, s: 34, c: C.ink, txt: "495 TANKS & ASSAULT GUNS", t0: 4.4 } ];
+  // skema T-34: garis putih di atas pelat biru (blueprint inset), digambar bertahap (stroke-dashoffset)
+  const g = T34G, draw = sm((t - 5.6) / 2.6), sc = 0.62, ox = 640 - 0, oy = 560;
+  const paths = [g.outerPoly, g.innerPoly, g.hull, g.turret, g.barrel, g.mantlet, ...g.roofParts].map((pp) => svgPath(pp as any));
+  const dimY = oy + 26;
+  return { lights: [] as Light[], T: 0, soot: 0, body: <g>
+    <rect width={W} height={H} fill={C.charcoal} />
+    <g transform={`translate(${W / 2},${H / 2}) scale(${F(1 + 0.025 * sm(t / 10))}) translate(${-W / 2},${-H / 2})`}>
+      <rect x={60} y={110} width={W - 120} height={H - 220} fill={C.paper} />
+      {Array.from({ length: 24 }, (_, i) => <line key={"v" + i} x1={60 + i * 50} y1={110} x2={60 + i * 50} y2={H - 110} stroke={C.slate} strokeWidth={0.6} opacity={0.35} />)}
+      {Array.from({ length: 11 }, (_, i) => <line key={"h" + i} x1={60} y1={110 + i * 50} x2={W - 60} y2={110 + i * 50} stroke={C.slate} strokeWidth={0.6} opacity={0.35} />)}
+      <line x1={W / 2} y1={110} x2={W / 2} y2={H - 110} stroke={C.paper2} strokeWidth={6} /><line x1={60} y1={360} x2={W - 60} y2={360} stroke={C.paper2} strokeWidth={5} />
+      <line x1={W / 2 + 3} y1={110} x2={W / 2 + 3} y2={H - 110} stroke="#b9ae92" strokeWidth={1} /><line x1={60} y1={362} x2={W - 60} y2={362} stroke="#b9ae92" strokeWidth={1} />
+      {lines.map((l, i) => <text key={i} x={l.x} y={l.y} fontFamily="DejaVu Sans Mono, monospace" fontSize={l.s} fill={l.c} fontWeight={i % 2 ? 700 : 400}>{type(l.txt, l.t0)}{caret(l.txt, l.t0)}</text>)}
+      {t > 5.2 && <line x1={640} y1={150} x2={640} y2={300} stroke={C.ink} strokeWidth={2} opacity={F(sm((t - 5.2) / 0.4))} />}
+      {/* pelat blueprint */}
+      <rect x={300} y={380} width={680} height={230} fill={C.slate} opacity={F(sm((t - 5.2) / 0.5))} />
+      <g transform={`translate(${ox},${oy}) scale(${sc})`} fill="none" stroke="#f2f4f2" strokeWidth={1.6 / sc} strokeLinejoin="round">
+        {paths.map((d, i) => <path key={i} d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={F(1 - draw)} />)}
+        {[...g.wheels, g.drive, g.idler].map((c: any, i) => <circle key={"w" + i} cx={c.x} cy={-c.h} r={c.r} pathLength={1} strokeDasharray="1 1" strokeDashoffset={F(1 - draw)} />)}
+      </g>
+      <g opacity={F(sm((t - 8.0) / 0.6))} stroke="#f2f4f2" strokeWidth={1.2}>
+        <line x1={F(ox - 296 * sc)} y1={dimY} x2={F(ox + 296 * sc)} y2={dimY} /><line x1={F(ox - 296 * sc)} y1={dimY - 8} x2={F(ox - 296 * sc)} y2={dimY + 8} /><line x1={F(ox + 296 * sc)} y1={dimY - 8} x2={F(ox + 296 * sc)} y2={dimY + 8} />
+        <text x={ox} y={dimY + 22} fill="#f2f4f2" stroke="none" fontFamily="DejaVu Sans Mono, monospace" fontSize={16} textAnchor="middle">HULL 5.92 M · T-34 (1942/43 PATTERN)</text>
+      </g>
+      <rect x={60} y={110} width={W - 120} height={H - 220} fill="url(#b-lamp3)" opacity={0.55} />
+    </g>
+  </g> };
+}
+
 // P2D — pilot gaya 2D murni (spec Nanda 7 Des 2026): tanpa proyeksi perspektif. Multiplane 4 lapis (skala tetap, paralaks beda),
 // garis tegas + bayangan blok, palet terbatas flat, efek digerakkan "on twos" (12 fps), unit terukur pack v3 (T-34) + fleet (StuG).
 const PAL = { ink: "#14110d", sky1: "#3a2a24", sky2: "#7a3b22", sky3: "#c4642e", forest: "#231d17", mud: "#4f3f2c", mud2: "#3b2f21", olive: "#45492b", olive2: "#353921", feld: "#5b5f55", fire: "#f2a03a", fire2: "#ffd77a", smoke1: "#2a2622", smoke2: "#45403a" };
@@ -602,7 +643,7 @@ function sc09(t: number) {
 }
 
 export function frameSVG(t: number) {
-  const r = MODE === "p2d" ? p2d(t) : MODE === "sc03" ? sc03(t, false) : MODE === "sc03b" ? sc03(t, true) : MODE === "sc09b" ? sc09b(t) : MODE === "sc10" ? sc10(t) : MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
+  const r = MODE === "wra" ? wra(t) : MODE === "p2d" ? p2d(t) : MODE === "sc03" ? sc03(t, false) : MODE === "sc03b" ? sc03(t, true) : MODE === "sc09b" ? sc09b(t) : MODE === "sc10" ? sc10(t) : MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
   const dutch = (r as any).dutch ?? 0;
   const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
     <defs>
