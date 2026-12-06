@@ -133,7 +133,7 @@
 
 ### 09:02–09:23 · 3.2b Langit
 - VIS: SC-04c dari ketinggian rendah di belakang Il-2 (aset lab `konvoi_il2`, kamera udara): asap gempuran di bawah, matahari pagi menembus debu (god rays).
-- VO | Above the guns, the Soviet air armies went to work. For the first time on this front, the Luftwaffe was hopelessly outnumbered in the air over Belarus, and many of its fighters had already been pulled west to defend Germany against Allied bombing.
+- VO | Above the guns, the Soviet air armies went to work. Over Belarus, the Luftwaffe was hopelessly outnumbered. Many of its fighters had already been pulled back to defend Germany against Allied bombing.
 - SRC: superioritas udara Soviet, Luftwaffe ditarik ke Reich (Part 1/IWM, V/I).
 
 ### 09:23–10:03 · 3.3 Perangkap kedua, dari Berlin
@@ -184,9 +184,9 @@
 - VO | Together with a second thrust from the east, it cut through the German Ninth Army. By the twenty-seventh of June, a large part of that army was surrounded around Bobruisk, on the Berezina River.
 - VIS: SC-07 kantong Bobruisk: **Dutch angle 15–20°**, jalan penuh truk, kereta kuda, meriam tertinggal; asap MG, api di BG. Il-2 melintas (siluet) ke arah kamera.
 - VO | Inside the pocket, trucks, horses, guns and men jammed the few roads leading west. Soviet aircraft attacked the columns again and again.
-- VO | Vasily Grossman, a Soviet war correspondent who reached the area soon afterwards, described roads so thick with wreckage and the dead that it was hard to pass.
+- VO | Vasily Grossman, a Soviet war correspondent, reached Bobruisk soon afterwards and described the roads out of the town as a field of wreckage and the dead.
 - VO | Bobruisk fell on the twenty-ninth of June.
-- SRC: 65th Army keluar dari rawa (V); pengepungan 27 Jun (V/K); serangan udara (dossier, V); Grossman *A Writer at War* hlm. 273 (parafrase, **cek ulang kutipan sebelum VO**); jatuh 29 Jun (V).
+- SRC: 65th Army keluar dari rawa (V); pengepungan 27 Jun (V/K); serangan udara (dossier, V); Grossman (dossier: *A Writer at War* hlm. 273; bab "The Bobruisk Pocket" juga ada di *The Years of War*) — parafrase, **GERBANG: cocokkan dengan teks buku sebelum generate VO; kalau tidak cocok, hapus baris ini**; jatuh 29 Jun (V).
 
 ### 12:50–13:16 · 4.1b Keluar dari kantong
 - MAP: dari cincin Bobruisk, satu panah tipis Jerman menembus ke barat laut lalu pecah jadi titik-titik.
@@ -220,9 +220,9 @@
 
 ### 15:14–15:45 · 4.3b Akhir Fourth Army
 - VIS: SC-09b hutan timur Minsk, kabut pagi: senapan ditumpuk, bendera putih kecil di dahan (tanpa wajah, tanpa simbol).
-- VO | The men in the pocket east of Minsk tried for days to break through. On the eighth of July, the senior German officer left inside ordered the survivors to stop fighting.
+- VO | The men in the pocket east of Minsk tried for days to break through, in groups heading north-west and west. By the eighth of July, the general commanding them had been captured, and organised resistance was over. Some forty thousand had been killed. Most of the rest were taken prisoner.
 - VO | Of the three German armies that had held the balcony at the start of the offensive, two had now been almost wiped out, and the third had been driven back in pieces.
-- SRC: perintah henti tempur 8 Jul oleh Lt.Gen. Vincenz Müller (Wikipedia Minsk offensive, V; nama tidak dibacakan); 4th & 9th Army hancur, 3rd Panzer Army terpukul (V/K).
+- SRC: breakout 5 Jul, Müller tertangkap 8 Jul, ±40.000 tewas dari ±100.000 terkepung (Wikipedia Minsk offensive, K: satu sumber utama, cek Glantz *Belorussia 1944*; nama tidak dibacakan); 4th & 9th Army hancur, 3rd Panzer Army terpukul (V/K).
 
 ### 15:45–16:12 · 4.4 Lubang di peta
 - MAP: zoom out perlahan; celah di front Jerman ditandai garis putus-putus selebar ratusan km; panah Soviet terus ke Lituania dan Vistula (pudar).
@@ -254,9 +254,9 @@
 - MAP: kembali ke peta isometrik 22 Jun vs 4 Jul berdampingan (split screen), rentang angka muncul sebagai batang dengan ujung kabur (bukan satu angka).
 - VO | So how big was Bagration?
 - VO | German losses for the whole offensive are given across a wide range, from around three hundred and fifty thousand to more than six hundred thousand killed, wounded and captured, depending on the source and the dates counted.
-- VO | Soviet losses were severe as well: by the official Russian count, around one hundred and eighty thousand killed and missing, and hundreds of thousands more wounded.
+- VO | Soviet losses were severe as well. Official Soviet figures give about one hundred and eighty thousand killed and missing, and close to six hundred thousand wounded and sick.
 - VO | Some historians call it the worst defeat in German military history. The Imperial War Museum goes further and calls it the greatest military defeat of all time.
-- SRC: 350.000–670.000 (Britannica, K); Krivosheev ±180.040 irrecoverable (Wikipedia infobox, K); IWM judul (V).
+- SRC: 350.000–670.000 (Britannica, K); Soviet resmi 180.040 tewas/hilang + 590.848 luka/sakit (Wikipedia Operation Bagration, Hoover; V, sumber lain 178.507, Zaloga beda); IWM judul (V).
 
 ### 17:55–18:39 · 5.2b Yang terjadi sesudahnya
 - MAP: panah Soviet berlanjut: Vilnius (13 Jul), Lublin (24 Jul), lalu berhenti di Vistula dekat Warsawa (akhir Jul). Kota Warsawa berdenyut 1 Agt.

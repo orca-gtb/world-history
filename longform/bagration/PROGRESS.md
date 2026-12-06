@@ -8,5 +8,6 @@ Aturan: fakta bersumber (status V/K/I seperti `research/bagration-part1-script.m
 - [x] P2 Naskah VO lengkap British RP, 5 babak, timestamp + cue visual/peta/SFX -> `script.md`
 - [x] P3 Cue sheet radio Wehrmacht / teriakan Red Army + prompt ElevenLabs + rantai filter -> `cue-sheet.md`
 - [x] P4 Blueprint peta strategis 2.5D + breakdown layer per adegan kunci -> `visual-blueprint.md`
-- [ ] P5 Self-review jujur (rubrik 4 × 25) + perbaikan -> `self-review.md`
+- [x] P5 Self-review jujur (rubrik 4 × 25) + perbaikan -> `self-review.md`
 - [ ] P6 Laporan ke Nanda
+- Hasil: 84 → 95/100 (lihat self-review.md). Sisa: peta isomap + layer SVG belum dibangun; gerbang Grossman; cocokkan garis depan F0.

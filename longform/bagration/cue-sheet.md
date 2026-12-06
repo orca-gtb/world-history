@@ -24,15 +24,15 @@ Perubahan dari brief Dio (alasan di `FACTCHECK.md` #15):
 
 ## 2. Prompt ElevenLabs (siap dipakai, BELUM dijalankan)
 
-Voice ID bahasa Jerman/Rusia **belum dipilih**. Ambil hanya dari `creative_list_voices` (filter: male, German/Russian, middle-aged, natural). Jangan mengarang ID. Tidak ada kloning suara orang dan tidak ada audio game sebagai referensi.
+Voice ID Jerman/Rusia dipilih 6 Des 2026 dari `creative_list_voices` (filter bahasa de/ru, male). Belum didengar dan belum di-generate. Suara yang memakai nama orang sungguhan sengaja tidak dipilih. Lisensi voice library tetap mengikuti status pending ElevenLabs. Tidak ada kloning suara orang dan tidak ada audio game sebagai referensi.
 
 | Peran | Model | Voice | Setting | Tag/arah suara |
 |---|---|---|---|---|
 | Narator | eleven_multilingual_v2 (atau v3 kalau tersedia di paket) | Liam Dale `w2ZdKT3ghAOcMRbpjC3u` (cadangan Frederick Surrey `j9jfwdrw7BRfcR43Qohk`) | stability 0,50 · similarity 0,80 · style 0,15 · speed 0,95 | Bariton hangat, tenang, tanpa dramatisasi berlebihan. Generate per babak (5 file) supaya mudah di-re-time. |
-| Operator radio Jerman (R-01, R-02) | eleven_v3 | `TBD dari creative_list_voices` (pria Jerman, 30–45) | stability 0,35 · style 0,55 | v3 tag: `[urgent] [out of breath]`; R-01 dipotong di tengah kalimat (pakai "…"). |
-| Komandan StuG (R-03) | eleven_v3 | `TBD` (pria Jerman, 25–35, berbeda dari operator) | stability 0,30 · style 0,65 | `[shouting] [tense]`; jeda tajam di "Feuer!". |
-| Komandan baterai Soviet (S-00, S-01) | eleven_v3 | `TBD` (pria Rusia, 35–50) | stability 0,40 · style 0,60 | `[commanding] [loud]`; satu tarikan napas per perintah. |
-| Prajurit Soviet (S-02) | eleven_v3 | `TBD` (pria Rusia, 20–30) | stability 0,30 · style 0,70 | `[shouting]`; mix dengan 3–4 lapis suara yang sama di-pitch ±2 semitone → efek kelompok. |
+| Operator radio Jerman (R-01, R-02) | eleven_v3 | Marek `VatflTWtrbEh3nBzvwpy` (DE, middle-aged, raspy) | stability 0,35 · style 0,55 | v3 tag: `[urgent] [out of breath]`; R-01 dipotong di tengah kalimat (pakai "…"). |
+| Komandan StuG (R-03) | eleven_v3 | Ronny Ratze `2F0dLTNYUsy6nI0K85EJ` (DE, deskripsi: perintah militer/radio) | stability 0,30 · style 0,65 | `[shouting] [tense]`; jeda tajam di "Feuer!". |
+| Komandan baterai Soviet (S-00, S-01) | eleven_v3 | Aram `Dd5SDO8GiEVc2Od6pkuc` (RU, deep, middle-aged) | stability 0,40 · style 0,60 | `[commanding] [loud]`; satu tarikan napas per perintah. |
+| Prajurit Soviet (S-02) | eleven_v3 | Vladik `uvpiNlIfVenoU2clhFbO` (RU, young, energetic) | stability 0,30 · style 0,70 | `[shouting]`; mix dengan 3–4 lapis suara yang sama di-pitch ±2 semitone → efek kelompok. |
 | Bisikan rawa (S-03) | eleven_v3 | sama dengan S-02 | stability 0,45 · style 0,30 | `[whispering]`. |
 
 Perkiraan kredit: narasi ±2.441 kata ≈ 15.000 karakter; tujuh cue ≈ 400 karakter. Total ±15.400 dari sisa ±105.900 karakter (paket Creator, cek 6 Des 2026). Sisa setelah generate ±90.500.
