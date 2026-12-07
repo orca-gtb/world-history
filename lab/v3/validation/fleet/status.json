@@ -1,6 +1,6 @@
 {
- "time": "2026-12-07 00:36 UTC",
- "overall": "FAIL",
+ "time": "2026-12-07 00:37 UTC",
+ "overall": "WARN",
  "thresholds": {
   "iou_pass": 0.85,
   "iou_warn": 0.8,
@@ -18,8 +18,8 @@
   {
    "scope": "repo",
    "check": "hanya file lab fleet yang berubah",
-   "level": "FAIL",
-   "detail": "lab/v3/tracks/render-track.tsx, lab/v4/scenes/war2d.tsx, lab/v4/scenes/phys2d.ts"
+   "level": "PASS",
+   "detail": "ok"
   },
   {
    "scope": "repo",
