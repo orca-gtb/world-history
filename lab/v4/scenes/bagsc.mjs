@@ -2,7 +2,7 @@
 import { build } from "esbuild"; import { mkdirSync, rmSync, existsSync, writeFileSync } from "fs"; import { createRequire } from "module"; import { execFileSync } from "child_process";
 const req = createRequire(import.meta.url); const { chromium } = req("/opt/node-tools/node_modules/playwright");
 const M = process.env.BSC || "sc04", O = `lab/v4/out/scenes/${M}`, B = `/tmp/claude-0/lab-v4-bagsc-${M}-${process.pid}.cjs`; mkdirSync(O, { recursive: true });
-await build({ entryPoints: [M.startsWith("mb_") ? "lab/v4/scenes/mapbeats.tsx" : "lab/v4/scenes/bagsc.tsx"], bundle: true, platform: "node", format: "cjs", jsx: "automatic", outfile: B, logLevel: "error", loader: { ".png": "dataurl", ".jpg": "dataurl", ".json": "json" },
+await build({ entryPoints: [M.startsWith("mb_") ? "lab/v4/scenes/mapbeats.tsx" : M === "poc_me262" ? "lab/v4/scenes/me262poc.tsx" : "lab/v4/scenes/bagsc.tsx"], bundle: true, platform: "node", format: "cjs", jsx: "automatic", outfile: B, logLevel: "error", loader: { ".png": "dataurl", ".jpg": "dataurl", ".json": "json" },
   // pustaka src/ww2 menarik src/kit/theme.ts (loadFont Remotion, hanya jalan di browser Remotion) → stub di lab
   plugins: [{ name: "stub-fonts", setup(b) { b.onResolve({ filter: /^@remotion\/fonts$/ }, () => ({ path: "fonts", namespace: "stub" })); b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export const loadFont = () => Promise.resolve();", loader: "js" })); } }] });
 req(B); const A = globalThis.BAGSC;
