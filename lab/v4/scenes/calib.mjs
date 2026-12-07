@@ -14,6 +14,6 @@ for (const c of C.list) {
     const d = x.getImageData(0, 0, im.width, im.height).data; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
     for (let y = 0; y < im.height; y++) for (let q = 0; q < im.width; q++) if (d[(y * im.width + q) * 4 + 3] > 60) { if (q < x0) x0 = q; if (q > x1) x1 = q; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     return { w: x1 - x0 + 1, h: y1 - y0 + 1, x0, x1, y0, y1 }; }, buf.toString("base64"));
-  const w = b.w / c.s, h = b.h / c.s; out[c.id] = { w_units: +w.toFixed(2), h_units: +h.toFixed(2), real_m: c.m, axis: c.ax, units_per_m: +((c.ax === "w" ? w : h) / c.m).toFixed(3), clipped: b.x0 <= 0 || b.y0 <= 0 || b.x1 >= 2399 || b.y1 >= 1199 };
+  const w = b.w / c.s, h = b.h / c.s; out[c.id] = { w_units: +w.toFixed(2), h_units: +h.toFixed(2), real_m: c.m, axis: c.ax, units_per_m: +((c.ax === "w" ? w : h) / c.m).toFixed(3), below_origin_units: +((b.y1 - 700) / c.s).toFixed(2), above_origin_units: +((700 - b.y0) / c.s).toFixed(2), clipped: b.x0 <= 0 || b.y0 <= 0 || b.x1 >= 2399 || b.y1 >= 1199 };
 }
 console.table(out); writeFileSync("lab/v4/scenes/calib.json", JSON.stringify(out, null, 1)); await br.close();

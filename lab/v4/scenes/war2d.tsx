@@ -442,9 +442,9 @@ export function b14(t: number) {
 // tembak → recoil → kunci sungsang dibuka → selongsong kuningan KOSONG keluar & jatuh ke lumpur (ML-20 = isian terpisah).
 
 const ROWS = [
-  { id: "m30", k: 0.12, y: 446, n: 5, sp: 270, x0: 90, par: 0.36, col: "url(#a-silF)", base: 1.6 },
-  { id: "ml20", k: 0.19, y: 500, n: 4, sp: 380, x0: 90 + 190, par: 0.6, col: "url(#a-silM)", base: 1.25 },
-  { id: "ml20", k: 0.31, y: 604, n: 3, sp: 600, x0: 120, par: 1.0, col: "url(#b-sil)", base: 0.9 } ];
+  { id: "m30", k: 0.12, y: 446, n: 5, sp: 270, x0: 90, par: 0.36, col: "url(#g-haze3)", base: 1.6 },
+  { id: "ml20", k: 0.19, y: 500, n: 4, sp: 380, x0: 90 + 190, par: 0.6, col: "url(#g-haze2)", base: 1.25 },
+  { id: "ml20", k: 0.31, y: 604, n: 3, sp: 600, x0: 120, par: 1.0, col: "url(#g-dawn)", base: 0.9 } ];   // 8 Des: cat lab asli + grade cahaya (bukan siluet)
 export function art2d(t: number) {
   const tw = Math.floor(t * 12) / 12, camX = 46 * sm(t / 10), L = (p: number) => -camX * p, HZ = 418;
   const nodes: React.ReactNode[] = [], fx: React.ReactNode[] = []; let shake = 0;
@@ -470,12 +470,14 @@ export function art2d(t: number) {
             if (land) { const e = d - Math.sqrt((y - 4 - Y0b) / 380); [0, 1, 2, 3].forEach((m) => { const vx = (m - 1.5) * 40, ee = Math.min(e, 0.4); fx.push(<circle key={`mc${i}${j}${m}`} cx={F(xx + vx * ee)} cy={F(y - 6 - 90 * ee + 300 * ee * ee)} r={2.6} fill="#2b2118" opacity={F(1 - e / 0.4)} />); }); } } }
       });
       if (ri === 2) {   // kru: pengisi jongkok di sungsang + pembawa peluru + juru bidik di roda elevasi
-        const POSE = [{ ...P0, tor: 25, hN: 75, kN: 105, hF: 15, kF: 70, armN: { m: "fk", s: 70, e: 35 }, armF: { m: "fk", s: 60, e: 45 } },
-          { ...P0, tor: 12, hN: 18, kN: 12, hF: -12, kF: 10, armN: { m: "fk", s: 55, e: 50 }, armF: { m: "fk", s: 45, e: 60 } },
-          { ...P0, tor: 30, hN: 60, kN: 80, hF: 40, kF: 90, armN: { m: "fk", s: 80, e: 20 + 25 * Math.sin(t * 5 + i) }, armF: { m: "fk", s: 70, e: 30 } }] as any[];
-        const flinch = fires.some((f) => t - f > 0 && t - f < 0.3) ? 1.5 : 0;
-        [[-230, 0], [-420, 1], [10, 2]].forEach(([dx, p], c) => { const b = solve({ ...POSE[p], tor: POSE[p].tor + 3 * Math.sin(t * 1.3 + c + i) }, "mosin");
-          nodes.push(<g key={`cr${i}${c}`} transform={`translate(${F(x + dx * R.k)},${F(y + flinch)}) scale(${F(R.k)})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[c])} wounds={[]} t={t} /></g>); });
+        // 8 Des: kru BERDIRI. Sungsang ML-20 pada elevasi tembak ±1,6 m dari tanah → pengisi tegak (lengan ke depan setinggi dada),
+        // pembawa peluru 46 kg (badan condong, lengan memeluk), juru bidik berdiri di roda elevasi kiri. Kaki di tanah: y − lift·k.
+        const POSE = [{ ...P0, tor: 8, hN: 6, kN: 6, hF: -10, kF: 8, armN: { m: "fk", s: 85, e: 25 }, armF: { m: "fk", s: 75, e: 30 } },
+          { ...P0, tor: 14, hN: 22, kN: 18, hF: -14, kF: 12, armN: { m: "fk", s: 60, e: 70 }, armF: { m: "fk", s: 50, e: 80 } },
+          { ...P0, tor: 6, hN: 4, kN: 4, hF: -6, kF: 6, armN: { m: "fk", s: 40, e: 55 + 20 * Math.sin(t * 5 + i) }, armF: { m: "fk", s: 30, e: 50 } }] as any[];
+        const flinch = fires.some((f) => t - f > 0 && t - f < 0.3) ? 1.5 : 0, brX = -160 * Math.cos(elev * Math.PI / 180);
+        [[brX - 55, 0], [brX - 150, 1], [-20, 2]].forEach(([dx, p], c) => { const b = solve({ ...POSE[p], tor: POSE[p].tor + 2 * Math.sin(t * 1.3 + c + i) }, "mosin");
+          nodes.push(<g key={`cr${i}${c}`} transform={`translate(${F(x + dx * R.k)},${F(y - b.lift * R.k + flinch)}) scale(${F(R.k)})`} filter="url(#g-dawn)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[c])} wounds={[]} t={t} /></g>); });
       }
     }
     if (ri === 0) nodes.push(jag(470, 16, 31, -L(0.45), "#3b2b25", 9));

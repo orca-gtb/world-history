@@ -17,15 +17,19 @@ if (ai > 0) { mkdirSync("lab/v4/out/audit", { recursive: true }); const rep = []
   for (const t of process.argv[ai + 1].split(",").map(Number)) {
     await pg.setContent(`<html><body style="margin:0">${A.frameSVG(t)}</body></html>`);
     const us = await pg.evaluate(() => [...document.querySelectorAll("[data-u]")].map((e) => { const m = e.getCTM(), r = e.getBoundingClientRect(), b = e.parentElement.closest("[data-band]");
-      return { u: e.dataset.u, pxm: Math.hypot(m.a, m.b) * (+e.dataset.upm), band: b ? b.dataset.band : null, air: !!e.dataset.air, bot: r.bottom, l: r.left, r: r.right, top: r.top }; })
+      const rot = Math.abs(Math.atan2(m.b, m.a) * 57.3) % 180; return { rot: Math.min(rot, 180 - rot), u: e.dataset.u, pxm: Math.hypot(m.a, m.b) * (+e.dataset.upm), band: b ? b.dataset.band : null, air: !!e.dataset.air, bot: r.bottom, l: r.left, r: r.right, top: r.top }; })
       .filter((x) => x.r > 0 && x.l < 1280 && x.bot > 0 && x.top < 720 && x.pxm > 0.5));
+    const hz = await pg.evaluate(() => { const v = document.querySelector("svg")?.getAttribute("data-hz"); return v == null ? null : +v; });
+    const tol = (b) => hz == null ? 8 : Math.max(2, 0.03 * Math.abs(b - hz));   // 2.5D: 3 % jarak ke cakrawala (dekat cakrawala 8 px = puluhan meter kedalaman)
     const groups = {};
     for (const x of us) { if (x.air) continue; const key = x.band ? "band:" + x.band : null; if (key) (groups[key] ??= []).push(x); }
-    const free = us.filter((x) => !x.air && !x.band).sort((a, b) => a.bot - b.bot);
-    for (const x of free) { const g = Object.keys(groups).find((k) => k.startsWith("y:") && Math.abs(groups[k][0].bot - x.bot) <= 8); (groups[g ?? "y:" + Math.round(x.bot)] ??= []).push(x); }
+    const free = us.filter((x) => !x.air && !x.band && x.rot < 3);   // unit miring (bangkai terguling) dikecualikan dari uji garis tanah
+    if (hz != null) {   // 2.5D: hukum perspektif tanah datar → px/m ÷ (dasar − cakrawala) harus sama untuk SEMUA unit di tanah
+      for (const x of free) { if (x.bot - hz < 6) continue; x.pxm = x.pxm / (x.bot - hz) * 100; (groups["persp"] ??= []).push(x); } }
+    else for (const x of free) { const g = Object.keys(groups).find((k) => k.startsWith("y:") && Math.abs(groups[k][0].bot - x.bot) <= 8); (groups[g ?? "y:" + Math.round(x.bot)] ??= []).push(x); }
     for (const [k, g] of Object.entries(groups)) { const kinds = new Set(g.map((x) => x.u.split(":")[0] + ":" + x.u)); if (kinds.size < 2) continue;
       const lo = g.reduce((a, b) => (b.pxm < a.pxm ? b : a)), hi = g.reduce((a, b) => (b.pxm > a.pxm ? b : a)), ratio = hi.pxm / lo.pxm;
-      const row = { mode: process.env.BSC, t, group: k, n: g.length, ratio: +ratio.toFixed(3), lo: `${lo.u} ${lo.pxm.toFixed(1)} px/m`, hi: `${hi.u} ${hi.pxm.toFixed(1)} px/m`, ok: ratio <= 1.12 };
+      const row = { mode: process.env.BSC, t, group: k, n: g.length, members: g.map((x) => `${x.u}@${x.bot.toFixed(0)}=${x.pxm.toFixed(1)}`).join(" "), ratio: +ratio.toFixed(3), lo: `${lo.u} ${lo.pxm.toFixed(1)} px/m`, hi: `${hi.u} ${hi.pxm.toFixed(1)} px/m`, ok: ratio <= (k === "persp" ? 1.15 : 1.12) };
       rep.push(row); if (!row.ok) { auditFail++; console.log("SKALA FAIL", JSON.stringify(row)); } }
   }
   writeFileSync(`lab/v4/out/audit/${M}.json`, JSON.stringify(rep, null, 1)); console.log(`audit ${M}: ${rep.length} grup, ${auditFail} FAIL`);

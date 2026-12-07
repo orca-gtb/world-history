@@ -51,6 +51,7 @@ const Letterbox = () => <g><rect width={W} height={BAR} fill="#000" /><rect y={H
 /** kamera perspektif sederhana: x lateral (m), y tinggi (m), z kedalaman (m) */
 function camera(f: number, cx: number, hz: number, camX: number, camH: number) {
   const P = (x: number, y: number, z: number): [number, number, number] => [cx + (x - camX) * f / z, hz + (camH - y) * f / z, z];
+  (globalThis as any).__HZ = hz;   // untuk audit skala: toleransi "garis tanah sama" proporsional jarak ke cakrawala
   return { P, k: (z: number) => f / z, f };
 }
 
@@ -181,7 +182,7 @@ function sc06(t: number) {
   [-1.0, 1.0].forEach((dx, j) => { const z = zc + 0.2 * j, [sx, sy] = cam.P(roadX(z) + dx, -SINK, z), [, wy] = cam.P(roadX(z) + dx, 0, z), k0 = cam.k(z), kk = k0 / 100, b = solve({ ...bend, tor: bend.tor + 4 * Math.sin(t * 3 + j) }, "mosin");
     items.push({ z: z - 0.01, n: <g key={"zp" + j}>
       <clipPath id={"cw" + j}><rect x={-2000} y={-2000} width={6000} height={F(wy + 2000)} /></clipPath>
-      <g clipPath={`url(#cw${j})`}><g transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#g-fog)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g></g>
+      <g clipPath={`url(#cw${j})`} data-band="sc06-zeni-dalam-air"><g transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#g-fog)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g></g>
       {[0, 1, 2].map((q) => { const a = ((t * 0.9 + q / 3 + j * 0.17) % 1); return <ellipse key={q} cx={F(sx)} cy={F(wy)} rx={F((0.25 + 0.9 * a) * k0)} ry={F((0.03 + 0.08 * a) * k0)} fill="none" stroke="#e9eee4" strokeWidth={F(Math.max(0.8, 0.02 * k0))} opacity={F(0.6 * (1 - a))} />; })}
     </g> }); });
   if (carry) { const [a, b] = cam.P(roadX(zc) - 1.6, 0.47, zc), [c, d] = cam.P(roadX(zc) + 1.6, 0.47, zc); items.push({ z: zc - 0.02, n: <line key="log" x1={F(a)} y1={F(b)} x2={F(c)} y2={F(d)} stroke="#1a1510" strokeWidth={F(0.2 * cam.k(zc))} strokeLinecap="round" /> }); }
@@ -649,10 +650,11 @@ function sc09(t: number) {
 }
 
 export function frameSVG(t: number) {
+  (globalThis as any).__HZ = null;
   const X = (o: { body: React.ReactNode }) => ({ lights: [] as Light[], T: 0, soot: 0, ...o });
   const r = MODE === "art2d" ? X(art2d(t)) : MODE === "tb2d" ? X(tb2d(t)) : MODE === "b11" ? X(b11(t)) : MODE === "b12" ? X(b12(t)) : MODE === "b13" ? X(b13(t)) : MODE === "b13b" ? X(b13b(t)) : MODE === "trench" ? X(trench(t)) : MODE === "trzoom" ? X(trzoom(t, "trench")) : MODE === "trzoomv" ? X(trzoom(t, "village")) : MODE === "trflash" ? X(trflash(t, p2d)) : MODE === "b14" ? X(b14(t)) : MODE === "wra" ? wra(t) : MODE === "p2d" ? p2d(t) : MODE === "sc03" ? sc03(t, false) : MODE === "sc03b" ? sc03(t, true) : MODE === "sc09b" ? sc09b(t) : MODE === "sc10" ? sc10(t) : MODE === "sc02" ? sc02(t) : MODE === "sc08" ? sc08(t) : MODE === "sc04b" ? sc04b(t) : MODE === "sc06" ? sc06(t) : MODE === "sc08b" ? sc08b(t) : MODE === "sc01" ? sc01(t) : MODE === "sc04" ? sc04(t) : MODE === "sc07" ? sc07(t) : sc09(t);
   const dutch = (r as any).dutch ?? 0;
-  const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+  const svg = <svg xmlns="http://www.w3.org/2000/svg" width={W} height={H} viewBox={`0 0 ${W} ${H}`} data-hz={(globalThis as any).__HZ ?? undefined}>
     <defs>
       <TextureDefs t={t} /><War2dDefs /><AtmosDefs /><TerrainDefs /><RealDefs /><BlastDefs />
       {silh("b-sil")}{silh("b-sil2", "#1b1814")}{silh("b-sil3", "#2a241e")}{silh("b-treedk", "#1d1a14")}
@@ -687,6 +689,8 @@ export function frameSVG(t: number) {
       <filter id="g-smoke"><feColorMatrix type="matrix" values="0.72 0 0 0 0.04  0 0.66 0 0 0.03  0 0 0.6 0 0.02  0 0 0 1 0" /></filter>
       <filter id="g-fog"><feColorMatrix type="matrix" values="0.72 0 0 0 0.22  0 0.72 0 0 0.23  0 0 0.72 0 0.22  0 0 0 1 0" /></filter>
       <filter id="g-day"><feColorMatrix type="matrix" values="0.92 0.03 0.02 0 0.01  0.02 0.92 0.03 0 0.01  0.02 0.03 0.9 0 0.01  0 0 0 1 0" /></filter>
+      <filter id="g-haze3"><feColorMatrix type="matrix" values="0.42 0 0 0 0.16  0 0.38 0 0 0.12  0 0 0.38 0 0.11  0 0 0 1 0" /></filter>
+      <filter id="g-haze2"><feColorMatrix type="matrix" values="0.55 0 0 0 0.12  0 0.5 0 0 0.09  0 0 0.5 0 0.08  0 0 0 1 0" /></filter>
       <filter id="b-desat"><feColorMatrix type="saturate" values="0.65" /></filter>
       <filter id="burnt2d"><feFlood floodColor="#2b2620" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <filter id="ink2d" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d" /><feFlood floodColor="#14110d" /><feComposite in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter>

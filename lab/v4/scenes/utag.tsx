@@ -20,6 +20,6 @@ export const GunView = (p: React.ComponentProps<typeof Gun0>) => tag("gun:" + (p
 export const Plane = (p: React.ComponentProps<typeof Plane0>) => tag("plane:" + p.sp.id, 1, <Plane0 {...p} />, { "data-air": 1 });
 export const Vehicle = (p: React.ComponentProps<typeof Real0>) => tag("real:" + (p.v as any).kind, 1, <Real0 {...p} />);
 // SideVehicle menerapkan translate+scale(px) di dalam: penanda menyimpan px sebagai skala dalam
-export const SideVehicle = (p: React.ComponentProps<typeof Side0>) => tag("side:t34", 100 / p.px, <Side0 {...p} />);
+export const SideVehicle = (p: React.ComponentProps<typeof Side0>) => tag("side:t34", 100 * p.px, <Side0 {...p} />);
 /** gambar pustaka src/ww2 dengan skala BENAR: 1 satuan keluar = 1 cm (jadi setara fleet/manusia) */
 export const libDraw = (id: string, col: string) => { const v = VEHICLES.find((x) => x.id === id)!, s = 100 / LIB_UPM[id]; return <g data-u={"lib:" + id} data-upm={100}><g transform={`scale(${s.toFixed(4)})`}>{v.draw(col)}</g></g>; };

@@ -5,6 +5,8 @@
   "real_m": 1.75,
   "axis": "h",
   "units_per_m": 99.429,
+  "below_origin_units": 96,
+  "above_origin_units": 77,
   "clipped": false
  },
  "t34_85_fleet": {
@@ -13,6 +15,8 @@
   "real_m": 8.15,
   "axis": "w",
   "units_per_m": 99.632,
+  "below_origin_units": 0,
+  "above_origin_units": 248,
   "clipped": false
  },
  "stug3g_fleet": {
@@ -21,6 +25,8 @@
   "real_m": 6.77,
   "axis": "w",
   "units_per_m": 96.012,
+  "below_origin_units": 0,
+  "above_origin_units": 208,
   "clipped": false
  },
  "stug4_fleet": {
@@ -29,6 +35,8 @@
   "real_m": 6.7,
   "axis": "w",
   "units_per_m": 95.075,
+  "below_origin_units": 0,
+  "above_origin_units": 219,
   "clipped": false
  },
  "sdkfz251_fleet": {
@@ -37,6 +45,8 @@
   "real_m": 5.8,
   "axis": "w",
   "units_per_m": 99.138,
+  "below_origin_units": 0,
+  "above_origin_units": 200,
   "clipped": false
  },
  "ml20_gun": {
@@ -45,6 +55,8 @@
   "real_m": 8.18,
   "axis": "w",
   "units_per_m": 100.367,
+  "below_origin_units": 25,
+  "above_origin_units": 340,
   "clipped": false
  },
  "m30_gun": {
@@ -53,6 +65,8 @@
   "real_m": 5.9,
   "axis": "w",
   "units_per_m": 108.136,
+  "below_origin_units": 21,
+  "above_origin_units": 174,
   "clipped": false
  },
  "il2_plane": {
@@ -61,6 +75,8 @@
   "real_m": 11.6,
   "axis": "w",
   "units_per_m": 0.999,
+  "below_origin_units": 0.88,
+  "above_origin_units": 2.01,
   "clipped": false
  },
  "su76m_lib": {
@@ -69,6 +85,8 @@
   "real_m": 5,
   "axis": "w",
   "units_per_m": 72.4,
+  "below_origin_units": -1,
+  "above_origin_units": 112,
   "clipped": false
  },
  "p4h_lib": {
@@ -77,6 +95,8 @@
   "real_m": 7.02,
   "axis": "w",
   "units_per_m": 58.547,
+  "below_origin_units": -1,
+  "above_origin_units": 134,
   "clipped": false
  },
  "zis5_lib": {
@@ -85,6 +105,8 @@
   "real_m": 6.06,
   "axis": "w",
   "units_per_m": 42.904,
+  "below_origin_units": -1,
+  "above_origin_units": 102,
   "clipped": false
  },
  "t34_76_lib": {
@@ -93,6 +115,8 @@
   "real_m": 6.68,
   "axis": "w",
   "units_per_m": 57.635,
+  "below_origin_units": 9,
+  "above_origin_units": 106,
   "clipped": false
  },
  "opel_real": {
@@ -101,6 +125,8 @@
   "real_m": 6,
   "axis": "w",
   "units_per_m": 1.015,
+  "below_origin_units": -0.01,
+  "above_origin_units": 2.74,
   "clipped": false
  },
  "t34_side": {
@@ -109,6 +135,8 @@
   "real_m": 6.68,
   "axis": "w",
   "units_per_m": 100.299,
+  "below_origin_units": -1,
+  "above_origin_units": 240,
   "clipped": false
  }
 }
