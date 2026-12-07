@@ -1,6 +1,6 @@
 # Tata suara mikro · Bagration long-form (arahan Dio 7 Des 2026)
 
-**Status: PROMPT SAJA, belum di-generate.** ElevenLabs masih berstatus lisensi pending (aturan CLAUDE.md: aset berlisensi pending diblok dari produksi). Kredit dipakai hanya atas keputusan Nanda. Begitu Nanda bilang "generate", urutan kerjanya ada di §5.
+**Status (7 Des 2026): DI-GENERATE atas keputusan Nanda ("gunakan ElevenLabs-nya").** Paket Creator aktif. Flow ElevenLabs: "Bagration - SFX mikro & dialog (Dio, 7 Des)" (`jsAKiLsYPvy3a3X2tMyx`). 19 SFX (eleven_text_to_sound_v3, 17 kredit/SFX) + 5 dialog S-04, S-05, R-04, R-05, R-06 (eleven_v3, 1 take). Total ±797 kredit. File lokal: `lab/v4/out/audio/eleven_7des/` (gitignored) + `bagration_eleven_7des.zip`. R-04 = rantai intercom; R-05/R-06 = bandpass 300 Hz–3,4 kHz. Narasi utama BELUM di-generate.
 Semua dialog = **DRAMATISASI** (label `DRAMATISATION` di layar selama cue berbunyi). Tabel cue utama tetap `cue-sheet.md`; file ini menambah lapisan SFX mikro + cue dialog baru.
 
 ## 1. Koreksi fakta terhadap brief audio Dio
