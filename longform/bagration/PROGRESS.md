@@ -66,7 +66,15 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [x] D14 Pack terukur T-34-85 dari referensi Nanda 7 Des (gambar di scratchpad, tidak di-commit). Siluet fleet; tinggi −8,8% vs sumber, 1 ref → kepercayaan C. Dipakai di b14.
 - [x] D15 Fisika keras 2D (arahan Dio 7 Des, `lab/v4/scenes/phys2d.ts`): b14 (inersia, rem menukik, short-halt + urutan tembak 15 frame, lumpur, Il-2 lurus), p2d (pitch pegas-peredam + urutan tembak), sc06 (SU-76M 3,5 m/s, infanteri 1,4 m/s), sc08 (pull-out Il-2 ±4,5G, bukan ±10G), sc09 (kolom T-34 tidak lagi naik-turun). art2d/sc04 sudah memakai recoil GunView; b11/tb2d tanpa unit bergerak.
 - [x] D16 SFX b14 disinkron ulang (flashforward_sfx_v2.mp4) + SFX-23 tembakan 85 mm baru (17 kredit).
-- [ ] D17 Sapper sc06 tampak melayang di atas rawa (kaki belum tenggelam di air/lumpur); Pz IV b14 masih bentuk library.
+- [x] D17 sc06: zeni kini berdiri DI DALAM air rawa (tenggelam 0,45 m, kaki terpotong garis air + riak), balok di ketinggian tangan. sc09: kolom T-34 kini bergerak ke kiri searah hadap siluet (jalan menyamping dihapus), lajur kedua digeser setengah jarak. Pz IV b14 masih bentuk library (sisa).
+- [x] D18 Pack dari foto Nanda 7 Des (`lab/v4/aircraft/refcheck.py` + `refcheck.json`, angka saja; ref di scratchpad):
+  - Ju 87 D-5: IoU 0,76–0,84 vs 5 tampilan. Roda utama −18 cm ke depan (3 ref sepakat). Dagu TIDAK diubah: ref berlabel "D-5" cocok dengan blueprint #13; dua profil berwarna kemungkinan varian B.
+  - Il-2: IoU 0,88 (profil atas); profil bawah 0,62 (dua-kursi/garis ref tak tertutup) → tidak diubah, sirip bertentangan antar ref.
+  - Bf 109 G-2/G-4 (spec baru `bf109g`): geometri F-4 terukur, IoU 0,884 vs ref G. Beulen G-6 belum (tidak terlihat di ref). Swastika ref tidak digambar.
+  - PaK 40: as→sekop 3,6 D di 2 ref (lama 4,4 D) → trail −70 cm; laras ke belakang (bk 55→85); sumbu laras 72→92 cm (1 ref jelas).
+  - ML-20: sumbu laras 1,56–1,57 D di 2 ref → trunnion 125→205 cm (cocok tinggi Wikipedia 2,27 m); trail 560→510 cm.
+  - D-30 ditolak (pascaperang). StuG III awal dilewati (bukan G).
+- [ ] D19 Kru ML-20 art2d masih pose jongkok di sungsang; dengan trunnion baru sungsang ±160 cm di elevasi 22° → pengisi harus berdiri.
 - [x] D11 Koreksi Nanda 7 Des: formasi artileri terlalu rapi → `art2d` (SC-04 2D murni): 3 baris kedalaman selang-seling 5-4-3 (M-30 jauh, ML-20 tengah/dekat), jarak & elevasi tak seragam, tembakan gelombang tak rata, kru (pengisi, pembawa peluru, juru bidik), selongsong kosong jatuh ke lumpur 1,3 dtk setelah tembak
 - [x] D12 `tb2d` (SC-02 2D murni): papan T-34 (pustaka t34_76) 3 baris selang-seling, miring tak seragam, satu ditopang tiang, regu tarik jaring; potong ke sudut balik (triplek, reng, tiang) karena 2D murni tak bisa memutar kamera. `b14` kini memakai tb2d + art2d (tanpa filter posterize)
 - [x] D13 `SOUND-DESIGN.md`: 9 koreksi fakta brief audio Dio, 21 prompt SFX mikro, 5 cue dialog baru (S-04, S-05, R-04, R-05, R-06), lapisan suara per adegan; 15 beat MODE B di script-dualmode diberi baris SFX MIKRO + DIALOG. Belum di-generate (lisensi pending)

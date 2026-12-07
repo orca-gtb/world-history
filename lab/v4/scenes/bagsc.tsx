@@ -178,9 +178,15 @@ function sc06(t: number) {
   // zeni: dua orang membungkuk memikul satu balok ke ujung jalan, siklus 3,2 dtk
   const cyc = (t % 3.2) / 3.2, carry = cyc < 0.7, zc = carry ? 7.5 + 2.0 * sm(cyc / 0.7) : 9.5 - 2.0 * sm((cyc - 0.7) / 0.3);
   const bend = { ...P0, tor: 32, head: -10, hN: 40, kN: 35, hF: 10, kF: 20, armN: { m: "fk", s: 85, e: 30 }, armF: { m: "fk", s: 75, e: 40 } } as any;
-  [-1.0, 1.0].forEach((dx, j) => { const z = zc + 0.2 * j, [sx, sy] = cam.P(roadX(z) + dx, 0, z), kk = cam.k(z) / 100, b = solve({ ...bend, tor: bend.tor + 4 * Math.sin(t * 3 + j) }, "mosin");
-    items.push({ z: z - 0.01, n: <g key={"zp" + j} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g> }); });
-  if (carry) { const [a, b] = cam.P(roadX(zc) - 1.6, 0.85, zc), [c, d] = cam.P(roadX(zc) + 1.6, 0.85, zc); items.push({ z: zc - 0.02, n: <line key="log" x1={F(a)} y1={F(b)} x2={F(c)} y2={F(d)} stroke="#1a1510" strokeWidth={F(0.2 * cam.k(zc))} strokeLinecap="round" /> }); }
+  // fisika: zeni berdiri DI DALAM air rawa (kaki tenggelam 0,45 m), bukan di atas permukaan; garis air memotong betis + riak melebar
+  const SINK = 0.45;
+  [-1.0, 1.0].forEach((dx, j) => { const z = zc + 0.2 * j, [sx, sy] = cam.P(roadX(z) + dx, -SINK, z), [, wy] = cam.P(roadX(z) + dx, 0, z), k0 = cam.k(z), kk = k0 / 100, b = solve({ ...bend, tor: bend.tor + 4 * Math.sin(t * 3 + j) }, "mosin");
+    items.push({ z: z - 0.01, n: <g key={"zp" + j}>
+      <clipPath id={"cw" + j}><rect x={-2000} y={-2000} width={6000} height={F(wy + 2000)} /></clipPath>
+      <g clipPath={`url(#cw${j})`}><g transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g></g>
+      {[0, 1, 2].map((q) => { const a = ((t * 0.9 + q / 3 + j * 0.17) % 1); return <ellipse key={q} cx={F(sx)} cy={F(wy)} rx={F((0.25 + 0.9 * a) * k0)} ry={F((0.03 + 0.08 * a) * k0)} fill="none" stroke="#e9eee4" strokeWidth={F(Math.max(0.8, 0.02 * k0))} opacity={F(0.6 * (1 - a))} />; })}
+    </g> }); });
+  if (carry) { const [a, b] = cam.P(roadX(zc) - 1.6, 0.47, zc), [c, d] = cam.P(roadX(zc) + 1.6, 0.47, zc); items.push({ z: zc - 0.02, n: <line key="log" x1={F(a)} y1={F(b)} x2={F(c)} y2={F(d)} stroke="#1a1510" strokeWidth={F(0.2 * cam.k(zc))} strokeLinecap="round" /> }); }
   // regu infanteri muncul dari kabut (z 95 → 40), lalu tank (t > 5)
   for (let i = 0; i < 9; i++) { const z = 52 - 1.4 * t + i * 4.2, u = t * 1.1 + i * 0.37;   // jalan kaki 1,4 m/s ≈ 5 km/j (fisika: kaki tak boleh meluncur) if (z < 14 || z > 140) continue;
     const g = GAITS.walk, wc = wclass("mosin"), b = solve(gaitPose(g, u, wc), "mosin", gaitLift(g, u, wc, "mosin")), [sx, sy] = cam.P(roadX(z) + (i % 2 ? 0.7 : -0.7), 0.1, z), kk = cam.k(z) / 100;
@@ -617,9 +623,10 @@ const TONE_NEAR = { body: "#2b2c1e", side: "#343525", gear: "#15150f", tyre: "#0
 function sc09(t: number) {
   const hz = 455, f = 1200, cam = camera(f, W * 0.5, hz, 0.6 * t * 0.1, 1.6);
   const items: React.ReactNode[] = [], lights: Light[] = [{ x: 820, y: hz - 20, r: 520, i: 0.35 }];
-  // kolom T-34 (rig terukur obr.42; pack T-34-85 baru hanya siluet): dua lajur dari kanan-depan menyusut ke kiri-cakrawala, bergerak menjauh (ke barat)
+  // kolom T-34 (rig terukur obr.42; pack T-34-85 baru hanya siluet): dua lajur dari kanan-depan ke kiri-tengah, bergerak ke barat (kiri) searah hadap siluet samping
   for (let i = 0; i < 90; i++) {
-    const lane = i % 2, z = 26 + Math.floor(i / 2) * 30 + 8 * hash(i) + 4.5 * t, x = (lane ? 3.2 : -3.2) + 9 - 0.06 * z, [sx, sy] = cam.P(x, 0, z), k = cam.k(z);
+    const lane = i % 2, sAl = -40 + Math.floor(i / 2) * 32 + (lane ? 16 : 0) + 6 * hash(i) + 4.5 * t, lo = lane ? 4 : -4;   // lajur kedua digeser setengah jarak supaya siluet tak menumpuk   // s = jarak sepanjang jalan; arah gerak (-0,94, +0,34) = ke kiri sambil sedikit menjauh
+    const x = 16 - 0.94 * sAl + 0.34 * lo, z = 34 + 0.34 * sAl + 0.94 * lo; if (z < 12) continue; const [sx, sy] = cam.P(x, 0, z), k = cam.k(z);
     if (sx < -200 || sx > W + 200) continue;
         items.push(<g key={i} opacity={F(Math.max(0.25, 1 - z / 2400))}>
       <ellipse cx={F(sx + 2.5 * k)} cy={F(sy)} rx={F(9 * k)} ry={F(1.2 * k)} fill="#d8b98a" opacity={0.35} filter="url(#b-soft)" />
@@ -627,7 +634,7 @@ function sc09(t: number) {
     </g>);
   }
   // debu kolom (pita panjang menuju cakrawala)
-  const dustBand: React.ReactNode[] = []; for (let i = 0; i < 40; i++) { const z = 40 + i * 45 + 4.5 * t, x = 9 - 0.06 * z + 5, [sx, sy] = cam.P(x, 1.8, z), k = cam.k(z);
+  const dustBand: React.ReactNode[] = []; for (let i = 0; i < 40; i++) { const sAl = -40 + i * 45 + 4.5 * t, x = 16 - 0.94 * sAl + 6, z = 34 + 0.34 * sAl, [sx, sy] = cam.P(x, 1.8, z), k = cam.k(z); if (z < 12) continue;
     dustBand.push(<circle key={i} cx={F(sx + n1(t + i, i) * 2 * k)} cy={F(sy)} r={F(6 * k + 8)} fill="#e7c996" opacity={0.18} filter="url(#b-soft)" />); }
   // satu prajurit Jerman di FG (siluet, tanpa lambang, tangan kosong terkulai), menatap kolom: kecil vs skala ofensif
   const b = solve({ ...P0, tor: 3 + 0.6 * Math.sin(t * 0.8), head: -4, hF: 6, kF: 4, armN: { m: "fk", s: 4, e: 12 }, armF: { m: "fk", s: -4, e: 14 } } as any, "kar98k"), [mx, my] = cam.P(-3.2, 0, 9), km = cam.k(9) / 100;

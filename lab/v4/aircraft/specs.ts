@@ -169,13 +169,13 @@ export const PLANES: PlaneSpec[] = [
     id: "ju87d5", name: "Junkers Ju 87 D-5", side: "de", role: "pembom tukik / serang darat", len: 11.5, span: 13.8, src: [wiki("Junkers_Ju_87")],
     cal: { nose: [5, 68], tailX: 414, ref: "blueprint #13 (tampak samping, roda tetap bertutup)" },
     body: [[5, 68], [10, 62], [20, 58], [25, 56], [50, 54], [80, 51], [110, 47], [130, 44], [135, 40], [140, 35], [150, 33], [175, 33], [190, 36], [210, 40], [230, 47], [250, 50], [300, 52], [340, 50], [350, 45], [355, 35], [362, 15], [368, 5], [375, 3], [400, 3], [410, 5], [413, 20], [414, 45], [414, 65], [412, 72],
-      [405, 78], [390, 80], [370, 82], [340, 86], [300, 90], [260, 93], [220, 95], [180, 95], [150, 93], [120, 91], [100, 88], [95, 100], [80, 103], [62, 100], [58, 88], [35, 82], [20, 80], [10, 76]],
+      [405, 78], [390, 80], [370, 82], [340, 86], [300, 90], [260, 93], [220, 95], [180, 95], [150, 93], [120, 91], [100, 88], [95, 100], [80, 103], [62, 100], [58, 88], [35, 82], [20, 80], [10, 76]],   // refcheck 7 Des: dagu TIDAK diubah. Ref berwarna 6b121102/3322abc4 = dagu lebih dalam, tapi gambar berlabel "Ju 87 D-5" (2c182dfa) cocok dengan blueprint #13 → dua ref itu kemungkinan varian B
     canopy: [[[132, 45], [137, 37], [145, 33], [175, 33], [195, 37], [215, 42], [222, 46], [175, 47]]],
     wing: [[115, 85], [125, 78], [160, 75], [200, 80], [215, 90], [180, 95], [130, 93]],
     stab: [[340, 62], [360, 58], [395, 58], [412, 62], [395, 66], [355, 67]],
     engines: [{ nac: [], spinner: [[4, 68], [7, 62], [13, 60], [18, 61], [19, 68], [18, 76], [13, 76], [7, 73]], prop: { x: 15, y: 68, r: 60, blades: 3 } }],
-    gear: { main: { x: 118, y: 138, r: 16, top: [118, 92] }, tail: { x: 375, y: 95, r: 5, top: [372, 82] },
-      spat: [[100, 130], [108, 120], [115, 105], [118, 95], [126, 95], [128, 112], [140, 128], [152, 137], [145, 141], [120, 143], [104, 139]] },
+    gear: { main: { x: 111, y: 138, r: 16, top: [111, 92] }, tail: { x: 375, y: 95, r: 5, top: [372, 82] },   // roda utama −7 px (±18 cm) ke depan: refcheck 7 Des, 3 ref (termasuk gambar berlabel D-5) menaruh kaki roda lebih depan; roda ref 26,4–26,8% L vs spec 28,2%
+      spat: [[93, 130], [101, 120], [108, 105], [111, 95], [119, 95], [121, 112], [133, 128], [145, 137], [138, 141], [113, 143], [97, 139]] },
     scheme: "de_ground", mark: { fus: [300, 70], r: 10 },
     notes: "Bentang 13,8 m = D-1 (Wikipedia); D-5 punya ujung sayap diperpanjang (perlu cek sumber). Swastika sirip tidak digambar.",
   },
@@ -238,3 +238,11 @@ const relax = (P: [number, number][], n: number) => { let a = P; for (let k = 0;
 // pakai garis luar hasil snap (lihat snapped.ts). Titik manual di atas tetap disimpan sebagai catatan ukur. SNAP=0 untuk membandingkan.
 if ((globalThis as any).process?.env?.SNAP !== "0") for (const p of PLANES) { const s = SNAP[p.id]; if (!s) continue;
   p.body = relax(s.body, 2); s.nac.forEach((n, i) => { if (n && p.engines[i]) p.engines[i].nac = n; }); }
+
+// Bf 109 G (pack dari foto Nanda 7 Des): ref profil berwarna a948942a = Bf 109 G tanpa tonjolan "Beulen" (G-2/G-4).
+// refcheck.py: siluet F-4 terukur vs ref G → IoU 0,885, tepi atas selisih ≤0,6% L di luar kanopi (kaca kanopi ref terbaca latar).
+// Jadi G-2/G-4 = geometri F-4 (garis luar hasil snap) dengan panjang resmi G. Beulen G-6 BELUM digambar (tak terlihat di ref; perlu ref G-6).
+// Simbol: hanya Balkenkreuz; swastika di sirip ref TIDAK digambar.
+{ const f4 = PLANES.find((p) => p.id === "bf109f4")!;
+  PLANES.push({ ...f4, id: "bf109g", name: "Messerschmitt Bf 109 G-2/G-4", len: 9.02, span: 9.92, src: [wiki("Messerschmitt_Bf_109_variants")],
+    notes: "Geometri = F-4 terukur (IoU 0,885 vs ref G 7 Des). Panjang 9,02 m (G). Tanpa Beulen G-6. Swastika sirip tidak digambar." }); }

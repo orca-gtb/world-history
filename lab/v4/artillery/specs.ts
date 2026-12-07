@@ -68,9 +68,11 @@ export const SPECS: Spec[] = [
     elev: 35, elevMax: 70, recoil: 130, recoilTau: 0.7, dims: { barrel_m: 6.51, elev: "-6..70" }, src: [wiki("21_cm_Mörser_18")] }),
 
   base({ id: "pak40", name: "7,5 cm PaK 40", side: "de", cal: "75 mm", role: "meriam anti-tank",
-    wheel: W(42, "holes", 6), carriage: "split", trail: { x0: -20, h0: 45, x1: -370, th: 12, spade: 16 },
-    lower: [[-30, 40], [35, 42], [38, 64], [-25, 64]], trunnion: [10, 72], cradle: { x0: -55, x1: 90, h: 20 },
-    barrel: { bk: 55, L: 345, d0: 17, d1: 9, breech: 35, bh: 24, brake: { l: 30, d: 17 } },
+    // refcheck 7 Des (2 ref Nanda: 759ff7dc + b4c4b786, satuan = diameter roda D): as→sekop 3,60/3,61 D (spec lama 4,4 D, +22%),
+    // as→moncong 3,1–3,2 D (lama 3,57 D), sumbu laras 1,15 D (1 ref jelas). Panjang total kini ±5,9 m vs Wikipedia 6,2 m (−5%, masih ±10%).
+    wheel: W(42, "holes", 6), carriage: "split", trail: { x0: -20, h0: 50, x1: -300, th: 12, spade: 16 },
+    lower: [[-30, 40], [35, 42], [38, 80], [-25, 80]], trunnion: [10, 92], cradle: { x0: -55, x1: 90, h: 20 },
+    barrel: { bk: 85, L: 345, d0: 17, d1: 9, breech: 35, bh: 24, brake: { l: 30, d: 17 } },
     cyls: [{ off: -12, x0: -40, len: 130, d: 10 }],
     shield: [[5, 40], [40, 40], [42, 112], [12, 120], [-2, 112]],
     elev: 3, elevMax: 22, recoil: 80, hop: 9, recoilTau: 0.35,
@@ -141,8 +143,10 @@ export const SPECS: Spec[] = [
     elev: 20, elevMax: 63, recoil: 90, recoilTau: 0.45, dims: { length_m: "5.9 (dgn limber)", barrel_m: 2.8, width_m: 1.98, height_m: 1.82, elev: "-3..63.5" }, src: [wiki("122_mm_howitzer_M1938_(M-30)")] }),
 
   base({ id: "ml20", name: "152 mm ML-20", side: "su", cal: "152,4 mm", role: "gun-howitzer korps",
-    wheel: W(67, "spoke", 12), carriage: "split", trail: { x0: -30, h0: 85, x1: -560, th: 22, spade: 26 },
-    lower: [[-50, 68], [60, 72], [64, 112], [-46, 112]], trunnion: [-5, 125], cradle: { x0: -100, x1: 120, h: 30 },
+    // refcheck 7 Des (2 ref Nanda: 5aa7addb posisi tembak + 99c312ae posisi jalan): sumbu laras 1,57 / 1,56 D (= ±205 cm; spec lama 125 cm),
+    // cocok dengan tinggi Wikipedia 2,27 m (sumbu 205 + jari-jari laras). As→ujung trail 3,80 D = ±510 cm (lama 560, +10%).
+    wheel: W(67, "spoke", 12), carriage: "split", trail: { x0: -30, h0: 110, x1: -510, th: 22, spade: 26 },
+    lower: [[-50, 68], [60, 72], [64, 160], [-46, 160]], trunnion: [-5, 205], cradle: { x0: -100, x1: 120, h: 30 },
     barrel: { bk: 120, L: 441, d0: 30, d1: 20, breech: 55, bh: 40, brake: { l: 40, d: 32 } },
     cyls: [{ off: -22, x0: -80, len: 210, d: 15 }, { off: 22, x0: -70, len: 190, d: 12 }],
     shield: [[30, 70], [60, 70], [62, 175], [36, 182], [26, 172]],
