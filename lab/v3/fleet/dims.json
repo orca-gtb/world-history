@@ -201,5 +201,14 @@
    "is2": "L 9,90 m, H 2,73 m (Model 1944)",
    "rso": "L 4,425 m, H 2,53 m, 4 roda/sisi"
   }
+ },
+ "t34_85": {
+  "anchor": "L_hull",
+  "L_hull": 610,
+  "L_over": 815,
+  "H": 272,
+  "src": [
+   "https://en.wikipedia.org/wiki/T-34-85"
+  ]
  }
 }

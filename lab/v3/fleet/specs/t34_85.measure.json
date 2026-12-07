@@ -1,0 +1,49 @@
+{
+ "veh": "t34_85",
+ "n_refs": 1,
+ "L_body_cm": 610.0,
+ "anchor": "L_hull",
+ "L_anchor_spread": 0.0,
+ "H_wide_med_cm": 245.8,
+ "H_top_med_cm": 245.8,
+ "grid": {
+  "X0": -500,
+  "X1": 750,
+  "HMAX": 420
+ },
+ "consensus": {
+  "L_body_cm": 614,
+  "x_rear": -307,
+  "x_front": 307,
+  "H_cm": 248
+ },
+ "iou_loo_mean": null,
+ "gun": {
+  "muzzle_x": 500.7,
+  "axis_h": 193.5,
+  "d": 18.2,
+  "d_end": 13.7,
+  "brake_len": 4.6,
+  "L_over_cm": 805.7,
+  "n": 1,
+  "spread_muzzle_x": 0.0
+ },
+ "refs": [
+  {
+   "key": "t34_85__d7_t85a_0",
+   "s_cm_per_px": 4.5522,
+   "L_anchor_est": 610,
+   "H_top_cm": 245.8,
+   "H_wide_cm": 245.8,
+   "gun": {
+    "muzzle_x": 500.7,
+    "axis_h": 193.5,
+    "d": 18.2,
+    "d_end": 13.7,
+    "brake_len": 4.6,
+    "L_over_cm": 805.7
+   },
+   "iou_cons_body": 1.0
+  }
+ ]
+}

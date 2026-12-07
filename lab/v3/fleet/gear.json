@@ -251,5 +251,19 @@
  },
  "_corrections": [
   "rso r 42->37: roda render hampir bersentuhan, ref (37407) jelas berjarak; jumlah 4/sisi dikonfirmasi Wikipedia RSO"
- ]
+ ],
+ "t34_85": {
+  "kind": "track",
+  "n": 5,
+  "r": 41,
+  "wheel": "t34",
+  "drive": "rear",
+  "rd": 32,
+  "hd": 70,
+  "ri": 32,
+  "hi": 66,
+  "rollers": 0,
+  "T": 9,
+  "idler": "disc"
+ }
 }

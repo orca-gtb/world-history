@@ -68,6 +68,30 @@
      "skip"
     ],
     "note": "pakai Schuerzen, siluet beda"
+   },
+   {
+    "id": "d7_stugg",
+    "facing": "right",
+    "region": [
+     0,
+     0,
+     1,
+     0.32
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "gambar garis StuG III G (Nanda 7 Des)",
+    "merge": true
+   },
+   {
+    "id": "d7_stuga",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "StuG III awal (Ausf. A-E, laras pendek L/24) = varian lain, bukan G"
    }
   ],
   "isu152": [
@@ -169,6 +193,46 @@
      0.98,
      0.315
     ]
+   },
+   {
+    "id": "d7_is2a",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "profil warna (Nanda 7 Des)"
+   },
+   {
+    "id": "d7_is2b",
+    "facing": "left",
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "siluet hitam teratas",
+    "crop": [
+     0,
+     0,
+     1,
+     0.34
+    ]
+   },
+   {
+    "id": "d7_is2c",
+    "facing": "left",
+    "region": [
+     0,
+     0,
+     0.62,
+     0.55
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "gambar garis",
+    "merge": true
    }
   ],
   "kv1s": [
@@ -260,6 +324,29 @@
      "skip"
     ],
     "note": "foto, latar ramai"
+   },
+   {
+    "id": "d7_pan",
+    "facing": "left",
+    "region": [
+     0,
+     0,
+     1,
+     0.27
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "profil warna kecil (Nanda 7 Des)"
+   },
+   {
+    "id": "d7_pan2",
+    "facing": "right",
+    "use": [
+     "skip"
+    ],
+    "note": "terpotong, bukan siluet utuh"
    }
   ],
   "tiger2": [
@@ -670,6 +757,38 @@
      "skip"
     ],
     "note": "varian campur (251/10, ranting)"
+   }
+  ],
+  "t34_85": [
+   {
+    "id": "d7_t85a",
+    "facing": "left",
+    "region": [
+     0,
+     0,
+     1,
+     0.3
+    ],
+    "use": [
+     "mask",
+     "gun"
+    ],
+    "note": "profil warna 4-view (Nanda 7 Des), kecil 196 px"
+   },
+   {
+    "id": "d7_t85b",
+    "facing": "left",
+    "use": [
+     "skip"
+    ],
+    "note": "gambar garis 4-view, kecil — SKIP: garis tipis + tampak lain menempel, isi-lubang jadi persegi penuh",
+    "merge": true,
+    "crop": [
+     0,
+     0,
+     0.64,
+     0.36
+    ]
    }
   ]
  }

@@ -1,32 +1,32 @@
 {
  "veh": "panther",
- "n_refs": 2,
+ "n_refs": 3,
  "L_body_cm": 687.0,
  "anchor": "L_hull",
  "L_anchor_spread": 0.0,
- "H_wide_med_cm": 310.2,
- "H_top_med_cm": 326.8,
+ "H_wide_med_cm": 304.4,
+ "H_top_med_cm": 314.7,
  "grid": {
   "X0": -500,
   "X1": 750,
   "HMAX": 420
  },
  "consensus": {
-  "L_body_cm": 680,
-  "x_rear": -338,
-  "x_front": 342,
+  "L_body_cm": 688,
+  "x_rear": -344,
+  "x_front": 344,
   "H_cm": 314
  },
- "iou_loo_mean": 0.928,
+ "iou_loo_mean": 0.912,
  "gun": {
-  "muzzle_x": 534.6,
-  "axis_h": 236.4,
-  "d": 16.2,
-  "d_end": 21.9,
-  "brake_len": 28.6,
-  "L_over_cm": 878.1,
-  "n": 2,
-  "spread_muzzle_x": 12.8
+  "muzzle_x": 541.0,
+  "axis_h": 235.8,
+  "d": 16.5,
+  "d_end": 24.4,
+  "brake_len": 24.4,
+  "L_over_cm": 884.5,
+  "n": 3,
+  "spread_muzzle_x": 20.4
  },
  "refs": [
   {
@@ -43,8 +43,8 @@
     "brake_len": 32.9,
     "L_over_cm": 884.5
    },
-   "iou_loo_body": 0.928,
-   "iou_cons_body": 0.959
+   "iou_loo_body": 0.922,
+   "iou_cons_body": 0.983
   },
   {
    "key": "panther__37375_1",
@@ -60,8 +60,25 @@
     "brake_len": 24.4,
     "L_over_cm": 871.7
    },
-   "iou_loo_body": 0.928,
-   "iou_cons_body": 0.966
+   "iou_loo_body": 0.908,
+   "iou_cons_body": 0.944
+  },
+  {
+   "key": "panther__d7_pan_3",
+   "s_cm_per_px": 5.1269,
+   "L_anchor_est": 687,
+   "H_top_cm": 271.7,
+   "H_wide_cm": 271.7,
+   "gun": {
+    "muzzle_x": 548.6,
+    "axis_h": 235.8,
+    "d": 20.5,
+    "d_end": 25.6,
+    "brake_len": 5.1,
+    "L_over_cm": 892.1
+   },
+   "iou_loo_body": 0.906,
+   "iou_cons_body": 0.955
   }
  ]
 }

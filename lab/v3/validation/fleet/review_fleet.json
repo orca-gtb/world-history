@@ -20,19 +20,22 @@
    ]
   },
   "is2": {
-   "iou_vs_majority": 0.914,
+   "iou_vs_majority": 0.883,
    "iou_vs_refs": [
-    0.909,
-    0.816,
-    0.793
+    0.876,
+    0.865,
+    0.751,
+    0.881,
+    0.622,
+    0.798
    ],
-   "H_render_cm": 277,
-   "L_over_render_cm": 990,
+   "H_render_cm": 262,
+   "L_over_render_cm": 935,
    "H_src_cm": 273,
-   "H_err_pct": 1.5,
+   "H_err_pct": -4.0,
    "L_over_src_cm": 990,
    "bbox_48": [
-    47,
+    46,
     13
    ],
    "bbox_32": [
@@ -145,13 +148,14 @@
    ]
   },
   "panther": {
-   "iou_vs_majority": 0.929,
+   "iou_vs_majority": 0.947,
    "iou_vs_refs": [
-    0.93,
-    0.909
+    0.937,
+    0.9,
+    0.918
    ],
    "H_render_cm": 314,
-   "L_over_render_cm": 870,
+   "L_over_render_cm": 883,
    "H_src_cm": 299,
    "H_err_pct": 5.0,
    "L_over_src_cm": 866,
@@ -246,19 +250,20 @@
    ]
   },
   "stug3g": {
-   "iou_vs_majority": 0.909,
+   "iou_vs_majority": 0.904,
    "iou_vs_refs": [
-    0.864,
-    0.901,
-    0.769
+    0.85,
+    0.898,
+    0.776,
+    0.889
    ],
-   "H_render_cm": 217,
-   "L_over_render_cm": 669,
+   "H_render_cm": 208,
+   "L_over_render_cm": 649,
    "H_src_cm": 216,
-   "H_err_pct": 0.5,
+   "H_err_pct": -3.7,
    "L_over_src_cm": 681.0,
    "bbox_48": [
-    44,
+    45,
     15
    ],
    "bbox_32": [
@@ -323,6 +328,26 @@
     9
    ]
   },
+  "t34_85": {
+   "iou_vs_majority": 0.908,
+   "iou_vs_refs": [
+    0.908
+   ],
+   "H_render_cm": 248,
+   "L_over_render_cm": 810,
+   "H_src_cm": 272,
+   "H_err_pct": -8.8,
+   "L_over_src_cm": 815,
+   "L_hull_src_cm": 610,
+   "bbox_48": [
+    47,
+    15
+   ],
+   "bbox_32": [
+    30,
+    10
+   ]
+  },
   "tiger2": {
    "iou_vs_majority": 0.953,
    "iou_vs_refs": [
@@ -379,32 +404,32 @@
    "su152"
   ],
   [
-   0.857,
-   "stug3g",
-   "stug4"
-  ],
-  [
    0.855,
    "kv1s",
    "valentine"
   ],
   [
-   0.845,
-   "jagdpz4",
-   "stug3g"
-  ],
-  [
-   0.837,
+   0.85,
    "nashorn",
    "panther"
   ],
   [
-   0.825,
+   0.847,
+   "stug3g",
+   "stug4"
+  ],
+  [
+   0.846,
    "stug3g",
    "tiger2"
   ],
   [
-   0.822,
+   0.834,
+   "jagdpz4",
+   "stug3g"
+  ],
+  [
+   0.826,
    "is2",
    "isu152"
   ]

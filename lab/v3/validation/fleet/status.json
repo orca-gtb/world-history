@@ -1,6 +1,6 @@
 {
- "time": "2026-12-04 21:35 UTC",
- "overall": "WARN",
+ "time": "2026-12-07 00:36 UTC",
+ "overall": "FAIL",
  "thresholds": {
   "iou_pass": 0.85,
   "iou_warn": 0.8,
@@ -18,8 +18,8 @@
   {
    "scope": "repo",
    "check": "hanya file lab fleet yang berubah",
-   "level": "PASS",
-   "detail": "ok"
+   "level": "FAIL",
+   "detail": "lab/v3/tracks/render-track.tsx, lab/v4/scenes/war2d.tsx, lab/v4/scenes/phys2d.ts"
   },
   {
    "scope": "repo",
@@ -79,25 +79,25 @@
    "scope": "is2",
    "check": "IoU render vs mayoritas ref",
    "level": "PASS",
-   "detail": "0.914"
+   "detail": "0.883"
   },
   {
    "scope": "is2",
    "check": "cek silang antar ref (LOO)",
    "level": "PASS",
-   "detail": "0.850 (n=3)"
+   "detail": "0.852 (n=6)"
   },
   {
    "scope": "is2",
    "check": "tinggi vs sumber",
    "level": "PASS",
-   "detail": "277 vs 273 cm (+1.5%)"
+   "detail": "262 vs 273 cm (-4.0%)"
   },
   {
    "scope": "is2",
    "check": "panjang total (dgn laras) vs sumber",
-   "level": "PASS",
-   "detail": "990 vs 990 cm (+0.0%)"
+   "level": "WARN",
+   "detail": "935 vs 990 cm (-5.6%)"
   },
   {
    "scope": "is2",
@@ -295,13 +295,13 @@
    "scope": "panther",
    "check": "IoU render vs mayoritas ref",
    "level": "PASS",
-   "detail": "0.929"
+   "detail": "0.947"
   },
   {
    "scope": "panther",
    "check": "cek silang antar ref (LOO)",
    "level": "PASS",
-   "detail": "0.928 (n=2)"
+   "detail": "0.912 (n=3)"
   },
   {
    "scope": "panther",
@@ -313,7 +313,7 @@
    "scope": "panther",
    "check": "panjang total (dgn laras) vs sumber",
    "level": "PASS",
-   "detail": "870 vs 866 cm (+0.5%)"
+   "detail": "883 vs 866 cm (+2.0%)"
   },
   {
    "scope": "panther",
@@ -457,25 +457,25 @@
    "scope": "stug3g",
    "check": "IoU render vs mayoritas ref",
    "level": "PASS",
-   "detail": "0.909"
+   "detail": "0.904"
   },
   {
    "scope": "stug3g",
    "check": "cek silang antar ref (LOO)",
    "level": "PASS",
-   "detail": "0.808 (n=3)"
+   "detail": "0.861 (n=4)"
   },
   {
    "scope": "stug3g",
    "check": "tinggi vs sumber",
    "level": "PASS",
-   "detail": "217 vs 216 cm (+0.5%)"
+   "detail": "208 vs 216 cm (-3.7%)"
   },
   {
    "scope": "stug3g",
    "check": "panjang total (dgn laras) vs sumber",
    "level": "PASS",
-   "detail": "669 vs 681.0 cm (-1.8%)"
+   "detail": "649 vs 681.0 cm (-4.7%)"
   },
   {
    "scope": "stug3g",
@@ -584,6 +584,42 @@
    "check": "terbaca di 32 px",
    "level": "PASS",
    "detail": "31x9 px"
+  },
+  {
+   "scope": "t34_85",
+   "check": "urutan tahap (measure -> spec -> render)",
+   "level": "PASS",
+   "detail": "ok"
+  },
+  {
+   "scope": "t34_85",
+   "check": "IoU render vs mayoritas ref",
+   "level": "PASS",
+   "detail": "0.908"
+  },
+  {
+   "scope": "t34_85",
+   "check": "cek silang antar ref (LOO)",
+   "level": "WARN",
+   "detail": "hanya 1 ref: tidak ada cek independen"
+  },
+  {
+   "scope": "t34_85",
+   "check": "tinggi vs sumber",
+   "level": "WARN",
+   "detail": "248 vs 272 cm (-8.8%)"
+  },
+  {
+   "scope": "t34_85",
+   "check": "panjang total (dgn laras) vs sumber",
+   "level": "PASS",
+   "detail": "810 vs 815 cm (-0.6%)"
+  },
+  {
+   "scope": "t34_85",
+   "check": "terbaca di 32 px",
+   "level": "PASS",
+   "detail": "30x10 px"
   },
   {
    "scope": "tiger2",
