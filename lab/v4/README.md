@@ -35,6 +35,7 @@ Output ke `lab/v4/out/` dan `out/` (tidak di-commit).
 - Infanteri (`inf.tsx` SIDE_TINT): feldgrau · khaki Soviet · OD/M1941 US.
 - Lambang (`Insignia`): Soviet bintang merah tepi putih · US bintang putih dalam lingkaran (1944) · Inggris roundel (1940–42) atau bintang putih Sekutu (1944–45) · Jerman: Balkenkreuz inti hitam + sayap putih (opsi 2, dipilih Nanda 5 Des 2026). Lambang hanya di kendaraan; meriam tarik dan seragam infanteri tetap tanpa lambang (sesuai foto era perang).
 - Lambang hanya di kendaraan (BM-13: pintu kabin) dan helm Soviet. Meriam tarik default tanpa lambang (jarang berlambang di foto era perang); posisi bisa diisi lewat `Spec.mark`.
+- **Kendaraan semua adegan (7 Des 2026, koreksi Nanda):** `scenes/faction.tsx` — Soviet 4BO + bintang merah (sisi turret/kasemat; truk: pintu kabin); Jerman 1944 Dunkelgelb RAL 7028 + loreng Olivgrün/Rotbraun + Balkenkreuz (sisi lambung). Dipakai `FleetVehicle`, `SideVehicle` (T-34 terukur), pustaka `libDraw(id,"faction")`, truk `fx/real.tsx`. Bangkai: `b-burnt` sRGB.
 - Lembar referensi: `node lab/v4/artillery/render_arty.mjs` → `lab/v4/out/arty/faksi_warna_lambang.png`.
 
 ## Opsi penanda Jerman (5 Des 2026, untuk dipilih Nanda)

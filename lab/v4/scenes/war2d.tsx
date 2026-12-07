@@ -9,7 +9,8 @@ import { W, H, BAR } from "../fx/cine";
 import { hash } from "../../../src/ww2/v2/math";
 import { km, CITY, FORT, RIVERS, MARSH, F0, F8, resample, type LL, type XY } from "../map/isomap";
 import { KIT, SKIN_TONES } from "../infantry/man_draw";
-import { ManFigure, FleetVehicle, GunView, Plane, Vehicle, SideVehicle, libDraw, LIB_UPM } from "./utag";   // versi bertanda audit skala
+import { ManFigure, FleetVehicle, GunView, Plane, Vehicle, SideVehicle, libDraw, LIB_UPM } from "./utag";
+import { LibPainted } from "./faction";   // versi bertanda audit skala
 import { solve, staticPose } from "../infantry/man";
 import { muzzle, gunState, barrelPt } from "../artillery/gun";
 import { BY_ID } from "../artillery/specs";
@@ -326,7 +327,7 @@ export function trflash(t: number, Bscene: (u: number) => { body: React.ReactNod
 // Shot B 5,2–8,0: Moskow 17 Jul 1944, kolom tawanan (tanpa helm, tanpa senjata, tanpa wajah) + pengawal + truk penyiram.
 // 8,0–9,2 radio pecah/statis (R-01) → 9,2 peta bersih + judul I. THE LIE.
 const B14_SU = { body: "#4c5236", side: "#56603e", gear: "#24261a", tyre: "#17180f", hi: "#7d8656", link: "#2d2f20" };
-const lib = (id: string, col: string, dist: number) => { const v = VEHICLES.find((q) => q.id === id)!; setWheelDist(dist); const n = <g data-u={"lib:" + id} data-upm={LIB_UPM[id]}>{v.draw(col)}</g>; setWheelDist(0); return n; };
+const lib = (id: string, col: string, dist: number) => { const v = VEHICLES.find((q) => q.id === id)!; setWheelDist(dist); const n = <g data-u={"lib:" + id} data-upm={LIB_UPM[id]}>{col === "faction" ? <LibPainted id={id} draw={v.draw} /> : v.draw(col)}</g>; setWheelDist(0); return n; };
 const boom = (x: number, y: number, a: number, k: number, key: string, tw: number) => {   // ledakan 2D: kilat bintang (2 frame) + gumpal api → asap hitam on twos
   if (a < 0 || a > 2.6) return null; const ph = Math.floor(tw * 12) % 2;
   return <g key={key}>
@@ -428,7 +429,7 @@ export function b14(t: number) {
       if (ri === 2) [0, 1].forEach((e) => { const x = 1180 - e * 560 - 46 * u * 1.9, g = GAITS.walk, wc = wclass("mosin"), uu = u * 0.9 + e * 0.5, b = solve(gaitPose(g, uu, wc), "mosin", gaitLift(g, uu, wc, "mosin"));
         nodes.push(<g key={"esc" + e} transform={`translate(${F(x)},${F(584 - b.lift * 0.56)}) scale(-0.56,0.56)`} filter="url(#ink2d)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[e + 1])} wounds={[]} t={t} /></g>); }); });
     const tx = W + 260 - 70 * Math.max(0, u - 0.6), wetX = tx + 120;
-    const truck = <g key="trk" transform={`translate(${F(tx)},572) scale(-0.9,0.9)`} filter="url(#ink2d)">{lib("zis5_truck", "#4c5040", 70 * Math.max(0, u - 0.6) / 0.9)}<rect x={-128} y={-82} width={140} height={48} rx={24} fill="#4c5040" /></g>;
+    const truck = <g key="trk" transform={`translate(${F(tx)},572) scale(-0.9,0.9)`} filter="url(#ink2d)">{lib("zis5_truck", "faction", 70 * Math.max(0, u - 0.6) / 0.9)}<rect x={-128} y={-82} width={140} height={48} rx={24} fill="#4c5040" /></g>;
     return { body: <g>
       <rect width={W} height={H} fill="#b8b6ae" /><rect y={260} width={W} height={150} fill="#c9c6bb" />
       {blocks(400, 0.15, "#8f8c84", "#7c7972", 1, 200)}{blocks(456, 0.35, "#6c6a63", "#55534d", 5, 260)}

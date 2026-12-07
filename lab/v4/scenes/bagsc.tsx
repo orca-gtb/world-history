@@ -18,7 +18,8 @@ import { Smoke, muzzle, gunState } from "../artillery/gun";
 import { BY_ID } from "../artillery/specs";
 import { Pine, Birch } from "../infantry/biome";
 import { KIT, SKIN_TONES } from "../infantry/man_draw";
-import { ManFigure, FleetVehicle, GunView, Plane, Vehicle, SideVehicle, libDraw, LIB_UPM } from "./utag";   // versi bertanda audit skala
+import { ManFigure, FleetVehicle, GunView, Plane, Vehicle, SideVehicle, libDraw, LIB_UPM } from "./utag";
+import { LibPainted } from "./faction";   // versi bertanda audit skala
 import { solve, staticPose, P0, GAITS, gaitPose, gaitLift, wclass } from "../infantry/man";
 import { PLANES } from "../aircraft/specs";
 import { hash } from "../../../src/ww2/v2/math";
@@ -36,7 +37,7 @@ const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
 // Unit hasil riset: StuG III G & Sd.Kfz. 251 = fleet lab v3 terukur (cm, depan ke kanan; StuG IoU 0,909, tinggi 217/216 cm);
 // SU-76M = pustaka src/ww2/vehicles.tsx (±2 cm/satuan). T-34-85 BELUM ada di pustaka riset → siluet sc09 masih buatan sendiri.
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
-const LibVeh = ({ id, dist = 0 }: { id: string; dist?: number }) => { setWheelDist(dist * LIB_UPM[id]); const n = <g transform="scale(0.01)">{libDraw(id, "#3e4030")}</g>; setWheelDist(0); return n; };   // skala pustaka terukur (calib.json), dulu dianggap 50 sat/m → SU-76M 45 % kebesaran
+const LibVeh = ({ id, dist = 0 }: { id: string; dist?: number }) => { setWheelDist(dist * LIB_UPM[id]); const n = <g transform="scale(0.01)">{libDraw(id, "faction")}</g>; setWheelDist(0); return n; };   // skala pustaka terukur (calib.json), dulu dianggap 50 sat/m → SU-76M 45 % kebesaran
 
 export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10" | "p2d" | "wra" | "b11" | "b12" | "b13" | "b13b" | "b14" | "trzoom" | "trzoomv" | "trflash" | "trench" | "art2d" | "tb2d";
 const DUR: Record<string, number> = { b12: 12, b13: 12, b13b: 8, b14: 12, trzoom: 6, trzoomv: 6, trflash: 6 };
@@ -612,7 +613,7 @@ function sc02(t: number) {
     const struts: React.ReactNode[] = [];
     for (const u of [-2.6, 0, 2.6]) { const [p1x, p1y] = Q(x0 + u, 1.8, z0 + 0.05), [p2x, p2y] = Q(x0 + u, 0, z0 + 2); struts.push(<line key={u} x1={F(p1x)} y1={F(p1y)} x2={F(p2x)} y2={F(p2y)} stroke="#6e5a38" strokeWidth={F(Math.max(1, 0.1 * kz))} />); }
     const battens = back ? [0.5, 1.4].map((h) => { const [a1x, a1y] = Q(x0 - BW / 2 + 0.3, h, z0 + 0.06), [a2x, a2y] = Q(x0 + BW / 2 - 0.6, h, z0 + 0.06); return <line key={h} x1={F(a1x)} y1={F(a1y)} x2={F(a2x)} y2={F(a2y)} stroke="#6e5a38" strokeWidth={F(Math.max(1, 0.07 * kz))} />; }) : null;
-    const board = <g transform={`matrix(${F(ax)},${F(ay)},0,${F(up / LIB_UPM.t34_76)},${F(cx0)},${F(cy0)})`} filter={back ? "url(#b-ply)" : undefined}>{v.draw(back ? "#b39468" : "#3d4430")}</g>;
+    const board = <g transform={`matrix(${F(ax)},${F(ay)},0,${F(up / LIB_UPM.t34_76)},${F(cx0)},${F(cy0)})`} filter={back ? "url(#b-ply)" : undefined}>{back ? v.draw("#b39468") : <LibPainted id="t34_76" draw={v.draw} />}</g>;
     items.push({ z: rz, n: <g key={"d" + i}>
       <ellipse cx={F(cx0)} cy={F(cy0)} rx={F(Math.abs(rx2 - lx) / 2 + 4)} ry={F(2 + 0.2 * kz)} fill="#2a2416" opacity={0.2} filter="url(#b-soft)" />
       {back ? <>{board}{battens}{struts}</> : <>{struts}{board}</>}
@@ -720,7 +721,7 @@ export function frameSVG(t: number) {
       <linearGradient id="b-trench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1e1711" /><stop offset="1" stopColor="#0e0a07" /></linearGradient>
       <radialGradient id="b-lamp"><stop offset="0" stopColor="#ffc46a" stopOpacity={0.75} /><stop offset="0.35" stopColor="#d47a2a" stopOpacity={0.3} /><stop offset="1" stopColor="#d47a2a" stopOpacity={0} /></radialGradient>
       <filter id="b-airhaze"><feColorMatrix type="matrix" values="0.72 0 0 0 0.16  0 0.72 0 0 0.16  0 0 0.72 0 0.16  0 0 0 1 0" /></filter>
-      <filter id="b-burnt"><feColorMatrix type="matrix" values="0.35 0 0 0 0.03  0 0.33 0 0 0.03  0 0 0.3 0 0.02  0 0 0 1 0" /></filter>
+      <filter id="b-burnt" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0.174 0.106 0.02 0 0.04  0.054 0.226 0.02 0 0.025  0.054 0.106 0.14 0 0.015  0 0 0 1 0" /></filter>{/* bangkai terbakar: cat faksi tetap terbaca samar, jelaga 70 %, sRGB (linearRGB bikin terlalu terang, 7 Des 2026) */}
       <filter id="b-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={6} /></filter>
       <filter id="b-fgblur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation={3.5} /></filter>
       <radialGradient id="b-flash"><stop offset="0" stopColor="#ffe9a8" stopOpacity={1} /><stop offset="0.3" stopColor="#ffa040" stopOpacity={0.7} /><stop offset="1" stopColor="#ff6a1a" stopOpacity={0} /></radialGradient>

@@ -25,7 +25,7 @@ const Disc: React.FC<{ c: Circle; deg: number; kind: "road" | "drive" | "idler";
 };
 
 /** Digambar dalam frame cm (tanah y=0, depan +x). Pemanggil menskalakan dengan transform. */
-export const SideBody: React.FC<{ g: SideGeo; pose: SidePose; tone?: Tone; links?: boolean; flash?: boolean }> = ({ g, pose, tone = DEFAULT_TONE, links = true, flash = false }) => {
+export const SideBody: React.FC<{ g: SideGeo; pose: SidePose; tone?: Tone; links?: boolean; flash?: boolean; mark?: React.ReactNode }> = ({ g, pose, tone = DEFAULT_TONE, links = true, flash = false, mark }) => {
   const P = (p: Pt[]) => svgPath(p);
   return (
     <g>
@@ -45,6 +45,7 @@ export const SideBody: React.FC<{ g: SideGeo; pose: SidePose; tone?: Tone; links
       {g.collar.length > 0 && <path d={P(g.collar)} fill={tone.gear} />}
       <path d={P(g.turret)} fill={tone.side} />
       <path d={svgPath([g.turret[1], g.turret[2]], false)} stroke={tone.hi} strokeWidth={1.2} opacity={0.6} fill="none" />
+      {mark}
       {g.roofParts.map((p, i) => <path key={i} d={P(p)} fill={tone.side} />)}
       {g.mantletDome.length > 0 && <path d={P(g.barrel)} fill={tone.body} />}
       {g.mantletDome.length > 0 && <g><path d={P(g.mantletDome)} fill={tone.side} />
@@ -61,8 +62,8 @@ export const SideBody: React.FC<{ g: SideGeo; pose: SidePose; tone?: Tone; links
 };
 
 /** Penempatan di layar: ground point (x,y) px, skala px per cm, flip = hadap kiri. */
-export const SideVehicle: React.FC<{ g: SideGeo; pose: SidePose; x: number; y: number; px: number; flip?: boolean; tone?: Tone; links?: boolean; flash?: boolean }> = (p) => (
+export const SideVehicle: React.FC<{ g: SideGeo; pose: SidePose; x: number; y: number; px: number; flip?: boolean; tone?: Tone; links?: boolean; flash?: boolean; mark?: React.ReactNode }> = (p) => (
   <g transform={`translate(${F(p.x)},${F(p.y)}) scale(${F(p.px * (p.flip ? -1 : 1))},${F(p.px)})`}>
-    <SideBody g={p.g} pose={p.pose} tone={p.tone} links={p.links} flash={p.flash} />
+    <SideBody g={p.g} pose={p.pose} tone={p.tone} links={p.links} flash={p.flash} mark={p.mark} />
   </g>
 );

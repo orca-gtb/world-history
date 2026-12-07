@@ -4,6 +4,7 @@
 // kendaraan berbayang (cahaya matahari dari kanan atas), bayangan jatuh, kotoran/lumpur, tekstur cat (grain lukisan).
 // Koordinat: dunia m. Kamera {cx, cy = tinggi mata (m), S = px/m pada z=1, hz = y cakrawala (px)}. Titik (x,y,z): sx = W/2+(x-cx)S/z, sy = hz-(y-cy)S/z.
 import React from "react";
+import { PAINT, Mark } from "../scenes/faction";
 import { hash, mixHex } from "../../../src/ww2/v2/math";
 import { W, H } from "./cine";
 import { AAUnit, AAKind } from "./aa";
@@ -142,7 +143,8 @@ export function Vehicle({ v, t, uid }: { v: V; t: number; uid: string }) {
   const wheel = (x: number, y: number, r: number, key: string, hub = "#4c4a40") => <g key={key} transform={`translate(${x},${-y}) rotate(${F(((v.wheel ?? 0) / r) * 57.3 % 360)})`}>
     <circle r={r} fill="#1b1b17" /><circle r={r * 0.62} fill={burnt(hub)} /><circle r={r * 0.62} fill="url(#rl-vsh)" />{[0, 1, 2, 3, 4].map((q) => <circle key={q} cx={F(Math.cos(q * 1.2566) * r * 0.4)} cy={F(Math.sin(q * 1.2566) * r * 0.4)} r={r * 0.06} fill="#22221c" />)}<circle r={r * 0.18} fill="#2a2a24" /></g>;
   if (v.kind === "opel" || v.kind === "zis5") {
-    const ger = v.kind === "opel", body = burnt(ger ? "#5e6047" : "#4f5a34"), tarp = burnt(ger ? "#8a8466" : "#6f7350"), dk = burnt(ger ? "#45473a" : "#3b4428");
+    // 7 Des 2026: cat faksi (README 5 Des): Opel Blitz = Dunkelgelb 1944, ZiS-5 = 4BO; lambang di pintu kabin
+    const ger = v.kind === "opel", body = burnt(ger ? PAINT.de.fill : PAINT.su.fill), tarp = burnt(ger ? "#8a8466" : "#6f7350"), dk = burnt(ger ? mixHex(PAINT.de.fill, PAINT.de.dark, 0.35) : PAINT.su.dark);
     const bed = "M-3.0,-1.05 L-3.0,-1.7 L0.35,-1.7 L0.35,-1.05 Z", tp = "M-3.05,-1.68 L-3.05,-2.55 Q-1.35,-2.9 0.4,-2.55 L0.4,-1.68 Z";
     const cab = ger ? "M0.5,-1.0 L0.5,-2.2 L1.55,-2.24 L1.82,-1.58 L2.75,-1.5 Q2.98,-1.45 3.0,-1.15 L3.0,-1.0 Z" : "M0.5,-1.0 L0.5,-2.15 L1.45,-2.2 L1.6,-1.6 L2.85,-1.42 Q3.05,-1.3 3.05,-1.0 Z";
     o.push(<rect key="ch" x={-3.0} y={-1.08} width={6.0} height={0.3} fill="#1f1f1a" />);
@@ -150,6 +152,7 @@ export function Vehicle({ v, t, uid }: { v: V; t: number; uid: string }) {
     [-2.3, -1.4, -0.5].forEach((q, j) => o.push(<path key={"bow" + j} d={`M${q},-1.7 L${q},-2.68`} stroke={mixHex(tarp, "#000", 0.3)} strokeWidth={0.04} opacity={0.7} />));
     o.push(<path key="tie" d="M-3.0,-1.95 L0.35,-1.95" stroke={mixHex(tarp, "#000", 0.25)} strokeWidth={0.03} strokeDasharray="0.12 0.18" />);
     o.push(<path key="cab" d={cab} fill={dk} stroke="#1c1c17" strokeWidth={0.03} />, sh(cab, "cs"), wr(cab, "cw"));
+    if (!dead) o.push(<g key="mk"><Mark side={ger ? "de" : "su"} cx={1.05} cy={-1.3} r={0.2} /></g>);
     if (!dead) o.push(<path key="win" d={ger ? "M0.68,-1.62 L0.68,-2.06 L1.42,-2.09 L1.6,-1.62 Z" : "M0.68,-1.66 L0.68,-2.02 L1.33,-2.05 L1.45,-1.66 Z"} fill="#5d6a6c" />, <path key="wg" d="M0.75,-1.7 L1.0,-2.02 L1.1,-2.02 L0.85,-1.7 Z" fill="#dfe8e6" opacity={0.5} />);
     o.push(<path key="fend" d="M1.65,-0.78 A0.66,0.66 0 0 1 2.95,-0.78 L3.0,-1.02 L1.6,-1.02 Z" fill={dk} />, <rect key="grill" x={2.88} y={-1.42} width={0.12} height={0.4} fill="#26261f" />, <circle key="lamp" cx={2.86} cy={-1.5} r={0.1} fill={dead ? "#222" : "#c9c4a8"} />);
     o.push(<rect key="mud" x={-3.05} y={-1.1} width={6.1} height={0.45} fill="url(#rl-mud)" />);
@@ -157,7 +160,7 @@ export function Vehicle({ v, t, uid }: { v: V; t: number; uid: string }) {
     o.push(<path key="rim" d={tp} fill="none" stroke="url(#rl-rim)" strokeWidth={0.06} />);
     return <g transform={`rotate(${dead ? 4 : 0})`}>{o}</g>; }
   if (v.kind === "t34") {   // T-34/76 model 1943 (panjang lambung 5,92 m, tinggi 2,4 m)
-    const col = burnt("#4c5531"), dk = burnt("#3a4126");
+    const col = burnt(PAINT.su.fill), dk = burnt(PAINT.su.dark);
     const hull = "M-2.96,-0.62 L-2.96,-1.2 L-2.6,-1.55 L1.75,-1.55 L2.96,-0.95 L2.9,-0.62 Z";
     const tur = "M-1.25,-1.55 L-1.15,-2.15 L-0.9,-2.42 L0.9,-2.42 L1.35,-2.1 L1.45,-1.55 Z";
     o.push(<path key="tr" d="M-3.05,-0.12 Q-3.15,-0.62 -2.75,-0.85 L2.7,-0.85 Q3.15,-0.62 3.0,-0.12 Q2.85,0 2.6,0 L-2.7,0 Q-2.95,0 -3.05,-0.12 Z" fill="#26251f" />);
@@ -169,6 +172,7 @@ export function Vehicle({ v, t, uid }: { v: V; t: number; uid: string }) {
     o.push(<path key="tur" d={tur} fill={col} stroke="#1d1f16" strokeWidth={0.03} />, sh(tur, "us"), wr(tur, "uw"));
     o.push(<path key="gun" d="M1.4,-2.0 L4.35,-1.96 L4.35,-1.86 L1.4,-1.84 Z" fill={dk} />, <rect key="mant" x={1.3} y={-2.1} width={0.35} height={0.35} rx={0.08} fill={dk} />);
     o.push(<circle key="hatch" cx={-0.3} cy={-2.45} r={0.32} fill={dk} />, <rect key="tank1" x={-2.7} y={-1.42} width={0.6} height={0.28} rx={0.13} fill={dk} />);
+    if (!dead) o.push(<g key="mk"><Mark side="su" cx={0.15} cy={-1.22} r={0.2} /></g>);
     if (!dead) o.push(<text key="no" x={-0.55} y={-1.85} fontSize={0.32} fill="#d9d6c6" fontFamily="DejaVu Sans" opacity={0.85}>{"214"}</text>);
     o.push(<path key="rim" d={tur} fill="none" stroke="url(#rl-rim)" strokeWidth={0.06} />, <rect key="mud" x={-3.1} y={-0.9} width={6.2} height={0.9} fill="url(#rl-mud)" opacity={0.7} />);
     return <g transform={`rotate(${dead ? -3 : 0})`}>{o}</g>; }
