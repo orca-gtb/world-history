@@ -53,7 +53,7 @@ E = {
  35: [("mb_twoblows", 0, None, {})],
  36: [("mb_reserve", 0, None, {})],
  37: [("mb_model", 0, None, {})],
- 38: [("mb_partisans", 0, K(38, "some had set"), {}), ("b11", 1.0, K(38, "One detachment") - K(38, "some had set"), {}), ("mb_partisans", "cont", None, {})],
+ 38: [("mb_partisans", 0, K(38, "some had set"), {}), ("b11", 4.0, K(38, "One detachment") - K(38, "some had set"), {}), ("mb_partisans", "cont", None, {})],
 }
 ORDER = list(range(1, 12)) + [35] + list(range(12, 22)) + [36, 22, 37] + list(range(23, 28)) + [38] + list(range(28, 35))
 L[34] = 20.0
