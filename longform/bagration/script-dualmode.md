@@ -2,6 +2,8 @@
 
 Sumber VO: `script.md` (draf 1, narator British RP, 00:00–20:17), teks VO tidak diubah. File ini menambahkan per beat: penanda MODE, layer 2D, transisi, dan cue suara. Spec: arahan Dio "Hybrid 2D Cinematic System" (7 Des 2026) + `STYLE-2D.md`.
 
+Lapisan suara mikro + dialog (arahan Dio 7 Des, sudah dikoreksi faktanya): `SOUND-DESIGN.md`. Status: prompt saja, belum di-generate.
+
 Catatan jujur terhadap arahan Dio:
 - Pembagian waktu babak di naskah (03:05 / 07:42 / 11:50 / 16:12 / 20:17) dipakai, bukan 03/08/13/17/20 dari arahan; isi babak sama.
 - Babak 1 dibuka MODE B dengan rel meledak (Rail War 19–22 Jun, bersumber), bukan prajurit di parit; parit muncul di 3.2 (SC-04b).
@@ -28,6 +30,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: detak jam, angin, ledakan teredam jauh ×3 (bass, tanpa musik).
+- SFX MIKRO: rel malam `b11`: detak jam, angin, ledakan teredam ×3 (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: hitam → SC-01 rel kereta di hutan malam, ledakan jauh di balik pepohonan (backlight oranye, siluet pinus). Teks layar detik 0: **22 JUNE 1944**.
 - SFX: detak jam, angin, ledakan teredam jauh ×3 (bass, tanpa musik).
 - VO | On the twenty-second of June, 1944, the German army in Belarus had spent three nights listening to its own railways explode.
@@ -65,6 +69,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: desa terbakar `b13b`: angin, kayu berderak, sunyi (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: SC-01c desa Belarus yang terbakar, digambar diam (still, tanpa animasi api), lalu potong ke cerobong batu yang tersisa. Tanpa korban digambarkan.
 - VO | For the people of Belarus, this was not a line on a map. Minsk had been under German occupation since the end of June 1941.
 - VO | In three years, the occupiers and their auxiliaries had burned hundreds of villages in anti-partisan operations, some of them with their inhabitants inside. At Khatyn, in March 1943, one hundred and forty-nine people were killed in a single day.
@@ -76,6 +82,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: tank papan `tb2d`: angin padang, SFX-42 jaring, SFX-41 palu (shot balik) · baterai `art2d`: SFX-18 telepon → SFX-10 roda elevasi → SFX-11/12/13/14 isi sungsang → SFX-17 peluit → SFX-15 tembak+recoil → SFX-16 selongsong ke lumpur · kota terbakar: api, runtuhan · Bobruisk: SFX-20 rantai, SFX-22 turret, SFX-23 tembakan, logam terbakar · parade: langkah ribuan kaki di batu, kerumunan, truk penyiram (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: R-04 (kru Pz IV, intercom), S-00, S-04, S-05/S-01 (narator masuk 3 dtk setelah salvo pertama) (DRAMATISASI)
 - VIS: montase 2 dtk per kartu: tank kayu di padang (SC-02), meriam berjajar (SC-04), kota terbakar (SC-05), jalan penuh kendaraan hancur (SC-07), barisan tawanan di Moskow (SC-10, siluet, tanpa wajah).
 - VO | This film follows that collapse in five steps. The deception that hid an army. The barrage that opened the line. The fortress cities that became traps. The pockets at Bobruisk and Minsk. And the day Moscow made fifty-seven thousand prisoners march through its streets.
 - CUE **R-01** (flash-forward, radio Jerman, 4 dtk) masuk tepat setelah kalimat "...march through its streets.", di atas musik; narasi berhenti.
@@ -114,6 +122,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: tank papan `tb2d`: angin padang, SFX-42 jaring, SFX-41 palu (shot balik) (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: SC-02 padang Ukraina siang: deretan tank tiruan dari kayu dan kanvas, regu kamuflase menarik jaring. Kamera melintas rendah → ternyata tank-nya rata seperti papan (reveal dengan paralaks).
 - VO | So the Soviets let the Germans see what they expected to see. Four tank armies were left in the south, in plain view.
 - VO | In other sectors, dummy tanks and guns were set out by the hundred, and radio operators sent messages for headquarters that did not exist.
@@ -137,6 +147,8 @@ Catatan jujur terhadap arahan Dio:
   B: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Transisi: Blueprint-to-Reality Zoom (zoom ke simbol kota/divisi, garis skema terisi hitam + lumpur, cross-dissolve 12 frame)
 - CUE TIMING: SFX: mesin ketik berhenti, kursi bergeser, jam berdetak.
+- SFX MIKRO: ruang intel: jam dinding, kertas, telepon (SFX-18) · rel malam `b11`: detak jam, angin, ledakan teredam ×3 (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: SC-03 ruang intel Jerman (lampu tunggal, asap rokok, peta dengan pin). Tangan memindah pin kembali ke selatan.
 - VO | German intelligence did see movement in Belarus. Some officers warned that an attack was coming in the centre.
 - VO | But the overall picture still pointed south, and the reserves stayed where they were.
@@ -154,6 +166,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: rawa SU-76M: air rawa, SFX-20 ringan, katak (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: S-03 (DRAMATISASI)
 - VIS: SC-06 rawa Pripyat pagi berkabut: zeni meletakkan balok kayu melintang (corduroy road), prajurit berjalan dengan bantalan kayu di kaki. Kamera setinggi lutut, air bergoyang di FG.
 - VO | One more surprise was hidden further south, in the wetlands on the approaches to Bobruisk.
 - VO | Much of this ground looked useless for an attack. The Soviet 65th Army, under General Pavel Batov, planned to come through it anyway.
@@ -191,6 +205,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: CUE **S-01** ("Ogon!", 2 dtk) di awal beat → tembakan pertama → gempuran berlapis (low-end 30–60 Hz, ducking narasi −4 dB).
+- SFX MIKRO: baterai `art2d`: SFX-18 telepon → SFX-10 roda elevasi → SFX-11/12/13/14 isi sungsang → SFX-17 peluit → SFX-15 tembak+recoil → SFX-16 selongsong ke lumpur · parit `trench`: tanah runtuh, debu, dengung telinga, gempuran jauh (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: S-00, S-04, S-05/S-01 (narator masuk 3 dtk setelah salvo pertama) (DRAMATISASI)
 - VIS: SC-04 lini meriam saat fajar: satu kru howitzer di FG (siluet), di belakangnya puluhan laras berjajar sampai cakrawala. Muzzle flash bergelombang kiri→kanan. Shake kamera (lihat blueprint §2.4).
 - SFX: CUE **S-01** ("Ogon!", 2 dtk) di awal beat → tembakan pertama → gempuran berlapis (low-end 30–60 Hz, ducking narasi −4 dB).
 - VO | In the breakthrough sectors, the guns stood almost wheel to wheel. Densities of around two hundred guns and mortars per kilometre of front are cited for this offensive. That is one barrel every few metres.
@@ -204,6 +220,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: langit: SFX-30 mesin Il-2, SFX-31 roket (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: SC-04c dari ketinggian rendah di belakang Il-2 (aset lab `konvoi_il2`, kamera udara): asap gempuran di bawah, matahari pagi menembus debu (god rays).
 - VO | Above the guns, the Soviet air armies went to work. Over Belarus, the Luftwaffe was hopelessly outnumbered. Many of its fighters had already been pulled back to defend Germany against Allied bombing.
 - SRC: superioritas udara Soviet, Luftwaffe ditarik ke Reich (Part 1/IWM, V/I).
@@ -273,6 +291,8 @@ Catatan jujur terhadap arahan Dio:
   B: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Transisi: Blueprint-to-Reality Zoom (zoom ke simbol kota/divisi, garis skema terisi hitam + lumpur, cross-dissolve 12 frame)
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: rawa: air, langkah di lumpur · Bobruisk: SFX-20 rantai, SFX-22 turret, SFX-23 tembakan, logam terbakar (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: R-04 (kru Pz IV, intercom), S-03 (DRAMATISASI)
 - VIS: SC-06b pagi 24 Jun: infanteri dan tank ringan muncul dari kabut rawa di atas jalan balok (POV rendah, kabut MG tebal).
 - VO | So far, the Germans had lost cities. In the next ten days, they would lose whole armies.
 - CUE **S-03** (bisikan Soviet di rawa, 2 dtk) di awal beat, di atas kabut, sebelum narasi.
@@ -300,6 +320,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: Il-2 strafing: SFX-34 Bf 109, SFX-30 mesin Il-2, SFX-31 RS-82, SFX-32 kanon 23 mm · kolom T-34: SFX-20 berat, SFX-21 pegas Christie, SFX-22 turret (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: R-06 → R-05 (narator masuk setelah R-05), S-02 (DRAMATISASI)
 - VIS: SC-08 jalan hutan menuju Berezina: kolom Jerman bergerak, satu StuG di depan. Langit: Il-2 menukik rendah (aset lab `konvoi_il2`). Malam berikutnya: kolom bergerak tanpa lampu.
 - VO | Further north, what remained of the German Fourth Army was trying to get back across the Berezina.
 - VO | The roads ran through forest and swamp. By day they belonged to the Soviet air force. Il-2 ground-attack aircraft came in low over the columns, and the Germans moved at night whenever they could.
@@ -314,6 +336,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: Berezina: air, jembatan kayu berderit, tembakan jauh (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: SC-08b tepi Berezina saat senja, jembatan kayu darurat penuh kendaraan; overlay sangat tipis (5%) sketsa salju dan kereta kuda tahun 1812 di permukaan air, lalu hilang.
 - VO | The Berezina had seen this before. In November 1812, the remnants of Napoleon's Grande Armée had crossed it near Borisov, in one of the most desperate retreats in military history.
 - VO | Now another invading army was trying to get across the same river, under the codename of a general who had fought Napoleon.
@@ -336,6 +360,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: hutan sunyi: angin, burung jauh, kain berkibar (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: SC-09b hutan timur Minsk, kabut pagi: senapan ditumpuk, bendera putih kecil di dahan (tanpa wajah, tanpa simbol).
 - VO | The men in the pocket east of Minsk tried for days to break through, in groups heading north-west and west. By the eighth of July, the general commanding them had been captured, and organised resistance was over. Some forty thousand had been killed. Most of the rest were taken prisoner.
 - VO | Of the three German armies that had held the balcony at the start of the offensive, two had now been almost wiped out, and the third had been driven back in pieces.
@@ -360,6 +386,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: langkah kaki ribuan (ritme acak), sesekali satu teriakan jauh dari kerumunan (tidak diterjemahkan), lalu sunyi.
+- SFX MIKRO: parade: langkah ribuan kaki di batu, kerumunan, truk penyiram · jalan dicuci: semprotan air, sikat (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: SC-10 Moskow, 17 Jul 1944: jalan lebar, barisan tawanan dari kejauhan (tanpa wajah, tanpa simbol), kerumunan di trotoar dalam siluet. Musik berhenti; hanya langkah kaki.
 - VO | There was one more act to come, and it was staged far from the battlefield.
 - VO | On the seventeenth of July 1944, Moscow staged something new.
@@ -375,6 +403,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: sunyi kota, angin (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: SC-10c fotografer dan kamera newsreel di trotoar (siluet), lensa mengikuti barisan.
 - VO | The parade had an audience beyond Moscow. Newsreel cameras filmed it, and the pictures went abroad. The point was that nobody, friend or enemy, could doubt how many prisoners the Red Army had taken.
 - SRC: tujuan propaganda + newsreel (Parade of the Vanquished Wikipedia, V/I).
@@ -419,6 +449,8 @@ Catatan jujur terhadap arahan Dio:
 - LAYER: L1 latar depan kabur (rumput/kawat, 1,9×) · L2 bidang aksi unit riset (1,0×) · L3 asap hitam gumpal + api on twos (0,55×) · L4 cakrawala hutan + langit membara (0,1–0,25×)
 - Masuk dari MODE A: Blueprint-to-Reality Zoom
 - CUE TIMING: SFX: (lihat cue-sheet.md)
+- SFX MIKRO: rel malam `b11`: detak jam, angin, ledakan teredam ×3 · jalan dicuci: semprotan air, sikat (detail & prompt: `SOUND-DESIGN.md` §2/§4)
+- DIALOG: – (DRAMATISASI)
 - VIS: split screen pantai Normandia (kiri, biru dingin) dan jalan Belarus (kanan, kuning debu) → keduanya menyatu jadi satu peta Eropa dengan dua tekanan.
 - VO | Bagration is often compared with D-Day, which came just over two weeks earlier.
 - VO | The comparison is tempting, but the two fronts depended on each other. Germany could not send the same reserves to Normandy and to Belarus. Pressure in the east helped the landings in the west, and the landings helped the east in turn.

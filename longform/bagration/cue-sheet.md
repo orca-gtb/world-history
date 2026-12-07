@@ -16,6 +16,8 @@ Waktu = perkiraan dari `script.md` (130 kata/menit). Re-time setelah VO asli ada
 | R-03 | 13:42 | 4.2 jalan ke Berezina | DE radio (komandan StuG) | „Panzer, zehn Uhr! Achthundert! … Feuer! … Da kommen noch mehr!“ | "Tanks, ten o'clock! Eight hundred! ... Fire! ... More of them coming!" | "Tank, arah jam sepuluh! Delapan ratus! ... Tembak! ... Masih ada lagi!" | 6 dtk | diam | mesin StuG, tembakan 75 mm saat "Feuer" |
 | S-02 | 14:00 | 4.2 kontras skala | RU teriak | «Вперёд, на Минск! За Родину!» (Vperyod, na Minsk! Za Rodinu!) | "Forward, to Minsk! For the Motherland!" | "Maju, ke Minsk! Demi Tanah Air!" | 3 dtk | diam | gemuruh rantai T-34 |
 
+Cue tambahan S-04, S-05, R-04, R-05, R-06 + SFX mikro: lihat `SOUND-DESIGN.md` §3 (arahan Dio 7 Des, sudah dikoreksi).
+
 Perubahan dari brief Dio (alasan di `FACTCHECK.md` #15):
 - „HQ, melde Zusammenbruch der Linien!“ → kalimat radio korps yang wajar (pos komando + lokasi + situasi + permintaan).
 - Callsign "Vnukovo" dibuang (nama bandara Moskow). Tidak ada callsign Soviet, cukup perintah baterai.

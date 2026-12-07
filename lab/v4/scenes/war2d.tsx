@@ -10,6 +10,10 @@ import { hash } from "../../../src/ww2/v2/math";
 import { km, CITY, FORT, RIVERS, MARSH, F0, F8, resample, type LL, type XY } from "../map/isomap";
 import { ManFigure, KIT, SKIN_TONES } from "../infantry/man_draw";
 import { solve, staticPose } from "../infantry/man";
+import { GunView, muzzle, gunState, barrelPt } from "../artillery/gun";
+import { BY_ID } from "../artillery/specs";
+import { P0, GAITS, gaitPose, wclass } from "../infantry/man";
+import { VEHICLES, setWheelDist } from "../../../src/ww2/vehicles";
 
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number) => Math.max(0, Math.min(1, x));
@@ -44,6 +48,7 @@ export function War2dDefs() {
     <pattern id="a-marsh" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M2,6 L9,6 M11,3 L16,3" stroke={A.slate2} strokeWidth={1} /></pattern>
     <pattern id="a-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke={A.slate} strokeWidth={1.3} opacity={0.5} /></pattern>
     <radialGradient id="a-lamp" cx="0.42" cy="0.28" r="0.85"><stop offset="0" stopColor="#ffe2a8" stopOpacity={0.2} /><stop offset="0.5" stopColor="#000" stopOpacity={0.08} /><stop offset="1" stopColor="#000" stopOpacity={0.62} /></radialGradient>
+    <filter id="a-silF"><feFlood floodColor="#3b2b26" /><feComposite in2="SourceAlpha" operator="in" /></filter><filter id="a-silM"><feFlood floodColor="#1f1915" /><feComposite in2="SourceAlpha" operator="in" /></filter>
     <radialGradient id="a-glow"><stop offset="0" stopColor="#ffb25a" stopOpacity={0.95} /><stop offset="0.4" stopColor="#d2581c" stopOpacity={0.5} /><stop offset="1" stopColor="#7a2a10" stopOpacity={0} /></radialGradient>
   </>;
 }
@@ -308,4 +313,101 @@ export function b14(t: number, cards: { f: (u: number) => { body: React.ReactNod
   const tt = "I. THE LIE";
   return { body: <StaffMap t={t} v={V_BALC} fronts={[{ p: F0, d: 1, col: A.red, w: 4.2 }]} cities={false}
     extra={<text x={W / 2} y={H / 2 + 16} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} letterSpacing={10} fill={A.charcoal}>{typeT(t, tt, cards.length * 2 + 1.5, 12)}</text>} /> };
+}
+
+// ======================= SC-04 2D: baterai artileri fajar, FORMASI SELANG-SELING (checkerboard / staggered) =======================
+// Koreksi Nanda 7 Des: bukan satu baris memanjang. 3 baris kedalaman (= 3 bidang multiplane, skala tetap per bidang), tiap baris
+// digeser setengah jarak dari baris di depannya (pola •  •  • / • • / •  •  •), jarak & sudut elevasi tidak seragam.
+// Unit: ML-20 152 mm (baris dekat & tengah) + M-30 122 mm (baris jauh), dari specs riset lab/v4/artillery. Urutan mekanis jujur:
+// tembak → recoil → kunci sungsang dibuka → selongsong kuningan KOSONG keluar & jatuh ke lumpur (ML-20 = isian terpisah).
+
+const ROWS = [
+  { id: "m30", k: 0.12, y: 446, n: 5, sp: 270, x0: 90, par: 0.36, col: "url(#a-silF)", base: 1.6 },
+  { id: "ml20", k: 0.19, y: 500, n: 4, sp: 380, x0: 90 + 190, par: 0.6, col: "url(#a-silM)", base: 1.25 },
+  { id: "ml20", k: 0.31, y: 604, n: 3, sp: 600, x0: 120, par: 1.0, col: "url(#b-sil)", base: 0.9 } ];
+export function art2d(t: number) {
+  const tw = Math.floor(t * 12) / 12, camX = 46 * sm(t / 10), L = (p: number) => -camX * p, HZ = 418;
+  const nodes: React.ReactNode[] = [], fx: React.ReactNode[] = []; let shake = 0;
+  ROWS.forEach((R, ri) => {
+    const S = BY_ID[R.id];
+    for (let i = 0; i < R.n; i++) {
+      const h = (s: number) => hash(ri * 97 + i * 13 + s);
+      const x = R.x0 + i * R.sp + (h(1) - 0.5) * 0.3 * R.sp + L(R.par), y = R.y + (h(2) - 0.5) * 10 * R.k / 0.115;
+      const elev = S.elev + (h(3) - 0.5) * 7, flip = false;
+      const fires = [0, 3.2, 6.4].map((o) => R.base + o + (x + camX * R.par) / W * 1.1 + 0.35 * h(4 + o));
+      const st = gunState(S, t, fires, elev), mz = muzzle(S, elev, st.rec), mx = x + mz[0] * R.k, my = y - mz[1] * R.k;
+      nodes.push(<g key={`g${ri}_${i}`} transform={`translate(${F(x)},${F(y)}) scale(${F(R.k)})`}><g filter={R.col}><GunView S={S} t={t} fires={fires} elev={elev} showFlash={false} /></g></g>);
+      fires.forEach((fr, j) => { const a = tw - fr; if (a < 0 || a > 3.2) return;
+        if (ri === 2 && a < 0.35) shake = Math.max(shake, (1 - a / 0.35));
+        if (a < 0.12) fx.push(<g key={`fl${ri}${i}${j}`}><ellipse cx={F(mx)} cy={F(my)} rx={F(900 * R.k)} ry={F(600 * R.k)} fill="url(#a-glow)" opacity={F(1 - a / 0.12)} />
+          <path d={`M${F(mx)},${F(my - 60 * R.k)} L${F(mx + 260 * R.k)},${F(my - 10 * R.k)} L${F(mx + 90 * R.k)},${F(my)} L${F(mx + 300 * R.k)},${F(my + 40 * R.k)} L${F(mx)},${F(my + 50 * R.k)} Z`} fill="#ffd77a" stroke="#f2a03a" strokeWidth={F(14 * R.k)} transform={`rotate(${F(-elev)},${F(mx)},${F(my)})`} /></g>);
+        [0, 1, 2].forEach((q) => fx.push(blob(mx + (70 + 160 * a) * R.k * (1 + q * 0.6), my - (40 * a + q * 30) * R.k * 2, (60 + 120 * a + q * 20) * R.k * 1.6, ri * 50 + i * 7 + j * 3 + q + (Math.floor(tw * 6) % 2), ri === 2 ? "#3a332c" : ri === 1 ? "#5a4c42" : "#7a6556", F(0.85 * (1 - a / 3.2)), `sm${ri}${i}${j}${q}`)));
+        if (a < 1.2) fx.push(<ellipse key={`du${ri}${i}${j}`} cx={F(x + 80 * R.k)} cy={F(y)} rx={F((200 + 600 * a) * R.k)} ry={F((30 + 60 * a) * R.k)} fill={ri === 2 ? "#4f3f2c" : "#6e5a44"} opacity={F(0.7 * (1 - a / 1.2))} />);
+        // selongsong kosong: sungsang dibuka 1,3 dtk setelah tembak, selongsong jatuh + cipratan lumpur (hanya baris dekat)
+        if (ri === 2) { const [bx, by] = barrelPt(S, elev, -S.barrel.bk + 15, 0), d = a - 1.3, X0 = x + bx * R.k, Y0b = y - by * R.k;
+          if (d > 0 && d < 1.6) { const yy = Math.min(y - 4, Y0b + 380 * d * d), land = Y0b + 380 * d * d >= y - 4, xx = X0 - 60 * Math.min(d, 0.5);
+            fx.push(<rect key={`cs${i}${j}`} x={F(xx - 4)} y={F(yy - 14)} width={8} height={22} rx={2} fill="#b08a3a" stroke="#14110d" strokeWidth={1.2} transform={`rotate(${F(land ? 82 : -40 * d)},${F(xx)},${F(yy)})`} />);
+            if (land) { const e = d - Math.sqrt((y - 4 - Y0b) / 380); [0, 1, 2, 3].forEach((m) => { const vx = (m - 1.5) * 40, ee = Math.min(e, 0.4); fx.push(<circle key={`mc${i}${j}${m}`} cx={F(xx + vx * ee)} cy={F(y - 6 - 90 * ee + 300 * ee * ee)} r={2.6} fill="#2b2118" opacity={F(1 - e / 0.4)} />); }); } } }
+      });
+      if (ri === 2) {   // kru: pengisi jongkok di sungsang + pembawa peluru + juru bidik di roda elevasi
+        const POSE = [{ ...P0, tor: 25, hN: 75, kN: 105, hF: 15, kF: 70, armN: { m: "fk", s: 70, e: 35 }, armF: { m: "fk", s: 60, e: 45 } },
+          { ...P0, tor: 12, hN: 18, kN: 12, hF: -12, kF: 10, armN: { m: "fk", s: 55, e: 50 }, armF: { m: "fk", s: 45, e: 60 } },
+          { ...P0, tor: 30, hN: 60, kN: 80, hF: 40, kF: 90, armN: { m: "fk", s: 80, e: 20 + 25 * Math.sin(t * 5 + i) }, armF: { m: "fk", s: 70, e: 30 } }] as any[];
+        const flinch = fires.some((f) => t - f > 0 && t - f < 0.3) ? 1.5 : 0;
+        [[-230, 0], [-420, 1], [10, 2]].forEach(([dx, p], c) => { const b = solve({ ...POSE[p], tor: POSE[p].tor + 3 * Math.sin(t * 1.3 + c + i) }, "mosin");
+          nodes.push(<g key={`cr${i}${c}`} transform={`translate(${F(x + dx * R.k)},${F(y + flinch)}) scale(${F(R.k)})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[c])} wounds={[]} t={t} /></g>); });
+      }
+    }
+    if (ri === 0) nodes.push(jag(470, 16, 31, -L(0.45), "#3b2b25", 9));
+  });
+  const shx = shake * shake * 7 * Math.sin(t * 83), shy = shake * shake * 5 * Math.sin(t * 71 + 1);
+  return { body: <g transform={`translate(${F(shx + W / 2)},${F(shy + H / 2)}) scale(1.02) translate(${-W / 2},${-H / 2})`}>
+    <rect width={W} height={H} fill="#1b2231" /><rect y={230} width={W} height={110} fill="#4d3c44" /><rect y={330} width={W} height={60} fill="#c4744a" /><rect y={385} width={W} height={40} fill="#e6a066" />
+    {Array.from({ length: 18 }, (_, i) => { const per = 1.5 + 1.3 * hash(i * 19), ph = ((tw - 0.8 - 2 * hash(i * 23)) % per + per) % per; return tw > 0.8 && ph < 0.1 && <ellipse key={"hz" + i} cx={F(40 + 1200 * hash(i * 29) + L(0.1))} cy={HZ - 2} rx={18} ry={7} fill="#ffd9a0" opacity={F(1 - ph / 0.1)} />; })}
+    {jag(HZ + 6, 34, 7, -L(0.15), "#231d17", 11)}
+    <rect y={HZ + 4} width={W} height={H - HZ} fill="#2f281f" /><rect y={470} width={W} height={H - 470} fill="#29231b" /><rect y={540} width={W} height={H - 540} fill="#1d1812" />
+    {nodes}{fx}
+    <g filter="url(#b-fgblur)">{Array.from({ length: 20 }, (_, i) => { const xx = ((i * 83 + L(1.8)) % (W + 160) + W + 160) % (W + 160) - 80, hh = 70 + 80 * hash(i * 9), sw = 5 * Math.sin(tw * 1.4 + i);
+      return <path key={i} d={`M${F(xx)},${H} Q${F(xx + 4 + sw)},${F(H - hh * 0.6)} ${F(xx + 10 + 2 * sw)},${F(H - hh)} L${F(xx + 14)},${H} Z`} fill="#0a0806" />; })}
+      <g transform={`translate(${F(60 + L(1.8))},${H - 70})`}>{[0, 1, 2].map((j) => <rect key={j} x={j * 44} y={-28 - (j === 1 ? 26 : 0)} width={42} height={26} fill="#0d0b08" />)}</g></g>
+  </g> };
+}
+
+// ======================= SC-02 2D: tank tiruan (papan) di padang Ukraina, formasi tidak rapi + REVERSE SHOT =======================
+// 2D murni tidak bisa "memutar kamera" → reveal lewat potong ke sudut balik (reverse angle): sisi belakang = triplek, reng, tiang penyangga.
+// Papan bergambar T-34 = pustaka t34_76 (riset). Jaring kamuflase ditarik regu (KIT.su).
+const LibVeh2 = ({ id, col = "#3e4030" }: { id: string; col?: string }) => { const v = VEHICLES.find((x) => x.id === id)!; setWheelDist(0); return <g transform="scale(0.02)">{v.draw(col)}</g>; };
+const BROWS = [{ k: 8.5, y: 404, n: 7, sp: 165, x0: 40, par: 0.35 }, { k: 14, y: 436, n: 5, sp: 250, x0: 40 + 125, par: 0.6 }, { k: 24, y: 512, n: 3, sp: 430, x0: 60, par: 1 }];
+export function tb2d(t: number) {
+  const rev = t >= 5.4, u = rev ? t - 5.4 : t, camX = (rev ? -1 : 1) * 40 * sm(u / 5), L = (p: number) => -camX * p, tw = Math.floor(t * 12) / 12;
+  const items: React.ReactNode[] = [];
+  BROWS.forEach((R, ri) => { for (let i = 0; i < R.n; i++) {
+    const h = (s: number) => hash(ri * 71 + i * 17 + s), lean = (h(2) - 0.5) * 5 + (ri === 2 && i === 1 ? 7 : 0);
+    let x = R.x0 + i * R.sp + (h(1) - 0.5) * 0.35 * R.sp; if (rev) x = W - x; x += L(R.par);
+    const y = R.y + (h(3) - 0.5) * 8 * R.k / 14;
+    const face = <g transform={`translate(${F(x)},${F(y)}) rotate(${F(lean)}) scale(${F(R.k)})`}>
+      {!rev ? <LibVeh2 id="t34_76" col={ri === 0 ? "#6b6a4c" : "#4a4b34"} />
+        : <g><g transform="scale(-1,1)" filter="url(#b-ply)"><LibVeh2 id="t34_76" /></g>
+            {[-1.6, -0.9].map((yy, q) => <rect key={q} x={-3.1} y={yy} width={6.2} height={0.12} fill="#6e5434" />)}
+            {[-2.2, 0, 2.2].map((xx, q) => <rect key={"v" + q} x={xx} y={-2.3} width={0.12} height={2.3} fill="#6e5434" />)}
+            <rect x={-0.06} y={-2.1} width={0.14} height={3.0} fill="#4c3a24" transform="rotate(38)" /></g>}
+    </g>;
+    items.push(<g key={`b${ri}${i}`} filter="url(#ink2d)">{!rev && ri === 2 && i === 1 && <rect x={F(x - 30)} y={F(y - 2.2 * R.k)} width={5} height={F(2.4 * R.k)} fill="#2c2a1e" transform={`rotate(-30,${F(x)},${F(y)})`} />}{face}</g>);
+  } });
+  // regu menarik jaring (shot A) / satu prajurit memukul pasak (shot B)
+  const crew = !rev ? [0, 1, 2].map((c) => { const xx = 380 + c * 70 + 22 * sm(u / 5) * 4 + L(1), b = solve({ ...P0, tor: 30, hN: 35, kN: 40, hF: -20, kF: 20, armN: { m: "fk", s: 75, e: 10 }, armF: { m: "fk", s: 70, e: 15 } } as any, "mosin");
+      return <g key={"n" + c} transform={`translate(${F(xx)},${F(522 + c * 4)}) scale(${F(-0.33)},0.33)`} filter="url(#ink2d)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[c])} wounds={[]} t={t} noHelmet={c === 1} /></g>; })
+    : [<g key="hm" transform={`translate(${F(540 + L(1))},526) scale(0.33)`} filter="url(#ink2d)"><ManFigure b={solve({ ...P0, tor: 35, hN: 40, kN: 50, armN: { m: "fk", s: 120 - 110 * Math.abs(Math.sin(tw * 4)), e: 20 }, armF: { m: "fk", s: 60, e: 30 } } as any, "mosin")} kit={KIT.su(SKIN_TONES[2])} wounds={[]} t={t} noHelmet /></g>];
+  const netX = 470 + 70 * sm(u / 5) + L(1);
+  return { body: <g>
+    <rect width={W} height={H} fill="#a9b3b8" /><rect y={260} width={W} height={130} fill="#cfcbb8" /><rect y={360} width={W} height={36} fill="#dcd8c8" />
+    {jag(396, 16, rev ? 41 : 3, -L(0.15), "#7d7f6a", 9)}
+    <rect y={394} width={W} height={H - 394} fill="#9a8a64" /><rect y={450} width={W} height={H - 450} fill="#8a7a54" /><rect y={540} width={W} height={H - 540} fill="#6c5e3e" />
+    {items}
+    {!rev && <g><path d={`M${F(netX - 220)},${F(512 - 48)} Q${F(netX - 110)},${F(500)} ${F(netX)},${F(520)} L${F(netX - 30)},530 Q${F(netX - 140)},525 ${F(netX - 250)},${F(512 - 10)} Z`} fill="url(#b-net)" stroke="#3f3e24" strokeWidth={2} />
+      {[0, 1, 2].map((c) => <line key={c} x1={F(netX)} y1={520} x2={F(380 + c * 70 + 88 * sm(u / 5) + L(1))} y2={F(480 + c * 4)} stroke="#3f3e24" strokeWidth={1.6} />)}</g>}
+    {crew}
+    <g filter="url(#b-fgblur)">{Array.from({ length: 22 }, (_, i) => { const xx = ((i * 67 + L(1.8)) % (W + 140) + W + 140) % (W + 140) - 70, hh = 50 + 60 * hash(i * 5 + (rev ? 3 : 0)), sw = 6 * Math.sin(tw * 1.6 + i);
+      return <path key={i} d={`M${F(xx)},${H} Q${F(xx + 4 + sw)},${F(H - hh * 0.6)} ${F(xx + 9 + 2 * sw)},${F(H - hh)} L${F(xx + 13)},${H} Z`} fill="#4a4128" />; })}</g>
+  </g> };
 }
