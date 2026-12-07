@@ -36,16 +36,20 @@ export function hullPitch(t: number, accAt: (u: number) => number, C: PitchCfg =
   return th;                                                     // derajat, + = hidung naik
 }
 
-// ---------------- 3. Urutan tembakan meriam (24 fps acuan) ----------------
-// f1: kilat 1–2 frame · f2–3: laras mundur ke mantlet (maks REC cm) · f4–8: suspensi belakang tertekan + debu tersapu
-// gelombang tekanan · f9–15: recuperator mendorong laras maju perlahan, asap tipis keluar dari moncong.
+// ---------------- 3. Urutan tembakan meriam (24 fps acuan) — PROTOKOL DIO 8 Des ----------------
+// Laras hanya 2 sumbu: elevasi (lambat, roda gigi manual — lihat elevate()) dan recoil SEJAJAR sumbu mantlet:
+// f0–1 kilat (1–2 frame) · f1→f2 laras mundur penuh dalam 1 frame (cepat, energi propelan) · f2–3 tahan di ujung langkah ·
+// f3→f9 recuperator hidrolik mengembalikan laras dalam 6 frame, teredam (cepat di awal, melambat di akhir, tanpa pantul) ·
+// f2–13 debu tersapu gelombang tekanan · hull bereaksi lewat FIRE_KICK pada hullPitch (t = tf + 1 frame).
 export const FPS = 24;
 export function fireSeq(t: number, tf: number, REC = 35) {
   const f = (t - tf) * FPS;
   if (f < 0) return { flash: false, recoil: 0, dust: -1, smoke: -1, f };
-  const recoil = f < 1 ? 0 : f < 3 ? REC * (f - 1) / 2 : f < 8 ? REC : f < 15 ? REC * (1 - easeOut((f - 8) / 7)) : 0;
-  return { flash: f < 2, recoil, dust: f >= 3 && f < 14 ? (f - 3) / 11 : -1, smoke: f >= 8 && f < 48 ? (f - 8) / 40 : -1, f };
+  const recoil = f < 1 ? 0 : f < 2 ? REC * (f - 1) : f < 3 ? REC : f < 9 ? REC * (1 - easeOut((f - 3) / 6)) : 0;
+  return { flash: f < 2, recoil, dust: f >= 2 && f < 13 ? (f - 2) / 11 : -1, smoke: f >= 3 && f < 43 ? (f - 3) / 40 : -1, f };
 }
+// Elevasi laras: manual, roda gigi → laju tetap lambat (±2 °/s, K) dengan awal/akhir halus. Tak pernah melompat.
+export const elevate = (t: number, t0: number, from: number, to: number, rate = 2) => traverse(t, t0, from, to, rate, 4);
 export const FIRE_KICK = 14;                                     // deg/s impuls pitch saat tembak (K, ±0,8° puncak)
 
 // ---------------- 4. Putaran turret (batas mekanis) ----------------
@@ -83,4 +87,58 @@ export function mudClods(t: number, v: number, seed: number, hash: (n: number) =
     out.push({ dx: vx * a, dy: vy * a - 0.5 * 981 * a * a, r: 3 + 4 * hash(seed + k * 7), a: a / life });
   }
   return out.filter((c) => c.dy > -40);
+}
+
+// ---------------- 7. Jangkar tanah (PROTOKOL DIO 8 Des) ----------------
+// Getaran mikro vertikal 1–2 px yang TERIKAT JARAK TEMPUH (bukan waktu): diam = tidak bergetar, makin cepat = makin rapat.
+// Panjang gelombang ±35 cm (jarak antar roda/kontur lumpur kecil) + ±90 cm (gundukan). amp = px puncak di layar.
+export function groundJitter(sCm: number, seed: number, amp = 1.5) {
+  const a = sCm / 35 + seed * 1.7, b = sCm / 90 + seed * 3.1;
+  return amp * (0.6 * Math.sin(a * 2 * Math.PI) * Math.sin(a * 0.37 * 2 * Math.PI) + 0.4 * Math.sin(b * 2 * Math.PI));
+}
+// Siklus track tersinkron: roll (cm) = jarak tempuh. Kecepatan putar roda = v/r, OTOMATIS benar kalau roll = s.
+
+// ---------------- 8. Lintas rintangan (PROTOKOL DIO 8 Des) ----------------
+// Track = balok kaku dari xR (belakang) ke xF (depan) [cm dari pusat hull = titik berat]. Hull bertumpu pada titik tertinggi di bawah
+// track (puncak gundukan) + ujung track di sisi titik berat: puncak DI DEPAN titik berat → hidung terangkat (bertumpu puncak + ujung belakang);
+// titik berat MELEWATI puncak → hull terguling ke depan, bertumpu puncak + ujung depan → hidung MENGHANTAM tanah.
+// Pitch aktual mengikuti target lewat pegas-peredam kaku (2,4 Hz, ζ 0,3) → hantaman punya sedikit lewat lalu reda.
+// Laju turun sebanding tinggi tanjakan di bawah titik berat (menanjak = tenaga habis untuk naik): v × (1 − 0,5·sudut/12°).
+export type Bump = { x: number; h: number; w: number };   // pusat (cm dunia), tinggi (cm), lebar alas (cm)
+export const bumpH = (x: number, B: Bump[]) => B.reduce((m, b) => { const u = (x - b.x) / (b.w / 2); return Math.abs(u) < 1 ? Math.max(m, b.h * 0.5 * (1 + Math.cos(Math.PI * u))) : m; }, 0);
+function support(c: number, B: Bump[], xF: number, xR: number) {   // c = posisi dunia titik berat (cm) → {pitch°, hC cm}
+  let xc = xR, hc = -1; for (let x = xR; x <= xF; x += 4) { const h = bumpH(c + x, B); if (h > hc + 0.01) { hc = h; xc = x; } }
+  const hF = bumpH(c + xF, B), hR = bumpH(c + xR, B);
+  let x1: number, h1: number, x2: number, h2: number;
+  if (hc <= Math.max(hF, hR) + 0.5 || xc === xR || xc >= xF - 4) { x1 = xR; h1 = hR; x2 = xF; h2 = hF; }
+  else if (xc > 0) { x1 = xR; h1 = hR; x2 = xc; h2 = hc; } else { x1 = xc; h1 = hc; x2 = xF; h2 = hF; }
+  const m = (h2 - h1) / (x2 - x1); return { pitch: Math.atan(m) * 180 / Math.PI, hC: h1 + m * (0 - x1) };
+}
+export function rideOver(t: number, vAt: (u: number) => number, B: Bump[], xF: number, xR: number, x0 = 0) {
+  const dt = 1 / 240, w0 = 2 * Math.PI * 2.4, z = 0.3; let s = 0, th = 0, om = 0, hC = 0, slamAt = -1, last = 0;
+  for (let u = 0; u < t; u += dt) {
+    const S = support(x0 + s, B, xF, xR);
+    if (last - S.pitch > 2 && slamAt < 0) slamAt = u; last = S.pitch;
+    s += vAt(u) * Math.max(0.4, 1 - 0.5 * Math.max(0, S.pitch) / 12) * dt;
+    const al = -w0 * w0 * (th - S.pitch) - 2 * z * w0 * om; om += al * dt; th += om * dt; hC = S.hC;
+  }
+  return { s, pitch: th, hC, slamAt };   // pitch derajat (+ hidung naik), hC = tinggi titik berat di atas tanah datar (cm)
+}
+
+// ---------------- 9. Pesawat (PROTOKOL DIO 8 Des) ----------------
+// Getaran sayap frekuensi tinggi (mesin + turbulensi): rotasi ±0,12° 17 Hz + 0,05° 29 Hz, bukan goyang lambat.
+export const wingVib = (t: number, seed = 0) => 0.12 * Math.sin(2 * Math.PI * 17 * t + seed) + 0.05 * Math.sin(2 * Math.PI * 29 * t + seed * 2.3);
+// Jejak knalpot tipis di belakang sepanjang garis terbang: titik posisi knalpot pada waktu lampau, makin tua makin pudar & melebar.
+export function exhaustTrail(posAt: (u: number) => { x: number; y: number }, t: number, t0: number, n = 10, step = 0.05) {
+  const out: { x: number; y: number; a: number; w: number }[] = [];
+  for (let i = 0; i < n; i++) { const u = t - i * step; if (u < t0) break; const p = posAt(u); out.push({ ...p, a: 0.35 * (1 - i / n), w: 1 + i * 0.5 }); }
+  return out;
+}
+
+// ---------------- 10. Bom (PROTOKOL DIO 8 Des) ----------------
+// Bom mewarisi kecepatan pembawa saat lepas (inersia): x = x0 + vx·u, y = y0 + vy·u − ½g u² (m, m/s; y ke atas).
+// Hidung mengikuti vektor kecepatan → menunduk perlahan seiring jatuh (stabil sirip). Parabola ke depan, bukan jatuh lurus.
+export function bombPath(u: number, x0: number, y0: number, vx: number, vy: number, g = 9.81) {
+  const x = x0 + vx * u, y = y0 + vy * u - 0.5 * g * u * u, ang = Math.atan2(vy - g * u, vx) * 180 / Math.PI;
+  return { x, y, ang };   // ang derajat (0 = datar searah vx, negatif = hidung turun)
 }

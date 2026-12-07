@@ -151,6 +151,11 @@ export function Plane({ sp, t = 0, gear = 0, rpm = 1400, uid = "p", wire = false
     if (e.spinner) o.push(<path key={"sp" + i} d={smooth(e.spinner)} fill={sp.side === "su" ? "#b23a2a" : "#2c3133"} />);
     // baling-baling tampak samping: piringan kabur + 1 bilah tajam berputar (proyeksi cos)
     const P = e.prop, ang = (t * rpm / 60) * 2 * Math.PI;
+    // 8 Des (protokol Dio): di atas ±600 rpm bilah tidak terbaca mata/kamera → piringan transparan cepat (2 lapis, kerlip tipis per frame), tanpa bilah tajam
+    if (rpm > 600) { const fl = 0.85 + 0.15 * Math.sin(t * 2 * Math.PI * 11.3 + i);
+      o.push(<ellipse key={"pd" + i} cx={F(P.x)} cy={F(-P.y)} rx={F(P.r * 0.08)} ry={F(P.r)} fill="#3a3832" opacity={F(0.16 * fl)} />);
+      o.push(<ellipse key={"pd2" + i} cx={F(P.x)} cy={F(-P.y)} rx={F(P.r * 0.05)} ry={F(P.r * 0.62)} fill="#3a3832" opacity={F(0.12 * fl)} />);
+      o.push(<line key={"pdr" + i} x1={F(P.x)} y1={F(-P.y - P.r)} x2={F(P.x)} y2={F(-P.y + P.r)} stroke="#d9d4c6" strokeWidth={0.015} opacity={0.25} />); return; }
     o.push(<ellipse key={"pd" + i} cx={F(P.x)} cy={F(-P.y)} rx={F(P.r * 0.07)} ry={F(P.r)} fill="#2d2c28" opacity={0.18} />);
     for (let b = 0; b < P.blades; b++) { const a = ang + (b * 2 * Math.PI) / P.blades, c = Math.cos(a), w = 0.12 + 0.1 * Math.abs(Math.sin(a));
       o.push(<path key={"bl" + i + b} d={`M${F(P.x - 0.04)},${F(-P.y)} L${F(P.x - w * 0.5)},${F(-P.y - c * P.r * 0.85)} L${F(P.x)},${F(-P.y - c * P.r)} L${F(P.x + w * 0.4)},${F(-P.y - c * P.r * 0.9)} L${F(P.x + 0.04)},${F(-P.y)} Z`} fill="#26241f" opacity={rpm > 600 ? 0.35 : 1} />); }

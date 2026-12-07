@@ -18,7 +18,7 @@ import STUG3G from "../../v3/fleet/specs/stug3g.json";
 import SDKFZ251 from "../../v3/fleet/specs/sdkfz251.json";
 import T3485 from "../../v3/fleet/specs/t34_85.json";
 import STUG4 from "../../v3/fleet/specs/stug4.json";
-import { drive, hullPitch, fireSeq, FIRE_KICK, FPS, mudClods } from "./phys2d";
+import { drive, hullPitch, fireSeq, FIRE_KICK, FPS, mudClods, rideOver, bumpH, groundJitter, wingVib, exhaustTrail, type Bump } from "./phys2d";
 import { PLANES } from "../aircraft/specs";
 import { VEHICLES, setWheelDist } from "../../../src/ww2/vehicles";
 import T34SPEC from "../../v3/vehicles/packs/ww2/t34_obr42.spec.json";
@@ -363,9 +363,18 @@ export function b14(t: number) {
     // Tank tengah #1 = doktrin "short halt": rem 1,3 dtk → berhenti → tembak 2,0 (urutan frame Dio: kilat 2 f, recoil 35 cm, suspensi, debu, asap).
     const tanks = [{ x0: 600, y: 548, px: 0.2, par: 0.6, D: { t0: 0.5, a: 50, vmax: 260 } }, { x0: 900, y: 552, px: 0.2, par: 0.6, D: { t0: 0.2, a: 55, vmax: 260, tBrake: 1.3, d: 160 }, fire: 2.0 },
       { x0: 740, y: 612, px: 0.34, par: 1, D: { t0: 0.0, a: 55, vmax: 280 } }, { x0: 1130, y: 616, px: 0.34, par: 1, D: { t0: 0.7, a: 50, vmax: 280 } }];
-    tanks.forEach((k: any, i) => { const m = drive(t, k.D), fs = k.fire !== undefined ? fireSeq(t, k.fire) : null;
-      const pitch = hullPitch(t, (u) => drive(u, k.D).acc, { kicks: k.fire !== undefined ? [{ t: k.fire + 2 / FPS, w: FIRE_KICK }] : [] });
-      const x = k.x0 + m.s * k.px + L(k.par), y = k.y + 5 * k.px, ink = k.par < 1 ? mid : near;
+    // 8 Des (Dio): tank #2 bidang dekat melindas bibir kawah 30 cm (hidung naik, melambat, menghantam turun); semua tank bergetar
+    // 1–2 px terikat jarak tempuh; recoil 1 frame mundur / 6 frame balik; hull bereaksi 1 frame setelah tembak.
+    const CRATER: Bump[] = [{ x: 520, h: 30, w: 90 }];   // depan menyentuh s≈145 (t≈2,3), titik berat lewat puncak s≈520 (t≈4,3) → hantaman
+    tanks.forEach((k: any, i) => { const rideK = i === 2 ? rideOver(t, (u) => drive(u, k.D).v, CRATER, 330, -340) : null;
+      const m0 = drive(t, k.D), m = rideK ? { ...m0, s: rideK.s } : m0, fs = k.fire !== undefined ? fireSeq(t, k.fire) : null;
+      const pitch = hullPitch(t, (u) => drive(u, k.D).acc, { kicks: k.fire !== undefined ? [{ t: k.fire + 1 / FPS, w: FIRE_KICK }] : [] }) + (rideK?.pitch ?? 0);
+      const x = k.x0 + m.s * k.px + L(k.par), y = k.y + 5 * k.px - (rideK?.hC ?? 0) * k.px + groundJitter(m.s, i, k.par < 1 ? 1 : 1.5), ink = k.par < 1 ? mid : near;
+      if (rideK) { const bx = k.x0 + L(k.par);   // bibir kawah di dunia (tank mulai di pusat 0)
+        ink.push(<path key="crater" d={`M${F(bx + 460 * k.px)},${F(k.y + 8)} ` + Array.from({ length: 16 }, (_, q) => { const xw = 475 + q * 6; return `L${F(bx + xw * k.px)},${F(k.y + 5 * k.px - bumpH(xw, CRATER) * k.px)}`; }).join(" ") + ` L${F(bx + 580 * k.px)},${F(k.y + 8)} Z`} fill="#2c241b" />);
+        const sa = rideK.slamAt > 0 ? t - rideK.slamAt : -1;
+        if (sa > 0 && sa < 0.9) for (let q = 0; q < 9; q++) { const u = sa / 0.9, dir = hash(q * 7) < 0.5 ? -1 : 1; fx.push(<circle key={`sl${q}`} cx={F(x + (150 + 120 * hash(q)) * k.px + dir * 90 * u * k.px * 3)} cy={F(k.y - 170 * u * (1 - u) * (0.5 + hash(q * 5)))} r={F(3 + 3 * hash(q * 3))} fill="#3a2e20" />); }
+        if (sa > 0 && sa < 1.3) fx.push(<ellipse key="slamdust" cx={F(x + 220 * k.px)} cy={F(k.y)} rx={F(40 + 80 * sa)} ry={F(8 + 12 * sa)} fill="#8a7656" opacity={F(0.55 * (1 - sa / 1.3))} />); }
       ink.push(<g key={"t" + i} filter="url(#ink2d)"><g transform={`translate(${F(x)},${F(y)}) scale(${k.px})`}><FleetVehicle S={T3485} px={k.px} rig={{ roll: m.s, pitch, recoil: fs?.recoil ?? 0, flash: fs?.flash }} /></g></g>);
       // lumpur menutup 5 cm bawah track (bukan mengambang), gumpal dilempar dari fender belakang sebanding kecepatan
       ink.push(<path key={"mud" + i} d={`M${F(x - 320 * k.px)},${F(y + 2)} ` + Array.from({ length: 12 }, (_, q) => `L${F(x - 320 * k.px + q * 58 * k.px)},${F(y - 5 * k.px - 3 * hash(i * 31 + q))}`).join(" ") + ` L${F(x + 320 * k.px)},${F(y + 6)} Z`} fill="#2c241b" />);
@@ -388,7 +397,10 @@ export function b14(t: number) {
     // Il-2 "tank terbang": lurus, rendah, stabil (phys2d.levelFlight) — tanpa goyang, sudut tetap = arah lintasan. RS-82 lepas 2,6/2,7 → kena 3,05/3,15.
     const sp = PLANES.find((p) => p.id === "il2")!, ilT0 = 1.5, ilVX = 880, ilY0 = 232, ilVY = 22, ilP = (u: number) => ({ x: -220 + ilVX * (u - ilT0), y: ilY0 + ilVY * (u - ilT0) }), ilDeg = Math.atan2(ilVY, ilVX) * 180 / Math.PI;
     if (t > ilT0 && t < ilT0 + 2.2) { const P = ilP(t), k = 11.5;
-      top.push(<g key="il2" transform={`translate(${F(P.x)},${F(P.y)}) rotate(${F(ilDeg)}) scale(${-k},${k}) translate(${F(-sp.len * 0.5)},0.6)`}><Plane sp={sp} t={t} rpm={2200} uid="il2b" /></g>); }
+      // jejak knalpot tipis di belakang (garis terbang), getaran sayap frekuensi tinggi, piringan baling-baling transparan (plane.tsx)
+      const tr = exhaustTrail((u) => { const Q = ilP(u); return { x: Q.x - 0.32 * sp.len * k * Math.cos(ilDeg * Math.PI / 180), y: Q.y - 0.32 * sp.len * k * Math.sin(ilDeg * Math.PI / 180) - 4 }; }, t, ilT0, 12, 0.045);
+      tr.forEach((q, j) => j && top.push(<line key={"ex" + j} x1={F(tr[j - 1].x)} y1={F(tr[j - 1].y)} x2={F(q.x)} y2={F(q.y)} stroke="#5d564c" strokeWidth={F(q.w)} strokeLinecap="round" opacity={F(q.a)} />));
+      top.push(<g key="il2" transform={`translate(${F(P.x)},${F(P.y + 0.4 * Math.sin(t * 2 * Math.PI * 13))}) rotate(${F(ilDeg + wingVib(t, 1))}) scale(${-k},${k}) translate(${F(-sp.len * 0.5)},0.6)`}><Plane sp={sp} t={t} rpm={2200} uid="il2b" /></g>); }
     [[2.6, 0], [2.7, 1]].forEach(([r0, j]) => { const a = t - r0; if (a < 0 || a > 0.45) return; const S0 = ilP(r0), tg = DE[j].wx + L(0.6) + 30, tgy = 536, e = a / 0.45, rx = S0.x + (tg - S0.x) * e, ry = S0.y + 20 + (tgy - S0.y - 20) * e;
       top.push(<g key={"rs" + j}><line x1={F(S0.x + (tg - S0.x) * Math.max(0, e - 0.3))} y1={F(S0.y + 20 + (tgy - S0.y - 20) * Math.max(0, e - 0.3))} x2={F(rx)} y2={F(ry)} stroke="#d8d0bc" strokeWidth={5} strokeLinecap="round" opacity={0.75} /><circle cx={F(rx)} cy={F(ry)} r={6} fill="#ffd27a" /></g>); });
     if (t > 2.35 && t < 2.9) for (let q = 0; q < 6; q++) { const sx = 1180 + L(0.6) + q * 46; if (Math.floor(tw * 12 + q) % 3 === 0) fx.push(<ellipse key={"vy" + q} cx={F(sx)} cy={546 + 8 * hash(q)} rx={12} ry={5} fill="#a78a5c" />); }

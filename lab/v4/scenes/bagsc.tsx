@@ -27,7 +27,7 @@ import SDKFZ251 from "../../v3/fleet/specs/sdkfz251.json";
 import { VEHICLES, setWheelDist } from "../../../src/ww2/vehicles";
 import T34SPEC from "../../v3/vehicles/packs/ww2/t34_obr42.spec.json";
 import { solveSide, poseSide } from "../../v3/vehicles/core/solve-side";
-import { hullPitch, fireSeq, FIRE_KICK } from "./phys2d";
+import { hullPitch, fireSeq, FIRE_KICK, rideOver, bumpH, groundJitter, wingVib, exhaustTrail, type Bump } from "./phys2d";
 import { svgPath } from "../../v3/vehicles/core/geom";
 import { t34Input } from "../../v3/vehicles/packs/ww2/t34_obr42";
 import { War2dDefs, b11, b12, b13, b13b, b14, trench, trzoom, trflash, art2d, tb2d } from "./war2d";
@@ -192,7 +192,7 @@ function sc06(t: number) {
     items.push({ z, n: <g key={"inf" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#g-fog)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
   // SU-76M merayap 3,5 m/s (≈13 km/j) di jalan gelondong, sudah bergerak sejak sebelum frame (tak ada start instan)
   { const zt = 102 - 3.5 * t; if (zt < 105) { const [sx, sy] = cam.P(roadX(zt), 0.1, zt), k = cam.k(zt);
-    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} filter="url(#g-fog)"><LibVeh id="su76m" dist={3.5 * t} /></g> }); } }
+    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy + groundJitter(350 * t, 5, Math.min(1.5, k / 30)))}) scale(${F(-k)},${F(k)})`} filter="url(#g-fog)"><LibVeh id="su76m" dist={3.5 * t} /></g> }); } }
   items.sort((a, b) => b.z - a.z);
   // gambar dengan lapisan kabut menurut kedalaman
   const out: React.ReactNode[] = []; let last = 999;
@@ -238,7 +238,9 @@ function sc07(t: number) {
   // Il-2 melintas rendah dari kanan ke kiri (t 4,6–7,4), ±20 m di atas jalan (sangat rendah)
   const ip = cl((t - 4.6) / 2.8); let il2: React.ReactNode = null;
   if (ip > 0 && ip < 1) { const z = 140, x = roadX(z) + 160 - 320 * ip, [px, py] = cam.P(x, 22, z), k = cam.k(z), sp = PLANES.find((p) => p.id === "il2")!;
-    il2 = <g transform={`translate(${F(px)},${F(py)}) rotate(4) scale(${F(k)},${F(k)}) translate(${F(-sp.len * 0.5)},0.6)`} filter="url(#g-smoke)"><Plane sp={sp} t={t} rpm={2200} uid="il2" /></g>; }
+    const tr = exhaustTrail((u) => { const ipu = (u - 4.6) / 2.8, [ex, ey] = cam.P(roadX(z) + 160 - 320 * ipu + 0.2 * sp.len, 22.3, z); return { x: ex, y: ey }; }, t, 4.6, 12, 0.05);
+    il2 = <g>{tr.map((c, j) => j ? <line key={j} x1={F(tr[j - 1].x)} y1={F(tr[j - 1].y)} x2={F(c.x)} y2={F(c.y)} stroke="#5a544b" strokeWidth={F(c.w)} strokeLinecap="round" opacity={F(c.a)} /> : null)}
+      <g transform={`translate(${F(px)},${F(py)}) rotate(${F(4 + wingVib(t, 3))}) scale(${F(k)},${F(k)}) translate(${F(-sp.len * 0.5)},0.6)`} filter="url(#g-smoke)"><Plane sp={sp} t={t} rpm={2200} uid="il2" /></g></g>; }
   // Dutch angle: masuk 0→17° (0,3–1,2 dtk)
   const dutch = 17 * sm((t - 0.3) / 0.9);
   return { lights, T: 0, soot: 0.8, dutch, body: <g>
@@ -310,8 +312,9 @@ function sc08(t: number) {
   // ── Il-2: tukik dangkal 30° (≈98 m/s) di z 260 m, 4 × RS-82 dilepas t 3,55–3,70 (≈350 m/s), tarik keluar 3,7–4,5 di ±36 m, lalu menanjak ──
   // posisi diintegrasi dari kecepatan supaya lintasan, sudut badan, dan titik lepas roket konsisten.
   const ZP = 260, sp2 = PLANES.find((p) => p.id === "il2")!;
-  const vyAt = (u: number) => u < 3.7 ? -35 : -35 + 55 * sm((u - 3.7) / 2.4);   // m/s vertikal; puncak ≈34 m/s² → ±4,5G (Il-2 bukan pesawat akrobat), titik terendah ±25 m
-  const plane = (u: number) => { let x = 111, y = 80; const n = 60, du = (u - 3.0) / n; for (let q = 0; q < n; q++) { const uu = 3.0 + (q + 0.5) * du; x += -85 * du; y += vyAt(uu) * du; } return { x, y }; };
+  const vyAt = (u: number) => u < 3.7 ? -25 : -25 + 45 * sm((u - 3.7) / 2.4);   // m/s vertikal; tukik dangkal −25 m/s, tarik keluar ≤ ±3G, titik terendah ±19 m
+  const plane = (u: number) => { let x = 160, y = 55;   // 8 Des: masuk dari SISI KANAN di dalam bingkai (dulu y 80 m = muncul dari atas/letterbox)
+    const n = 60, du = (u - 3.0) / n; for (let q = 0; q < n; q++) { const uu = 3.0 + (q + 0.5) * du; x += -85 * du; y += vyAt(uu) * du; } return { x, y }; };
   const ROK = [3.55, 3.6, 3.65, 3.7].map((r, q) => { const p0 = plane(r), tx = -7 + 4.5 * q + 2 * hash(q * 3), tz = Z + 1 + 2 * hash(q * 5); return { r, p0, tx, tz, imp: r + 0.6 }; });
   for (const R0 of ROK) { const fl = (t - R0.r) / 0.6;
     if (fl > 0 && fl < 1) { const e = (q: number) => cam.P(R0.p0.x + (R0.tx - R0.p0.x) * q, R0.p0.y * (1 - q), ZP + (R0.tz - ZP) * q), [hx, hy] = e(fl), [sx0, sy0] = e(Math.max(0, fl - 0.45));
@@ -323,8 +326,11 @@ function sc08(t: number) {
       items.push({ z: R0.tz + 0.5, n: <SmokeColumn key={"ex" + R0.r} key0={"ex" + R0.r} proj={cam.P as any} S={f} x={R0.tx} lat={R0.tz} t={t} age={ae} seed={77 + R0.r * 10} heavy={0.6} /> }); } }
   items.sort((p, q) => q.z - p.z);
   let il2: React.ReactNode = null;
-  if (t > 3.0 && t < 6.4) { const p = plane(t), q = plane(t + 0.02), [px, py] = cam.P(p.x, p.y, ZP), [qx, qy] = cam.P(q.x, q.y, ZP), k = cam.k(ZP), ang = Math.atan2(qy - py, qx - px) * 57.3 - 180;
-    il2 = <g transform={`translate(${F(px)},${F(py)}) rotate(${F(ang)}) scale(${F(k)},${F(k)}) translate(${F(-sp2.len * 0.5)},0)`} filter="url(#b-airhaze)"><Plane sp={sp2} t={t} rpm={2300} uid="il2b" /></g>; }
+  if (t > 3.0 && t < 7.6) { const p = plane(t), q = plane(t + 0.02), [px, py] = cam.P(p.x, p.y, ZP), [qx, qy] = cam.P(q.x, q.y, ZP), k = cam.k(ZP), ang = Math.atan2(qy - py, qx - px) * 57.3 - 180;
+    // jejak knalpot tipis sepanjang garis terbang (titik knalpot ±30 % panjang di belakang hidung), getaran sayap 17/29 Hz
+    const tr = exhaustTrail((u) => { const pp = plane(u), [ex, ey] = cam.P(pp.x + 0.2 * sp2.len, pp.y + 0.3, ZP); return { x: ex, y: ey }; }, t, 3.0, 12, 0.05);
+    il2 = <g>{tr.map((c, j) => j ? <line key={j} x1={F(tr[j - 1].x)} y1={F(tr[j - 1].y)} x2={F(c.x)} y2={F(c.y)} stroke="#6a655c" strokeWidth={F(c.w * 0.8)} strokeLinecap="round" opacity={F(c.a)} /> : null)}
+      <g transform={`translate(${F(px)},${F(py)}) rotate(${F(ang + wingVib(t, 2))}) scale(${F(k)},${F(k)}) translate(${F(-sp2.len * 0.5)},0)`} filter="url(#b-airhaze)"><Plane sp={sp2} t={t} rpm={2300} uid="il2b" /></g></g>; }
   const a = t - ROK[0].imp;
   const T = a > 0 && a < 0.8 ? 1 - a / 0.8 : 0, shx = T * T * 8 * n1(t * 41, 3), shy = T * T * 8 * n1(t * 37, 6);
   return { lights, T, soot: a > 0 ? 0.5 : 0, body: <g transform={`translate(${F(shx + W / 2)},${F(shy + H / 2)}) scale(${F(1 + 0.02 * T)}) translate(${F(-W / 2)},${F(-H / 2)})`}>
@@ -436,15 +442,21 @@ function p2d(t: number) {
   const tw = Math.floor(t * 12) / 12;                         // waktu "on twos" untuk FX & sekunder
   const GY = 540, lights: Light[] = [];
   // tank: maju, melambat (ease-out), berhenti t 3,6; tembak t 4,5 dan 7,6
-  const stopT = 3.6, xT = (u: number) => u < stopT ? 0.75 * (u * 260 - 130 * u * u / stopT) : 0.75 * (stopT * 130);
+  // 8 Des (protokol Dio): laju dari profil kecepatan (maju → melambat → berhenti 3,6), tank MELINDAS gundukan lumpur 25 cm:
+  // hidung naik & tenaga turun saat menanjak, titik berat lewat puncak → hidung menghantam turun + cipratan. Roda/track = jarak tempuh nyata.
+  const px = 0.62, stopT = 3.6, vAt = (u: number) => u < stopT ? 0.86 * (260 - 260 * u / stopT) / px : 0;   // cm/dtk, total ±590 cm sampai berhenti
+  const BUMP: Bump[] = [{ x: 290, h: 22, w: 60 }];   // gundukan lumpur 22 cm: depan menyentuh s≈45, rantai belakang lepas s≈555 (berhenti ±590)
+  const R = rideOver(t, vAt, BUMP, 215, -235), xT = (u: number) => rideOver(u, vAt, BUMP, 215, -235).s * px;
   const camX = xT(t) * 0.85;
   const shots = [4.5, 7.6], lastShot = shots.filter((s0) => t >= s0).pop();
   const a = lastShot === undefined ? 99 : t - lastShot;
-  const fs = lastShot === undefined ? null : fireSeq(t, lastShot, 34), rec = fs?.recoil ?? 0;        // F1 kilat · F2–3 laras mundur · F4–8 tahan · F9–15 recuperator
-  const pitch = -hullPitch(t, (u) => u < stopT ? -0.75 * 260 / stopT / 0.62 : 0, { kicks: shots.map((s0) => ({ t: s0 + 2 / 24, w: FIRE_KICK })) });   // + hidung naik; rotate SVG berlawanan
+  const fs = lastShot === undefined ? null : fireSeq(t, lastShot, 34), rec = fs?.recoil ?? 0;        // f1 kilat · f1→2 laras mundur · f2–3 tahan · f3→9 recuperator teredam
+  const pitchSusp = hullPitch(t, (u) => u < stopT ? -0.75 * 260 / stopT / 0.62 : 0, { kicks: shots.map((s0) => ({ t: s0 + 1 / 24, w: FIRE_KICK })) });
+  const pitch = -(pitchSusp + R.pitch);   // + hidung naik; rotate SVG berlawanan
   const geo = { ...T34G, barrel: T34G.barrel.map(([x, y]) => [x - rec, y] as [number, number]), mantlet: T34G.mantlet };
-  const px = 0.62, tankX = 380 + xT(t) - camX, s = xT(t) / 0.75 * 100 / 0.62 * 0.0062;
-  const rearX = tankX - 290 * px;                              // poros hentak = titik kontak rantai belakang
+  const tankX = 380 + R.s * px - camX, s = R.s / 100;   // s (m) jarak tempuh nyata → roda & track tersinkron (dulu 83× terlalu cepat)
+  const jit = groundJitter(R.s, 3, 1.5), tankY = GY + 5 - R.hC * px + jit;   // rantai tenggelam ±8 cm di lumpur (5 px), lalu ditutup pita lumpur
+  const bumpX = 380 + 290 * px - camX;                          // gundukan di layar (dunia 290 cm)
   const L = (k: number) => -camX * k;                           // offset paralaks per lapis
   // L4 latar jauh: langit terbakar flat 3 pita + garis hutan bergerigi (0,1)
   const forest = (y0: number, amp: number, seed: number, k: number, col: string) => { let d = `M${F(-60 + (L(k) % 40))},${H}`; for (let x = -60; x <= W + 60; x += 14) { const h = amp * (0.55 + 0.45 * hash(Math.floor((x - L(k)) / 14) * 7 + seed)); d += ` L${F(x + (L(k) % 14))},${F(y0 - h)} L${F(x + 7 + (L(k) % 14))},${F(y0 - h * 0.35)}`; } return <path d={d + ` L${W + 60},${H} Z`} fill={col} />; };
@@ -452,7 +464,7 @@ function p2d(t: number) {
   const smoke = (x0: number, y0: number, n: number, seed: number) => Array.from({ length: n }, (_, i) => { const u = ((tw * 0.11 + i / n) % 1), x = x0 + 60 * Math.sin(i * 2.1 + seed) * u + 90 * u, y = y0 - 420 * u, r = 26 + 70 * u + 6 * hash(Math.floor(tw * 12) + i);
     return <g key={i}><circle cx={F(x)} cy={F(y)} r={F(r + 3)} fill={PAL.ink} /><circle cx={F(x)} cy={F(y)} r={F(r)} fill={i % 3 ? PAL.smoke1 : PAL.smoke2} /><circle cx={F(x - r * 0.3)} cy={F(y - r * 0.3)} r={F(r * 0.45)} fill={PAL.smoke2} /></g>; }).reverse();
   // efek tembakan: kilat flat 2 frame, cincin asap moncong, debu dari rantai
-  const muz = geo.muzzle, mX = tankX + (muz[0] - rec) * px, mY = GY - muz[1] * px;
+  const muz = geo.muzzle, mX = tankX + (muz[0] - rec) * px, mY = tankY - muz[1] * px;
   const fx: React.ReactNode[] = [];
   if (fs?.flash) { lights.push({ x: mX, y: mY, r: 520, i: 1 }); fx.push(<g key="mf" transform={`translate(${F(mX)},${F(mY)})`}><path d="M0,-34 L70,-12 L150,0 L70,12 L0,34 L22,0 Z" fill={PAL.ink} transform="scale(1.06)" /><path d="M0,-30 L66,-10 L140,0 L66,10 L0,30 L20,0 Z" fill={PAL.fire} /><path d="M0,-14 L40,-4 L86,0 L40,4 L0,14 Z" fill={PAL.fire2} /></g>); }
   if (a < 2.4) { const k = Math.floor(a * 12) / 12; for (let i = 0; i < 7; i++) { const u = k / 2.4, r = 18 + 90 * u * (0.6 + 0.4 * hash(i)), x = mX + 40 + 120 * u * (0.5 + hash(i * 3)) , y = mY - 20 * i * u - 10 * hash(i);
@@ -475,7 +487,14 @@ function p2d(t: number) {
     <rect y={GY} width={W} height={H - GY} fill={PAL.mud} />
     <path d={`M0,${GY} ${Array.from({ length: 40 }, (_, i) => `L${F(i * 34 + (L(1) % 34))},${F(GY + 4 * hash(i * 3))}`).join(" ")} L${W},${GY}`} stroke={PAL.ink} strokeWidth={3} fill="none" />
     <ellipse cx={F(tankX)} cy={GY + 6} rx={F(330 * px)} ry={10} fill={PAL.ink} opacity={0.55} />
-    <g transform={`rotate(${F(pitch)} ${F(rearX)} ${GY})`} filter="url(#ink2d)"><SideVehicle g={geo as any} pose={poseSide(T34G, s * 100)} x={tankX} y={GY} px={px} /></g>
+    {/* gundukan lumpur yang dilindas */}
+    <path d={`M${F(bumpX - 36 * px)},${GY + 2} ` + Array.from({ length: 13 }, (_, q) => { const xw = 290 - 36 + q * 6; return `L${F(380 + xw * px - camX)},${F(GY - bumpH(xw, BUMP) * px)}`; }).join(" ") + ` L${F(bumpX + 36 * px)},${GY + 2} Z`} fill={PAL.mud2} stroke={PAL.ink} strokeWidth={2.5} />
+    <g transform={`rotate(${F(pitch)} ${F(tankX)} ${F(tankY)})`} filter="url(#ink2d)"><SideVehicle g={geo as any} pose={poseSide(T34G, s * 100)} x={tankX} y={tankY} px={px} /></g>
+    {/* pita lumpur menutup bawah rantai (jangkar tanah: tidak ada celah tank–tanah) */}
+    <path d={`M${F(tankX - 300 * px)},${GY + 10} ` + Array.from({ length: 14 }, (_, q) => { const xw = -300 + q * 46; return `L${F(tankX + xw * px)},${F(GY + 1 - 2 * hash(q * 13 + Math.floor(R.s / 40)) - (Math.abs(xw - (290 - R.s)) < 36 ? bumpH(xw + R.s, BUMP) * px : 0))}`; }).join(" ") + ` L${F(tankX + 300 * px)},${GY + 10} Z`} fill={PAL.mud} />
+    {R.slamAt > 0 && t - R.slamAt > 0 && t - R.slamAt < 0.9 && Array.from({ length: 10 }, (_, i) => { const u = (t - R.slamAt) / 0.9, dir = hash(i * 7) < 0.5 ? -1 : 1, x = tankX + (120 + 90 * hash(i)) * px + dir * 70 * u * (0.5 + hash(i * 3)), y = GY - 160 * u * (1 - u) * (0.5 + hash(i * 5));
+      return <rect key={"sl" + i} x={F(x)} y={F(y)} width={F(5 + 6 * hash(i * 2))} height={F(4 + 4 * hash(i * 9))} fill={i % 2 ? PAL.mud : PAL.ink} transform={`rotate(${F(300 * u * dir)} ${F(x)} ${F(y)})`} />; })}
+    {R.slamAt > 0 && t - R.slamAt > 0 && t - R.slamAt < 1.4 && <ellipse cx={F(tankX + 150 * px)} cy={GY - 4} rx={F(60 + 90 * (t - R.slamAt))} ry={F(10 + 14 * (t - R.slamAt))} fill={PAL.mud} opacity={F(0.6 * (1 - (t - R.slamAt) / 1.4))} />}
     {fx}
     {/* L1: latar depan cepat (1,9) kabur: rumput basah + tiang kawat berduri */}
     <g filter="url(#b-fgblur)">
@@ -627,7 +646,7 @@ function sc09(t: number) {
     if (sx < -200 || sx > W + 200) continue;
         items.push(<g key={i} opacity={F(Math.max(0.25, 1 - z / 2400))}>
       <ellipse cx={F(sx + 2.5 * k)} cy={F(sy)} rx={F(9 * k)} ry={F(1.2 * k)} fill="#d8b98a" opacity={0.35} filter="url(#b-soft)" />
-      <SideVehicle g={T34G} pose={poseSide(T34G, (4.5 * t + 7 * i) * 100)} x={sx} y={sy} px={k / 100} flip />
+      <SideVehicle g={T34G} pose={poseSide(T34G, (4.5 * t + 7 * i) * 100)} x={sx} y={sy + groundJitter((4.5 * t + 7 * i) * 100, i, Math.min(1.5, k / 30))} px={k / 100} flip />
     </g>);
   }
   // debu kolom (pita panjang menuju cakrawala)
