@@ -14,6 +14,10 @@ import { GunView, muzzle, gunState, barrelPt } from "../artillery/gun";
 import { BY_ID } from "../artillery/specs";
 import { P0, GAITS, gaitPose, wclass } from "../infantry/man";
 import { VEHICLES, setWheelDist } from "../../../src/ww2/vehicles";
+import T34SPEC from "../../v3/vehicles/packs/ww2/t34_obr42.spec.json";
+import { solveSide, poseSide } from "../../v3/vehicles/core/solve-side";
+import { SideVehicle } from "../../v3/vehicles/core/render-side";
+import { t34Input } from "../../v3/vehicles/packs/ww2/t34_obr42";
 
 const F = (n: number) => Math.round(n * 100) / 100;
 const cl = (x: number) => Math.max(0, Math.min(1, x));
@@ -375,7 +379,9 @@ export function art2d(t: number) {
 
 // ======================= SC-02 2D: tank tiruan (papan) di padang Ukraina, formasi tidak rapi + REVERSE SHOT =======================
 // 2D murni tidak bisa "memutar kamera" → reveal lewat potong ke sudut balik (reverse angle): sisi belakang = triplek, reng, tiang penyangga.
-// Papan bergambar T-34 = pustaka t34_76 (riset). Jaring kamuflase ditarik regu (KIT.su).
+// Papan bergambar T-34 = T-34 TERUKUR pack riset v3 (t34_obr42 + refs, "hatch+cupola"), bukan siluet pustaka umum. Jaring kamuflase ditarik regu (KIT.su).
+const T34G2 = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
+const TB_NEAR = { body: "#4a4b34", side: "#55573c", gear: "#25251a", tyre: "#1a1a14", hi: "#77784f", link: "#2f2f22" }, TB_FAR = { body: "#6b6a4c", side: "#727152", gear: "#4a4a38", tyre: "#3c3c30", hi: "#8a8a66", link: "#545440" };
 const LibVeh2 = ({ id, col = "#3e4030" }: { id: string; col?: string }) => { const v = VEHICLES.find((x) => x.id === id)!; setWheelDist(0); return <g transform="scale(0.02)">{v.draw(col)}</g>; };
 const BROWS = [{ k: 8.5, y: 404, n: 7, sp: 165, x0: 40, par: 0.35 }, { k: 14, y: 436, n: 5, sp: 250, x0: 40 + 125, par: 0.6 }, { k: 24, y: 512, n: 3, sp: 430, x0: 60, par: 1 }];
 export function tb2d(t: number) {
@@ -385,12 +391,14 @@ export function tb2d(t: number) {
     const h = (s: number) => hash(ri * 71 + i * 17 + s), lean = (h(2) - 0.5) * 5 + (ri === 2 && i === 1 ? 7 : 0);
     let x = R.x0 + i * R.sp + (h(1) - 0.5) * 0.35 * R.sp; if (rev) x = W - x; x += L(R.par);
     const y = R.y + (h(3) - 0.5) * 8 * R.k / 14;
-    const face = <g transform={`translate(${F(x)},${F(y)}) rotate(${F(lean)}) scale(${F(R.k)})`}>
-      {!rev ? <LibVeh2 id="t34_76" col={ri === 0 ? "#6b6a4c" : "#4a4b34"} />
-        : <g><g transform="scale(-1,1)" filter="url(#b-ply)"><LibVeh2 id="t34_76" /></g>
-            {[-1.6, -0.9].map((yy, q) => <rect key={q} x={-3.1} y={yy} width={6.2} height={0.12} fill="#6e5434" />)}
+    const tone = ri === 0 ? TB_FAR : TB_NEAR, pose = poseSide(T34G2, 0);
+    const face = <g transform={`rotate(${F(lean)},${F(x)},${F(y)})`}>
+      {!rev ? <SideVehicle g={T34G2} pose={pose} x={x} y={y} px={R.k / 100} tone={tone} />
+        : <g><g filter="url(#b-ply)"><SideVehicle g={T34G2} pose={pose} x={x} y={y} px={R.k / 100} flip /></g>
+            <g transform={`translate(${F(x)},${F(y)}) scale(${F(R.k)})`}>
+            {[-1.6, -0.9].map((yy, q) => <rect key={q} x={-2.9} y={yy} width={5.8} height={0.12} fill="#6e5434" />)}
             {[-2.2, 0, 2.2].map((xx, q) => <rect key={"v" + q} x={xx} y={-2.3} width={0.12} height={2.3} fill="#6e5434" />)}
-            <rect x={-0.06} y={-2.1} width={0.14} height={3.0} fill="#4c3a24" transform="rotate(38)" /></g>}
+            <rect x={-0.06} y={-2.1} width={0.14} height={3.0} fill="#4c3a24" transform="rotate(38)" /></g></g>}
     </g>;
     items.push(<g key={`b${ri}${i}`} filter="url(#ink2d)">{!rev && ri === 2 && i === 1 && <rect x={F(x - 30)} y={F(y - 2.2 * R.k)} width={5} height={F(2.4 * R.k)} fill="#2c2a1e" transform={`rotate(-30,${F(x)},${F(y)})`} />}{face}</g>);
   } });
