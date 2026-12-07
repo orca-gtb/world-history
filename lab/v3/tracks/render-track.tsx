@@ -78,8 +78,10 @@ const Idler: React.FC<{ d: Wheel; st: GearStyle; t: GearTone; detail: boolean; s
 };
 
 /** Running gear lengkap. Urutan: bayangan celah (B kecil) -> bogie (di belakang roda) -> track -> link/grouser -> roller -> sproket/idler -> roda jalan. */
-export const RunningGearView: React.FC<{ g: RunningGear; st: GearStyle; tone: GearTone; px: number; lod: Lod; geo?: TrackGeo; shadowTop?: number }> = ({ g, st, tone: t, px, lod, geo, shadowTop }) => {
-  const T = geo ?? solveTrack(g), L = lodRules(g, px, lod), xs = g.wheels.map((w) => w.x), r0 = Math.min(...g.wheels.map((w) => w.r));
+// roll (cm tempuh, opsional, 7 Des 2026): link track bergeser fase + tanda baut roda/sproket/idler berputar (tanpa slip: sudut = roll / r).
+// Tanpa roll → keluaran identik dengan sebelumnya (baseline hash tidak berubah).
+export const RunningGearView: React.FC<{ g: RunningGear; st: GearStyle; tone: GearTone; px: number; lod: Lod; geo?: TrackGeo; shadowTop?: number; roll?: number }> = ({ g, st, tone: t, px, lod, geo, shadowTop, roll }) => {
+  const T = geo ?? solveTrack(g, roll ?? 0), L = lodRules(g, px, lod), xs = g.wheels.map((w) => w.x), r0 = Math.min(...g.wheels.map((w) => w.r));
   const hub = Math.min(...g.wheels.map((w) => w.h)), top = shadowTop ?? hub + r0;
   return (
     <g>
@@ -105,6 +107,8 @@ export const RunningGearView: React.FC<{ g: RunningGear; st: GearStyle; tone: Ge
       <Sprocket d={g.drive} g={g} st={st} t={t} detail={L.wheelDetail} sw={L.sw} />
       <Idler d={g.idler} st={st} t={t} detail={L.wheelDetail} sw={L.sw} />
       {g.wheels.map((w, i) => <RoadWheel key={i} w={w} kind={st.wheel} t={t} detail={L.wheelDetail} sw={L.sw} />)}
+      {roll !== undefined && [...g.wheels, g.drive, g.idler].map((w, i) => <g key={"sp" + i} transform={`translate(${F(w.x)},${y(w.h)}) rotate(${F((roll / w.r) * 180 / Math.PI)})`}>
+        {[0, 90, 180, 270].map((a) => <circle key={a} cx={F(Math.cos(a * Math.PI / 180) * w.r * 0.5)} cy={F(Math.sin(a * Math.PI / 180) * w.r * 0.5)} r={F(Math.max(w.r * 0.09, 0.9 / px))} fill={t.dark} />)}</g>)}
     </g>
   );
 };
