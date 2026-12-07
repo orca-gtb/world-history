@@ -1,0 +1,814 @@
+[
+ {
+  "beat": 1,
+  "id": "1.1",
+  "pre_t0": 0.0,
+  "pre": [
+   {
+    "src": "sc01",
+    "in": 0,
+    "dur": 4.5
+   }
+  ],
+  "pre_cues": [
+   {
+    "cue": "R-01",
+    "t": 0.4,
+    "sub": "...front broken through... we're surrounded... come in!",
+    "lang": "GERMAN"
+   }
+  ],
+  "t0": 4.5,
+  "L": 17.996,
+  "segs": [
+   {
+    "src": "sc01",
+    "in": 4.5,
+    "dur": 5.5
+   },
+   {
+    "src": "b11",
+    "in": 0,
+    "dur": 12.496,
+    "sp": 1.25
+   }
+  ]
+ },
+ {
+  "beat": 2,
+  "id": "1.2",
+  "pre_t0": 22.496,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 22.496,
+  "L": 37.274,
+  "segs": [
+   {
+    "src": "b12",
+    "in": 0,
+    "dur": 20.593,
+    "ts": 0.61
+   },
+   {
+    "src": "mb_torn",
+    "in": 20.593,
+    "dur": 16.681
+   }
+  ]
+ },
+ {
+  "beat": 3,
+  "id": "1.3",
+  "pre_t0": 59.77,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 59.77,
+  "L": 46.313,
+  "segs": [
+   {
+    "src": "wra",
+    "in": 0,
+    "dur": 23.297,
+    "ts": 0.43
+   },
+   {
+    "src": "b13",
+    "in": 0,
+    "dur": 23.016,
+    "ts": 0.52
+   }
+  ]
+ },
+ {
+  "beat": 4,
+  "id": "1.3b",
+  "pre_t0": 106.083,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 106.083,
+  "L": 32.233,
+  "segs": [
+   {
+    "src": "mb_khatyn",
+    "in": 0,
+    "dur": 22.0
+   },
+   {
+    "src": "trzoomv",
+    "in": 0,
+    "dur": 6.0
+   },
+   {
+    "src": "b13b",
+    "in": 0,
+    "dur": 4.233
+   }
+  ]
+ },
+ {
+  "beat": 5,
+  "id": "1.4",
+  "pre_t0": 138.316,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 138.316,
+  "L": 23.586,
+  "segs": [
+   {
+    "src": "mb_steps",
+    "in": 0,
+    "dur": 10.87
+   },
+   {
+    "src": "b14",
+    "in": 0,
+    "dur": 12.716,
+    "sp": 1
+   }
+  ]
+ },
+ {
+  "beat": 6,
+  "id": "2.1",
+  "pre_t0": 161.902,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 161.902,
+  "L": 40.487,
+  "segs": [
+   {
+    "src": "sc03b",
+    "in": 0,
+    "dur": 9.0,
+    "ts": 0.72
+   },
+   {
+    "src": "mb_plan",
+    "in": 9.0,
+    "dur": 31.487
+   }
+  ]
+ },
+ {
+  "beat": 7,
+  "id": "2.1b",
+  "pre_t0": 202.389,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 202.389,
+  "L": 30.169,
+  "segs": [
+   {
+    "src": "mb_south",
+    "in": 0,
+    "dur": 30.169
+   }
+  ]
+ },
+ {
+  "beat": 8,
+  "id": "2.2",
+  "pre_t0": 232.558,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 232.558,
+  "L": 36.386,
+  "segs": [
+   {
+    "src": "mb_decoy",
+    "in": 0,
+    "dur": 9.5
+   },
+   {
+    "src": "tb2d",
+    "in": 0,
+    "dur": 10.0
+   },
+   {
+    "src": "mb_decoy",
+    "in": 19.5,
+    "dur": 16.886
+   }
+  ]
+ },
+ {
+  "beat": 9,
+  "id": "2.2b",
+  "pre_t0": 268.944,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 268.944,
+  "L": 33.591,
+  "segs": [
+   {
+    "src": "mb_fronts",
+    "in": 0,
+    "dur": 33.591
+   }
+  ]
+ },
+ {
+  "beat": 10,
+  "id": "2.3",
+  "pre_t0": 302.535,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 302.535,
+  "L": 53.287,
+  "segs": [
+   {
+    "src": "sc03",
+    "in": 0,
+    "dur": 10.0
+   },
+   {
+    "src": "mb_rail",
+    "in": 10.0,
+    "dur": 34.078
+   },
+   {
+    "src": "b11",
+    "in": 0.8,
+    "dur": 9.209
+   }
+  ]
+ },
+ {
+  "beat": 11,
+  "id": "2.4",
+  "pre_t0": 355.822,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 355.822,
+  "L": 27.269,
+  "segs": [
+   {
+    "src": "mb_marsh",
+    "in": 0,
+    "dur": 14.82
+   },
+   {
+    "src": "sc06",
+    "in": 0,
+    "dur": 12.449,
+    "ts": 0.8
+   }
+  ]
+ },
+ {
+  "beat": 12,
+  "id": "2.5",
+  "pre_t0": 383.091,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 383.091,
+  "L": 6.006,
+  "segs": [
+   {
+    "src": "mb_date",
+    "in": 0,
+    "dur": 6.006
+   }
+  ]
+ },
+ {
+  "beat": 13,
+  "id": "3.1",
+  "pre_t0": 389.097,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 389.097,
+  "L": 33.278,
+  "segs": [
+   {
+    "src": "mb_assault",
+    "in": 0,
+    "dur": 33.278
+   }
+  ]
+ },
+ {
+  "beat": 14,
+  "id": "3.2",
+  "pre_t0": 422.375,
+  "pre": [
+   {
+    "src": "art2d",
+    "in": 0,
+    "dur": 12.4,
+    "sp": 1.2
+   }
+  ],
+  "pre_cues": [
+   {
+    "cue": "S-00",
+    "t": 422.775,
+    "sub": "Battery, stand to!",
+    "lang": "RUSSIAN"
+   },
+   {
+    "cue": "S-04",
+    "t": 424.975,
+    "sub": "Battery! Sight one-twenty, deflection thirty-four fifteen! High explosive... Load!",
+    "lang": "RUSSIAN"
+   },
+   {
+    "cue": "S-05",
+    "t": 432.675,
+    "sub": "Battery... fire!",
+    "lang": "RUSSIAN"
+   }
+  ],
+  "t0": 434.775,
+  "L": 34.949,
+  "segs": [
+   {
+    "src": "sc04",
+    "in": 0,
+    "dur": 10.0
+   },
+   {
+    "src": "sc04b",
+    "in": 0,
+    "dur": 10.0
+   },
+   {
+    "src": "p2d",
+    "in": 0,
+    "dur": 10.0
+   },
+   {
+    "src": "art2d",
+    "in": 5.0,
+    "dur": 4.949
+   }
+  ]
+ },
+ {
+  "beat": 15,
+  "id": "3.2b",
+  "pre_t0": 469.724,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 469.724,
+  "L": 14.548,
+  "segs": [
+   {
+    "src": "sc08",
+    "in": 0,
+    "dur": 14.548,
+    "ts": 0.69
+   }
+  ]
+ },
+ {
+  "beat": 16,
+  "id": "3.3",
+  "pre_t0": 484.272,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 484.272,
+  "L": 36.961,
+  "segs": [
+   {
+    "src": "mb_fester",
+    "in": 0,
+    "dur": 36.961
+   }
+  ]
+ },
+ {
+  "beat": 17,
+  "id": "3.3b",
+  "pre_t0": 521.233,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 521.233,
+  "L": 22.802,
+  "segs": [
+   {
+    "src": "sc03b",
+    "in": 0.5,
+    "dur": 10.0,
+    "ts": 0.72
+   },
+   {
+    "src": "mb_hold",
+    "in": 10.0,
+    "dur": 12.802
+   }
+  ]
+ },
+ {
+  "beat": 18,
+  "id": "3.4",
+  "pre_t0": 544.035,
+  "pre": [
+   {
+    "src": "sc04b",
+    "in": 0,
+    "dur": 8.4
+   }
+  ],
+  "pre_cues": [
+   {
+    "cue": "R-02",
+    "t": 544.535,
+    "sub": "Corps command post, Vitebsk. The Russians are through to the north and south. We are surrounded. Request orders to break out!",
+    "lang": "GERMAN"
+   }
+  ],
+  "t0": 552.435,
+  "L": 23.586,
+  "segs": [
+   {
+    "src": "mb_vitebsk",
+    "in": 0,
+    "dur": 23.586
+   }
+  ]
+ },
+ {
+  "beat": 19,
+  "id": "3.4b",
+  "pre_t0": 576.021,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 576.021,
+  "L": 19.119,
+  "segs": [
+   {
+    "src": "mb_vitebsk",
+    "in": 23.586,
+    "dur": 19.119
+   }
+  ]
+ },
+ {
+  "beat": 20,
+  "id": "3.5",
+  "pre_t0": 595.14,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 595.14,
+  "L": 17.447,
+  "segs": [
+   {
+    "src": "mb_orsha",
+    "in": 0,
+    "dur": 17.447
+   }
+  ]
+ },
+ {
+  "beat": 21,
+  "id": "4.1",
+  "pre_t0": 612.587,
+  "pre": [
+   {
+    "src": "sc06",
+    "in": 0,
+    "dur": 4.6,
+    "ts": 0.8
+   }
+  ],
+  "pre_cues": [
+   {
+    "cue": "S-03",
+    "t": 614.187,
+    "sub": "Quiet... move.",
+    "lang": "RUSSIAN"
+   }
+  ],
+  "t0": 617.187,
+  "L": 50.806,
+  "segs": [
+   {
+    "src": "mb_bob",
+    "in": 0,
+    "dur": 26.967
+   },
+   {
+    "src": "sc07",
+    "in": 0,
+    "dur": 14.0,
+    "ts": 0.71
+   },
+   {
+    "src": "mb_bob",
+    "in": 40.967,
+    "dur": 9.839
+   }
+  ]
+ },
+ {
+  "beat": 22,
+  "id": "4.1b",
+  "pre_t0": 667.993,
+  "pre": [
+   {
+    "src": "sc07",
+    "in": 1.0,
+    "dur": 8.8
+   }
+  ],
+  "pre_cues": [
+   {
+    "cue": "R-04",
+    "t": 668.393,
+    "sub": "Enemy tank, two o'clock! T-34 breaking through the treeline! Wolfgang, traverse right! Load AP... quick, quick!",
+    "lang": "GERMAN"
+   }
+  ],
+  "t0": 676.793,
+  "L": 19.041,
+  "segs": [
+   {
+    "src": "mb_bob",
+    "in": 50.806,
+    "dur": 19.041
+   }
+  ]
+ },
+ {
+  "beat": 23,
+  "id": "4.2",
+  "pre_t0": 695.834,
+  "pre": [
+   {
+    "src": "sc08",
+    "in": 0,
+    "dur": 12.2,
+    "ts": 0.69
+   },
+   {
+    "src": "sc09",
+    "in": 0,
+    "dur": 9.2
+   }
+  ],
+  "pre_cues": [
+   {
+    "cue": "R-06",
+    "t": 696.234,
+    "sub": "This is One, enemy column on the highway! Going in to attack! Cover my tail!",
+    "lang": "GERMAN"
+   },
+   {
+    "cue": "R-05",
+    "t": 701.934,
+    "sub": "Attention! Ilyushins low over the highway! I'm attacking from above!",
+    "lang": "GERMAN"
+   },
+   {
+    "cue": "R-03",
+    "t": 708.434,
+    "sub": "Tanks, ten o'clock! Eight hundred! ... Fire! ... More of them coming!",
+    "lang": "GERMAN"
+   },
+   {
+    "cue": "S-02",
+    "t": 713.834,
+    "sub": "Forward, to Minsk! For the Motherland!",
+    "lang": "RUSSIAN"
+   }
+  ],
+  "t0": 717.234,
+  "L": 33.199,
+  "segs": [
+   {
+    "src": "mb_race",
+    "in": 0,
+    "dur": 33.199
+   }
+  ]
+ },
+ {
+  "beat": 24,
+  "id": "4.2b",
+  "pre_t0": 750.433,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 750.433,
+  "L": 26.642,
+  "segs": [
+   {
+    "src": "mb_b1812",
+    "in": 0,
+    "dur": 13.09
+   },
+   {
+    "src": "sc08b",
+    "in": 0,
+    "dur": 8.557
+   },
+   {
+    "src": "mb_b1812",
+    "in": 21.647,
+    "dur": 4.995
+   }
+  ]
+ },
+ {
+  "beat": 25,
+  "id": "4.3",
+  "pre_t0": 777.075,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 777.075,
+  "L": 32.807,
+  "segs": [
+   {
+    "src": "mb_minsk",
+    "in": 0,
+    "dur": 32.807
+   }
+  ]
+ },
+ {
+  "beat": 26,
+  "id": "4.3b",
+  "pre_t0": 809.882,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 809.882,
+  "L": 30.326,
+  "segs": [
+   {
+    "src": "sc09b",
+    "in": 0,
+    "dur": 11.0,
+    "ts": 0.91
+   },
+   {
+    "src": "mb_minsk",
+    "in": 43.807,
+    "dur": 19.326
+   }
+  ]
+ },
+ {
+  "beat": 27,
+  "id": "4.4",
+  "pre_t0": 840.208,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 840.208,
+  "L": 22.149,
+  "segs": [
+   {
+    "src": "isomap",
+    "in": 0,
+    "dur": 22.149,
+    "sp": 0.5
+   }
+  ]
+ },
+ {
+  "beat": 28,
+  "id": "5.1",
+  "pre_t0": 862.357,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 862.357,
+  "L": 38.554,
+  "segs": [
+   {
+    "src": "mb_parade",
+    "in": 0,
+    "dur": 10.0
+   },
+   {
+    "src": "sc10",
+    "in": 0,
+    "dur": 13.0,
+    "ts": 0.66
+   },
+   {
+    "src": "mb_parade",
+    "in": 23.0,
+    "dur": 15.554
+   }
+  ]
+ },
+ {
+  "beat": 29,
+  "id": "5.1b",
+  "pre_t0": 900.911,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 900.911,
+  "L": 15.201,
+  "segs": [
+   {
+    "src": "sc10",
+    "in": 0,
+    "dur": 15.201,
+    "ts": 0.66,
+    "news": 1
+   }
+  ]
+ },
+ {
+  "beat": 30,
+  "id": "5.2",
+  "pre_t0": 916.112,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 916.112,
+  "L": 38.868,
+  "segs": [
+   {
+    "src": "mb_toll",
+    "in": 0,
+    "dur": 38.868
+   }
+  ]
+ },
+ {
+  "beat": 31,
+  "id": "5.2b",
+  "pre_t0": 954.98,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 954.98,
+  "L": 32.886,
+  "segs": [
+   {
+    "src": "mb_vistula",
+    "in": 0,
+    "dur": 32.886
+   }
+  ]
+ },
+ {
+  "beat": 32,
+  "id": "5.3",
+  "pre_t0": 987.866,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 987.866,
+  "L": 22.489,
+  "segs": [
+   {
+    "src": "sc03b",
+    "in": 0,
+    "dur": 13.835,
+    "ts": 0.72
+   },
+   {
+    "src": "mb_cold",
+    "in": 13.835,
+    "dur": 8.654
+   }
+  ]
+ },
+ {
+  "beat": 33,
+  "id": "5.4",
+  "pre_t0": 1010.355,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 1010.355,
+  "L": 43.282,
+  "segs": [
+   {
+    "src": "mb_dday",
+    "in": 0,
+    "dur": 34.02
+   },
+   {
+    "src": "tb2d",
+    "in": 6.0,
+    "dur": 1.495
+   },
+   {
+    "src": "sc06",
+    "in": 3.0,
+    "dur": 1.756
+   },
+   {
+    "src": "sc10",
+    "in": 2.0,
+    "dur": 6.011,
+    "ts": 0.66
+   }
+  ]
+ },
+ {
+  "beat": 34,
+  "id": "END",
+  "pre_t0": 1053.637,
+  "pre": [],
+  "pre_cues": [],
+  "t0": 1053.637,
+  "L": 20.0,
+  "segs": [
+   {
+    "src": "mb_end",
+    "in": 0,
+    "dur": 20.0
+   }
+  ]
+ }
+]

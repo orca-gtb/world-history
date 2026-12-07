@@ -38,16 +38,16 @@ const XC: Record<string, LL> = { Moscow: [55.75, 37.62], Rzhev: [56.26, 34.33], 
   Orel: [52.97, 36.07], Bryansk: [53.24, 34.36], Gomel: [52.44, 30.98], Kiev: [50.45, 30.52], "Vel. Luki": [56.34, 30.53], Kovel: [51.21, 24.71], Rovno: [50.62, 26.25], Lvov: [49.84, 24.03] };
 export const KHATYN: LL = [54.334, 27.943];
 // garis depan SKEMATIS (K) — urutan utara→selatan
-const F41: LL[] = [[57.6, 33.6], [56.86, 35.75], [56.33, 36.6], [55.95, 37.05], [55.6, 36.85], [55.38, 36.62], [54.9, 36.9], [54.35, 37.35], [53.8, 37.25], [53.1, 36.7], [52.3, 36.35], [51.5, 36.1]];
-const F42: LL[] = [[57.6, 31.2], [56.9, 30.9], [56.35, 30.8], [56.0, 31.6], [55.85, 32.9], [56.15, 33.7], [56.3, 34.35], [56.05, 34.95], [55.6, 35.05], [55.2, 35.0], [54.75, 35.3], [54.2, 35.6], [53.5, 35.7], [52.7, 36.1], [51.9, 36.5]];
-const F43: LL[] = [[57.6, 29.7], [56.9, 30.1], [56.2, 30.2], [55.85, 29.6], ...F0, [51.6, 28.7], [50.9, 28.5], [50.2, 28.9]];
-const F44S: LL[] = [[52.05, 27.4], [51.85, 26.3], [51.45, 25.3], [51.15, 24.9], [50.6, 24.8], [50.0, 25.3], [49.4, 25.9], [48.8, 26.6], [48.2, 27.3], [47.6, 27.8]];
+export const F41: LL[] = [[57.6, 33.6], [56.86, 35.75], [56.33, 36.6], [55.95, 37.05], [55.6, 36.85], [55.38, 36.62], [54.9, 36.9], [54.35, 37.35], [53.8, 37.25], [53.1, 36.7], [52.3, 36.35], [51.5, 36.1]];
+export const F42: LL[] = [[57.6, 31.2], [56.9, 30.9], [56.35, 30.8], [56.0, 31.6], [55.85, 32.9], [56.15, 33.7], [56.3, 34.35], [56.05, 34.95], [55.6, 35.05], [55.2, 35.0], [54.75, 35.3], [54.2, 35.6], [53.5, 35.7], [52.7, 36.1], [51.9, 36.5]];
+export const F43: LL[] = [[57.6, 29.7], [56.9, 30.1], [56.2, 30.2], [55.85, 29.6], ...F0, [51.6, 28.7], [50.9, 28.5], [50.2, 28.9]];
+export const F44S: LL[] = [[52.05, 27.4], [51.85, 26.3], [51.45, 25.3], [51.15, 24.9], [50.6, 24.8], [50.0, 25.3], [49.4, 25.9], [48.8, 26.6], [48.2, 27.3], [47.6, 27.8]];
 
 // ---------------- kamera peta ----------------
 export type View = { lo: number; la: number; s: number };       // pusat (derajat) + skala px/km
 export const vmix = (a: View, b: View, k: number): View => ({ lo: a.lo + (b.lo - a.lo) * k, la: a.la + (b.la - a.la) * k, s: a.s * Math.pow(b.s / a.s, k) });
-const projector = (v: View) => { const [cx, cy] = km([v.la, v.lo]); const xy = ([x, y]: XY): [number, number] => [W / 2 + (x - cx) * v.s, H / 2 - (y - cy) * v.s]; return { xy, ll: (p: LL) => xy(km(p)) }; };
-const V_WIDE: View = { lo: 32.4, la: 54.4, s: 0.74 }, V_BALC: View = { lo: 29.4, la: 54.0, s: 1.45 }, V_SOUTH: View = { lo: 28.0, la: 51.9, s: 0.9 };
+export const projector = (v: View) => { const [cx, cy] = km([v.la, v.lo]); const xy = ([x, y]: XY): [number, number] => [W / 2 + (x - cx) * v.s, H / 2 - (y - cy) * v.s]; return { xy, ll: (p: LL) => xy(km(p)) }; };
+export const V_WIDE: View = { lo: 32.4, la: 54.4, s: 0.74 }, V_BALC: View = { lo: 29.4, la: 54.0, s: 1.45 }, V_SOUTH: View = { lo: 28.0, la: 51.9, s: 0.9 };
 
 export function War2dDefs() {
   return <>
@@ -65,10 +65,10 @@ export function War2dDefs() {
 }
 
 // ---------------- MODE A: peta staf ----------------
-type Front = { p: LL[]; d: number; col: string; w: number; op?: number; tag?: string; dash?: string };
+export type Front = { p: LL[]; d: number; col: string; w: number; op?: number; tag?: string; dash?: string };
 type Div = { at: [number, number]; k: number; kind: "inf" | "pz"; app: number; blink: number; dead: number };
-const typeT = (t: number, txt: string, t0: number, cps = 24) => txt.slice(0, Math.max(0, Math.floor((t - t0) * cps)));
-const caretT = (t: number, txt: string, t0: number, cps = 24) => { const n = Math.floor((t - t0) * cps); return n >= 0 && n < txt.length + 10 && Math.floor(t * 4) % 2 ? "_" : ""; };
+export const typeT = (t: number, txt: string, t0: number, cps = 24) => txt.slice(0, Math.max(0, Math.floor((t - t0) * cps)));
+export const caretT = (t: number, txt: string, t0: number, cps = 24) => { const n = Math.floor((t - t0) * cps); return n >= 0 && n < txt.length + 10 && Math.floor(t * 4) % 2 ? "_" : ""; };
 
 export function DivBox({ at: [x, y], k, kind, app, blink, dead, t }: Div & { t: number }) {
   if (app <= 0) return null;
@@ -88,11 +88,11 @@ export function StaffMap({ t, v, fronts = [], divs = [], cities = true, extra, l
   // grid derajat (garis lurus: proyeksi linier)
   const [lx0, ly0] = [Math.floor(v.lo - W / 2 / v.s / 65.43) - 1, Math.floor(v.la - H / 2 / v.s / 111) - 1];
   const grid: React.ReactNode[] = [];
-  const step = v.s > 6 ? 0.25 : v.s > 2.5 ? 0.5 : 1;
-  for (let lo = lx0; lo < v.lo + W / 2 / v.s / 65.43 + 1; lo += step) { const [x] = P.ll([v.la, lo]); if (x < 0 || x > W) continue;
+  const step = v.s > 6 ? 0.25 : v.s > 2.5 ? 0.5 : v.s > 0.4 ? 1 : 5;
+  for (let lo = Math.floor(lx0 / step) * step; lo < v.lo + W / 2 / v.s / 65.43 + 1; lo += step) { const [x] = P.ll([v.la, lo]); if (x < 0 || x > W) continue;
     grid.push(<line key={"gx" + lo} x1={F(x)} y1={0} x2={F(x)} y2={H} stroke={A.slate} strokeWidth={0.7} opacity={0.32} />);
     grid.push(<text key={"tx" + lo} x={F(x + 3)} y={Y1 - 7} fontFamily={MONO} fontSize={11} fill={A.slate} opacity={0.8}>{`${lo.toFixed(step < 1 ? 2 : 0)}°E`}</text>); }
-  for (let la = ly0; la < v.la + H / 2 / v.s / 111 + 1; la += step) { const [, y] = P.ll([la, v.lo]); if (y < Y0 || y > Y1) continue;
+  for (let la = Math.floor(ly0 / step) * step; la < v.la + H / 2 / v.s / 111 + 1; la += step) { const [, y] = P.ll([la, v.lo]); if (y < Y0 || y > Y1) continue;
     grid.push(<line key={"gy" + la} x1={0} y1={F(y)} x2={W} y2={F(y)} stroke={A.slate} strokeWidth={0.7} opacity={0.32} />);
     grid.push(<text key={"ty" + la} x={8} y={F(y - 4)} fontFamily={MONO} fontSize={11} fill={A.slate} opacity={0.8}>{`${la.toFixed(step < 1 ? 2 : 0)}°N`}</text>); }
   // lipatan kertas (melekat ke kertas → ikut zoom)

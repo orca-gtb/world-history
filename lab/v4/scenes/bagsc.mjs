@@ -2,7 +2,7 @@
 import { build } from "esbuild"; import { mkdirSync, rmSync, existsSync, writeFileSync } from "fs"; import { createRequire } from "module"; import { execFileSync } from "child_process";
 const req = createRequire(import.meta.url); const { chromium } = req("/opt/node-tools/node_modules/playwright");
 const M = process.env.BSC || "sc04", O = `lab/v4/out/scenes/${M}`, B = `/tmp/claude-0/lab-v4-bagsc-${M}-${process.pid}.cjs`; mkdirSync(O, { recursive: true });
-await build({ entryPoints: ["lab/v4/scenes/bagsc.tsx"], bundle: true, platform: "node", format: "cjs", jsx: "automatic", outfile: B, logLevel: "error", loader: { ".png": "dataurl", ".jpg": "dataurl" },
+await build({ entryPoints: [M.startsWith("mb_") ? "lab/v4/scenes/mapbeats.tsx" : "lab/v4/scenes/bagsc.tsx"], bundle: true, platform: "node", format: "cjs", jsx: "automatic", outfile: B, logLevel: "error", loader: { ".png": "dataurl", ".jpg": "dataurl", ".json": "json" },
   // pustaka src/ww2 menarik src/kit/theme.ts (loadFont Remotion, hanya jalan di browser Remotion) → stub di lab
   plugins: [{ name: "stub-fonts", setup(b) { b.onResolve({ filter: /^@remotion\/fonts$/ }, () => ({ path: "fonts", namespace: "stub" })); b.onLoad({ filter: /.*/, namespace: "stub" }, () => ({ contents: "export const loadFont = () => Promise.resolve();", loader: "js" })); } }] });
 req(B); const A = globalThis.BAGSC;
@@ -35,7 +35,10 @@ if (ai > 0) { mkdirSync("lab/v4/out/audit", { recursive: true }); const rep = []
   writeFileSync(`lab/v4/out/audit/${M}.json`, JSON.stringify(rep, null, 1)); console.log(`audit ${M}: ${rep.length} grup, ${auditFail} FAIL`);
 }
 const pi = process.argv.indexOf("--part"), [PK, PN] = pi > 0 ? process.argv[pi + 1].split("/").map(Number) : [0, 1];
-const n = Math.round(A.SCENE.dur * A.SCENE.fps), FR = `${O}/frames`;
-if (process.argv.includes("--demo")) { mkdirSync(FR, { recursive: true }); for (let i = PK; i < n; i += PN) { const f = `${FR}/f${String(i).padStart(4, "0")}.png`; if (!existsSync(f)) await shot(i / A.SCENE.fps, f); } }
-if (process.argv.includes("--encode")) { execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(A.SCENE.fps), "-i", `${FR}/f%04d.png`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", `${O}/${M}_silent.mp4`]); rmSync(FR, { recursive: true, force: true }); console.log("encoded", n); }
+// BSC_TS = skala waktu (0,6 = gerak lambat 0,6× dirender ulang mulus, bukan frame ganda); BSC_RANGE=a,b = hanya detik video a..b
+const TS = Number(process.env.BSC_TS) || 1, DURV = (Number(process.env.BSC_DUR) || A.SCENE.dur) / TS;
+const [RA, RB] = (process.env.BSC_RANGE || `0,${DURV}`).split(",").map(Number), I0 = Math.round(RA * A.SCENE.fps), n = Math.round(Math.min(RB, DURV) * A.SCENE.fps), FR = `${O}/frames`;
+const SUF = process.env.BSC_SUF || "";
+if (process.argv.includes("--demo")) { mkdirSync(FR, { recursive: true }); for (let i = I0 + PK; i < n; i += PN) { const f = `${FR}/f${String(i - I0).padStart(5, "0")}.png`; if (!existsSync(f)) await shot(i / A.SCENE.fps * TS, f); } }
+if (process.argv.includes("--encode")) { execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(A.SCENE.fps), "-i", `${FR}/f%05d.png`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", `${O}/${M}${SUF}_silent.mp4`]); rmSync(FR, { recursive: true, force: true }); console.log("encoded", n - I0); }
 await br.close(); console.log("ok", M); if (auditFail) process.exitCode = 3;

@@ -79,8 +79,14 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
 - [x] D12 `tb2d` (SC-02 2D murni): papan T-34 (pustaka t34_76) 3 baris selang-seling, miring tak seragam, satu ditopang tiang, regu tarik jaring; potong ke sudut balik (triplek, reng, tiang) karena 2D murni tak bisa memutar kamera. `b14` kini memakai tb2d + art2d (tanpa filter posterize)
 - [x] D13 `SOUND-DESIGN.md`: 9 koreksi fakta brief audio Dio, 21 prompt SFX mikro, 5 cue dialog baru (S-04, S-05, R-04, R-05, R-06), lapisan suara per adegan; 15 beat MODE B di script-dualmode diberi baris SFX MIKRO + DIALOG. Belum di-generate (lisensi pending)
 - [ ] D10 Babak 2–5: konversi adegan ke 2D + peta staf (pakai StaffMap/trzoom/trflash)
-- [ ] D6 Audio: SFX mesin tik, cue radio (dramatisasi berlabel), VO ElevenLabs menunggu keputusan Nanda
+- [x] D6 Audio (7 Des): VO 33 beat Liam Dale 15:34 (QA transkrip lolos), 12 cue dialog, 19 SFX pesanan Dio, 7 ambience. Lihat `vo/audio-manifest.md`.
 - Catatan: 'guyuran hujan' saat parade tidak bersumber → tidak dipakai
 - [x] D20 (8 Des) Warna lab asli dikembalikan di semua adegan (filter siluet/tone override diganti grade cahaya penjaga rona). Lihat `lab/v4/LESSONS.md` L2.
 - [x] D21 (8 Des) Audit skala otomatis: `calib.mjs` (satuan intrinsik terukur piksel) + `utag.tsx` + `bagsc.mjs --audit`, jalan otomatis di `lab/v4/scenes/renderall.sh`. Anomali diperbaiki: ML-20 b14 (−21 %), SU-76M sc06 (+45 %), Pz IV b14 (+20 %, diganti StuG IV fleet), papan T-34 sc02 (+17 %), ZiS-5 sc10 (−14 %). Semua adegan 0 FAIL.
 - [x] D22 (8 Des) Protokol mekanis Dio: recoil 1f mundur/6f kembali teredam, getaran tanah per jarak, lintas rintangan (p2d gundukan 22 cm, b14 bibir kawah 30 cm), roda p2d sinkron (dulu 83×), Il-2 piringan baling-baling transparan + getaran sayap + jejak knalpot (b14, sc07, sc08), sc08 Il-2 masuk dari sisi kanan + pull-out ≤3G, helper bom parabola.
+- [x] D23 (8 Des) FILM UTUH (keputusan Nanda: satu film, bukan seri). Perakitan:
+  - `lab/v4/scenes/mapbeats.tsx`: 25 beat peta MODE A di atas StaffMap (panah tumbuh, cincin kepungan, arsir kantong, tanggal ketik, titik ledakan rel). Waktu tiap elemen diikat ke kata di naskah VO (`vo_timing.json`). Tanpa stempel (aturan repo), zoom hanya di momen kunci (kepungan, Khatyn, Moskow).
+  - `bagsc.mjs`: `BSC_TS` (gerak lambat dirender ulang mulus), `BSC_RANGE` (render sebagian), `BSC_SUF`.
+  - `lab/v4/film/edl.py` → `edl.json`: panjang beat = 0,6 + VO + 1,2 dtk; 6 jeda dialog DRAMATISATION (narasi diam) di beat 1.1, 3.2, 3.4, 4.1, 4.1b, 4.2. Total 17:54.
+  - `lab/v4/film/assemble.py video|audio|mux`: segmen + subtitle EN + label DRAMATISATION, mix numpy (VO −16, dialog −17, bed −30 + duck −8 dB saat bicara), loudnorm 2-pass −14 LUFS / TP −1.
+  - Belum ada (jujur): SC-04c langit, SC-06b, SC-10b/c truk penyiram (diganti teks peta + AMB-04), rak arsip 5.3 (diganti sc03b + peta). Klip yang dipakai ulang: sc03b ×4, sc08 ×2, sc10 ×3, b11 ×2.
