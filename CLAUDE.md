@@ -38,6 +38,7 @@ Konteks tetap untuk sesi Claude di repo ini. Pemilik: Nanda (Orca / Lone Orca). 
   - Hook: `wtf-hook-akademi` + `viral-hooks`. Naskah: `art-of-storytelling` + `storytelling` + `dumbify`.
   - Teks layar/judul/deskripsi: `copywriting`, lalu `anti-ai-writing` sebagai filter terakhir.
   - Animasi Remotion: `motion-design`. Rencana seri: `content-strategy`.
+  - Pesawat jet/prototipe Jerman akhir perang (topik "Wunderwaffe"): `living-archive-2d` (2D murni, brief Dio 7 Des 2026, sudah dikoreksi fakta).
   - `firecrawl-build-search` / `firecrawl-build-scrape` butuh API key Firecrawl (belum ada); sementara riset pakai WebSearch/WebFetch.
   - Hook SessionStart (`.claude/hooks/session-start.sh`) mengingatkan aturan ini di tiap sesi.
 
