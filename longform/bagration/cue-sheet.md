@@ -1,6 +1,6 @@
 # Cue sheet radio & teriakan · Bagration long-form (DRAMATISASI)
 
-**Status: prompt saja, belum di-generate.** Aset ElevenLabs masih lisensi pending (lab saja); kredit dipakai atas keputusan Nanda.
+**Status (7 Des 2026): SEMUA cue sudah di-generate** (R-01–R-06, S-00–S-05), 1 take, transkrip cocok. Detail & generation ID: `vo/audio-manifest.md`. File radio sudah difilter (`R-0x_radio.wav`).
 Semua baris di bawah adalah **dramatisasi**, bukan rekaman asli. Di layar muncul label kecil `DRAMATISATION` (pojok kanan bawah, 60% opasitas, selama cue berbunyi); keterangan juga masuk deskripsi.
 Waktu = perkiraan dari `script.md` (130 kata/menit). Re-time setelah VO asli ada.
 

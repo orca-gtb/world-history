@@ -23,27 +23,27 @@ Durasi = panjang generate. "Lokal" = sudah bisa dibuat prosedural di `lab/audio/
 
 | ID | Kategori | Prompt | Durasi | Lokal? |
 |---|---|---|---|---|
-| SFX-10 | Artileri: roda elevasi | heavy cast-iron elevation handwheel on a WWII howitzer turned by hand, slow ratcheting gear clicks under great weight, metallic creak, outdoor, close mic | 3 s | tidak |
-| SFX-11 | Artileri: buka sungsang | large interrupted-screw breech block of a 152mm howitzer swung open by lever, heavy steel clank then short scraping hiss, outdoor | 1.5 s | tidak |
-| SFX-12 | Artileri: rammer proyektil | 43 kg artillery shell rammed into the chamber by two men, deep wooden rammer thud then metallic seat, short grunt-free | 1.5 s | tidak |
-| SFX-13 | Artileri: selongsong isian masuk | brass cartridge case slid into a howitzer chamber, bright brass clink and scrape | 1 s | tidak |
-| SFX-14 | Artileri: tutup sungsang | heavy steel breech block slammed shut and locked, single hard metallic slam with locking click | 1 s | tidak |
-| SFX-15 | Artileri: tembakan + recoil | 152mm howitzer firing at dawn, huge concussive boom, pressure wave, hydraulic recoil buffer hiss as the barrel slides back and returns, distant echo off forest | 4 s | sebagian (boom lokal ada) |
-| SFX-16 | Artileri: selongsong kosong jatuh | hot empty brass shell casing dropping onto wet mud, dull metallic clang then soft wet splash | 1.5 s | tidak |
-| SFX-17 | Artileri: peluit komandan | WWII officer's whistle, two short blasts, outdoors with distant rumble | 1.5 s | tidak |
-| SFX-18 | Artileri: telepon lapangan | WWII field telephone hand crank ringing, short ring burst, then receiver lifted | 2 s | tidak |
-| SFX-20 | Tank: rantai di lumpur | WWII medium tank tracks clanking slowly through mud, steel track pins clinking on drive sprocket, rhythmic clink-clack with squeak, wet suction | 6 s | sebagian |
-| SFX-21 | Tank: suspensi Christie (T-34) | coil spring suspension of a heavy tank compressing over a bump, deep metallic spring groan and thump | 2 s | tidak |
-| SFX-22 | Tank: putar turret | tank turret traverse inside the hull, electric motor whine mixed with manual gear crank ratchet | 3 s | tidak |
+| SFX-10 | Artileri: roda elevasi | heavy cast-iron elevation handwheel on a WWII howitzer turned by hand, slow ratcheting gear clicks under great weight, metallic creak, outdoor, close mic | 3 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-11 | Artileri: buka sungsang | large interrupted-screw breech block of a 152mm howitzer swung open by lever, heavy steel clank then short scraping hiss, outdoor | 1.5 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-12 | Artileri: rammer proyektil | 43 kg artillery shell rammed into the chamber by two men, deep wooden rammer thud then metallic seat, short grunt-free | 1.5 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-13 | Artileri: selongsong isian masuk | brass cartridge case slid into a howitzer chamber, bright brass clink and scrape | 1 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-14 | Artileri: tutup sungsang | heavy steel breech block slammed shut and locked, single hard metallic slam with locking click | 1 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-15 | Artileri: tembakan + recoil | 152mm howitzer firing at dawn, huge concussive boom, pressure wave, hydraulic recoil buffer hiss as the barrel slides back and returns, distant echo off forest | 4 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-16 | Artileri: selongsong kosong jatuh | hot empty brass shell casing dropping onto wet mud, dull metallic clang then soft wet splash | 1.5 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-17 | Artileri: peluit komandan | WWII officer's whistle, two short blasts, outdoors with distant rumble | 1.5 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-18 | Artileri: telepon lapangan | WWII field telephone hand crank ringing, short ring burst, then receiver lifted | 2 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-20 | Tank: rantai di lumpur | WWII medium tank tracks clanking slowly through mud, steel track pins clinking on drive sprocket, rhythmic clink-clack with squeak, wet suction | 6 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-21 | Tank: suspensi Christie (T-34) | coil spring suspension of a heavy tank compressing over a bump, deep metallic spring groan and thump | 2 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-22 | Tank: putar turret | tank turret traverse inside the hull, electric motor whine mixed with manual gear crank ratchet | 3 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
 | SFX-23 | Tank: tembakan T-34-85 | WWII 85mm tank gun firing outdoors in an open field, sharp heavy crack, short concussive tail, metallic ring of the steel hull, barrel recoil clunk | 4 s | ya (DI-GENERATE 7 Des, dipakai b14 detik 2,0) |
-| SFX-30 | Il-2: mesin | low heavy roar of a single-engine WWII ground-attack aircraft (Mikulin AM-38F) passing low overhead, doppler | 5 s | sebagian |
-| SFX-31 | Il-2: roket RS-82 | salvo of WWII air-to-ground rockets launching from wings, sharp whoosh then roaring trail | 2.5 s | tidak |
-| SFX-32 | Il-2: kanon 23 mm | short bursts of twin 23mm aircraft cannon, heavy rapid thumping, impacts on metal truck roofs | 3 s | tidak |
-| SFX-33 | Ju 87: sirene (opsional, A8) | wind-driven dive siren of a WWII dive bomber rising from low hum to a piercing scream, then bomb release thud and whoosh | 6 s | tidak |
-| SFX-34 | Bf 109G: lewat | inverted V12 aircraft engine diving and pulling up, high-pitched roar with doppler | 4 s | tidak |
+| SFX-30 | Il-2: mesin | low heavy roar of a single-engine WWII ground-attack aircraft (Mikulin AM-38F) passing low overhead, doppler | 5 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-31 | Il-2: roket RS-82 | salvo of WWII air-to-ground rockets launching from wings, sharp whoosh then roaring trail | 2.5 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-32 | Il-2: kanon 23 mm | short bursts of twin 23mm aircraft cannon, heavy rapid thumping, impacts on metal truck roofs | 3 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-33 | Ju 87: sirene (opsional, A8) | wind-driven dive siren of a WWII dive bomber rising from low hum to a piercing scream, then bomb release thud and whoosh | 6 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-34 | Bf 109G: lewat | inverted V12 aircraft engine diving and pulling up, high-pitched roar with doppler | 4 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
 | SFX-40 | Radio | WWII field radio static bed, crackle and squelch tail | 4 s | ya (rantai §3a cue-sheet) |
-| SFX-41 | Ruang: palu & pasak | wooden mallet hitting a wooden stake in open steppe, wind | 3 s | tidak |
-| SFX-42 | Ruang: jaring kamuflase | camouflage netting dragged over dry grass and plywood, rustle and creak | 3 s | tidak |
+| SFX-41 | Ruang: palu & pasak | wooden mallet hitting a wooden stake in open steppe, wind | 3 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
+| SFX-42 | Ruang: jaring kamuflase | camouflage netting dragged over dry grass and plywood, rustle and creak | 3 s | ya (ElevenLabs 7 Des, `lab/v4/out/audio/eleven_7des/`) |
 
 ## 3. Cue dialog baru (lanjutan cue-sheet.md)
 
