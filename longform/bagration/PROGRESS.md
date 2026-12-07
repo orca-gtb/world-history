@@ -90,3 +90,7 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
   - `lab/v4/film/edl.py` → `edl.json`: panjang beat = 0,6 + VO + 1,2 dtk; 6 jeda dialog DRAMATISATION (narasi diam) di beat 1.1, 3.2, 3.4, 4.1, 4.1b, 4.2. Total 17:54.
   - `lab/v4/film/assemble.py video|audio|mux`: segmen + subtitle EN + label DRAMATISATION, mix numpy (VO −16, dialog −17, bed −30 + duck −8 dB saat bicara), loudnorm 2-pass −14 LUFS / TP −1.
   - Belum ada (jujur): SC-04c langit, SC-06b, SC-10b/c truk penyiram (diganti teks peta + AMB-04), rak arsip 5.3 (diganti sc03b + peta). Klip yang dipakai ulang: sc03b ×4, sc08 ×2, sc10 ×3, b11 ×2.
+- [x] D24 (7 Des) TARGET 20+ MENIT (permintaan Nanda: "minggu ini upload 1 video 20m+"). Film 17:54 → **20:25,8**, ditambah isi bersumber (bukan jeda kosong):
+  - 4 beat VO baru Liam Dale, 1 take tiap beat (2.199 kredit): 2.4b dua pukulan Rokossovsky (32,0 dtk), 4.1a 20th Panzer ditarik dua arah (40,8), 4.1c Busch→Model + Rokossovsky Marsekal (37,0), 4.5 parade partisan Minsk 16 Jul (35,2). Transkrip kata ElevenLabs = naskah. Sumber: FACTCHECK #16–19.
+  - Mode peta baru: `twoblows`, `reserve`, `model`, `partisans`. QA still: perbaikan zoom (unit terlalu kecil), label bertumpuk 20th Pz/Bobruisk, dan kotak hipodrom yang tampil seolah selebar 150 km di peta → diubah jadi INSET berlabel SCHEMATIC.
+  - Urutan beat: `ORDER` di edl.py (beat baru bernomor 35–38, file `out/vo/vo_35..38.mp3`). b11 kini dipakai ×3 (callback partisan di 4.5).

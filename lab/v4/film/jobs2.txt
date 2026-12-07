@@ -13,6 +13,7 @@ mb_fronts 0.000 33.591
 mb_rail 10.000 44.078
 mb_marsh 0.000 14.820
 sc06 ts 0.8
+mb_twoblows 0.000 33.826
 mb_date 0.000 6.006
 mb_assault 0.000 33.278
 sc08 ts 0.69
@@ -25,12 +26,16 @@ mb_bob 0.000 26.967
 mb_bob 40.967 50.806
 mb_bob 50.806 69.847
 sc07 ts 0.71
+mb_reserve 0.000 42.551
+mb_model 0.000 38.789
 mb_race 0.000 33.199
 mb_b1812 0.000 13.090
 mb_b1812 21.647 26.642
 mb_minsk 0.000 32.807
 mb_minsk 43.807 63.133
 sc09b ts 0.91
+mb_partisans 0.000 24.240
+mb_partisans 28.502 36.961
 mb_parade 0.000 10.000
 mb_parade 23.000 38.554
 sc10 ts 0.66

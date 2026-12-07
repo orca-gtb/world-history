@@ -115,7 +115,7 @@ def audio():
     vo, dlg, bed, sfx = (np.zeros((N, 2), np.float32) for _ in range(4))
     # narasi
     for b in E:
-        if b["beat"] > 33: continue
+        if b["id"] == "END": continue
         place(vo, load(f"out/vo/vo_{b['beat']:02d}.mp3", lufs=-16), b["t0"] + 0.6)
     # dialog (dramatisasi)
     for c in cues():

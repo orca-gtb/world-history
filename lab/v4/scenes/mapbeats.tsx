@@ -383,6 +383,67 @@ const MODES: Record<string, { beats: number[]; f: (c: Ctx) => Out }> = {
       <Txt t={t} t0={K("Pressure in the east")} x={W / 2} y={Y1 - 64} anchor="middle" txt="EACH FRONT HELPED THE OTHER" sz={18} col={A.charcoal} />
     </g> }) },
   // end screen 20 dtk (elemen layar akhir YouTube dipasang di Studio)
+  // 2.4b (tambahan 7 Des): rencana dua pukulan Rokossovsky (versi yang umum diceritakan; caveat di deskripsi)
+  twoblows: { beats: [35], f: ({ t, K }) => ({ v: drift(V(29.7, 53.0, 4.6), t, 0.002), label: "SCHEMATIC · PLANNING, SPRING 1944", fronts: [fr(F0, 1, { op: 0.5 })],
+    extra: (P) => { const one = sm((t - K("one main blow")) / 1.5) * (1 - sm((t - K("asked for two")) / 0.8)); return <g>
+      <path d={pl(MARSH.map(P.ll)) + " Z"} fill="url(#a-marsh)" stroke={A.slate2} strokeWidth={1.6} opacity={F(sm((t - K("out of the marsh")) / 1))} />
+      <Txt t={t} t0={1} x={W - 40} y={Y0 + 70} anchor="end" txt="1ST BELORUSSIAN FRONT · GEN. ROKOSSOVSKY" sz={16} col={SOV} />
+      {one > 0 && <g opacity={F(one)}><Arrow P={P} path={[[53.18, 30.55], [53.16, 29.9], [53.15, 29.4]]} g={1} w={30} col={A.grey} hollow label="ONE MAIN BLOW?" lsz={17} /></g>}
+      <Arrow P={P} path={[[53.18, 30.55], [53.17, 29.95], [53.17, 29.45]]} g={sm((t - K("from the east")) / 1.8)} w={24} label="FROM ROGACHEV" />
+      <Arrow P={P} path={[[52.5, 30.1], [52.7, 29.7], [52.9, 29.35], [53.05, 29.25]]} g={sm((t - K("out of the marsh")) / 1.8)} w={24} label="OUT OF THE MARSH" />
+      <TxtLL P={P} at={CITY.Bobruisk} dx={-210} dy={-34} t={t} t0={K("reserves")} txt="GERMAN RESERVES: WHICH WAY?" sz={15} col={GER} />
+      {[[53.3, 29.6], [52.95, 29.05]].map((e, i) => <Arrow key={i} P={P} path={[[53.14, 29.22], e as LL]} g={sm((t - K("reserves") - 0.4 - i * 0.3) / 0.8) * (1 - 0.7 * sm((t - K("either one")) / 0.6))} w={9} col={GER} hollow />)}
+      <Bar t={t} t0={K("kept his two blows")} txt="THE PLAN: TWO BLOWS AT ONCE" sz={22} />
+    </g>; } }) },
+  // 4.1a (tambahan): 20th Panzer ditarik ke dua arah dalam satu hari (dossier Bobruisk §2, V)
+  reserve: { beats: [36], f: ({ t, K }) => { const v = drift(V(29.65, 53.08, 5.2), t, 0.0015);
+    return { v, label: "SCHEMATIC · BOBRUISK, 24 JUNE 1944", fronts: [fr(F0, 1, { op: 0.45 })], dates: [[K("twenty-fourth") - 0.4, "24 JUNE 1944"]],
+      extra: (P) => { const turn = K("turned the division"), n0 = 1 - 0.65 * sm((t - turn) / 0.8); return <g>
+        <path d={pl(MARSH.map(P.ll)) + " Z"} fill="url(#a-marsh)" stroke={A.slate2} strokeWidth={1.6} opacity={0.6} />
+        <Txt t={t} t0={K("20th Panzer")} x={W - 40} y={Y0 + 70} anchor="end" txt="NINTH ARMY RESERVE: 20TH PANZER DIVISION" sz={16} col={GER} />
+        <Txt t={t} t0={K("fifty-six")} x={W - 40} y={Y0 + 96} anchor="end" txt="~56 TANKS" sz={18} col={A.charcoal} />
+        <Arrow P={P} path={[[53.1, 30.25], [53.2, 29.85], [53.3, 29.55]]} g={sm((t - K("3rd Army")) / 1.8)} w={24} label="3RD ARMY" />
+        <g opacity={F(n0)}><Arrow P={P} path={[[53.12, 29.25], [53.22, 29.42], [53.32, 29.58]]} g={sm((t - K("set off")) / 1.6)} w={18} col={GER} hollow /><TxtLL P={P} at={[53.34, 29.4]} dx={-210} dy={-6} t={t} t0={K("set off") + 0.6} txt="20TH PANZER → NORTH" sz={14} col={GER} t1={K("turned the division")} /></g>
+        <Arrow P={P} path={[[52.5, 30.1], [52.7, 29.7], [52.9, 29.35], [53.0, 29.2]]} g={sm((t - K("65th Army")) / 1.8)} w={24} label="65TH ARMY" />
+        <Arrow P={P} path={[[53.3, 29.6], [53.18, 29.55], [53.05, 29.45], [52.95, 29.38]]} g={sm((t - turn - 0.3) / 2.2)} w={18} col={GER} hollow /><TxtLL P={P} at={[53.08, 29.5]} dx={22} dy={4} t={t} t0={turn + 1} txt="…TURNED SOUTH" sz={14} col={GER} />
+        <Txt t={t} t0={K("stopped neither")} x={W / 2} y={Y1 - 120} anchor="middle" txt="PULLED TWO WAYS · STOPPED NEITHER THRUST" sz={22} col={A.red} />
+        <Txt t={t} t0={K("removed from command")} x={W - 40} y={Y0 + 122} anchor="end" txt="GEN. JORDAN: REMOVED FROM COMMAND" sz={15} col={GER} />
+        <Ring P={P} v={v} c={[53.13, 29.35]} r={20} d={sm((t - K("inside the ring")) / 1.5)} />
+      </g>; } }; } },
+  // 4.1c (tambahan): Busch dicopot 28 Jun, Model pegang dua grup tentara; 12th Pz tiba; Rokossovsky Marsekal 29 Jun
+  model: { beats: [37], f: ({ t, K }) => ({ v: drift(V(27.4, 52.8, 1.2), t, 0.002), label: "SCHEMATIC · 28–29 JUNE 1944", fronts: [fr(fx(F0, F4, 0.6), 1, { op: 0.7 })],
+    dates: [[0.5, "28 JUNE 1944"], [K("twenty-ninth"), "29 JUNE 1944"]],
+    extra: (P) => <g>
+      <Txt t={t} t0={K("dismissed")} x={W - 40} y={Y0 + 70} anchor="end" txt="FIELD MARSHAL BUSCH: DISMISSED" sz={16} col={GER} />
+      <Txt t={t} t0={K("Walter Model")} x={W - 40} y={Y0 + 96} anchor="end" txt="REPLACED BY FIELD MARSHAL MODEL" sz={16} col={GER} />
+      <TxtLL P={P} at={[54.1, 25.2]} t={t} t0={K("Walter Model") + 0.8} txt="ARMY GROUP CENTRE" sz={17} col={GER} />
+      <TxtLL P={P} at={[51.35, 23.2]} t={t} t0={K("North Ukraine")} txt="ARMY GROUP NORTH UKRAINE" sz={17} col={GER} />
+      <path d={pl([[52.0, 22.5], [51.9, 25.0], [51.8, 27.0], [51.7, 30.5]].map((p) => P.ll(p as LL)))} fill="none" stroke={GER} strokeWidth={3} strokeDasharray="10 7" opacity={F(sm((t - K("two army groups")) / 1))} />
+      <Txt t={t} t0={K("two army groups")} x={W / 2} y={Y1 - 120} anchor="middle" txt="ONE COMMANDER · TWO ARMY GROUPS" sz={22} col={A.charcoal} t1={K("Reinforcements") + 2} />
+      <Arrow P={P} path={[[53.0, 27.7], [53.05, 28.3], [53.1, 28.8]]} g={sm((t - K("12th Panzer")) / 2)} w={12} col={GER} hollow /><TxtLL P={P} at={[53.0, 27.7]} dx={-20} dy={26} t={t} t0={K("12th Panzer") + 0.5} txt="12TH PANZER" sz={13} col={GER} />
+      <TxtLL P={P} at={CITY.Bobruisk} dx={-150} dy={40} t={t} t0={K("too late")} txt="TOO LATE" sz={15} col={GER} />
+      <XMark P={P} at={CITY.Bobruisk} a={(t - K("day Bobruisk fell") - 0.3) / 0.4} label="BOBRUISK" col={A.red} />
+      <Txt t={t} t0={K("Rokossovsky was made")} x={W - 40} y={Y0 + 122} anchor="end" txt="ROKOSSOVSKY: MARSHAL OF THE SOVIET UNION" sz={19} col={SOV} />
+      <Bar t={t} t0={K("damage control")} txt="MODEL'S TASK: STOP THE COLLAPSE SPREADING" sz={22} />
+    </g> }) },
+  // 4.5 (tambahan): parade partisan Minsk 16 Juli 1944 (arsip Belarus; angka perkiraan)
+  partisans: { beats: [38], f: ({ t, K }) => ({ v: drift(V(27.62, 53.9, 3.2), t, 0.0015), label: "MINSK · 16 JULY 1944", fronts: [], dates: [[K("sixteenth"), "16 JULY 1944"]],
+    extra: (P) => { const [cx, cy] = P.ll(CITY.Minsk); return <g>
+      {(() => { const t0 = K("partisan brigades"), a = sm((t - t0) / 0.8), bx = 700, by = Y0 + 150, bw = 520, bh = 220; return a > 0 && <g opacity={F(a)}>
+        <circle cx={F(cx)} cy={F(cy)} r={14} fill="none" stroke={A.red} strokeWidth={3} />
+        <path d={`M${F(cx + 14)},${F(cy)} L${bx},${by + bh / 2}`} stroke={A.charcoal} strokeWidth={1.6} strokeDasharray="4 4" />
+        <rect x={bx} y={by} width={bw} height={bh} fill={A.paper} stroke={A.charcoal} strokeWidth={2.4} />
+        <text x={bx + 12} y={by + 22} fontFamily={MONO} fontWeight={700} fontSize={14} fill={A.charcoal}>INSET · OLD HIPPODROME FIELD, MINSK (SCHEMATIC)</text>
+        {Array.from({ length: 7 }, (_, r) => Array.from({ length: 12 }, (_, i) => { const b = sm((t - t0 - 0.6 - r * 0.25 - i * 0.05) / 0.4), x = bx + 20 + ((i * 40 + (t - t0) * 14 + r * 9) % 470), y = by + 44 + r * 19; return b > 0 && <rect key={r * 20 + i} x={F(x)} y={F(y)} width={12} height={6} fill={A.red} opacity={F(0.85 * b)} />; }))}
+        {Array.from({ length: 50 }, (_, i) => { const b = sm((t - K("tens of thousands") - i * 0.02) / 0.4), x = bx + 14 + (i % 25) * 20, y = by + 186 + Math.floor(i / 25) * 12; return b > 0 && <circle key={i} cx={F(x)} cy={F(y)} r={3} fill={A.slate} opacity={F(0.75 * b)} />; })}
+      </g>; })()}
+      <Txt t={t} t0={K("Much of the centre")} x={40} y={Y0 + 70} txt="MUCH OF THE CITY CENTRE IN RUINS" sz={15} col={A.slate} />
+      <Txt t={t} t0={K("thirty thousand")} x={W - 40} y={Y0 + 70} anchor="end" txt="~30,000 PARTISANS" sz={22} col={SOV} />
+      <Txt t={t} t0={K("thirty thousand") + 0.8} x={W - 40} y={Y0 + 94} anchor="end" txt="BELARUSIAN ARCHIVE ACCOUNTS" sz={13} col={A.slate} b={false} />
+      <Txt t={t} t0={K("tens of thousands")} x={W - 40} y={Y0 + 118} anchor="end" txt="TENS OF THOUSANDS WATCHING" sz={16} col={A.charcoal} />
+      <Txt t={t} t0={K("goat")} x={1220} y={Y0 + 392} anchor="end" txt="ONE DETACHMENT: A GOAT" sz={13} col={A.grey} />
+      <Bar t={t} t0={K("occupation that began")} txt="MINSK OCCUPIED: JUNE 1941 – JULY 1944" sz={22} />
+    </g>; } }) },
   end: { beats: [], f: ({ t }) => ({ v: drift(V_WIDE, t, 0.003), label: "WORLD HISTORY · BAGRATION", fronts: [fr(F0, 1, { op: 0.35 }), fr(F8, 1, { op: 0.6 })], lamp: 1.35,
     over: <g><Txt t={t} t0={0.5} x={W / 2} y={Y0 + 70} anchor="middle" txt="SOURCES AND FIGURES: IN THE DESCRIPTION" sz={18} col={A.charcoal} /></g> }) },
 };

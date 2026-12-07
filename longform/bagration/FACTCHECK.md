@@ -28,3 +28,13 @@ Basis yang sudah ada: `research/bagration-part1-script.md`, `research/bagration-
 - Maskirovka: [DTIC ADA165980](https://apps.dtic.mil/sti/pdfs/ADA165980.pdf), [The Mask of the Bear](https://automaticballpoint.com/2010/05/04/the-mask-of-the-bear-soviet-deception-in-operation-bagration/)
 - Kerugian & perbandingan: [Britannica: Operation Bagration](https://www.britannica.com/event/Operation-Bagration) (350.000–670.000 korban Jerman, perkiraan), [Hoover](https://hoover.org/research/operation-bagration-and-destruction-army-group-center)
 - Buku (Glantz & House 1995; Frieser 2007; Zaloga) dikutip lewat ringkasan sekunder, bukan dibaca langsung.
+
+## Tambahan 7 Des (beat VO baru untuk film 20+ menit)
+| # | Klaim di narasi | Temuan | Status | Dipakai sebagai |
+|---|---|---|---|---|
+| 16 | Rokossovsky memaksakan dua pukulan (Rogachev + rawa), Stalin awalnya ingin satu | Hanya Wikipedia (dossier Bobruisk §1); kisah asalnya memoar Rokossovsky | K | "In the account usually told…" + caveat di deskripsi |
+| 17 | 20th Panzer (±56 tank) ke utara lalu diputar Jordan ke selatan pada 24 Jun; Jordan dicopot 27–28 Jun; 20th Pz terkurung lalu memimpin terobosan | Dossier Bobruisk §2–3 (Wikipedia Bobruysk offensive, 20th Panzer Division) | V | beat 4.1a, "within days" (tanpa tanggal pasti) |
+| 18 | Busch dicopot 28 Jun, diganti Model yang tetap memegang AG North Ukraine; 12th Pz tiba 28 Jun; Rokossovsky Marsekal 29 Jun | Wikipedia Army Group Centre / Walter Model / Ernst Busch; historyofwar.org 28 Jun 1944; daftar Marsekal Uni Soviet (29 Jun 1944); perintah harian Stalin 29 Jun (Bobruisk). Hubungan sebab promosi–Bobruisk TIDAK diklaim | V | beat 4.1c ("the day Bobruisk fell", tanpa "because") |
+| 19 | Parade partisan Minsk 16 Jul 1944, ±30.000 partisan, puluhan ribu warga menonton, satu detasemen membawa kambing | Wikipedia "Partisans Parade"; Arsip Nasional Belarus (archives.gov.by). Angka beda antar sumber | V (tanggal) / K (angka) | "Belarusian archive accounts put around…" |
+
+Sumber tambahan: [Partisans Parade (Wikipedia)](https://en.wikipedia.org/wiki/Partisans_Parade) · [archives.gov.by: Partisan parades](https://archives.gov.by/en/?p=156030) · [Walter Model (Wikipedia)](https://en.wikipedia.org/wiki/Walter_Model) · [Army Group Centre (Wikipedia)](https://en.wikipedia.org/wiki/Army_Group_Centre) · [historyofwar.org 28 June 1944](https://www.historyofwar.org/secondworldwar/date/1944_06_28.html) · [Stalin Order of the Day 29 Jun 1944](https://www.marxists.org/reference/archive/stalin/works/1944/06/29_2.htm) · [Bobruysk offensive (Wikipedia)](https://en.wikipedia.org/wiki/Bobruysk_offensive)

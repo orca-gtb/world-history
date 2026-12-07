@@ -49,7 +49,13 @@ E = {
  32: [("sc03b", 0, K(32, "Soviet archives"), {"ts": 0.72}), ("mb_cold", "cont", None, {})],
  33: [("mb_dday", 0, K(33, "dummy tanks"), {}), ("tb2d", 6.0, K(33, "swamp shoes") - K(33, "dummy tanks"), {}), ("sc06", 3.0, K(33, "prisoners walking") - K(33, "swamp shoes"), {}), ("sc10", 2.0, None, {"ts": 0.66})],
  34: [("mb_end", 0, None, {})],
+ # tambahan 7 Des (film 20+ menit): beat VO bersumber, mode peta baru
+ 35: [("mb_twoblows", 0, None, {})],
+ 36: [("mb_reserve", 0, None, {})],
+ 37: [("mb_model", 0, None, {})],
+ 38: [("mb_partisans", 0, K(38, "some had set"), {}), ("b11", 1.0, K(38, "One detachment") - K(38, "some had set"), {}), ("mb_partisans", "cont", None, {})],
 }
+ORDER = list(range(1, 12)) + [35] + list(range(12, 22)) + [36, 22, 37] + list(range(23, 28)) + [38] + list(range(28, 35))
 L[34] = 20.0
 # JEDA DIALOG (pre-roll, narasi diam): adegan + cue dramatisasi. Waktu cue relatif awal pre-roll.
 SUB = {"R-01": "...front broken through... we're surrounded... come in!", "S-00": "Battery, stand to!", "S-04": "Battery! Sight one-twenty, deflection thirty-four fifteen! High explosive... Load!",
@@ -68,7 +74,7 @@ PRE = {
 }
 for k in ("R-06", "R-05", "R-03", "R-02", "R-01"): pass
 out, t0 = [], 0.0
-for n in sorted(E):
+for n in ORDER:
     pre, cues = PRE.get(n, ([], []))
     psegs = [{"src": a, "in": b, "dur": c, **o} for a, b, c, o in pre]; P = sum(x["dur"] for x in psegs)
     cl = [{"cue": c, "t": round(t0 + tt, 3), "sub": SUB[c], "lang": LANG[c[0]]} for c, tt in cues]
