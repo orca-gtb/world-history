@@ -84,7 +84,7 @@ Catatan jujur terhadap arahan Dio:
 - CUE TIMING: SFX: (lihat cue-sheet.md)
 - SFX MIKRO: tank papan `tb2d`: angin padang, SFX-42 jaring, SFX-41 palu (shot balik) · baterai `art2d`: SFX-18 telepon → SFX-10 roda elevasi → SFX-11/12/13/14 isi sungsang → SFX-17 peluit → SFX-15 tembak+recoil → SFX-16 selongsong ke lumpur · kota terbakar: api, runtuhan · Bobruisk: SFX-20 rantai, SFX-22 turret, SFX-23 tembakan, logam terbakar · parade: langkah ribuan kaki di batu, kerumunan, truk penyiram (detail & prompt: `SOUND-DESIGN.md` §2/§4)
 - DIALOG: R-04 (kru Pz IV, intercom), S-00, S-04, S-05/S-01 (narator masuk 3 dtk setelah salvo pertama) (DRAMATISASI)
-- VIS: montase 2 dtk per kartu: tank kayu di padang (SC-02), meriam berjajar (SC-04), kota terbakar (SC-05), jalan penuh kendaraan hancur (SC-07), barisan tawanan di Moskow (SC-10, siluet, tanpa wajah).
+- VIS: (revisi 7 Des, tanpa kartu) satu pan animasi: baterai ML-20 menembak → kolom T-34 + infanteri maju → Il-2 menembak RS-82 ke kolom Jerman (StuG III G, Sd.Kfz. 251, Pz IV H) yang terbakar → asap → Moskow 17 Jul 1944, kolom tawanan + pengawal + truk penyiram (tanpa wajah).
 - VO | This film follows that collapse in five steps. The deception that hid an army. The barrage that opened the line. The fortress cities that became traps. The pockets at Bobruisk and Minsk. And the day Moscow made fifty-seven thousand prisoners march through its streets.
 - CUE **R-01** (flash-forward, radio Jerman, 4 dtk) masuk tepat setelah kalimat "...march through its streets.", di atas musik; narasi berhenti.
 - VO | It starts with a lie, told well.

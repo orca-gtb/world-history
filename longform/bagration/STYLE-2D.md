@@ -57,5 +57,5 @@ Menggantikan arahan "realistic animation 2.5D" untuk film ini. Adegan 2.5D lama 
 | 1.3 | A | `wra` → `b13` | Panah "OKH expects the main blow: Ukraine"; Feste Plätze Vitebsk, Orsha, Mogilev, Bobruisk, Minsk (FACTCHECK #9, V) |
 | 1.3 → 1.3b | A→B | `trzoomv` | Zoom ke Khatyn → desa terbakar |
 | 1.3b | B | `b13b` | Diam (tanpa animasi api), hanya dorong kamera 2,5% + potong ke cerobong; tanpa korban |
-| 1.4 | B | `b14` | SEMENTARA (lihat PROGRESS D9) |
+| 1.4 | B | `b14` | animasi nyambung unit lab, tanpa kartu (PROGRESS D9) |
 | contoh A→B / B→A | | `trzoom`, `trflash` | trflash memberi label "EARLY JULY" (bukan tanggal pasti) karena F8 isomap skematis |
