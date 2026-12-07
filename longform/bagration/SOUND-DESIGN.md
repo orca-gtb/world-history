@@ -35,7 +35,7 @@ Durasi = panjang generate. "Lokal" = sudah bisa dibuat prosedural di `lab/audio/
 | SFX-20 | Tank: rantai di lumpur | WWII medium tank tracks clanking slowly through mud, steel track pins clinking on drive sprocket, rhythmic clink-clack with squeak, wet suction | 6 s | sebagian |
 | SFX-21 | Tank: suspensi Christie (T-34) | coil spring suspension of a heavy tank compressing over a bump, deep metallic spring groan and thump | 2 s | tidak |
 | SFX-22 | Tank: putar turret | tank turret traverse inside the hull, electric motor whine mixed with manual gear crank ratchet | 3 s | tidak |
-| SFX-23 | Tank: tembakan T-34 | 76mm tank gun firing, sharp crack, short tail, metallic ring of the hull | 2.5 s | ya |
+| SFX-23 | Tank: tembakan T-34-85 | WWII 85mm tank gun firing outdoors in an open field, sharp heavy crack, short concussive tail, metallic ring of the steel hull, barrel recoil clunk | 4 s | ya (DI-GENERATE 7 Des, dipakai b14 detik 2,0) |
 | SFX-30 | Il-2: mesin | low heavy roar of a single-engine WWII ground-attack aircraft (Mikulin AM-38F) passing low overhead, doppler | 5 s | sebagian |
 | SFX-31 | Il-2: roket RS-82 | salvo of WWII air-to-ground rockets launching from wings, sharp whoosh then roaring trail | 2.5 s | tidak |
 | SFX-32 | Il-2: kanon 23 mm | short bursts of twin 23mm aircraft cannon, heavy rapid thumping, impacts on metal truck roofs | 3 s | tidak |
