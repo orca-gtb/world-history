@@ -74,10 +74,13 @@ Status brief Dio ±45% (A dokumen 100%, B peta 90%, C adegan ±30%, D audio ±25
   - PaK 40: as→sekop 3,6 D di 2 ref (lama 4,4 D) → trail −70 cm; laras ke belakang (bk 55→85); sumbu laras 72→92 cm (1 ref jelas).
   - ML-20: sumbu laras 1,56–1,57 D di 2 ref → trunnion 125→205 cm (cocok tinggi Wikipedia 2,27 m); trail 560→510 cm.
   - D-30 ditolak (pascaperang). StuG III awal dilewati (bukan G).
-- [ ] D19 Kru ML-20 art2d masih pose jongkok di sungsang; dengan trunnion baru sungsang ±160 cm di elevasi 22° → pengisi harus berdiri.
+- [x] D19 Kru ML-20 art2d + b14 kini BERDIRI (sungsang ±160 cm), kaki di tanah (y − lift·k), skala = meriam.
 - [x] D11 Koreksi Nanda 7 Des: formasi artileri terlalu rapi → `art2d` (SC-04 2D murni): 3 baris kedalaman selang-seling 5-4-3 (M-30 jauh, ML-20 tengah/dekat), jarak & elevasi tak seragam, tembakan gelombang tak rata, kru (pengisi, pembawa peluru, juru bidik), selongsong kosong jatuh ke lumpur 1,3 dtk setelah tembak
 - [x] D12 `tb2d` (SC-02 2D murni): papan T-34 (pustaka t34_76) 3 baris selang-seling, miring tak seragam, satu ditopang tiang, regu tarik jaring; potong ke sudut balik (triplek, reng, tiang) karena 2D murni tak bisa memutar kamera. `b14` kini memakai tb2d + art2d (tanpa filter posterize)
 - [x] D13 `SOUND-DESIGN.md`: 9 koreksi fakta brief audio Dio, 21 prompt SFX mikro, 5 cue dialog baru (S-04, S-05, R-04, R-05, R-06), lapisan suara per adegan; 15 beat MODE B di script-dualmode diberi baris SFX MIKRO + DIALOG. Belum di-generate (lisensi pending)
 - [ ] D10 Babak 2–5: konversi adegan ke 2D + peta staf (pakai StaffMap/trzoom/trflash)
 - [ ] D6 Audio: SFX mesin tik, cue radio (dramatisasi berlabel), VO ElevenLabs menunggu keputusan Nanda
 - Catatan: 'guyuran hujan' saat parade tidak bersumber → tidak dipakai
+- [x] D20 (8 Des) Warna lab asli dikembalikan di semua adegan (filter siluet/tone override diganti grade cahaya penjaga rona). Lihat `lab/v4/LESSONS.md` L2.
+- [x] D21 (8 Des) Audit skala otomatis: `calib.mjs` (satuan intrinsik terukur piksel) + `utag.tsx` + `bagsc.mjs --audit`, jalan otomatis di `lab/v4/scenes/renderall.sh`. Anomali diperbaiki: ML-20 b14 (−21 %), SU-76M sc06 (+45 %), Pz IV b14 (+20 %, diganti StuG IV fleet), papan T-34 sc02 (+17 %), ZiS-5 sc10 (−14 %). Semua adegan 0 FAIL.
+- [x] D22 (8 Des) Protokol mekanis Dio: recoil 1f mundur/6f kembali teredam, getaran tanah per jarak, lintas rintangan (p2d gundukan 22 cm, b14 bibir kawah 30 cm), roda p2d sinkron (dulu 83×), Il-2 piringan baling-baling transparan + getaran sayap + jejak knalpot (b14, sc07, sc08), sc08 Il-2 masuk dari sisi kanan + pull-out ≤3G, helper bom parabola.
