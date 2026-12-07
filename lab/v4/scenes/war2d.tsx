@@ -8,22 +8,21 @@ import React from "react";
 import { W, H, BAR } from "../fx/cine";
 import { hash } from "../../../src/ww2/v2/math";
 import { km, CITY, FORT, RIVERS, MARSH, F0, F8, resample, type LL, type XY } from "../map/isomap";
-import { ManFigure, KIT, SKIN_TONES } from "../infantry/man_draw";
+import { KIT, SKIN_TONES } from "../infantry/man_draw";
+import { ManFigure, FleetVehicle, GunView, Plane, Vehicle, SideVehicle, libDraw, LIB_UPM } from "./utag";   // versi bertanda audit skala
 import { solve, staticPose } from "../infantry/man";
-import { GunView, muzzle, gunState, barrelPt } from "../artillery/gun";
+import { muzzle, gunState, barrelPt } from "../artillery/gun";
 import { BY_ID } from "../artillery/specs";
 import { P0, GAITS, gaitPose, gaitLift, wclass } from "../infantry/man";
-import { FleetVehicle } from "../../v3/fleet/fleet_vehicle";
 import STUG3G from "../../v3/fleet/specs/stug3g.json";
 import SDKFZ251 from "../../v3/fleet/specs/sdkfz251.json";
 import T3485 from "../../v3/fleet/specs/t34_85.json";
+import STUG4 from "../../v3/fleet/specs/stug4.json";
 import { drive, hullPitch, fireSeq, FIRE_KICK, FPS, mudClods } from "./phys2d";
-import { Plane } from "../aircraft/plane";
 import { PLANES } from "../aircraft/specs";
 import { VEHICLES, setWheelDist } from "../../../src/ww2/vehicles";
 import T34SPEC from "../../v3/vehicles/packs/ww2/t34_obr42.spec.json";
 import { solveSide, poseSide } from "../../v3/vehicles/core/solve-side";
-import { SideVehicle } from "../../v3/vehicles/core/render-side";
 import { t34Input } from "../../v3/vehicles/packs/ww2/t34_obr42";
 
 const F = (n: number) => Math.round(n * 100) / 100;
@@ -228,10 +227,10 @@ export function b11(t: number) {
         return y < H && <rect key={"ch" + j} x={F(x)} y={F(y)} width={14} height={6} fill="#0a0908" transform={`rotate(${F(400 * an * (j % 2 ? 1 : -1))},${F(x + 7)},${F(y + 3)})`} />; })}
     </g>}
     {/* unit salinan lab: Sd.Kfz. 251 (fleet v3 terukur) parkir di tanggul + 2 penjaga rel Jerman (lab/v4/infantry, gait jalan → jongkok saat ledakan dekat) */}
-    <g transform={`translate(${F(330 - L(1))},500) scale(0.36)`} filter="url(#a-silF)"><FleetVehicle S={SDKFZ251} px={0.36} /></g>
+    <g transform={`translate(${F(330 - L(1))},500) scale(0.36)`} filter="url(#g-dawn)"><FleetVehicle S={SDKFZ251} px={0.36} /></g>
     {[0, 1].map((j) => { const x0 = 700 + j * 130 - L(1) - 34 * Math.min(tw, near), duck = sm((tw - near - 0.05) / 0.25), g = GAITS.walk, wc = wclass("kar98k"), uu = Math.min(tw, near) / g.T + j * 0.4;
       const b = duck > 0 ? solve(staticPose("crouch", "rifle", tw, j), "kar98k") : solve(gaitPose(g, uu, wc), "kar98k", gaitLift(g, uu, wc, "kar98k"));
-      return <g key={"gd" + j} transform={`translate(${F(x0)},${F(490 - (duck > 0 ? 0 : b.lift * 0.58))}) scale(-0.58,0.58)`} filter="url(#a-silF)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[j + 1])} wounds={[]} t={t} /></g>; })}
+      return <g key={"gd" + j} transform={`translate(${F(x0)},${F(490 - (duck > 0 ? 0 : b.lift * 0.58))}) scale(-0.58,0.58)`} filter="url(#g-dawn)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[j + 1])} wounds={[]} t={t} /></g>; })}
     {/* L1 rumput depan (kabur) */}
     <g filter="url(#b-fgblur)">{Array.from({ length: 22 }, (_, i) => { const x = (i * 71 - L(1.9)) % (W + 120), xx = x < -60 ? x + W + 120 : x, h = 80 + 90 * hash(i * 9), sw = 6 * Math.sin(tw * 1.3 + i);
       return <path key={i} d={`M${F(xx)},${H} Q${F(xx + 4 + sw)},${F(H - h * 0.6)} ${F(xx + 10 + 2 * sw)},${F(H - h)} L${F(xx + 14)},${H} Z`} fill="#030303" />; })}</g>
@@ -251,7 +250,7 @@ export function trench(t: number) {
     {[0, 1].map((i) => <g key={i}>{[0, 1, 2, 3].map((j) => blob(330 + 560 * i - L(0.5) + j * 18 + 6 * tw, 350 - j * 42 - 4 * tw, 26 + j * 10, i * 9 + j + Math.floor(tw * 6) % 2, "#141315", 0.9, "k" + i + j))}</g>)}
     {jag(432, 34, 13, L(0.35), "#0f0f10", 16)}
     <rect y={430} width={W} height={60} fill="#16130f" />
-    <g transform={`translate(${F(600 - L(1) * 0.2)},${GY + 34}) scale(${sc})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[1])} wounds={[]} t={t} /></g>
+    <g transform={`translate(${F(600 - L(1) * 0.2)},${GY + 34}) scale(${sc})`} filter="url(#g-dawn)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[1])} wounds={[]} t={t} /></g>
     {bags}
     {[150, 980].map((x, i) => <rect key={"st" + i} x={F(x - L(1))} y={GY - 110} width={9} height={110} fill="#0a0908" />)}
     <rect y={GY} width={W} height={H - GY} fill="#0a0807" />
@@ -327,7 +326,7 @@ export function trflash(t: number, Bscene: (u: number) => { body: React.ReactNod
 // Shot B 5,2–8,0: Moskow 17 Jul 1944, kolom tawanan (tanpa helm, tanpa senjata, tanpa wajah) + pengawal + truk penyiram.
 // 8,0–9,2 radio pecah/statis (R-01) → 9,2 peta bersih + judul I. THE LIE.
 const B14_SU = { body: "#4c5236", side: "#56603e", gear: "#24261a", tyre: "#17180f", hi: "#7d8656", link: "#2d2f20" };
-const lib = (id: string, col: string, dist: number) => { const v = VEHICLES.find((q) => q.id === id)!; setWheelDist(dist); const n = v.draw(col); setWheelDist(0); return n; };
+const lib = (id: string, col: string, dist: number) => { const v = VEHICLES.find((q) => q.id === id)!; setWheelDist(dist); const n = <g data-u={"lib:" + id} data-upm={LIB_UPM[id]}>{v.draw(col)}</g>; setWheelDist(0); return n; };
 const boom = (x: number, y: number, a: number, k: number, key: string, tw: number) => {   // ledakan 2D: kilat bintang (2 frame) + gumpal api → asap hitam on twos
   if (a < 0 || a > 2.6) return null; const ph = Math.floor(tw * 12) % 2;
   return <g key={key}>
@@ -345,14 +344,20 @@ export function b14(t: number) {
   if (t < 5.2) {   // ---------------- SHOT A: pan panjang dari baterai ke kolom Jerman ----------------
     const camX = 1000 * sm(t / 5.2), L = (p: number) => -camX * p, HZ = 404, bg: React.ReactNode[] = [], mid: React.ReactNode[] = [], near: React.ReactNode[] = [], fx: React.ReactNode[] = [], top: React.ReactNode[] = [];
     // baterai ML-20 (bidang dekat), tembak tak serempak
-    const ml = BY_ID.ml20, GK = 0.28;
+    const ml = BY_ID.ml20, GK = 0.34;   // = skala tank bidang dekat (audit skala: 0,28 dulu → meriam 21 % terlalu kecil vs T-34 const ml = BY_ID.ml20, GK = 0.28; kru)
     [[150, [0.25, 2.6]], [520, [0.75, 3.15]]].forEach(([gx, fires]: any, i) => { const x = gx + L(1), y = 628, elev = ml.elev + (i ? -4 : 3), st = gunState(ml, t, fires, elev), mz = muzzle(ml, elev, st.rec), mx = x + mz[0] * GK, my = y - mz[1] * GK;
       near.push(<g key={"g" + i} transform={`translate(${F(x)},${F(y)}) scale(${GK})`} filter="url(#ink2d)"><GunView S={ml} t={t} fires={fires} elev={elev} showFlash={false} /></g>);
       fires.forEach((f: number, j: number) => { const a = tw - f; if (a < 0 || a > 2.4) return;
         if (a < 0.12) fx.push(<g key={`mf${i}${j}`}><ellipse cx={F(mx)} cy={F(my)} rx={F(260)} ry={F(170)} fill="url(#a-glow)" opacity={F(1 - a / 0.12)} /><path d={`M${F(mx)},${F(my - 18)} l90,14 l-60,4 l80,22 l-110,6 Z`} fill="#ffd77a" stroke="#f2a03a" strokeWidth={4} transform={`rotate(${F(-elev)},${F(mx)},${F(my)})`} /></g>);
         [0, 1, 2].forEach((q) => fx.push(blob(mx + (30 + 60 * a) * (1 + q * 0.6), my - (14 * a + q * 10) * 2, (20 + 40 * a + q * 7) * 1.4, i * 9 + j * 3 + q + (Math.floor(tw * 6) % 2), "#3a332c", F(0.85 * (1 - a / 2.4)), `ms${i}${j}${q}`))); });
-      [[-70, 0], [-140, 1], [8, 2]].forEach(([dx, c]) => { const flin = fires.some((f: number) => t - f > 0 && t - f < 0.3) ? 1.5 : 0, b = solve({ ...P0, tor: 26 + 4 * Math.sin(t * 2 + c + i), hN: 50, kN: 80, hF: 25, kF: 70, armN: { m: "fk", s: 70, e: 35 + 20 * Math.sin(t * 3 + c) }, armF: { m: "fk", s: 60, e: 45 } } as any, "mosin");
-        near.push(<g key={`cr${i}${c}`} transform={`translate(${F(x + dx)},${F(y + flin)}) scale(0.34)`} filter="url(#ink2d)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[c])} wounds={[]} t={t} /></g>); }); });
+      // kru ML-20 BERDIRI (sungsang 152 mm pada elevasi tembak ±1,6 m dari tanah → pengisi tegak, lengan setinggi dada), skala SAMA dengan meriam (GK):
+      // pengisi di belakang sungsang, pembawa peluru 46 kg di belakangnya, penembak di sisi kiri cradle. Tersentak 1,5 cm saat tembak.
+      const elevNow = elev, brX = -160 * Math.cos(elevNow * Math.PI / 180);
+      [[brX - 55, 0, { tor: 8, hN: 6, kN: 6, hF: -10, kF: 8, armN: { m: "fk", s: 85, e: 25 }, armF: { m: "fk", s: 75, e: 30 } }],
+       [brX - 150, 1, { tor: 14, hN: 22, kN: 18, hF: -14, kF: 12, armN: { m: "fk", s: 60, e: 70 }, armF: { m: "fk", s: 50, e: 80 } }],
+       [-20, 2, { tor: 4, hN: 4, kN: 4, hF: -6, kF: 6, armN: { m: "fk", s: 40, e: 60 }, armF: { m: "fk", s: 30, e: 50 } }]].forEach(([dx, c, ps]: any) => {
+        const flin = fires.some((f: number) => t - f > 0 && t - f < 0.3) ? 1.5 : 0, b = solve({ ...P0, ...ps, tor: ps.tor + 2 * Math.sin(t * 2 + c + i) } as any, "mosin");
+        near.push(<g key={`cr${i}${c}`} transform={`translate(${F(x + dx * GK)},${F(y - b.lift * GK + flin)}) scale(${GK})`} filter="url(#ink2d)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[c])} wounds={[]} t={t} /></g>); }); });
     // kolom T-34-85 (pack fleet terukur dari referensi Nanda 7 Des) dengan FISIKA KERAS (phys2d): mulai dari diam, akselerasi lambat
     // (a 50–55 cm/s²), hull jongkok saat akselerasi & menukik saat rem (pegas-peredam), track tenggelam 5 cm di lumpur + gumpal lumpur.
     // Tank tengah #1 = doktrin "short halt": rem 1,3 dtk → berhenti → tembak 2,0 (urutan frame Dio: kilat 2 f, recoil 35 cm, suspensi, debu, asap).
@@ -372,11 +377,10 @@ export function b14(t: number) {
     // infanteri Soviet lari di belakang tank (gait run, Mosin)
     for (let i = 0; i < 6; i++) { const g = GAITS.run, wc = wclass("mosin"), u = t / g.T + i * 0.31, b = solve(gaitPose(g, u, wc), "mosin", gaitLift(g, u, wc, "mosin")), r = i % 2, x = 560 + i * 120 + 150 * t + L(r ? 0.6 : 1) - (r ? 0 : 60), y = r ? 556 : 640, k = r ? 0.2 : 0.34;
       (r ? mid : near).push(<g key={"inf" + i} transform={`translate(${F(x)},${F(y - b.lift * k)}) scale(${k})`} filter="url(#ink2d)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g>); }
-    // kolom Jerman di jalan (bidang tengah): StuG III G + Sd.Kfz. 251 (fleet terukur) + Pz IV H (pustaka), menghadap kiri
-    const DE = [{ wx: 1330, kind: "stug", hit: 3.05 }, { wx: 1560, kind: "251", hit: 3.15 }, { wx: 1790, kind: "p4", hit: 2.2 }];
-    DE.forEach((d, i) => { const x = d.wx + L(0.6), y = 546, burnt = tw > d.hit + 0.1, filt = burnt ? "url(#burnt2d)" : undefined;
-      const veh = d.kind === "p4" ? <g transform={`translate(${F(x)},${y}) scale(-0.4,0.4)`}>{lib("panzer_iv_h", "#55553f", 0)}</g>
-        : <g transform={`translate(${F(x)},${y}) scale(${-0.2},0.2)`}><FleetVehicle S={d.kind === "stug" ? STUG3G : SDKFZ251} px={0.2} /></g>;
+    // kolom Jerman di jalan (bidang tengah): StuG III G + Sd.Kfz. 251 + StuG IV (semua fleet terukur, cat lab asli), menghadap kiri. Pz IV pustaka dibuang (skala pustaka 58,5 sat/m ≠ fleet → 20 % kebesaran)
+    const DE = [{ wx: 1330, kind: "stug", hit: 3.05 }, { wx: 1560, kind: "251", hit: 3.15 }, { wx: 1790, kind: "stug4", hit: 2.2 }];
+    DE.forEach((d, i) => { const x = d.wx + L(0.6), y = 546, burnt = tw > d.hit + 0.1, filt = burnt ? "url(#b-burnt)" : undefined;
+      const veh = <g transform={`translate(${F(x)},${y}) scale(${-0.2},0.2)`}><FleetVehicle S={d.kind === "stug" ? STUG3G : d.kind === "stug4" ? STUG4 : SDKFZ251} px={0.2} /></g>;
       mid.push(<g key={"de" + i} filter="url(#ink2d)"><g filter={filt}>{veh}</g></g>);
       if (burnt) fx.push(fire(x + 40, y - 40, 0.6, "fi" + i, tw, t));
       const bm = boom(x + 30, y - 10, tw - d.hit, 0.8, "bm" + i, tw); if (bm) fx.push(bm); });
@@ -384,7 +388,7 @@ export function b14(t: number) {
     // Il-2 "tank terbang": lurus, rendah, stabil (phys2d.levelFlight) — tanpa goyang, sudut tetap = arah lintasan. RS-82 lepas 2,6/2,7 → kena 3,05/3,15.
     const sp = PLANES.find((p) => p.id === "il2")!, ilT0 = 1.5, ilVX = 880, ilY0 = 232, ilVY = 22, ilP = (u: number) => ({ x: -220 + ilVX * (u - ilT0), y: ilY0 + ilVY * (u - ilT0) }), ilDeg = Math.atan2(ilVY, ilVX) * 180 / Math.PI;
     if (t > ilT0 && t < ilT0 + 2.2) { const P = ilP(t), k = 11.5;
-      top.push(<g key="il2" transform={`translate(${F(P.x)},${F(P.y)}) rotate(${F(ilDeg)}) scale(${-k},${k}) translate(${F(-sp.len * 0.5)},0.6)`} filter="url(#b-sil3)"><Plane sp={sp} t={t} rpm={2200} uid="il2b" /></g>); }
+      top.push(<g key="il2" transform={`translate(${F(P.x)},${F(P.y)}) rotate(${F(ilDeg)}) scale(${-k},${k}) translate(${F(-sp.len * 0.5)},0.6)`}><Plane sp={sp} t={t} rpm={2200} uid="il2b" /></g>); }
     [[2.6, 0], [2.7, 1]].forEach(([r0, j]) => { const a = t - r0; if (a < 0 || a > 0.45) return; const S0 = ilP(r0), tg = DE[j].wx + L(0.6) + 30, tgy = 536, e = a / 0.45, rx = S0.x + (tg - S0.x) * e, ry = S0.y + 20 + (tgy - S0.y - 20) * e;
       top.push(<g key={"rs" + j}><line x1={F(S0.x + (tg - S0.x) * Math.max(0, e - 0.3))} y1={F(S0.y + 20 + (tgy - S0.y - 20) * Math.max(0, e - 0.3))} x2={F(rx)} y2={F(ry)} stroke="#d8d0bc" strokeWidth={5} strokeLinecap="round" opacity={0.75} /><circle cx={F(rx)} cy={F(ry)} r={6} fill="#ffd27a" /></g>); });
     if (t > 2.35 && t < 2.9) for (let q = 0; q < 6; q++) { const sx = 1180 + L(0.6) + q * 46; if (Math.floor(tw * 12 + q) % 3 === 0) fx.push(<ellipse key={"vy" + q} cx={F(sx)} cy={546 + 8 * hash(q)} rx={12} ry={5} fill="#a78a5c" />); }
@@ -395,7 +399,7 @@ export function b14(t: number) {
       {jag(470, 20, 29, -L(0.4), "#2c241c", 9)}</g>);
     const wipe = t > 4.7 ? sm((t - 4.7) / 0.5) : 0;
     return { body: <g transform={`translate(${F(shx + W / 2)},${F(shy + H / 2)}) scale(1.02) translate(${-W / 2},${-H / 2})`}>
-      <g transform="translate(0,-48)">{bg}{mid}{near}{fx}{top}</g>
+      <g transform="translate(0,-48)">{bg}<g data-band="b14-mid">{mid}</g><g data-band="b14-near">{near}</g>{fx}{top}</g>
       <g filter="url(#b-fgblur)">{Array.from({ length: 20 }, (_, i) => { const xx = ((i * 83 + L(1.8)) % (W + 160) + W + 160) % (W + 160) - 80, hh = 60 + 70 * hash(i * 9), sw = 5 * Math.sin(tw * 1.4 + i);
         return <path key={i} d={`M${F(xx)},${H} Q${F(xx + 4 + sw)},${F(H - hh * 0.6)} ${F(xx + 10 + 2 * sw)},${F(H - hh)} L${F(xx + 14)},${H} Z`} fill="#0a0806" />; })}</g>
       {wipe > 0 && [0, 1, 2, 3, 4, 5].map((j) => blob(1000 - j * 200 * wipe, 380 + (j % 2) * 120, 160 + 500 * wipe, 300 + j, "#121010", F(Math.min(1, wipe * 1.6)), "wp" + j))}
@@ -503,9 +507,9 @@ export function tb2d(t: number) {
     const h = (s: number) => hash(ri * 71 + i * 17 + s), lean = (h(2) - 0.5) * 5 + (ri === 2 && i === 1 ? 7 : 0);
     let x = R.x0 + i * R.sp + (h(1) - 0.5) * 0.35 * R.sp; if (rev) x = W - x; x += L(R.par);
     const y = R.y + (h(3) - 0.5) * 8 * R.k / 14;
-    const tone = ri === 0 ? TB_FAR : TB_NEAR, pose = poseSide(T34G2, 0);
+    const pose = poseSide(T34G2, 0);
     const face = <g transform={`rotate(${F(lean)},${F(x)},${F(y)})`}>
-      {!rev ? <SideVehicle g={T34G2} pose={pose} x={x} y={y} px={R.k / 100} tone={tone} />
+      {!rev ? <SideVehicle g={T34G2} pose={pose} x={x} y={y} px={R.k / 100} />
         : <g><g filter="url(#b-ply)"><SideVehicle g={T34G2} pose={pose} x={x} y={y} px={R.k / 100} flip /></g>
             <g transform={`translate(${F(x)},${F(y)}) scale(${F(R.k)})`}>
             {[-1.6, -0.9].map((yy, q) => <rect key={q} x={-2.9} y={yy} width={5.8} height={0.12} fill="#6e5434" />)}

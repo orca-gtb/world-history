@@ -1,0 +1,114 @@
+{
+ "man_stand": {
+  "w_units": 48,
+  "h_units": 174,
+  "real_m": 1.75,
+  "axis": "h",
+  "units_per_m": 99.429,
+  "clipped": false
+ },
+ "t34_85_fleet": {
+  "w_units": 812,
+  "h_units": 249,
+  "real_m": 8.15,
+  "axis": "w",
+  "units_per_m": 99.632,
+  "clipped": false
+ },
+ "stug3g_fleet": {
+  "w_units": 650,
+  "h_units": 209,
+  "real_m": 6.77,
+  "axis": "w",
+  "units_per_m": 96.012,
+  "clipped": false
+ },
+ "stug4_fleet": {
+  "w_units": 637,
+  "h_units": 220,
+  "real_m": 6.7,
+  "axis": "w",
+  "units_per_m": 95.075,
+  "clipped": false
+ },
+ "sdkfz251_fleet": {
+  "w_units": 575,
+  "h_units": 201,
+  "real_m": 5.8,
+  "axis": "w",
+  "units_per_m": 99.138,
+  "clipped": false
+ },
+ "ml20_gun": {
+  "w_units": 821,
+  "h_units": 366,
+  "real_m": 8.18,
+  "axis": "w",
+  "units_per_m": 100.367,
+  "clipped": false
+ },
+ "m30_gun": {
+  "w_units": 638,
+  "h_units": 196,
+  "real_m": 5.9,
+  "axis": "w",
+  "units_per_m": 108.136,
+  "clipped": false
+ },
+ "il2_plane": {
+  "w_units": 11.59,
+  "h_units": 2.9,
+  "real_m": 11.6,
+  "axis": "w",
+  "units_per_m": 0.999,
+  "clipped": false
+ },
+ "su76m_lib": {
+  "w_units": 362,
+  "h_units": 112,
+  "real_m": 5,
+  "axis": "w",
+  "units_per_m": 72.4,
+  "clipped": false
+ },
+ "p4h_lib": {
+  "w_units": 411,
+  "h_units": 134,
+  "real_m": 7.02,
+  "axis": "w",
+  "units_per_m": 58.547,
+  "clipped": false
+ },
+ "zis5_lib": {
+  "w_units": 260,
+  "h_units": 102,
+  "real_m": 6.06,
+  "axis": "w",
+  "units_per_m": 42.904,
+  "clipped": false
+ },
+ "t34_76_lib": {
+  "w_units": 385,
+  "h_units": 116,
+  "real_m": 6.68,
+  "axis": "w",
+  "units_per_m": 57.635,
+  "clipped": false
+ },
+ "opel_real": {
+  "w_units": 6.09,
+  "h_units": 2.74,
+  "real_m": 6,
+  "axis": "w",
+  "units_per_m": 1.015,
+  "clipped": false
+ },
+ "t34_side": {
+  "w_units": 670,
+  "h_units": 240,
+  "real_m": 6.68,
+  "axis": "w",
+  "units_per_m": 100.299,
+  "clipped": false
+ }
+}

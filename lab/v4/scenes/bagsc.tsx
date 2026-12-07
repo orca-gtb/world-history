@@ -12,23 +12,21 @@ import { W, H, BAR } from "../fx/cine";
 import { TextureDefs, TextureOverlay } from "../fx/texture";
 import { AtmosDefs, Dust, RimSpill, SootFG, Sparks, type Light } from "../fx/atmos";
 import { TerrainDefs, SmokeColumn } from "../fx/terrain";
-import { RealDefs, Vehicle } from "../fx/real";
+import { RealDefs } from "../fx/real";
 import { BlastDefs } from "../infantry/fx_blast";
-import { GunView, Smoke, muzzle, gunState } from "../artillery/gun";
+import { Smoke, muzzle, gunState } from "../artillery/gun";
 import { BY_ID } from "../artillery/specs";
 import { Pine, Birch } from "../infantry/biome";
-import { ManFigure, KIT, SKIN_TONES } from "../infantry/man_draw";
+import { KIT, SKIN_TONES } from "../infantry/man_draw";
+import { ManFigure, FleetVehicle, GunView, Plane, Vehicle, SideVehicle, libDraw, LIB_UPM } from "./utag";   // versi bertanda audit skala
 import { solve, staticPose, P0, GAITS, gaitPose, gaitLift, wclass } from "../infantry/man";
-import { Plane } from "../aircraft/plane";
 import { PLANES } from "../aircraft/specs";
 import { hash } from "../../../src/ww2/v2/math";
-import { FleetVehicle } from "../../v3/fleet/fleet_vehicle";
 import STUG3G from "../../v3/fleet/specs/stug3g.json";
 import SDKFZ251 from "../../v3/fleet/specs/sdkfz251.json";
 import { VEHICLES, setWheelDist } from "../../../src/ww2/vehicles";
 import T34SPEC from "../../v3/vehicles/packs/ww2/t34_obr42.spec.json";
 import { solveSide, poseSide } from "../../v3/vehicles/core/solve-side";
-import { SideVehicle } from "../../v3/vehicles/core/render-side";
 import { hullPitch, fireSeq, FIRE_KICK } from "./phys2d";
 import { svgPath } from "../../v3/vehicles/core/geom";
 import { t34Input } from "../../v3/vehicles/packs/ww2/t34_obr42";
@@ -38,7 +36,7 @@ const T34G = solveSide(t34Input(T34SPEC as any, "hatch+cupola"));
 // Unit hasil riset: StuG III G & Sd.Kfz. 251 = fleet lab v3 terukur (cm, depan ke kanan; StuG IoU 0,909, tinggi 217/216 cm);
 // SU-76M = pustaka src/ww2/vehicles.tsx (±2 cm/satuan). T-34-85 BELUM ada di pustaka riset → siluet sc09 masih buatan sendiri.
 const Fleet = ({ S }: { S: any }) => <g transform="scale(0.01)"><FleetVehicle S={S} px={0.05} /></g>;
-const LibVeh = ({ id, dist = 0 }: { id: string; dist?: number }) => { const v = VEHICLES.find((x) => x.id === id)!; setWheelDist(dist / 0.02); const n = <g transform="scale(0.02)">{v.draw("#3e4030")}</g>; setWheelDist(0); return n; };
+const LibVeh = ({ id, dist = 0 }: { id: string; dist?: number }) => { setWheelDist(dist * LIB_UPM[id]); const n = <g transform="scale(0.01)">{libDraw(id, "#3e4030")}</g>; setWheelDist(0); return n; };   // skala pustaka terukur (calib.json), dulu dianggap 50 sat/m → SU-76M 45 % kebesaran
 
 export const MODE = ((globalThis as any).process?.env?.BSC || "sc04") as "sc01" | "sc02" | "sc03" | "sc03b" | "sc04" | "sc04b" | "sc06" | "sc07" | "sc08" | "sc08b" | "sc09" | "sc09b" | "sc10" | "p2d" | "wra" | "b11" | "b12" | "b13" | "b13b" | "b14" | "trzoom" | "trzoomv" | "trflash" | "trench" | "art2d" | "tb2d";
 const DUR: Record<string, number> = { b12: 12, b13: 12, b13b: 8, b14: 12, trzoom: 6, trzoomv: 6, trflash: 6 };
@@ -121,7 +119,7 @@ function sc04(t: number) {
           {fires.map((fr, j) => <Smoke key={j} x={mz[0]} y={mz[1]} since={t - fr} size={110} drift={-50} seed={g.i * 7 + j} color="#a89580" />)}
           {fires.map((fr, j) => <Smoke key={"g" + j} x={mz[0] * 0.5} y={20} since={t - fr - 0.05} size={140} drift={-25} seed={g.i * 5 + j + 2} color="#7a6b5c" />)}
         </g>
-        <g filter="url(#b-dark)"><GunView S={S} t={t} fires={fires} /></g>
+        <g filter="url(#g-night)"><GunView S={S} t={t} fires={fires} /></g>
       </g>
       {haze > 0.02 && <g opacity={F(haze)} transform={`translate(${F(sx)},${F(sy)}) scale(${F(k * 1000) / 1000})`} filter="url(#b-hazesil)"><GunView S={S} t={t} fires={fires} /></g>}
       {fires.map((fr, j) => { const a = t - fr; if (a < 0 || a > 0.1) return null; const r = 220 * k * (1 + a * 4);
@@ -139,7 +137,7 @@ function sc04(t: number) {
     { ...P0, tor: 12, hN: 18, kN: 12, hF: -12, kF: 10, armN: { m: "fk", s: 55, e: 50 }, armF: { m: "fk", s: 45, e: 60 } }] as any[];
   const crew = [{ dx: 0, dir: 1 }, { dx: -110, dir: 1 }].map((c, j) => {
     const b = solve({ ...POSE[j], tor: POSE[j].tor + 3 * Math.sin(t * 1.3 + j) }, "mosin");
-    return <g key={j} transform={`translate(${F(gx + c.dx * kc)},${F(gy - b.lift * kc + flinch * 2)}) scale(${F(c.dir * kc * 1000) / 1000},${F(kc * 1000) / 1000})`} filter="url(#b-sil)">
+    return <g key={j} transform={`translate(${F(gx + c.dx * kc)},${F(gy - b.lift * kc + flinch * 2)}) scale(${F(c.dir * kc * 1000) / 1000},${F(kc * 1000) / 1000})`} filter="url(#g-night)">
       <ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g>;
   });
   const shx = T * T * 5 * n1(t * 40, 1), shy = T * T * 5 * n1(t * 37, 4);
@@ -183,17 +181,17 @@ function sc06(t: number) {
   [-1.0, 1.0].forEach((dx, j) => { const z = zc + 0.2 * j, [sx, sy] = cam.P(roadX(z) + dx, -SINK, z), [, wy] = cam.P(roadX(z) + dx, 0, z), k0 = cam.k(z), kk = k0 / 100, b = solve({ ...bend, tor: bend.tor + 4 * Math.sin(t * 3 + j) }, "mosin");
     items.push({ z: z - 0.01, n: <g key={"zp" + j}>
       <clipPath id={"cw" + j}><rect x={-2000} y={-2000} width={6000} height={F(wy + 2000)} /></clipPath>
-      <g clipPath={`url(#cw${j})`}><g transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g></g>
+      <g clipPath={`url(#cw${j})`}><g transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#g-fog)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g></g>
       {[0, 1, 2].map((q) => { const a = ((t * 0.9 + q / 3 + j * 0.17) % 1); return <ellipse key={q} cx={F(sx)} cy={F(wy)} rx={F((0.25 + 0.9 * a) * k0)} ry={F((0.03 + 0.08 * a) * k0)} fill="none" stroke="#e9eee4" strokeWidth={F(Math.max(0.8, 0.02 * k0))} opacity={F(0.6 * (1 - a))} />; })}
     </g> }); });
   if (carry) { const [a, b] = cam.P(roadX(zc) - 1.6, 0.47, zc), [c, d] = cam.P(roadX(zc) + 1.6, 0.47, zc); items.push({ z: zc - 0.02, n: <line key="log" x1={F(a)} y1={F(b)} x2={F(c)} y2={F(d)} stroke="#1a1510" strokeWidth={F(0.2 * cam.k(zc))} strokeLinecap="round" /> }); }
   // regu infanteri muncul dari kabut (z 95 → 40), lalu tank (t > 5)
   for (let i = 0; i < 9; i++) { const z = 52 - 1.4 * t + i * 4.2, u = t * 1.1 + i * 0.37;   // jalan kaki 1,4 m/s ≈ 5 km/j (fisika: kaki tak boleh meluncur) if (z < 14 || z > 140) continue;
     const g = GAITS.walk, wc = wclass("mosin"), b = solve(gaitPose(g, u, wc), "mosin", gaitLift(g, u, wc, "mosin")), [sx, sy] = cam.P(roadX(z) + (i % 2 ? 0.7 : -0.7), 0.1, z), kk = cam.k(z) / 100;
-    items.push({ z, n: <g key={"inf" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
+    items.push({ z, n: <g key={"inf" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#g-fog)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
   // SU-76M merayap 3,5 m/s (≈13 km/j) di jalan gelondong, sudah bergerak sejak sebelum frame (tak ada start instan)
   { const zt = 102 - 3.5 * t; if (zt < 105) { const [sx, sy] = cam.P(roadX(zt), 0.1, zt), k = cam.k(zt);
-    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} filter="url(#b-sil)"><LibVeh id="su76m" dist={3.5 * t} /></g> }); } }
+    items.push({ z: zt, n: <g key="tk" transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} filter="url(#g-fog)"><LibVeh id="su76m" dist={3.5 * t} /></g> }); } }
   items.sort((a, b) => b.z - a.z);
   // gambar dengan lapisan kabut menurut kedalaman
   const out: React.ReactNode[] = []; let last = 999;
@@ -239,7 +237,7 @@ function sc07(t: number) {
   // Il-2 melintas rendah dari kanan ke kiri (t 4,6–7,4), ±20 m di atas jalan (sangat rendah)
   const ip = cl((t - 4.6) / 2.8); let il2: React.ReactNode = null;
   if (ip > 0 && ip < 1) { const z = 140, x = roadX(z) + 160 - 320 * ip, [px, py] = cam.P(x, 22, z), k = cam.k(z), sp = PLANES.find((p) => p.id === "il2")!;
-    il2 = <g transform={`translate(${F(px)},${F(py)}) rotate(4) scale(${F(k)},${F(k)}) translate(${F(-sp.len * 0.5)},0.6)`} filter="url(#b-sil3)"><Plane sp={sp} t={t} rpm={2200} uid="il2" /></g>; }
+    il2 = <g transform={`translate(${F(px)},${F(py)}) rotate(4) scale(${F(k)},${F(k)}) translate(${F(-sp.len * 0.5)},0.6)`} filter="url(#g-smoke)"><Plane sp={sp} t={t} rpm={2200} uid="il2" /></g>; }
   // Dutch angle: masuk 0→17° (0,3–1,2 dtk)
   const dutch = 17 * sm((t - 0.3) / 0.9);
   return { lights, T: 0, soot: 0.8, dutch, body: <g>
@@ -268,7 +266,7 @@ function sc08b(t: number) {
   const [dl, dy] = cam.P(-70, deck, ZB), [dr] = cam.P(70, deck, ZB), th = 0.45 * cam.k(ZB);
   // muatan di jembatan: rapat, berhenti-jalan (stop-go), arah kiri
   const load: React.ReactNode[] = []; for (let i = 0; i < 20; i++) { const go = 0.6 * (t + 0.4 * Math.sin(t * 0.9 + i)), x = 62 - i * 7.2 - go + 1.5 * hash(i), [sx, sy] = cam.P(x, deck, ZB), k = cam.k(ZB);
-    if (hash(i * 5) < 0.62) load.push(<g key={i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} filter="url(#b-dusksil)"><Vehicle v={{ kind: "opel", wheel: go * 3 }} t={t} uid={"b" + i} /></g>);
+    if (hash(i * 5) < 0.62) load.push(<g key={i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} filter="url(#g-dusk)"><Vehicle v={{ kind: "opel", wheel: go * 3 }} t={t} uid={"b" + i} /></g>);
     else load.push(<g key={i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`} fill="#1a1510">
       <path d="M-1.6,-0.55 L1.6,-0.55 L1.75,-1.25 L-1.75,-1.25 Z" /><circle cx={-1.05} cy={-0.42} r={0.42} fill="none" stroke="#1a1510" strokeWidth={0.09} /><circle cx={1.05} cy={-0.42} r={0.42} fill="none" stroke="#1a1510" strokeWidth={0.09} />
       <path d={`M1.7,-0.9 L3.4,-0.75 M3.3,-0.7 l0.2,-0.9 l1.4,-0.1 l0.25,0.35 l-0.2,0.15 l-0.3,-0.1 l-0.1,0.6 l0.1,0.75 M3.6,-0.8 l${F(0.1 * Math.sin(t * 6 + i))},0.8 M4.5,-0.85 l${F(-0.1 * Math.sin(t * 6 + i))},0.85`} stroke="#1a1510" strokeWidth={0.12} fill="none" /></g>); }
@@ -304,10 +302,10 @@ function sc08(t: number) {
     items.push({ z, n: <g key={"t" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(kk * (0.9 + 0.4 * hash(i * 5)))})`} filter={back ? "url(#b-day3)" : "url(#b-treedk)"}>{hash(i * 9) < 0.25 ? <Birch h={1500} seed={i} /> : <Pine h={1800} seed={i} />}</g> }); }
   // kolom: truk, kuda, StuG di posisi ke-4, prajurit berjalan
   for (let i = 0; i < 9; i++) { const x = 40 - i * 9 - 1.6 * t, [sx, sy] = cam.P(x, 0, Z), k = cam.k(Z);
-    const n = i === 3 ? <Fleet S={STUG3G} /> : i === 6 ? <Fleet S={SDKFZ251} /> : <g filter="url(#b-wreck)"><Vehicle v={{ kind: "opel", wheel: t * 2 }} t={t} uid={"c" + i} /></g>;
+    const n = i === 3 ? <Fleet S={STUG3G} /> : i === 6 ? <Fleet S={SDKFZ251} /> : <g filter="url(#g-day)"><Vehicle v={{ kind: "opel", wheel: t * 2 }} t={t} uid={"c" + i} /></g>;
     items.push({ z: Z, n: <g key={"cv" + i} transform={`translate(${F(sx)},${F(sy)}) scale(${F(-k)},${F(k)})`}>{n}</g> }); }
   for (let i = 0; i < 22; i++) { const x = 44 - i * 3.6 - 1.4 * t, u = t * 1.0 + i * 0.41, g = GAITS.walk, wc = wclass("kar98k"), b = solve(gaitPose(g, u, wc), "kar98k", gaitLift(g, u, wc, "kar98k")), [sx, sy] = cam.P(x, 0, Z - 3.2), kk = cam.k(Z - 3.2) / 100;
-    items.push({ z: Z - 3.2, n: <g key={"w" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-wreck)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
+    items.push({ z: Z - 3.2, n: <g key={"w" + i} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(-kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#g-day)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[i % 4])} wounds={[]} t={t} /></g> }); }
   // ── Il-2: tukik dangkal 30° (≈98 m/s) di z 260 m, 4 × RS-82 dilepas t 3,55–3,70 (≈350 m/s), tarik keluar 3,7–4,5 di ±36 m, lalu menanjak ──
   // posisi diintegrasi dari kecepatan supaya lintasan, sudut badan, dan titik lepas roket konsisten.
   const ZP = 260, sp2 = PLANES.find((p) => p.id === "il2")!;
@@ -373,8 +371,8 @@ function sc04b(t: number) {
     {/* lantai papan */}
     <rect x={0} y={560} width={W} height={H - 560} fill="#0d0a07" />
     {/* prajurit merunduk */}
-    <g transform={`translate(430,${F(588 - b.lift * 1.6)}) scale(1.6)`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[1])} wounds={[]} t={t} /></g>
-    <g transform={`translate(1010,${F(588 - b2.lift * 1.35)}) scale(-1.35,1.35)`} filter="url(#b-sil)"><ManFigure b={b2} kit={KIT.de(SKIN_TONES[2])} wounds={[]} t={t} /></g>
+    <g transform={`translate(430,${F(588 - b.lift * 1.6)}) scale(1.6)`} filter="url(#g-dawn)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[1])} wounds={[]} t={t} /></g>
+    <g transform={`translate(1010,${F(588 - b2.lift * 1.35)}) scale(-1.35,1.35)`} filter="url(#g-dawn)"><ManFigure b={b2} kit={KIT.de(SKIN_TONES[2])} wounds={[]} t={t} /></g>
     {dirt}
     {Array.from({ length: hits.length }, (_, i) => { const a = t - hits[i]; return a > 0 && a < 2 ? <ellipse key={"d" + i} cx={F(300 + 600 * hash(i * 13))} cy={F(250 + 120 * a)} rx={F(200 + 200 * a)} ry={F(60 + 60 * a)} fill="#5a4a3a" opacity={F(0.35 * (1 - a / 2))} filter="url(#b-soft)" /> : null; })}
     <rect width={W} height={H} fill="#ffb060" opacity={F(0.12 * flash)} />
@@ -433,7 +431,6 @@ function wra(t: number) {
 // P2D — pilot gaya 2D murni (spec Nanda 7 Des 2026): tanpa proyeksi perspektif. Multiplane 4 lapis (skala tetap, paralaks beda),
 // garis tegas + bayangan blok, palet terbatas flat, efek digerakkan "on twos" (12 fps), unit terukur pack v3 (T-34) + fleet (StuG).
 const PAL = { ink: "#14110d", sky1: "#3a2a24", sky2: "#7a3b22", sky3: "#c4642e", forest: "#231d17", mud: "#4f3f2c", mud2: "#3b2f21", olive: "#45492b", olive2: "#353921", feld: "#5b5f55", fire: "#f2a03a", fire2: "#ffd77a", smoke1: "#2a2622", smoke2: "#45403a" };
-const TONE2D = { body: PAL.olive2, side: PAL.olive, gear: "#201f16", tyre: "#141310", hi: "#6b6f45", link: "#2a291e" };
 function p2d(t: number) {
   const tw = Math.floor(t * 12) / 12;                         // waktu "on twos" untuk FX & sekunder
   const GY = 540, lights: Light[] = [];
@@ -471,13 +468,13 @@ function p2d(t: number) {
     <rect y={490} width={W} height={H - 490} fill={PAL.mud2} />
     {/* L3: bangkai StuG + asap */}
     {smoke(wreckX + 10, 460, 14, 2)}
-    <g transform={`translate(${F(wreckX)},${504}) scale(0.3)`} filter="url(#ink2d)"><g filter="url(#burnt2d)"><FleetVehicle S={STUG3G} px={0.3} /></g></g>
+    <g transform={`translate(${F(wreckX)},${504}) scale(0.3)`} filter="url(#ink2d)"><g filter="url(#b-burnt)"><FleetVehicle S={STUG3G} px={0.3} /></g></g>
     {[0, 1, 2].map((i) => <path key={"fl" + i} d={`M${F(wreckX + 20 + i * 26)},500 q${8 + 4 * hash(Math.floor(tw * 12) + i)},-${30 + 20 * hash(Math.floor(tw * 12) * 3 + i)} 18,0 Z`} fill={i % 2 ? PAL.fire : PAL.fire2} stroke={PAL.ink} strokeWidth={2} />)}
     {/* L2: bidang aksi */}
     <rect y={GY} width={W} height={H - GY} fill={PAL.mud} />
     <path d={`M0,${GY} ${Array.from({ length: 40 }, (_, i) => `L${F(i * 34 + (L(1) % 34))},${F(GY + 4 * hash(i * 3))}`).join(" ")} L${W},${GY}`} stroke={PAL.ink} strokeWidth={3} fill="none" />
     <ellipse cx={F(tankX)} cy={GY + 6} rx={F(330 * px)} ry={10} fill={PAL.ink} opacity={0.55} />
-    <g transform={`rotate(${F(pitch)} ${F(rearX)} ${GY})`} filter="url(#ink2d)"><SideVehicle g={geo as any} pose={poseSide(T34G, s * 100)} x={tankX} y={GY} px={px} tone={TONE2D} /></g>
+    <g transform={`rotate(${F(pitch)} ${F(rearX)} ${GY})`} filter="url(#ink2d)"><SideVehicle g={geo as any} pose={poseSide(T34G, s * 100)} x={tankX} y={GY} px={px} /></g>
     {fx}
     {/* L1: latar depan cepat (1,9) kabur: rumput basah + tiang kawat berduri */}
     <g filter="url(#b-fgblur)">
@@ -561,13 +558,13 @@ function sc10(t: number) {
   for (let r = 0; r < 10; r++) for (let c = 0; c < 20; c++) { const x = 14 - c * 1.3 + 1.4 * t + 0.3 * hash(r * 70 + c), z = 16 + r * 1.2; if (x > 40 || x < -40) continue;
     const u = t * 0.9 + c * 0.17 + r * 0.29, g = GAITS.walk, wc = wclass("kar98k"), [sx, sy] = cam.P(x, 0, z), kk = cam.k(z) / 100;
     const pose = { ...gaitPose(g, u, wc), hold: null, armN: { m: "fk", s: 8 * Math.sin(u * 6.28), e: 12 }, armF: { m: "fk", s: -8 * Math.sin(u * 6.28), e: 12 } } as any, b = solve(pose, "kar98k", gaitLift(g, u, wc, "kar98k"));
-    items.push({ z, n: <g key={"p" + r + "_" + c} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#b-pow)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[(r + c) % 4])} wounds={[]} t={t} /></g> }); }
+    items.push({ z, n: <g key={"p" + r + "_" + c} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(kk * 1000) / 1000})`} filter="url(#g-day)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[(r + c) % 4])} wounds={[]} t={t} /></g> }); }
   // truk penyiram di belakang ekor kolom
-  setWheelDist(2.2 * t * 50); const zisNode = VEHICLES.find((v) => v.id === "zis5_truck")!.draw("#4a4c44"); setWheelDist(0);
+  setWheelDist(2.2 * t * LIB_UPM.zis5_truck); const zisNode = <g data-u="lib:zis5_truck" data-upm={LIB_UPM.zis5_truck}>{VEHICLES.find((v) => v.id === "zis5_truck")!.draw("#4a4c44")}</g>; setWheelDist(0);
   const tx = -25 + 2.2 * t, tz = 20, [ttx, tty] = cam.P(tx, 0, tz), tk = cam.k(tz), wetEnd = tx - 3.5;
   const [wx0] = cam.P(-60, 0, tz), [wx1] = cam.P(wetEnd, 0, tz), [, wy0] = cam.P(0, 0, 14), [, wy1] = cam.P(0, 0, 30);
   const wet = <rect x={F(Math.max(0, wx0))} y={F(wy1)} width={F(Math.max(0, wx1 - Math.max(0, wx0)))} height={F(wy0 - wy1)} fill="url(#b-wetroad)" filter="url(#b-fgblur)" />;
-  if (ttx > -300) items.push({ z: tz, n: <g key="trk"><g transform={`translate(${F(ttx)},${F(tty)}) scale(${F(tk * 0.02)})`} filter="url(#b-pow)">{zisNode}<rect x={-128} y={-82} width={140} height={48} rx={24} fill="#4a4c44" /></g>
+  if (ttx > -300) items.push({ z: tz, n: <g key="trk"><g transform={`translate(${F(ttx)},${F(tty)}) scale(${F(tk / LIB_UPM.zis5_truck * 1000) / 1000})`} filter="url(#g-day)">{zisNode}<rect x={-128} y={-82} width={140} height={48} rx={24} fill="#4a4c44" /></g>
     {Array.from({ length: 22 }, (_, i) => { const a = (t * 2.5 + i / 22) % 1; return <circle key={i} cx={F(ttx + (-2.7 - 1.2 * a) * tk)} cy={F(tty - (0.4 - 0.4 * a) * tk + (i % 2 ? 0.6 : -0.6) * a * tk)} r={F((0.05 + 0.1 * a) * tk)} fill="#dfe6e8" opacity={F(0.55 * (1 - a))} />; })}</g> });
   items.sort((p, q) => q.z - p.z);
   return { lights, T: 0, soot: 0, body: <g filter="url(#b-desat)">
@@ -591,11 +588,11 @@ function sc02(t: number) {
   for (let i = 0; i < 5; i++) {
     const x0 = -20 + i * 10, z0 = Zc + (i % 2) * 3, [, rz] = rot(x0, z0); if (rz < 7) continue;
     const [lx, ly] = Q(x0 - BW / 2, 0, z0), [rx2, ry] = Q(x0 + BW / 2, 0, z0), [, uy] = Q(x0, 1, z0), [cx0, cy0] = Q(x0, 0, z0);
-    const back = rx2 < lx, ax = (rx2 - lx) / 330, ay = (ry - ly) / 330, up = cy0 - uy, kz = cam.k(rz);
+    const LU = LIB_UPM.t34_76 * BW, back = rx2 < lx, ax = (rx2 - lx) / LU, ay = (ry - ly) / LU, up = cy0 - uy, kz = cam.k(rz);   // satuan pustaka TERUKUR (57,6/m), dulu 330/6,7 m → 17 % kepanjangan
     const struts: React.ReactNode[] = [];
     for (const u of [-2.6, 0, 2.6]) { const [p1x, p1y] = Q(x0 + u, 1.8, z0 + 0.05), [p2x, p2y] = Q(x0 + u, 0, z0 + 2); struts.push(<line key={u} x1={F(p1x)} y1={F(p1y)} x2={F(p2x)} y2={F(p2y)} stroke="#6e5a38" strokeWidth={F(Math.max(1, 0.1 * kz))} />); }
     const battens = back ? [0.5, 1.4].map((h) => { const [a1x, a1y] = Q(x0 - BW / 2 + 0.3, h, z0 + 0.06), [a2x, a2y] = Q(x0 + BW / 2 - 0.6, h, z0 + 0.06); return <line key={h} x1={F(a1x)} y1={F(a1y)} x2={F(a2x)} y2={F(a2y)} stroke="#6e5a38" strokeWidth={F(Math.max(1, 0.07 * kz))} />; }) : null;
-    const board = <g transform={`matrix(${F(ax)},${F(ay)},0,${F(up / 52)},${F(cx0)},${F(cy0)})`} filter={back ? "url(#b-ply)" : undefined}>{v.draw(back ? "#b39468" : "#3d4430")}</g>;
+    const board = <g transform={`matrix(${F(ax)},${F(ay)},0,${F(up / LIB_UPM.t34_76)},${F(cx0)},${F(cy0)})`} filter={back ? "url(#b-ply)" : undefined}>{v.draw(back ? "#b39468" : "#3d4430")}</g>;
     items.push({ z: rz, n: <g key={"d" + i}>
       <ellipse cx={F(cx0)} cy={F(cy0)} rx={F(Math.abs(rx2 - lx) / 2 + 4)} ry={F(2 + 0.2 * kz)} fill="#2a2416" opacity={0.2} filter="url(#b-soft)" />
       {back ? <>{board}{battens}{struts}</> : <>{struts}{board}</>}
@@ -606,7 +603,7 @@ function sc02(t: number) {
     if (rz > 7) items.push({ z: rz - 0.6, n: <path key="net" d={`M${pts.map((p) => F(p[0]) + "," + F(p[1])).join(" L")} Z`} fill="url(#b-net)" stroke="#4c4a2c" strokeWidth={1.2} opacity={0.9} /> }); }
   for (let j = 0; j < 3; j++) { const x = -16 - pull - j * 1.5, u = t * 0.9 + j * 0.37, g = GAITS.walk, wc = wclass("mosin"), b = solve(gaitPose(g, u, wc), "mosin", gaitLift(g, u, wc, "mosin")), [, rz] = rot(x, Zc + 1); if (rz < 6) continue;
     const [sx, sy] = Q(x, 0, Zc + 1), kk = cam.k(rz) / 100, flip = st < 0 ? 1 : (ct > 0 ? -1 : 1);
-    items.push({ z: rz, n: <g key={"c" + j} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(flip * kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#b-day3)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g> }); }
+    items.push({ z: rz, n: <g key={"c" + j} transform={`translate(${F(sx)},${F(sy - b.lift * kk)}) scale(${F(flip * kk * 1000) / 1000},${F(kk * 1000) / 1000})`} filter="url(#g-day)"><ManFigure b={b} kit={KIT.su(SKIN_TONES[j])} wounds={[]} t={t} /></g> }); }
   for (let i = 0; i < 160; i++) { const gx = -60 + 120 * hash(i * 7), gz = 8 + 70 * hash(i * 11), [, rz] = rot(gx, gz); if (rz < 5) continue; const [sx, sy] = Q(gx, 0, gz), k = cam.k(rz);
     items.push({ z: rz, n: <path key={"g" + i} d={`M${F(sx)},${F(sy)} l${F(-0.1 * k)},${F(-0.5 * k)} M${F(sx)},${F(sy)} l${F(0.12 * k)},${F(-0.42 * k)}`} stroke="#6f6440" strokeWidth={F(Math.max(0.6, 0.02 * k))} /> }); }
   items.sort((p, q) => q.z - p.z);
@@ -619,7 +616,6 @@ function sc02(t: number) {
     <Dust t={t} panX={th * 300} strength={0.4} lights={lights} n={40} />
   </g> };
 }
-const TONE_NEAR = { body: "#2b2c1e", side: "#343525", gear: "#15150f", tyre: "#0f0f0b", hi: "#5a5a40", link: "#22221a" }, TONE_FAR = { body: "#3a3a2c", side: "#424232", gear: "#26261e", tyre: "#1e1e18", hi: "#5d5d48", link: "#2e2e24" };
 function sc09(t: number) {
   const hz = 455, f = 1200, cam = camera(f, W * 0.5, hz, 0.6 * t * 0.1, 1.6);
   const items: React.ReactNode[] = [], lights: Light[] = [{ x: 820, y: hz - 20, r: 520, i: 0.35 }];
@@ -630,7 +626,7 @@ function sc09(t: number) {
     if (sx < -200 || sx > W + 200) continue;
         items.push(<g key={i} opacity={F(Math.max(0.25, 1 - z / 2400))}>
       <ellipse cx={F(sx + 2.5 * k)} cy={F(sy)} rx={F(9 * k)} ry={F(1.2 * k)} fill="#d8b98a" opacity={0.35} filter="url(#b-soft)" />
-      <SideVehicle g={T34G} pose={poseSide(T34G, (4.5 * t + 7 * i) * 100)} x={sx} y={sy} px={k / 100} flip tone={z < 200 ? TONE_NEAR : TONE_FAR} />
+      <SideVehicle g={T34G} pose={poseSide(T34G, (4.5 * t + 7 * i) * 100)} x={sx} y={sy} px={k / 100} flip />
     </g>);
   }
   // debu kolom (pita panjang menuju cakrawala)
@@ -638,7 +634,7 @@ function sc09(t: number) {
     dustBand.push(<circle key={i} cx={F(sx + n1(t + i, i) * 2 * k)} cy={F(sy)} r={F(6 * k + 8)} fill="#e7c996" opacity={0.18} filter="url(#b-soft)" />); }
   // satu prajurit Jerman di FG (siluet, tanpa lambang, tangan kosong terkulai), menatap kolom: kecil vs skala ofensif
   const b = solve({ ...P0, tor: 3 + 0.6 * Math.sin(t * 0.8), head: -4, hF: 6, kF: 4, armN: { m: "fk", s: 4, e: 12 }, armF: { m: "fk", s: -4, e: 14 } } as any, "kar98k"), [mx, my] = cam.P(-3.2, 0, 9), km = cam.k(9) / 100;
-  const man = <g transform={`translate(${F(mx)},${F(my - b.lift * km)}) scale(${F(km * 1000) / 1000},${F(km * 1000) / 1000})`} filter="url(#b-sil)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[2])} wounds={[]} t={t} /></g>;
+  const man = <g transform={`translate(${F(mx)},${F(my - b.lift * km)}) scale(${F(km * 1000) / 1000},${F(km * 1000) / 1000})`} filter="url(#g-dusk)"><ManFigure b={b} kit={KIT.de(SKIN_TONES[2])} wounds={[]} t={t} /></g>;
   return { lights, T: 0, soot: 0, body: <g>
     <rect width={W} height={H} fill="url(#b-evening)" />
     <circle cx={820} cy={hz - 26} r={70} fill="#fff1c9" opacity={0.95} filter="url(#b-soft)" /><circle cx={820} cy={hz - 26} r={420} fill="url(#b-sun)" />
@@ -684,6 +680,13 @@ export function frameSVG(t: number) {
       <linearGradient id="b-forestfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8c8f80" /><stop offset="1" stopColor="#3a3b30" /></linearGradient>
       <linearGradient id="b-wetroad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b9bfc0" stopOpacity={0.45} /><stop offset="0.4" stopColor="#4c4b46" stopOpacity={0.55} /><stop offset="1" stopColor="#3f3e3a" stopOpacity={0.5} /></linearGradient>
       <filter id="b-pow"><feFlood floodColor="#3e3d38" /><feComposite in2="SourceAlpha" operator="in" /></filter>
+      {/* GRADE CAHAYA (8 Des): unit lab TIDAK lagi dicat ulang jadi siluet; hanya diredupkan/diwarnai cahaya adegan, rona cat asli tetap */}
+      <filter id="g-night"><feColorMatrix type="matrix" values="0.5 0 0 0 0.01  0 0.52 0 0 0.012  0 0 0.6 0 0.02  0 0 0 1 0" /></filter>
+      <filter id="g-dawn"><feColorMatrix type="matrix" values="0.7 0 0 0 0.02  0 0.64 0 0 0.015  0 0 0.64 0 0.02  0 0 0 1 0" /></filter>
+      <filter id="g-dusk"><feColorMatrix type="matrix" values="0.74 0 0 0 0.03  0 0.62 0 0 0.015  0 0 0.55 0 0.01  0 0 0 1 0" /></filter>
+      <filter id="g-smoke"><feColorMatrix type="matrix" values="0.72 0 0 0 0.04  0 0.66 0 0 0.03  0 0 0.6 0 0.02  0 0 0 1 0" /></filter>
+      <filter id="g-fog"><feColorMatrix type="matrix" values="0.72 0 0 0 0.22  0 0.72 0 0 0.23  0 0 0.72 0 0.22  0 0 0 1 0" /></filter>
+      <filter id="g-day"><feColorMatrix type="matrix" values="0.92 0.03 0.02 0 0.01  0.02 0.92 0.03 0 0.01  0.02 0.03 0.9 0 0.01  0 0 0 1 0" /></filter>
       <filter id="b-desat"><feColorMatrix type="saturate" values="0.65" /></filter>
       <filter id="burnt2d"><feFlood floodColor="#2b2620" /><feComposite in2="SourceAlpha" operator="in" /></filter>
       <filter id="ink2d" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d" /><feFlood floodColor="#14110d" /><feComposite in2="d" operator="in" result="o" /><feMerge><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
