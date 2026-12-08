@@ -304,7 +304,7 @@ export function Split({ t, u, d }: { t: number; u: number; d: number }) {
 
 // ---------- 10. Me 262 dari depan mendekat (pembuka B02)
 export function FrontJet({ t, u, d, label, label2 }: { t: number; u: number; d: number; label?: string; label2?: string }) {
-  const k = ein(seg(u, 0, d)), s = lerp(6, 70, k);
+  const k = eio(seg(u, 0, d)), s = lerp(16, 70, k);
   return <g transform={sh(t, 1 + 3 * k)}>
     <Sky id="skyHi" />
     <CloudLayer cs={clouds(121, 14, 540, 140, 70, 160)} off={t * 60} op={0.45} />
@@ -366,7 +366,7 @@ export function ColdOpen(t: number) {
     <g opacity={F(eout(seg(u, 0.1, 0.8)) * (1 - seg(u, 4.2, 4.9)))} transform={`translate(640 330) scale(${F(1.04 - 0.04 * eout(seg(u, 0, 4.9)))}) translate(-640 -330)`}>
       <text x={640} y={320} textAnchor="middle" fill={INK} fontFamily={MONO} fontSize={64} fontWeight={700} letterSpacing={8}>THE Me 262</text>
       <line x1={420} y1={348} x2={860} y2={348} stroke={AMBER} strokeWidth={2} />
-      <text x={640} y={392} textAnchor="middle" fill={DIM} fontFamily={MONO} fontSize={22} letterSpacing={3}>THE JET THAT CAME TOO LATE</text></g></g>; }
+      <text x={640} y={392} textAnchor="middle" fill={DIM} fontFamily={MONO} fontSize={22} letterSpacing={3}>WHY THE FASTEST FIGHTER OF THE WAR FAILED</text></g></g>; }
   const flash = t >= 3.85 && t < 3.95 ? 1 - (t - 3.85) / 0.1 : t >= 17.4 && t < 17.48 ? 0.8 : t >= 18.1 && t < 18.18 ? 0.6 : 0;
   const subA = Math.min(seg(t, 0.15, 0.3), 1 - seg(t, 3.8, 3.85)), subB = Math.min(seg(t, 9.55, 9.7), 1 - seg(t, 12.2, 12.5));
   return <g>{v}<Flash o={flash} />
