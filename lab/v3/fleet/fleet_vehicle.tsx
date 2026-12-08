@@ -26,9 +26,14 @@ const Tyre: React.FC<{ w: { x: number; h: number; r: number }; t: GearTone; sw: 
 
 // rig (opsional, 7 Des 2026, aturan fisika Dio): roll = cm tempuh (roda + track), pitch = derajat hull (+ = hidung naik) di atas
 // suspensi (running gear TIDAK ikut miring), recoil = cm laras mundur ke mantlet, flash = kilat moncong 1–2 frame. Tanpa rig = render lama.
-export type FleetRig = { roll?: number; pitch?: number; recoil?: number; flash?: boolean; lift?: number };
+export type FleetRig = { roll?: number; pitch?: number; recoil?: number; flash?: boolean; lift?: number; elev?: number };
+// 8 Des 2026 (VB v2): spec boleh membawa side/mark/detail/zimmerit/gun.collar (specs_vb, status lab-spec). Spec lama tidak terpengaruh.
+const Star: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => {
+  const p = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.382 : r; return `${F(cx + q * Math.cos(a))},${F(cy + q * Math.sin(a))}`; });
+  return <path d={"M" + p.join(" L") + " Z"} fill="#e9e6da" opacity={0.92} />;
+};
 export const FleetVehicle: React.FC<{ S: any; px: number; rig?: FleetRig }> = ({ S, px, rig }) => {
-  const side = SIDE[S.veh] as FSide, { C, GT, P } = tone(side); const sw = Math.max(1, 0.7 / px), G = S.gear;
+  const side = (SIDE[S.veh] ?? S.side) as FSide, { C, GT, P } = tone(side); const sw = Math.max(1, 0.7 / px), G = S.gear;
   const body = "M" + S.body.map((p: number[]) => `${p[0]},${-p[1]}`).join(" L") + " Z";
   // LOD laras: tebal minimal 1,1 px di layar supaya laras panjang tidak hilang di 32/48 px (dicatat di review)
   const gun = S.gun && { ...S.gun, d: Math.max(S.gun.d, 1.1 / px), d_end: Math.max(S.gun.d_end, 1.1 / px) };
@@ -37,14 +42,23 @@ export const FleetVehicle: React.FC<{ S: any; px: number; rig?: FleetRig }> = ({
   return (
     <g>
       <g transform={hullT}>
-      {gun && <g transform={rc ? `translate(${F(-rc)},0)` : undefined}>
+      {gun && <g transform={(rig?.elev ? `rotate(${F(-rig.elev)},${F(gun.x0)},${F(-gun.h)}) ` : "") + (rc ? `translate(${F(-rc)},0)` : "")}>
         <rect x={gun.x0} y={F(-gun.h - gun.d / 2)} width={F(gun.x1 - gun.x0)} height={F(gun.d)} fill={C.fill} />
+        {gun.collar && <rect x={gun.collar.x0} y={F(-gun.h - gun.collar.d / 2)} width={F(gun.collar.x1 - gun.collar.x0)} height={F(gun.collar.d)} fill={C.fill} />}
+        {gun.collar && <rect x={gun.x0} y={F(-gun.h + gun.d * 0.12)} width={F(gun.x1 - gun.x0)} height={F(gun.d * 0.38)} fill={P.dark} opacity={0.45} />}
         {gun.brake_len > 5 && <rect x={F(gun.x1 - gun.brake_len)} y={F(-gun.h - Math.max(gun.d, gun.d_end) / 2)} width={F(gun.brake_len)} height={F(Math.max(gun.d, gun.d_end))} fill={C.fill} />}
       </g>}
       <path d={body} fill={C.fill} />
       {(() => { const xs = S.body.map((p: number[]) => p[0]), ys = S.body.map((p: number[]) => -p[1]), b = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }, id = "fv_" + S.veh;
         const m = markPos(S.body, side);
-        return <g>{side === "de" && <Camo id={id + "_c"} d={body} {...b} seed={S.veh.length} />}<Shade id={id + "_s"} d={body} {...b} p={P} /><Mark side={side} cx={m.cx} cy={-m.cy} r={m.r} /></g>; })()}
+        const dpath = (q: number[][]) => "M" + q.map((p) => `${F(p[0])},${F(-p[1])}`).join(" L");
+        return <g>{side === "de" && <Camo id={id + "_c"} d={body} {...b} seed={S.veh.length} />}
+          {S.zimmerit && <g><clipPath id={id + "_zc"}><path d={body} /></clipPath><pattern id={id + "_z"} width={10} height={22} patternUnits="userSpaceOnUse"><path d="M2,0 L2,17 M7,5 L7,22" stroke="#000" strokeWidth={1.8} opacity={0.2} /></pattern>
+            <rect x={b.x0} y={b.y0} width={F(b.x1 - b.x0)} height={F(b.y1 - b.y0)} fill={`url(#${id}_z)`} clipPath={`url(#${id}_zc)`} /></g>}
+          <Shade id={id + "_s"} d={body} {...b} p={P} />
+          {(S.detail ?? []).map((d: any, i: number) => d.k === "fill" ? <path key={i} d={dpath(d.pts) + " Z"} fill={d.c === "hi" ? P.hi : P.dark} opacity={d.o ?? 0.85} />
+            : <path key={i} d={dpath(d.pts)} stroke={d.c === "hi" ? P.hi : P.dark} strokeWidth={F(Math.max(d.w ?? 1.5, 0.6 / px))} opacity={d.o ?? 0.8} fill="none" strokeLinecap="round" />)}
+          {S.mark === "allied_star" ? (() => { const q = markPos(S.body, "de"); return <Star cx={q.cx} cy={-q.cy} r={q.r * 1.1} />; })() : S.mark === "none" ? null : <Mark side={side} cx={m.cx} cy={-m.cy} r={m.r} />}</g>; })()}
       {rig?.flash && gun && <g transform={`translate(${F(gun.x1)},${F(-gun.h)})`}><circle r={F(gun.d * 2.6)} fill="#ffcf73" opacity={0.45} /><path d={`M0,${F(-gun.d * 1.6)} L${F(gun.d * 6)},0 L0,${F(gun.d * 1.6)} Z`} fill="#fff0c0" /></g>}
       </g>
       {G.kind !== "wheels" && <RunningGearView g={G.g} st={G.st} tone={GT} px={px} lod="B" roll={rig?.roll} />}

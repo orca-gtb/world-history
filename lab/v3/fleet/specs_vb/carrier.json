@@ -1,0 +1,256 @@
+{
+ "veh": "carrier",
+ "status": "lab-spec",
+ "sources": {
+  "WP-UC": "en.wikipedia 'Universal Carrier' infobox (akses 8 Des 2026): panjang 3,66 m; lebar 2,06 m; tinggi 1,57 m; suspensi Horstmann"
+ },
+ "side": "uk",
+ "mark": "allied_star",
+ "zimmerit": false,
+ "L_body_cm": 366,
+ "H_cm": 157,
+ "body": [
+  [
+   -183.0,
+   98.0
+  ],
+  [
+   -187.0,
+   98.0
+  ],
+  [
+   -187.0,
+   104.0
+  ],
+  [
+   -183.0,
+   104.0
+  ],
+  [
+   -177.0,
+   110.0
+  ],
+  [
+   96.0,
+   110.0
+  ],
+  [
+   104.0,
+   112.0
+  ],
+  [
+   112.0,
+   140.0
+  ],
+  [
+   118.0,
+   140.0
+  ],
+  [
+   124.0,
+   150.0
+  ],
+  [
+   150.0,
+   150.0
+  ],
+  [
+   156.0,
+   140.0
+  ],
+  [
+   160.0,
+   140.0
+  ],
+  [
+   170.0,
+   112.0
+  ],
+  [
+   175.2,
+   104.0
+  ],
+  [
+   187.0,
+   104.0
+  ],
+  [
+   187.0,
+   98.0
+  ],
+  [
+   179.1,
+   98.0
+  ],
+  [
+   183.0,
+   92.0
+  ],
+  [
+   183.0,
+   70.0
+  ],
+  [
+   170.0,
+   40.0
+  ],
+  [
+   140.0,
+   26.0
+  ],
+  [
+   -150.0,
+   26.0
+  ],
+  [
+   -183.0,
+   30.0
+  ]
+ ],
+ "detail": [
+  {
+   "k": "line",
+   "pts": [
+    [
+     -176,
+     92
+    ],
+    [
+     176,
+     92
+    ]
+   ],
+   "w": 1.4,
+   "o": 0.6
+  },
+  {
+   "k": "fill",
+   "pts": [
+    [
+     126,
+     128
+    ],
+    [
+     150,
+     128
+    ],
+    [
+     150,
+     134
+    ],
+    [
+     126,
+     134
+    ]
+   ]
+  }
+ ],
+ "gun": {
+  "x0": 150,
+  "x1": 214,
+  "h": 146,
+  "d": 4,
+  "d_end": 6,
+  "brake_len": 8,
+  "collar": null,
+  "recoil_cm": 0
+ },
+ "gear": {
+  "kind": "track",
+  "g": {
+   "wheels": [
+    {
+     "x": -96,
+     "h": 29,
+     "r": 24
+    },
+    {
+     "x": 52,
+     "h": 29,
+     "r": 24
+    },
+    {
+     "x": 108,
+     "h": 29,
+     "r": 24
+    }
+   ],
+   "drive": {
+    "x": -150,
+    "h": 46,
+    "r": 23,
+    "end": "rear"
+   },
+   "idler": {
+    "x": 158,
+    "h": 42,
+    "r": 22
+   },
+   "rollers": [
+    {
+     "x": -30,
+     "h": 62,
+     "r": 5
+    },
+    {
+     "x": 80,
+     "h": 62,
+     "r": 5
+    }
+   ],
+   "T": 5,
+   "pitch": 9,
+   "sagPerSpan": 0.03,
+   "sagMax": 3
+  },
+  "st": {
+   "wheel": "sherman",
+   "drive": "teeth",
+   "idlerSpokes": 6,
+   "idlerKind": "disc",
+   "bogies": [
+    {
+     "kind": "pz4_leaf",
+     "x0": 40,
+     "x1": 120,
+     "top": 52
+    }
+   ],
+   "grousers": "plain"
+  },
+  "front_wheel": null
+ },
+ "prov": {
+  "length": {
+   "value": 366,
+   "kind": "S",
+   "src": "WP-UC"
+  },
+  "height": {
+   "value": 157,
+   "kind": "S",
+   "src": "WP-UC",
+   "note": "termasuk kepala kru/senapan; lambung \u00b1150 H"
+  },
+  "layout": {
+   "value": "Horstmann: bogie 2 roda depan + 1 roda belakang",
+   "kind": "H",
+   "src": "-"
+  },
+  "bren": {
+   "value": "senapan Bren di pelat depan",
+   "kind": "H",
+   "src": "-"
+  }
+ },
+ "check": {
+  "body_x": [
+   -187.0,
+   187.0
+  ],
+  "body_top_h": 150.0,
+  "L_body_cm": 366,
+  "H_cm": 157,
+  "gun_x1": 214
+ }
+}

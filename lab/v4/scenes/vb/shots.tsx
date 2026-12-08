@@ -1,7 +1,8 @@
 // Villers-Bocage short · 12 shot (waktu absolut). Brief Dio 8 Des 2026, fakta dikoreksi (FACTCHECK.md).
 import React from "react";
 import { W, H, F, c01, seg, eio, ein, eout, sm, lerp, nz, rng, T, TE, START, END, TOTAL, spring, shake, recoil, INK, DIM, RED, AMBER, MONO, SANS, SERIF, Typed, IdCard, Tag, Hook, Sub, Paper } from "./kit";
-import { Tiger, tigerMuzzle, TIGER_L, Cromwell, Firefly, HalfTrack, Carrier, SixPdr, Figure, Hedge, Facades, Smoke, Fire, Muzzle, Impact, Dust, mix } from "./units";
+import { HalfTrack, SixPdr, Figure, Hedge, Facades, Smoke, Fire, Muzzle, Impact, Dust, mix } from "./units";
+import { Tiger, tigerMuzzle, TIGER_L, Cromwell, Firefly, Carrier } from "./labunits";
 import { MapBase, Route, Column, Ger, Label, OVER, STRIP, camMix, proj, Cam, MONTBROCQ, P213, VB, RLEN } from "./maps";
 import * as B from "./shotsB";
 

@@ -1,7 +1,8 @@
 // Villers-Bocage short · shot mode B (jalan, POV, interior, kota) + verdict & penutup.
 import React from "react";
 import { W, H, F, c01, seg, eio, ein, eout, sm, lerp, nz, rng, T, TE, START, END, TOTAL, spring, shake, recoil, flashOn, INK, DIM, RED, AMBER, MONO, SANS, SERIF, Typed, IdCard, Tag, Hook, Sub } from "./kit";
-import { Tiger, tigerMuzzle, TIGER_L, Cromwell, Firefly, HalfTrack, Carrier, SixPdr, Figure, Hedge, Facades, Smoke, Fire, Muzzle, Impact, Dust, mix } from "./units";
+import { HalfTrack, SixPdr, Figure, Hedge, Facades, Smoke, Fire, Muzzle, Impact, Dust, mix } from "./units";
+import { Tiger, tigerMuzzle, TIGER_L, Cromwell, Firefly, Carrier, ffMuzzle } from "./labunits";
 import { MapBase, Column, Ger, STRIP, proj, P213, VB, RN175, along, plen, COLUMN, ROUTE, RLEN } from "./maps";
 
 type Shot = { a: number; b: number; f: (t: number) => JSX.Element; caps?: boolean; black?: (t: number) => number };
@@ -361,7 +362,7 @@ const S10a = (t: number) => {
       <Impact x={330 - back * k + 3.4 * k} y={yR - 2.3 * k} t={t} t0={FF_SHOT + 0.05} s={0.6} seed={61} />
       {/* Firefly di persimpangan, sebagian tertutup sudut rumah */}
       <Firefly x={ffx + 140} y={yR - 10} k={k * 0.95} dir={-1} rec={ff.rec} />
-      <Muzzle x={ffx + 140 - (7.77 - 2.945) * k * 0.95} y={yR - 10 - 2.33 * k * 0.95} t={t} t0={FF_SHOT} s={0.55} ang={180} />
+      <Muzzle x={ffMuzzle({ x: ffx + 140, y: yR - 10, k: k * 0.95, dir: -1, rec: ff.rec })[0]} y={ffMuzzle({ x: ffx + 140, y: yR - 10, k: k * 0.95, dir: -1, rec: ff.rec })[1]} t={t} t0={FF_SHOT} s={0.55} ang={180} />
       <path d={`M${ffx + 230},0 L1100,0 L1100,${yR + 80} L${ffx + 230},${yR + 80} Z`} fill="#8f8576" />
       <path d={`M${ffx + 230},0 L1100,0 L1100,${yR + 80} L${ffx + 230},${yR + 80} Z`} fill="url(#shade)" />
       {[0, 1, 2, 3].map((i) => <rect key={i} x={ffx + 280} y={300 + i * 230} width={60} height={110} fill="#1f2124" />)}
