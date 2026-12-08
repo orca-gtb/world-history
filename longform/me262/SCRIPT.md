@@ -71,7 +71,7 @@ Radio B-17 (DRAMATISATION, subtitle). Tanpa narator.
 > The Me 262's greatest advantage, its speed, made its own guns harder to use.
 
 **B12** [B] siluet Me 262 tunggal melesat di atas awan, flyby ortografis. #13
-> Still, in the summer of 1943, a fighter general named Adolf Galland flew an early prototype and came back amazed. He later wrote that it felt as if angels were pushing.
+> Still, in May 1943, a fighter general named Adolf Galland flew an early prototype and came back amazed. He later described the feeling as if angels were pushing.
 > His recommendation was blunt: build it, and build it as a fighter.
 > What happened next has been argued about ever since.
 
@@ -97,7 +97,7 @@ Radio B-17 (DRAMATISATION, subtitle). Tanpa narator.
 **B15** [A] angka diketik: "10–25 HOURS". Bilah "memuai" (creep) digambar melengkung. #16
 > The engine ran. But it wore out at a terrifying rate.
 > A Jumo 004 was expected to last somewhere between ten and twenty-five hours before it had to be overhauled or thrown away. A careful pilot might get more. A careless one, far less.
-> For comparison, a good piston engine of the time could run for a hundred hours or more between overhauls. The Me 262 was a fighter whose heart was burning itself out every time it flew.
+> For comparison, a front-line piston engine of the time could usually run for a hundred hours or more between overhauls. The Me 262 was a fighter whose heart was burning itself out every time it flew.
 
 **B16** [A] tuas throttle digambar; grafik suhu naik tajam saat tuas didorong cepat → api di nozel → padam. #17
 > Then there was the throttle. On a piston fighter, a pilot in trouble slams the throttle forward and the engine answers.
@@ -169,7 +169,7 @@ Radio B-17 (DRAMATISATION, subtitle). Tanpa narator.
 > After seven Tempests were lost to that flak in a single week, the Rat Scramble was called off. Even the counter-move had a price.
 
 **B29** [B] jet berdiri di tepi hutan/jalan tol, ditutupi jaring; pengebom menghantam landasan. #29
-> The other answer was simpler: bomb the runways. Jet airfields were hammered so often that some units moved their aircraft into forests and operated from stretches of motorway.
+> The other answer was simpler: bomb the runways. Jet airfields were hammered so often that some units moved to hidden strips beside the woods, and even took off from stretches of motorway.
 > An aircraft that needed long, smooth concrete, careful ground crews and fresh engines every few days was now living like a fugitive.
 
 **B29b** [M] Rheine-Hopsten; ikon bom kecil di bawah jet. #38
@@ -201,7 +201,7 @@ Radio B-17 (DRAMATISATION, subtitle). Tanpa narator.
 **B33** [A] tiga profil berjajar diketik: Me 262 → F-86 → MiG-15 (siluet umum, label "SWEPT WING"). #33 #34
 > And yet, its story did not end in 1945.
 > When the war ended, Allied engineers swept through German research institutes, carrying off reports, wind-tunnel data and engines. At North American Aviation in California, a team studying captured German research on swept wings decided to redesign their new fighter. It became the F-86 Sabre.
-> In the Soviet Union, the MiG-15 drew on the same body of swept-wing research, and on a jet engine based on a British design.
+> In the Soviet Union, the MiG-15 also flew on a swept wing, powered by a Soviet copy of a British jet engine, the Rolls-Royce Nene.
 
 **B34** [A] Me 262 kembali jadi garis putih, lalu memudar (kebalikan POC). #35
 > The Me 262 was not the blueprint for those aircraft. It was the first proof that a jet fighter could work in combat, and a warning of everything that could go wrong when the engine was not ready.
