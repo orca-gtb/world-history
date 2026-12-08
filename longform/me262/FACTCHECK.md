@@ -43,6 +43,10 @@ Status: **V** = tertulis di sumber · **K** = beda antar sumber/klaim (pakai "ab
 | 36 | Akhir Juli 1944 Me 262 kejar Mosquito tak bersenjata di atas Munich, Mosquito lolos (B13b) | V | historynet |
 | 37 | Aturan "jangan adu belok" (B17b) | V | warbirdsresourcegroup tactics, weaponsandwarfare |
 | 38 | KG 51 operasikan Me 262 dari Rheine-Hopsten sejak Sep 1944 (B29b) | V | Wikipedia Rheine-Hopsten |
+| 39 | Jumo 004 B: kompresor aksial 8 tingkat, 6 ruang bakar, turbin 1 tingkat (B09 layar) | V | Wikipedia Junkers Jumo 004 (spesifikasi 004 B) |
+| 40 | F-86 terbang perdana 1 Okt 1947, MiG-15 30 Des 1947, sapuan sayap 35° (B33 layar) | V | Wikipedia North American F-86 Sabre, Mikoyan-Gurevich MiG-15; NASM F-86A |
+| 41 | "Jul 1942 → 1944 unit tempur jet pertama, > 2 tahun" (B06 layar) | K | Erprobungskommando 262 dibentuk Des 1943/awal 1944 (uji tempur), unit operasional (Kommando Nowotny) Sep 1944 → teks layar "1944 · FIRST JET COMBAT UNITS", tanpa tanggal persis |
+| 42 | Dialog cold open (kru B-17, "No props!") | DRAMATISATION | rekaan, diberi label DRAMATISATION + subtitle di layar; bukan kutipan |
 
 Ringkas (update 8 Des, verifikasi kedua): **M = 0**. Semua klaim V atau K; klaim K dibingkai "about / estimates / claimed" di VO dan rinciannya ditaruh di deskripsi. 4 kalimat VO diperbaiki (B12 tanggal Galland, B15 mesin piston, B29 hutan→landasan tersembunyi, B33 MiG-15).
 
