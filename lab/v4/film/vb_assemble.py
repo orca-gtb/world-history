@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Rakit short Villers-Bocage (8 Des 2026). LAB SAJA, media tidak di-commit.
+  node lab/v4/scenes/vbevents.mjs              -> longform/villers-bocage/events.json (waktu kejadian dari kode adegan)
+  python3 lab/v4/film/vb_assemble.py video     -> gabung chunk -> lab/v4/out/vb/video.mp4
+  python3 lab/v4/film/vb_assemble.py audio     -> mix numpy: VO + radio/interkom + bed + SFX (duck 60% di bawah suara)
+  python3 lab/v4/film/vb_assemble.py mux       -> loudnorm 2-pass (-14 LUFS, TP -2) + limiter -> lab/v4/out/vb/vb_short_vN.mp4
+"""
+import json, os, re, sys, glob, subprocess
+import numpy as np
+R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + "/../../..")
+os.chdir(R)
+TL = json.load(open("longform/villers-bocage/timeline.json"))
+EV = json.load(open("longform/villers-bocage/events.json"))
+CL = {c["name"]: c for c in TL["clips"]}
+TOT, SR = TL["total"], 48000
+A = "lab/v4/out/audio/vb/"
+OUT = "lab/v4/out/vb"
+
+def run(a): subprocess.run(a, check=True)
+def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
+
+def video():
+    fs = sorted(glob.glob(OUT + "/chunks/c_*.mp4"), key=lambda p: float(re.search(r"c_([\d.]+)_", p).group(1)))
+    fs = [f for f in fs if not f.endswith(".part.mp4")]
+    end = max(float(re.search(r"_([\d.]+)\.mp4$", f).group(1)) for f in fs)
+    if end < TOT - 0.01: raise SystemExit(f"chunk belum lengkap: sampai {end}")
+    open(OUT + "/list.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in fs))
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", OUT + "/list.txt", "-c", "copy", OUT + "/video.mp4"])
+    print(f"video {dur(OUT + '/video.mp4'):.2f} s (rencana {TOT})")
+
+_c = {}
+def load(p, lufs=None, peak=None, af=""):
+    k = (p, lufs, peak, af)
+    if k in _c: return _c[k]
+    f = [x for x in [af, f"loudnorm=I={lufs}:TP=-2:LRA=15" if lufs is not None else "", f"aresample={SR}"] if x]
+    x = np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", p, "-af", ",".join(f), "-ac", "2", "-f", "f32le", "-"]), np.float32).reshape(-1, 2).copy()
+    if peak is not None and len(x): x *= 10 ** (peak / 20) / (np.abs(x).max() + 1e-9)
+    _c[k] = x; return x
+def place(buf, x, t, g=1.0, fi=0.0, fo=0.0, d=None, loop=False):
+    i0 = int(round(t * SR))
+    if d is not None:
+        n = int(d * SR)
+        if loop and len(x) < n:   # loop dengan crossfade 0,5 dtk
+            xf = int(0.5 * SR); y = x.copy()
+            while len(y) < n:
+                r = np.linspace(0, 1, xf)[:, None]; y[-xf:] = y[-xf:] * (1 - r) + x[:xf] * r; y = np.concatenate([y, x[xf:]])
+            x = y
+        x = x[:n]
+    x = x * g
+    if fi > 0: k = min(len(x), int(fi * SR)); x[:k] *= np.linspace(0, 1, k)[:, None]
+    if fo > 0: k = min(len(x), int(fo * SR)); x[len(x) - k:] *= np.linspace(1, 0, k)[:, None]
+    if i0 < 0: x = x[-i0:]; i0 = 0
+    j = min(len(buf), i0 + len(x)); buf[i0:j] += x[:j - i0]
+db = lambda v: 10 ** (v / 20)
+def noise(d, lo, hi, seed=1):
+    n = int(d * SR); x = np.random.default_rng(seed).standard_normal((n, 2)).astype(np.float32)
+    X = np.fft.rfft(x, axis=0); fr = np.fft.rfftfreq(n, 1 / SR); X[(fr < lo) | (fr > hi)] = 0
+    y = np.fft.irfft(X, n, axis=0).astype(np.float32); return y / (np.abs(y).max() + 1e-9)
+def click(seed=3):   # klik PTT: semburan derau 6 ms + dengung 1 kHz 40 ms
+    n1, n2 = int(0.006 * SR), int(0.04 * SR)
+    c = np.random.default_rng(seed).standard_normal(n1) * np.exp(-np.linspace(0, 6, n1))
+    b = 0.25 * np.sin(2 * np.pi * 1000 * np.arange(n2) / SR) * np.exp(-np.linspace(0, 4, n2))
+    y = np.concatenate([c, b]).astype(np.float32); return np.stack([y, y], 1)
+
+def audio():
+    N = int((TOT + 0.5) * SR)
+    vo, dlg, bed, sfx = (np.zeros((N, 2), np.float32) for _ in range(4))
+    for n, c in CL.items():
+        if n.startswith("vo_"): place(vo, load(A + n + ".mp3", lufs=-16), c["at"])
+    # R1 radio O'Connor (dramatisasi): bandpass 300-3400, kompresi, sedikit cacah, desis + klik PTT
+    r1 = CL["R1_oconnor"]
+    place(dlg, load(A + "R1_oconnor.mp3", lufs=-17, af="highpass=f=300,lowpass=f=3400,acompressor=threshold=-20dB:ratio=6:attack=5:release=80,acrusher=bits=10:mix=0.25"), r1["at"])
+    place(dlg, noise(r1["dur"] + 0.5, 800, 6000, 5), r1["at"] - 0.25, db(-38), fi=0.05, fo=0.1)
+    place(dlg, click(), r1["at"] - 0.28, db(-12)); place(dlg, click(7), r1["at"] + r1["dur"] + 0.15, db(-14))
+    # R2 interkom Tiger (dramatisasi): throat-mic 400-3000 + saturasi; mesin teredam di bawahnya
+    r2 = CL["R2_tiger"]
+    x2 = load(A + "R2_tiger.mp3", lufs=-17, af="highpass=f=400,lowpass=f=3000")
+    x2 = (np.tanh(x2 * 3.0) / np.tanh(3.0) * 0.6).astype(np.float32)
+    place(dlg, x2, r2["at"])
+    place(dlg, noise(r2["dur"] + 0.3, 300, 3000, 9), r2["at"] - 0.1, db(-44), fi=0.05, fo=0.1)
+    place(dlg, click(11), r2["at"] - 0.12, db(-16))
+
+    E = EV
+    ENG = load(A + "TIGER_ENGINE.mp3", lufs=-26)
+    ENGI = load(A + "TIGER_ENGINE.mp3", lufs=-28, af="lowpass=f=350")     # dari dalam turret
+    NOR, FIRE, DRN = load(A + "AMB_NORMANDY.mp3", lufs=-34), load(A + "AMB_TOWNFIRE.mp3", lufs=-32), load(A + "DRONE_LOW.mp3", lufs=-30)
+    BURN = load(A + "TANK_BURN.mp3", lufs=-30)
+    # ---- bed per segmen
+    place(bed, NOR, 0, 1.0, fo=0.6, d=E["TITLE_END"], loop=True)
+    place(bed, BURN, E["S1B"] - 0.3, db(2), fi=0.4, fo=0.8, d=E["S1END"] - E["S1B"] + 0.6, loop=True)
+    place(bed, DRN, E["S1END"] - 0.5, db(2), fi=0.5, fo=1.0, d=E["MP_A"] - E["S1END"] + 1.5, loop=True)   # kartu judul + peta
+    place(bed, NOR, E["TITLE_END"], db(-6), fi=1.5, fo=1.0, d=E["MP_A"] - E["TITLE_END"], loop=True)
+    place(bed, NOR, E["MP_A"], 1.0, fi=0.6, fo=0.4, d=E["S8M"] - E["MP_A"], loop=True)                 # jalan & bocage
+    place(bed, ENG, E["MP_A"] + 0.2, db(-6), fi=1.5, fo=0.3, d=E["R1"] - E["MP_A"] - 0.2, loop=True)      # Tiger muncul
+    place(bed, ENG, E["R1"], db(-3), fi=0.1, fo=0.3, d=CL["vo_06"]["at"] - E["R1"], loop=True)            # POV: Tiger 50 yard
+    place(bed, ENG, E["V7"], db(-9), fi=0.4, fo=0.4, d=E["S7D"] - E["V7"], loop=True)
+    place(bed, BURN, E["SHOT1_HIT"] + 0.2, db(-2), fi=0.6, fo=1.0, d=E["V8"] - E["SHOT1_HIT"], loop=True)
+    place(bed, ENG, E["V8"] - 0.3, db(-4), fi=0.4, fo=0.3, d=E["S8M"] - E["V8"] + 0.3, loop=True)
+    place(bed, FIRE, E["S8M"] - 0.2, 1.0, fi=0.4, fo=0.6, d=CL["vo_10"]["at"] + CL["vo_10"]["dur"] - E["S8M"] + 0.2, loop=True)
+    place(bed, ENG, E["S8M"], db(-8), fi=0.2, fo=0.2, d=E["INS_A"] - E["S8M"], loop=True)
+    place(bed, ENGI, E["INS_A"], db(-2), fi=0.05, fo=0.1, d=E["INS_B"] - E["INS_A"], loop=True)
+    place(bed, ENG, E["INS_B"], db(-8), fi=0.1, fo=0.1, d=E["R2"] - E["INS_B"], loop=True)
+    place(bed, ENGI, E["R2"], 1.0, fi=0.05, fo=0.1, d=E["V10"] - E["R2"], loop=True)
+    place(bed, ENG, E["V10"], db(-8), fi=0.1, fo=0.4, d=E["CRIP"] + 0.4 - E["V10"], loop=True)         # mesin mati saat lumpuh
+    vend = CL["vo_10"]["at"] + CL["vo_10"]["dur"]
+    place(bed, DRN, vend + 0.5, 1.0, fi=1.2, fo=1.5, d=TOT - vend - 0.5, loop=True)                        # vonis + koran (setelah jeda 0,5 dtk)
+    place(bed, FIRE, vend + 0.5, db(-12), fi=1.0, fo=3.0, d=8.0, loop=True)
+    # ---- SFX titik
+    KW = load(A + "KWK36_SHOT.mp3", peak=-2)
+    KWI = load(A + "KWK36_SHOT.mp3", peak=-2, af="lowpass=f=1800")                     # dari dalam turret
+    K17 = load(A + "KWK36_SHOT.mp3", peak=-2, af=f"asetrate={int(SR * 1.12)},aresample={SR}")   # 17-pdr Firefly: lebih tajam
+    SIX = load(A + "SIXPDR_HIT.mp3", peak=-2)
+    CC = load(A + "CASING_CLANG.mp3", peak=-3)
+    hit = lambda t, g=-10: place(sfx, BURN[: int(2.5 * SR)], t, db(g) * 6, fo=1.5)
+    place(sfx, KW, E["S1_FIRE"], db(-1), fo=0.3)
+    place(sfx, KW, E["SHOT1"], db(-2), fo=0.3); hit(E["SHOT1_HIT"], -6)
+    place(sfx, KW, E["FF_HIT"] - 0.25, db(-5), fo=0.3); hit(E["FF_HIT"], -6)
+    for h in E["HITS8"]: place(sfx, KW, h - 0.1, db(-4), fo=0.3); hit(h + 0.1, -9)
+    place(sfx, KW, E["WRECK"], db(-2), fo=0.3); hit(E["WRECK"] + 0.25, -7)
+    cl = E["CASING_LAND"]                                     # transien pertama file ada di 0,1 dtk; kedua di ~1,95 dtk
+    place(sfx, CC[: int(0.8 * SR)], cl - 0.1, db(-4), fo=0.3)
+    place(sfx, CC[int(1.85 * SR): int(2.6 * SR)], cl + 0.433, db(-9), fo=0.3)
+    place(sfx, CC[: int(0.5 * SR)], cl + 0.563, db(-17), fo=0.2)
+    place(sfx, KWI, E["FEUER"], db(-1), fo=0.3)
+    place(sfx, K17, E["FF_SHOT"], db(-5), fo=0.3)
+    place(sfx, SIX, E["GUN"], db(-3), fo=0.3)
+    place(sfx, KW[: int(0.6 * SR)], E["CRIP"], db(-8), fo=0.3); hit(E["CRIP"] + 0.15, -8)
+    # ---- duck 60% di bawah suara (VO + radio)
+    voice = np.abs(vo).max(1) + np.abs(dlg).max(1); hop = SR // 20
+    env = np.array([voice[i:i + hop].max() for i in range(0, N, hop)]) > 0.02
+    env = np.convolve(env.astype(float), np.ones(8) / 8, "same").clip(0, 1)
+    g = np.repeat(1 - 0.6 * env, hop)[:N][:, None]
+    # jeda hening 0,5 dtk setelah vo_10 (napas sebelum vonis): bed + sfx turun ke -24 dB
+    a, z, k = int(vend * SR), int((vend + 0.5) * SR), int(0.25 * SR)
+    q = np.ones(N); q[a:z] = db(-24); q[a - k:a] = np.linspace(1, db(-24), k); q[z:z + k] = np.linspace(db(-24), 1, k)
+    mix = vo + dlg + (bed + sfx) * g * q[:, None]
+    tail = int(0.6 * SR); mix[-tail:] *= np.linspace(1, 0, tail)[:, None]
+    np.save(OUT + "/mix_raw.npy", mix.astype(np.float32))
+    for nm, x in (("vo", vo), ("dlg", dlg), ("bed", bed), ("sfx", sfx)): print(nm, "peak", round(float(np.abs(x).max()), 3))
+    print("audio", round(N / SR, 2), "s")
+
+def mux():
+    mix = np.load(OUT + "/mix_raw.npy"); raw = OUT + "/mix_raw.wav"
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", raw], stdin=subprocess.PIPE); p.communicate(mix.tobytes())
+    m = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-14:TP=-2:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    j = json.loads(m[m.rindex("{"):])
+    af = f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.708:attack=1:release=50:level=false,aresample={SR}"
+    v = 1
+    while os.path.exists(f"{OUT}/vb_short_v{v}.mp4"): v += 1
+    out = f"{OUT}/vb_short_v{v}.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "/video.mp4", "-i", raw, "-af", af, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out])
+    m2 = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-map", "0:a", "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    j2 = json.loads(m2[m2.rindex("{"):]); print(out, round(dur(out), 2), "s · LUFS", j2["input_i"], "TP", j2["input_tp"])
+    os.remove(raw)
+
+if __name__ == "__main__":
+    for a in sys.argv[1:]: {"video": video, "audio": audio, "mux": mux}[a]()
