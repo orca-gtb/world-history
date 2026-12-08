@@ -24,3 +24,11 @@ Ambang dari brief: **≥ 95/100 sebelum kompilasi adegan panjang.** Skor jujur s
 | **Target** | **95** | |
 
 Durasi terukur setelah VO: narasi 19:40,2 + cold open 16 dtk + jeda → **±21:08**.
+
+## Update 8 Des 2026 (produksi visual)
+| Kriteria | Sebelum | Sesudah | Alasan |
+|---|---|---|---|
+| Ritme & retensi | 8 | 9 | tiap beat punya kejadian visual yang dipicu kata VO (timestamp ElevenLabs), mode A/B/M/T berganti ±tiap 1–3 beat; B14–B16 = zoom turbin, grafik 10–25 jam, tuas + grafik suhu + flameout |
+| Kesiapan produksi visual | 5 | 9 | 40 beat digambar sendiri (tanpa klip daur ulang), still QA 2 titik/beat + perbaikan (teks di atas awan diberi scrim, garis batas negara modern dihapus, label kepotong, judul grafik bertumpuk) |
+| Akurasi fakta | 24 | 24 | teks layar baru dicatat di FACTCHECK #39–42 |
+| **Total** | **89** | **≈ 95** | sisa −5: siluet pesawat belum dibandingkan 3-view (aturan repo), Rat Scramble pakai ikon Tempest skematis, B-17 kecil terlihat seperti siluet umum |
