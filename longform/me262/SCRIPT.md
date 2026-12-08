@@ -205,7 +205,7 @@ Radio B-17 (DRAMATISATION, subtitle). Tanpa narator.
 
 **B34** [A] Me 262 kembali jadi garis putih, lalu memudar (kebalikan POC). #35
 > The Me 262 was not the blueprint for those aircraft. It was the first proof that a jet fighter could work in combat, and a warning of everything that could go wrong when the engine was not ready.
-> Within five years, Sabres and MiGs were fighting each other over Korea, with engines that lasted hundreds of hours instead of a couple of dozen. The idea had survived. The machine that introduced it had not.
+> By the early 1950s, Sabres and MiGs were fighting each other over Korea, with engines that lasted hundreds of hours instead of a couple of dozen. The idea had survived. The machine that introduced it had not.
 
 **B35** [A] tally Kahla muncul lagi sebentar, lalu kertas kosong. #19
 > It is tempting to remember the Me 262 only as a beautiful, fast machine that might have changed history.

@@ -23,4 +23,4 @@ Ambang dari brief: **≥ 95/100 sebelum kompilasi adegan panjang.** Skor jujur s
 | Visual B14–B16 paling "hidup" (turbin memerah, grafik suhu, flameout) | +1 | |
 | **Target** | **95** | |
 
-Estimasi durasi: 3.078 kata → **±21:06** (157 kpm, jeda 1,8 dtk/beat, cold open 16 dtk).
+Durasi terukur setelah VO: narasi 19:40,2 + cold open 16 dtk + jeda → **±21:08**.
