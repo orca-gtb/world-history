@@ -4,6 +4,19 @@
  "sources": {
   "WP-CR": "en.wikipedia 'Cromwell tank' infobox (akses 8 Des 2026), mengutip Fletcher 1983: panjang 6,35 m; tinggi 2,49 m; ground clearance 0,41 m; suspensi Christie; QF 75 mm"
  },
+ "fx": {
+  "exhaust": {
+   "x": -331,
+   "h": 150,
+   "dx": -1,
+   "dh": 0.3
+  },
+  "antenna": {
+   "x": -36,
+   "h": 240,
+   "len": 230
+  }
+ },
  "side": "uk",
  "mark": "allied_star",
  "zimmerit": false,

@@ -461,24 +461,47 @@ const S11 = (t: number) => {
 // ===================================================== S12 koran rekonstruksi → penutup
 const V12 = START("vo_12"), PR = T("vo_12", "press"), ENDV = END("vo_12");
 const S12 = (t: number) => {
-  const k = eout(seg(t, V12, V12 + 0.7)), strike = eout(seg(t, PR - 0.2, PR + 0.5));
+  // split-screen (satu-satunya di short ini, di payoff tesis): atas = klaim propaganda, bawah = catatan sejarah
+  const k = eout(seg(t, V12, V12 + 0.7)), strike = eout(seg(t, PR - 0.2, PR + 0.5)), A = T("vo_12", "ambush") - 0.15;
+  const sp = eio(seg(t, A, A + 0.65)), out = 1 - seg(t, ENDV + 0.3, ENDV + 1);
+  const nx = lerp(540 + 300 * (1 - k), 540, sp), ny = lerp(820, 470, sp), ns = lerp(1, 0.72, sp), nr = lerp(-4 + 6 * (1 - k), -2, sp);
+  const py = lerp(H + 40, 930, sp), row = (i: number) => eout(seg(t, A + 0.45 + i * 0.22, A + 0.95 + i * 0.22));
+  const rows: [number, string, string, (y: number) => JSX.Element][] = [
+    [1075, "2ND COMPANY,", "101ST SS HEAVY PANZER BN", (y) => <g>{[110, 215, 320].map((x, i) => <Tiger key={i} x={x} y={y} k={15} dir={1} id={"r1" + i} />)}</g>],
+    [1215, "THE TOWN FOUGHT BACK:", "6-PDR GUNS, FIREFLIES", (y) => <g><Firefly x={150} y={y} k={16} dir={-1} id="r2f" /><SixPdr x={300} y={y} k={22} dir={1} /></g>],
+    [1355, "HIS TIGER KNOCKED OUT,", "CREW ESCAPED ON FOOT", (y) => <g><Tiger x={190} y={y} k={18} dir={-1} broken={1} id="r3t" /><Figure x={330} y={y} k={18} pose="run" ph={t * 8} helm="none" col="#d8d2c2" /><Figure x={360} y={y} k={18} pose="run" ph={t * 8 + 1.7} helm="none" col="#d8d2c2" /></g>],
+  ];
   return (
     <g>
       <rect width={W} height={H} fill="#0c0b09" />
-      <g transform={`translate(${F(540 + 300 * (1 - k))} 820) rotate(${F(-4 + 6 * (1 - k))})`} opacity={F(c01(k * 2) * (1 - seg(t, ENDV + 0.3, ENDV + 1)))}>
-        <rect x={-430} y={-560} width={860} height={1120} fill="#000" opacity={0.4} filter="url(#b16)" />
-        <rect x={-440} y={-570} width={860} height={1120} fill="url(#news)" />
-        <rect x={-440} y={-570} width={860} height={1120} filter="url(#paperTex)" />
-        <rect x={-400} y={-520} width={780} height={6} fill="#2a2620" /><rect x={-400} y={-400} width={780} height={3} fill="#2a2620" />
-        <text x={-10} y={-440} textAnchor="middle" fontFamily={SERIF} fontSize={44} fill="#2a2620" letterSpacing={6}>— JUNE 1944 —</text>
-        <text x={-10} y={-260} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={150} fill="#1d1a14">ONE MAN</text>
-        <text x={-10} y={-150} textAnchor="middle" fontFamily={SERIF} fontSize={46} fill="#2a2620">SINGLE TIGER DESTROYS</text>
-        <text x={-10} y={-96} textAnchor="middle" fontFamily={SERIF} fontSize={46} fill="#2a2620">BRITISH COLUMN</text>
-        {Array.from({ length: 14 }, (_, i) => <rect key={i} x={-400 + (i % 2) * 400} y={-30 + Math.floor(i / 2) * 64} width={360} height={14} fill="#5a5243" opacity={0.45} />)}
-        {strike > 0 && <g><line x1={-380} y1={-300} x2={F(-380 + 760 * strike)} y2={F(-300 + 40 * strike)} stroke={RED} strokeWidth={16} /><line x1={-380} y1={-170} x2={F(-380 + 760 * strike)} y2={F(-120 + 0 * strike)} stroke={RED} strokeWidth={10} opacity={0.8} /></g>}
-        <text x={380} y={520} textAnchor="end" fontFamily={MONO} fontSize={22} fill="#5a5243" letterSpacing={2}>RECREATION</text>
+      <g opacity={F(out)}>
+        <text x={W / 2} y={914} textAnchor="middle" fontFamily={MONO} fontSize={24} fill={DIM} letterSpacing={5} opacity={F(sp)}>PROPAGANDA · JUNE 1944</text>
+        <g transform={`translate(${F(nx)} ${F(ny)}) rotate(${F(nr)}) scale(${F(ns)})`} opacity={F(c01(k * 2))}>
+          <rect x={-430} y={-560} width={860} height={1120} fill="#000" opacity={0.4} filter="url(#b16)" />
+          <rect x={-440} y={-570} width={860} height={1120} fill="url(#news)" />
+          <rect x={-440} y={-570} width={860} height={1120} filter="url(#paperTex)" />
+          <rect x={-400} y={-520} width={780} height={6} fill="#2a2620" /><rect x={-400} y={-400} width={780} height={3} fill="#2a2620" />
+          <text x={-10} y={-440} textAnchor="middle" fontFamily={SERIF} fontSize={44} fill="#2a2620" letterSpacing={6}>— JUNE 1944 —</text>
+          <text x={-10} y={-260} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={150} fill="#1d1a14">ONE MAN</text>
+          <text x={-10} y={-150} textAnchor="middle" fontFamily={SERIF} fontSize={46} fill="#2a2620">SINGLE TIGER DESTROYS</text>
+          <text x={-10} y={-96} textAnchor="middle" fontFamily={SERIF} fontSize={46} fill="#2a2620">BRITISH COLUMN</text>
+          {Array.from({ length: 14 }, (_, i) => <rect key={i} x={-400 + (i % 2) * 400} y={-30 + Math.floor(i / 2) * 64} width={360} height={14} fill="#5a5243" opacity={0.45} />)}
+          {strike > 0 && <g><line x1={-380} y1={-300} x2={F(-380 + 760 * strike)} y2={F(-300 + 40 * strike)} stroke={RED} strokeWidth={16} /><line x1={-380} y1={-170} x2={F(-380 + 760 * strike)} y2={F(-120 + 0 * strike)} stroke={RED} strokeWidth={10} /></g>}
+          <text x={380} y={520} textAnchor="end" fontFamily={MONO} fontSize={22} fill="#5a5243" letterSpacing={2}>RECREATION</text>
+        </g>
+        {sp > 0 && <g transform={`translate(0 ${F(py - 930)})`}>
+          <rect x={0} y={930} width={W} height={H - 930} fill="#17150f" />
+          {Array.from({ length: 9 }, (_, i) => <line key={i} x1={0} x2={W} y1={960 + i * 110} y2={960 + i * 110} stroke="#2a271f" strokeWidth={2} />)}
+          <rect x={0} y={926} width={W} height={6} fill={AMBER} opacity={0.85} />
+          <text x={60} y={1000} fontFamily={MONO} fontSize={28} fill={AMBER} letterSpacing={5}>THE RECORD</text>
+          {rows.map(([y, l1, l2, art], i) => { const r = row(i); return <g key={i} opacity={F(r)} transform={`translate(${F(-40 * (1 - r))} 0)`}>
+            {art(y)}
+            <text x={470} y={y - 36} fontFamily={SANS} fontWeight={800} fontSize={33} fill={INK} letterSpacing={1}>{l1}</text>
+            <text x={470} y={y + 4} fontFamily={SANS} fontWeight={600} fontSize={29} fill={DIM} letterSpacing={1}>{l2}</text>
+          </g>; })}
+        </g>}
       </g>
-      <Hook s="THE AMBUSH: REAL." t={t} t0={T("vo_12", "ambush") - 0.15} t1={ENDV + 0.4} y={1520} size={72} />
+      <Hook s="THE AMBUSH: REAL." t={t} t0={A} t1={ENDV + 0.4} y={1520} size={72} />
       <Hook s="THE LEGEND: PRESS RELEASE." t={t} t0={T("vo_12", "one-man")} t1={ENDV + 0.4} y={1610} size={60} col={AMBER} />
       <g opacity={F(seg(t, ENDV + 0.6, ENDV + 1.2))}>
         <text x={W / 2} y={880} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={80} fill={INK} letterSpacing={3}>THE 15-MINUTE</text>

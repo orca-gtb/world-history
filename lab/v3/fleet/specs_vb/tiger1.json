@@ -4,6 +4,19 @@
  "sources": {
   "WP-T1": "en.wikipedia 'Tiger I' infobox (akses 8 Des 2026), mengutip Jentz & Doyle: hull 6,316 m; dg meriam 8,45 m; tinggi 3,00 m; ground clearance 0,47 m; KwK 36 L/56"
  },
+ "fx": {
+  "exhaust": {
+   "x": -309,
+   "h": 236,
+   "dx": 0,
+   "dh": 1
+  },
+  "antenna": {
+   "x": -268,
+   "h": 190,
+   "len": 200
+  }
+ },
  "side": "de",
  "mark": "auto",
  "zimmerit": true,

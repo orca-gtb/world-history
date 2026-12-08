@@ -26,7 +26,7 @@ const Tyre: React.FC<{ w: { x: number; h: number; r: number }; t: GearTone; sw: 
 
 // rig (opsional, 7 Des 2026, aturan fisika Dio): roll = cm tempuh (roda + track), pitch = derajat hull (+ = hidung naik) di atas
 // suspensi (running gear TIDAK ikut miring), recoil = cm laras mundur ke mantlet, flash = kilat moncong 1–2 frame. Tanpa rig = render lama.
-export type FleetRig = { roll?: number; pitch?: number; recoil?: number; flash?: boolean; lift?: number; elev?: number };
+export type FleetRig = { roll?: number; pitch?: number; recoil?: number; flash?: boolean; lift?: number; elev?: number; dirt?: number };
 // 8 Des 2026 (VB v2): spec boleh membawa side/mark/detail/zimmerit/gun.collar (specs_vb, status lab-spec). Spec lama tidak terpengaruh.
 const Star: React.FC<{ cx: number; cy: number; r: number }> = ({ cx, cy, r }) => {
   const p = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.382 : r; return `${F(cx + q * Math.cos(a))},${F(cy + q * Math.sin(a))}`; });
@@ -53,9 +53,15 @@ export const FleetVehicle: React.FC<{ S: any; px: number; rig?: FleetRig }> = ({
         const m = markPos(S.body, side);
         const dpath = (q: number[][]) => "M" + q.map((p) => `${F(p[0])},${F(-p[1])}`).join(" L");
         return <g>{side === "de" && <Camo id={id + "_c"} d={body} {...b} seed={S.veh.length} />}
-          {S.zimmerit && <g><clipPath id={id + "_zc"}><path d={body} /></clipPath><pattern id={id + "_z"} width={10} height={22} patternUnits="userSpaceOnUse"><path d="M2,0 L2,17 M7,5 L7,22" stroke="#000" strokeWidth={1.8} opacity={0.2} /></pattern>
+          {S.zimmerit && <g><clipPath id={id + "_zc"}><path d={body} /></clipPath><pattern id={id + "_z"} width={23} height={31} patternUnits="userSpaceOnUse"><path d="M2,0 L2.6,19 M7,6 L6.4,27 M12,2 L12.8,23 M17.5,9 L17,31 M21,0 L21.5,14" stroke="#000" strokeWidth={1.6} opacity={0.16} /></pattern>
             <rect x={b.x0} y={b.y0} width={F(b.x1 - b.x0)} height={F(b.y1 - b.y0)} fill={`url(#${id}_z)`} clipPath={`url(#${id}_zc)`} /></g>}
           <Shade id={id + "_s"} d={body} {...b} p={P} />
+          {(rig?.dirt ?? 0) > 0 && (() => { const dd = rig!.dirt!, hh = b.y1 - b.y0, sp = Array.from({ length: 26 }, (_, i) => { const u = Math.abs(Math.sin(i * 91.7 + S.veh.length)), v = Math.abs(Math.sin(i * 37.3 + 1.7)); return [b.x0 + u * (b.x1 - b.x0), b.y1 - v * v * hh * 0.5, 1.5 + 3 * Math.abs(Math.sin(i * 13.1))]; });
+            return <g clipPath={`url(#${id}_dc)`}><clipPath id={id + "_dc"}><path d={body} /></clipPath>
+              <linearGradient id={id + "_dg"} x1="0" y1="0" x2="0" y2="1"><stop offset="0.45" stopColor="#5b4a35" stopOpacity={0} /><stop offset="1" stopColor="#5b4a35" stopOpacity={F(0.6 * dd)} /></linearGradient>
+              <rect x={b.x0} y={b.y0} width={F(b.x1 - b.x0)} height={F(hh)} fill={`url(#${id}_dg)`} />
+              {sp.map(([cx, cy, r], i) => <circle key={i} cx={F(cx)} cy={F(cy)} r={F(r)} fill="#4a3b2a" opacity={F(0.35 * dd)} />)}
+              <path d={body} fill="none" stroke={P.hi} strokeWidth={F(Math.max(1.2, 0.5 / px))} opacity={0.18} /></g>; })()}
           {(S.detail ?? []).map((d: any, i: number) => d.k === "fill" ? <path key={i} d={dpath(d.pts) + " Z"} fill={d.c === "hi" ? P.hi : P.dark} opacity={d.o ?? 0.85} />
             : <path key={i} d={dpath(d.pts)} stroke={d.c === "hi" ? P.hi : P.dark} strokeWidth={F(Math.max(d.w ?? 1.5, 0.6 / px))} opacity={d.o ?? 0.8} fill="none" strokeLinecap="round" />)}
           {S.mark === "allied_star" ? (() => { const q = markPos(S.body, "de"); return <Star cx={q.cx} cy={-q.cy} r={q.r * 1.1} />; })() : S.mark === "none" ? null : <Mark side={side} cx={m.cx} cy={-m.cy} r={m.r} />}</g>; })()}

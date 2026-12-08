@@ -71,7 +71,7 @@ def tiger1():
         {"k": "line", "pts": [[-250, 150], [-60, 150]], "w": 1.4, "o": 0.6},                # alat di sisi hull
         {"k": "fill", "pts": [[140, 214], [190, 214], [190, 220], [140, 221]], "o": 0.5},    # bayangan bawah mantel
     ]
-    write("tiger1", {"src_ids": ["WP-T1"], "side": "de", "mark": "auto", "zimmerit": True, "L_body_cm": 631.6, "H_cm": top, "body": body, "detail": detail,
+    write("tiger1", {"src_ids": ["WP-T1"], "fx": {"exhaust": {"x": -309, "h": 236, "dx": 0, "dh": 1}, "antenna": {"x": -268, "h": 190, "len": 200}}, "side": "de", "mark": "auto", "zimmerit": True, "L_body_cm": 631.6, "H_cm": top, "body": body, "detail": detail,
         "gun": {"x0": 188, "x1": round(845 - L2, 1), "h": ax, "d": 18, "d_end": 33, "brake_len": 47, "collar": None, "recoil_cm": 58},
         "gear": gear,
         "prov": {"hull_length": P(631.6, "S", "WP-T1"), "overall_length_gun_fwd": P(845, "S", "WP-T1"), "height": P(300, "S", "WP-T1", "puncak kupola"),
@@ -106,7 +106,7 @@ def cromwell():
         {"k": "line", "pts": [[20, trt - 2], [160, trt - 2]], "w": 1.2, "o": 0.5},
         {"k": "line", "pts": [[-30, 205], [150, 205]], "w": 1.4, "o": 0.55},               # baut pelat appliqué turret
     ]
-    write("cromwell", {"src_ids": ["WP-CR"], "side": "uk", "mark": "allied_star", "zimmerit": False, "L_body_cm": 635, "H_cm": top, "body": body, "detail": detail,
+    write("cromwell", {"src_ids": ["WP-CR"], "fx": {"exhaust": {"x": -331, "h": 150, "dx": -1, "dh": 0.3}, "antenna": {"x": -36, "h": 240, "len": 230}}, "side": "uk", "mark": "allied_star", "zimmerit": False, "L_body_cm": 635, "H_cm": top, "body": body, "detail": detail,
         "gun": {"x0": 180, "x1": 370, "h": ax, "d": 11, "d_end": 11, "brake_len": 0, "collar": {"x0": 352, "x1": 370, "d": 15}, "recoil_cm": 30},
         "gear": gear,
         "prov": {"length": P(635, "S", "WP-CR"), "height": P(249, "S", "WP-CR"), "ground_clearance": P(41, "S", "WP-CR"), "road_wheels": P(5, "S", "WP-CR", "Christie 5 roda/sisi, tanpa roller balik"),
@@ -128,7 +128,7 @@ def firefly():
     mantlet = [(98, 205), (122, 203), (127, 214), (127, 240), (122, 248), (98, 250)]
     body = outline([hull, tur, bustle, hatch, mantlet])
     ax = -R["gun_axis_y"]
-    write("firefly", {"src_ids": ["WP-FF", "LAB-R5", "LAB-RG"], "side": "uk", "mark": "allied_star", "zimmerit": False, "L_body_cm": 589, "H_cm": 274, "body": body,
+    write("firefly", {"src_ids": ["WP-FF", "LAB-R5", "LAB-RG"], "fx": {"exhaust": {"x": -297, "h": 110, "dx": -1, "dh": -0.2}, "antenna": {"x": -142, "h": 246, "len": 230}}, "side": "uk", "mark": "allied_star", "zimmerit": False, "L_body_cm": 589, "H_cm": 274, "body": body,
         "detail": [
             {"k": "line", "pts": [[rfx, roof], [gx, gy]], "w": 1.6, "o": 0.5, "c": "hi"},
             {"k": "line", "pts": [[xr + 8, 150], [gx + 10, 150]], "w": 1.6, "o": 0.45},
@@ -154,7 +154,7 @@ def carrier():
     gear = {"kind": "track", "g": {"wheels": wheels, "drive": {"x": -150, "h": 46, "r": 23, "end": "rear"}, "idler": {"x": 158, "h": 42, "r": 22},
             "rollers": [{"x": -30, "h": 62, "r": 5}, {"x": 80, "h": 62, "r": 5}], "T": T, "pitch": 9, "sagPerSpan": 0.03, "sagMax": 3},
             "st": {"wheel": "sherman", "drive": "teeth", "idlerSpokes": 6, "idlerKind": "disc", "bogies": [{"kind": "pz4_leaf", "x0": 40, "x1": 120, "top": 52}], "grousers": "plain"}, "front_wheel": None}
-    write("carrier", {"src_ids": ["WP-UC"], "side": "uk", "mark": "allied_star", "zimmerit": False, "L_body_cm": 366, "H_cm": top, "body": body,
+    write("carrier", {"src_ids": ["WP-UC"], "fx": {"exhaust": {"x": -186, "h": 62, "dx": -1, "dh": 0.1}, "antenna": {"x": -150, "h": 110, "len": 180}}, "side": "uk", "mark": "allied_star", "zimmerit": False, "L_body_cm": 366, "H_cm": top, "body": body,
         "detail": [{"k": "line", "pts": [[-176, 92], [176, 92]], "w": 1.4, "o": 0.6}, {"k": "fill", "pts": [[126, 128], [150, 128], [150, 134], [126, 134]]}],
         "gun": {"x0": 150, "x1": 214, "h": 146, "d": 4, "d_end": 6, "brake_len": 8, "collar": None, "recoil_cm": 0},
         "gear": gear,

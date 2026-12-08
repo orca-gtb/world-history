@@ -6,6 +6,19 @@
   "LAB-R5": "lab/v3/r5/specs/sherman_r5.json (diukur dari 2 gambar + TM 9-731A): hidung, glacis, atap, dek belakang, turret, sumbu laras",
   "LAB-RG": "lab/v3/tracks/specs/sherman.rg.json G2 (P-NYSMM + TM 9-731A), sabuk diperpanjang ke 83 link M4A4"
  },
+ "fx": {
+  "exhaust": {
+   "x": -297,
+   "h": 110,
+   "dx": -1,
+   "dh": -0.2
+  },
+  "antenna": {
+   "x": -142,
+   "h": 246,
+   "len": 230
+  }
+ },
  "side": "uk",
  "mark": "allied_star",
  "zimmerit": false,

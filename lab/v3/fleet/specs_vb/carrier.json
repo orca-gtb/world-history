@@ -4,6 +4,19 @@
  "sources": {
   "WP-UC": "en.wikipedia 'Universal Carrier' infobox (akses 8 Des 2026): panjang 3,66 m; lebar 2,06 m; tinggi 1,57 m; suspensi Horstmann"
  },
+ "fx": {
+  "exhaust": {
+   "x": -186,
+   "h": 62,
+   "dx": -1,
+   "dh": 0.1
+  },
+  "antenna": {
+   "x": -150,
+   "h": 110,
+   "len": 180
+  }
+ },
  "side": "uk",
  "mark": "allied_star",
  "zimmerit": false,
