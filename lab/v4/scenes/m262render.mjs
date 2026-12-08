@@ -4,7 +4,7 @@ import { build } from "esbuild"; import { mkdirSync, rmSync, existsSync, renameS
 const req = createRequire(import.meta.url);
 const args = process.argv.slice(2), opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const still = opt("--still"), jobs = Number(opt("--jobs") || 4), force = args.includes("--force");
-let beats = args.filter((a, i) => /^B\d/.test(a) && !String(args[i - 1]).startsWith("--"));
+let beats = args.filter((a, i) => /^(B\d|COLD)/.test(a) && !String(args[i - 1]).startsWith("--"));
 const ORDER = ["B02", "B03", "B04", "B04b", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B13", "B13b", "B14", "B15", "B16", "B17", "B17b", "B18", "B19", "B20", "B21", "B22", "B23", "B24", "B25", "B26", "B27", "B28", "B29", "B29b", "B30", "B31", "B32", "B32b", "B33", "B34", "B35", "B36"];
 if (args.includes("all")) beats = ORDER;
 const O = "lab/v4/out/m262", OB = `${O}/beats`, OS = `${O}/stills`; mkdirSync(OB, { recursive: true }); mkdirSync(OS, { recursive: true });

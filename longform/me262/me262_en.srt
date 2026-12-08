@@ -1,1808 +1,1811 @@
 1
-00:00:04,900 --> 00:00:11,400
-[DRAMATISATION] Bandits, six o'clock high... wait. What is that? No props! It's got no propellers!
+00:00:00,150 --> 00:00:03,850
+[DRAMATISATION] Bandits, six o'clock high... wait. What is that?
 
 2
-00:00:16,500 --> 00:00:18,289
-It had no propellers.
+00:00:09,550 --> 00:00:12,200
+[DRAMATISATION] No props! It's got no propellers!
 
 3
-00:00:18,339 --> 00:00:20,690
-It made a sound nobody in that formation
+00:00:23,500 --> 00:00:25,289
+It had no propellers.
 
 4
-00:00:20,740 --> 00:00:23,809
-had heard before, a rising howl instead of
+00:00:25,339 --> 00:00:27,690
+It made a sound nobody in that formation
 
 5
-00:00:23,859 --> 00:00:26,209
-a drone. And it was moving at something
+00:00:27,740 --> 00:00:30,809
+had heard before, a rising howl instead of
 
 6
-00:00:26,259 --> 00:00:28,690
-close to eight hundred and seventy kilometres an
+00:00:30,859 --> 00:00:33,209
+a drone. And it was moving at something
 
 7
-00:00:28,740 --> 00:00:31,489
-hour, well over a hundred faster than the
+00:00:33,259 --> 00:00:35,690
+close to eight hundred and seventy kilometres an
 
 8
-00:00:31,539 --> 00:00:34,130
-best Allied piston fighters of the day.
+00:00:35,740 --> 00:00:38,489
+hour, well over a hundred faster than the
 
 9
-00:00:34,179 --> 00:00:37,250
-This was the Messerschmitt Me 262.
+00:00:38,539 --> 00:00:41,130
+best Allied piston fighters of the day.
 
 10
-00:00:37,299 --> 00:00:39,650
-The first jet fighter ever to fly in
+00:00:41,179 --> 00:00:44,250
+This was the Messerschmitt Me 262.
 
 11
-00:00:39,700 --> 00:00:42,290
-combat. And here is the strange part.
+00:00:44,299 --> 00:00:46,650
+The first jet fighter ever to fly in
 
 12
-00:00:42,340 --> 00:00:44,050
-It did not change the outcome of the
+00:00:46,700 --> 00:00:49,290
+combat. And here is the strange part.
 
 13
-00:00:44,100 --> 00:00:45,250
-war at all.
+00:00:49,340 --> 00:00:51,050
+It did not change the outcome of the
 
 14
-00:00:47,100 --> 00:00:49,690
-By the time it arrived in numbers, Germany
+00:00:51,100 --> 00:00:52,250
+war at all.
 
 15
-00:00:49,740 --> 00:00:52,490
-was being bombed by day and by night,
+00:00:54,100 --> 00:00:56,690
+By the time it arrived in numbers, Germany
 
 16
-00:00:52,539 --> 00:00:55,410
-its oil plants were burning, and Allied armies
+00:00:56,740 --> 00:00:59,490
+was being bombed by day and by night,
 
 17
-00:00:55,460 --> 00:00:57,850
-were closing in from both sides.
+00:00:59,539 --> 00:01:02,410
+its oil plants were burning, and Allied armies
 
 18
-00:00:57,900 --> 00:01:01,450
-Of roughly fourteen hundred Me 262s built,
+00:01:02,460 --> 00:01:04,850
+were closing in from both sides.
 
 19
-00:01:01,500 --> 00:01:03,850
-only a fraction ever fought.
+00:01:04,900 --> 00:01:08,450
+Of roughly fourteen hundred Me 262s built,
 
 20
-00:01:03,900 --> 00:01:06,650
-So the usual story goes like this.
+00:01:08,500 --> 00:01:10,850
+only a fraction ever fought.
 
 21
-00:01:06,700 --> 00:01:09,530
-A miracle weapon, ruined by Hitler.
+00:01:10,900 --> 00:01:13,650
+So the usual story goes like this.
 
 22
-00:01:09,579 --> 00:01:12,170
-If only he had listened to his generals,
+00:01:13,700 --> 00:01:16,530
+A miracle weapon, ruined by Hitler.
 
 23
-00:01:12,219 --> 00:01:14,210
-the jets would have swept the bombers from
+00:01:16,579 --> 00:01:19,170
+If only he had listened to his generals,
 
 24
-00:01:14,260 --> 00:01:14,970
-the sky.
+00:01:19,219 --> 00:01:21,210
+the jets would have swept the bombers from
 
 25
-00:01:16,820 --> 00:01:18,770
-That story is tidy.
+00:01:21,260 --> 00:01:21,970
+the sky.
 
 26
-00:01:18,820 --> 00:01:21,010
-It is also mostly wrong.
+00:01:23,820 --> 00:01:25,770
+That story is tidy.
 
 27
-00:01:21,060 --> 00:01:24,130
-The real reasons the Me 262 failed are
+00:01:25,820 --> 00:01:28,010
+It is also mostly wrong.
 
 28
-00:01:24,180 --> 00:01:27,330
-hidden inside the aircraft itself: inside its
+00:01:28,060 --> 00:01:31,130
+The real reasons the Me 262 failed are
 
 29
-00:01:27,380 --> 00:01:31,010
-engines, inside its metal, inside its fuel tanks,
+00:01:31,180 --> 00:01:34,330
+hidden inside the aircraft itself: inside its
 
 30
-00:01:31,060 --> 00:01:33,330
-and inside the hands of the young men
+00:01:34,380 --> 00:01:38,010
+engines, inside its metal, inside its fuel tanks,
 
 31
-00:01:33,380 --> 00:01:34,610
-sent to fly it.
+00:01:38,060 --> 00:01:40,330
+and inside the hands of the young men
 
 32
-00:01:34,660 --> 00:01:37,690
-And part of the story is buried underground,
+00:01:40,380 --> 00:01:41,610
+sent to fly it.
 
 33
-00:01:37,740 --> 00:01:40,530
-in a hill in Thuringia, where thousands of
+00:01:41,660 --> 00:01:44,690
+And part of the story is buried underground,
 
 34
-00:01:40,580 --> 00:01:42,850
-forced labourers were made to build it.
+00:01:44,740 --> 00:01:47,530
+in a hill in Thuringia, where thousands of
 
 35
-00:01:42,900 --> 00:01:45,570
-To understand why the fastest fighter of the
+00:01:47,580 --> 00:01:49,850
+forced labourers were made to build it.
 
 36
-00:01:45,620 --> 00:01:48,210
-war could not save Germany, we have to
+00:01:49,900 --> 00:01:52,570
+To understand why the fastest fighter of the
 
 37
-00:01:48,260 --> 00:01:49,170
-take it apart.
+00:01:52,620 --> 00:01:55,210
+war could not save Germany, we have to
 
 38
-00:01:51,020 --> 00:01:53,170
-So in the next twenty minutes, we are
+00:01:55,260 --> 00:01:56,170
+take it apart.
 
 39
-00:01:53,220 --> 00:01:55,450
-going to answer three questions.
+00:01:58,020 --> 00:02:00,170
+So in the next twenty minutes, we are
 
 40
-00:01:55,500 --> 00:01:58,250
-What made this aircraft so far ahead of
+00:02:00,220 --> 00:02:02,450
+going to answer three questions.
 
 41
-00:01:58,300 --> 00:01:59,930
-everything else in the sky?
+00:02:02,500 --> 00:02:05,250
+What made this aircraft so far ahead of
 
 42
-00:01:59,980 --> 00:02:02,490
-What was quietly wrong with it, from the
+00:02:05,300 --> 00:02:06,930
+everything else in the sky?
 
 43
-00:02:02,540 --> 00:02:04,010
-very first flight?
+00:02:06,980 --> 00:02:09,490
+What was quietly wrong with it, from the
 
 44
-00:02:04,060 --> 00:02:06,210
-And how did the Allies beat a fighter
+00:02:09,540 --> 00:02:11,010
+very first flight?
 
 45
-00:02:06,260 --> 00:02:08,650
-that none of their own aircraft could catch?
+00:02:11,060 --> 00:02:13,210
+And how did the Allies beat a fighter
 
 46
-00:02:10,500 --> 00:02:13,569
-The idea is older than most people think.
+00:02:13,260 --> 00:02:15,650
+that none of their own aircraft could catch?
 
 47
-00:02:13,620 --> 00:02:16,129
-Work on a twin-engined jet fighter began at
+00:02:17,500 --> 00:02:20,569
+The idea is older than most people think.
 
 48
-00:02:16,180 --> 00:02:19,889
-Messerschmitt in 1938 and 1939,
+00:02:20,620 --> 00:02:23,129
+Work on a twin-engined jet fighter began at
 
 49
-00:02:19,939 --> 00:02:22,449
-years before any jet engine was ready to
+00:02:23,180 --> 00:02:26,889
+Messerschmitt in 1938 and 1939,
 
 50
-00:02:22,500 --> 00:02:25,089
-power it. That was the first problem, and
+00:02:26,939 --> 00:02:29,449
+years before any jet engine was ready to
 
 51
-00:02:25,139 --> 00:02:26,929
-it never really went away.
+00:02:29,500 --> 00:02:32,089
+power it. That was the first problem, and
 
 52
-00:02:26,979 --> 00:02:30,609
-The airframe was always waiting for its engines.
+00:02:32,139 --> 00:02:33,929
+it never really went away.
 
 53
-00:02:30,659 --> 00:02:34,049
-In March 1942, the prototype finally took
+00:02:33,979 --> 00:02:37,609
+The airframe was always waiting for its engines.
 
 54
-00:02:34,099 --> 00:02:37,089
-off with two BMW jet engines under its
+00:02:37,659 --> 00:02:41,049
+In March 1942, the prototype finally took
 
 55
-00:02:37,139 --> 00:02:39,649
-wings. It also had a piston engine in
+00:02:41,099 --> 00:02:44,089
+off with two BMW jet engines under its
 
 56
-00:02:39,699 --> 00:02:41,810
-its nose, just in case.
+00:02:44,139 --> 00:02:46,649
+wings. It also had a piston engine in
 
 57
-00:02:41,860 --> 00:02:44,769
-Both jets failed shortly after take-off, and the
+00:02:46,699 --> 00:02:48,810
+its nose, just in case.
 
 58
-00:02:44,819 --> 00:02:48,049
-test pilot, Fritz Wendel, nursed the aircraft home
+00:02:48,860 --> 00:02:51,769
+Both jets failed shortly after take-off, and the
 
 59
-00:02:48,099 --> 00:02:48,929
-on the propeller.
+00:02:51,819 --> 00:02:55,049
+test pilot, Fritz Wendel, nursed the aircraft home
 
 60
-00:02:50,780 --> 00:02:54,169
-On the eighteenth of July 1942, Wendel
+00:02:55,099 --> 00:02:55,929
+on the propeller.
 
 61
-00:02:54,219 --> 00:02:57,289
-tried again at Leipheim, this time with two
+00:02:57,780 --> 00:03:01,169
+On the eighteenth of July 1942, Wendel
 
 62
-00:02:57,340 --> 00:03:00,649
-Junkers Jumo 004 engines and no propeller
+00:03:01,219 --> 00:03:04,289
+tried again at Leipheim, this time with two
 
 63
-00:03:00,699 --> 00:03:03,209
-at all. The aircraft flew.
+00:03:04,340 --> 00:03:07,649
+Junkers Jumo 004 engines and no propeller
 
 64
-00:03:03,259 --> 00:03:05,689
-It was a genuine milestone.
+00:03:07,699 --> 00:03:10,209
+at all. The aircraft flew.
 
 65
-00:03:05,740 --> 00:03:08,250
-But a milestone is not a weapon.
+00:03:10,259 --> 00:03:12,689
+It was a genuine milestone.
 
 66
-00:03:08,300 --> 00:03:10,810
-Between that first flight and the first combat
+00:03:12,740 --> 00:03:15,250
+But a milestone is not a weapon.
 
 67
-00:03:10,860 --> 00:03:13,209
-unit lay more than two years.
+00:03:15,300 --> 00:03:17,810
+Between that first flight and the first combat
 
 68
-00:03:15,060 --> 00:03:16,209
-Look at the wing.
+00:03:17,860 --> 00:03:20,209
+unit lay more than two years.
 
 69
-00:03:16,259 --> 00:03:19,409
-It sweeps back, gently, and for decades
+00:03:22,060 --> 00:03:23,209
+Look at the wing.
 
 70
-00:03:19,460 --> 00:03:21,409
-that sweep has been held up as proof
+00:03:23,259 --> 00:03:26,409
+It sweeps back, gently, and for decades
 
 71
-00:03:21,460 --> 00:03:24,849
-of German genius in high-speed aerodynamics.
+00:03:26,460 --> 00:03:28,409
+that sweep has been held up as proof
 
 72
-00:03:24,900 --> 00:03:27,169
-The truth is more down to earth.
+00:03:28,460 --> 00:03:31,849
+of German genius in high-speed aerodynamics.
 
 73
-00:03:27,219 --> 00:03:29,810
-The engines turned out heavier than planned.
+00:03:31,900 --> 00:03:34,169
+The truth is more down to earth.
 
 74
-00:03:29,860 --> 00:03:32,930
-Their weight pulled the aircraft's balance forward.
+00:03:34,219 --> 00:03:36,810
+The engines turned out heavier than planned.
 
 75
-00:03:32,980 --> 00:03:36,289
-Rather than redesign the whole wing, Messerschmitt's team
+00:03:36,860 --> 00:03:39,930
+Their weight pulled the aircraft's balance forward.
 
 76
-00:03:36,340 --> 00:03:39,089
-angled the outer panels back by about eighteen
+00:03:39,980 --> 00:03:43,289
+Rather than redesign the whole wing, Messerschmitt's team
 
 77
-00:03:39,139 --> 00:03:41,569
-and a half degrees, moving the centre of
+00:03:43,340 --> 00:03:46,089
+angled the outer panels back by about eighteen
 
 78
-00:03:41,620 --> 00:03:43,649
-lift to where it needed to be.
+00:03:46,139 --> 00:03:48,569
+and a half degrees, moving the centre of
 
 79
-00:03:43,699 --> 00:03:45,649
-It was a fix for weight, not a
+00:03:48,620 --> 00:03:50,649
+lift to where it needed to be.
 
 80
-00:03:45,699 --> 00:03:46,930
-leap in theory.
+00:03:50,699 --> 00:03:52,649
+It was a fix for weight, not a
 
 81
-00:03:46,980 --> 00:03:48,449
-It may have helped a little at high
+00:03:52,699 --> 00:03:53,930
+leap in theory.
 
 82
-00:03:48,500 --> 00:03:51,089
-speed, but that was a happy accident.
+00:03:53,980 --> 00:03:55,449
+It may have helped a little at high
 
 83
-00:03:52,939 --> 00:03:55,369
-As the airframe matured, it took on the
+00:03:55,500 --> 00:03:58,089
+speed, but that was a happy accident.
 
 84
-00:03:55,419 --> 00:03:59,129
-late-war look: pale blue underneath, soft blotches
+00:03:59,939 --> 00:04:02,369
+As the airframe matured, it took on the
 
 85
-00:03:59,180 --> 00:04:02,089
-of brown-violet and green on top, sprayed by
+00:04:02,419 --> 00:04:06,129
+late-war look: pale blue underneath, soft blotches
 
 86
-00:04:02,139 --> 00:04:05,449
-hand and different on almost every machine.
+00:04:06,180 --> 00:04:09,089
+of brown-violet and green on top, sprayed by
 
 87
-00:04:05,500 --> 00:04:08,250
-Underneath that paint was an aircraft that looked
+00:04:09,139 --> 00:04:12,449
+hand and different on almost every machine.
 
 88
-00:04:08,300 --> 00:04:09,529
-like the future.
+00:04:12,500 --> 00:04:15,250
+Underneath that paint was an aircraft that looked
 
 89
-00:04:09,579 --> 00:04:12,169
-A smooth, triangular fuselage.
+00:04:15,300 --> 00:04:16,529
+like the future.
 
 90
-00:04:12,219 --> 00:04:15,209
-Tricycle landing gear, so the pilot could actually
+00:04:16,579 --> 00:04:19,169
+A smooth, triangular fuselage.
 
 91
-00:04:15,259 --> 00:04:17,129
-see the runway on take-off.
+00:04:19,219 --> 00:04:22,209
+Tricycle landing gear, so the pilot could actually
 
 92
-00:04:17,180 --> 00:04:20,329
-And slung under each wing, an engine unlike
+00:04:22,259 --> 00:04:24,129
+see the runway on take-off.
 
 93
-00:04:20,379 --> 00:04:22,490
-anything most mechanics had touched.
+00:04:24,180 --> 00:04:27,329
+And slung under each wing, an engine unlike
 
 94
-00:04:24,339 --> 00:04:27,489
-The Jumo 004 worked like every jet engine
+00:04:27,379 --> 00:04:29,490
+anything most mechanics had touched.
 
 95
-00:04:27,539 --> 00:04:29,809
-since. Air is pulled in at the front
+00:04:31,339 --> 00:04:34,489
+The Jumo 004 worked like every jet engine
 
 96
-00:04:29,859 --> 00:04:32,849
-and squeezed by rows of spinning blades.
+00:04:34,539 --> 00:04:36,809
+since. Air is pulled in at the front
 
 97
-00:04:32,899 --> 00:04:35,249
-Fuel is sprayed in and burned.
+00:04:36,859 --> 00:04:39,849
+and squeezed by rows of spinning blades.
 
 98
-00:04:35,299 --> 00:04:37,699
-The hot gas rushes out the back, spinning
+00:04:39,899 --> 00:04:42,249
+Fuel is sprayed in and burned.
 
 99
-00:04:37,750 --> 00:04:39,649
-a turbine on the way that keeps the
+00:04:42,299 --> 00:04:44,699
+The hot gas rushes out the back, spinning
 
 100
-00:04:39,699 --> 00:04:41,249
-front blades turning.
+00:04:44,750 --> 00:04:46,649
+a turbine on the way that keeps the
 
 101
-00:04:41,299 --> 00:04:43,809
-Each engine pushed with roughly eight point eight
+00:04:46,699 --> 00:04:48,249
+front blades turning.
 
 102
-00:04:43,859 --> 00:04:45,489
-kilonewtons of thrust.
+00:04:48,299 --> 00:04:50,809
+Each engine pushed with roughly eight point eight
 
 103
-00:04:45,539 --> 00:04:47,729
-Two of them could carry seven tonnes of
+00:04:50,859 --> 00:04:52,489
+kilonewtons of thrust.
 
 104
-00:04:47,779 --> 00:04:50,849
-aircraft faster than anything with a propeller.
+00:04:52,539 --> 00:04:54,729
+Two of them could carry seven tonnes of
 
 105
-00:04:50,899 --> 00:04:52,689
-On paper, it was simple.
+00:04:54,779 --> 00:04:57,849
+aircraft faster than anything with a propeller.
 
 106
-00:04:52,739 --> 00:04:55,009
-In metal, it was a nightmare.
+00:04:57,899 --> 00:04:59,689
+On paper, it was simple.
 
 107
-00:04:55,059 --> 00:04:56,369
-We will come back to that.
+00:04:59,739 --> 00:05:02,009
+In metal, it was a nightmare.
 
 108
-00:04:58,219 --> 00:05:01,449
-In the nose sat four thirty-millimetre MK
+00:05:02,059 --> 00:05:03,369
+We will come back to that.
 
 109
-00:05:01,499 --> 00:05:04,809
-108 cannon. Their shells were built differently from
+00:05:05,219 --> 00:05:08,449
+In the nose sat four thirty-millimetre MK
 
 110
-00:05:04,859 --> 00:05:08,009
-ordinary rounds. The casing was drawn thin,
+00:05:08,499 --> 00:05:11,809
+108 cannon. Their shells were built differently from
 
 111
-00:05:08,059 --> 00:05:10,489
-so it could hold far more explosive.
+00:05:11,859 --> 00:05:15,009
+ordinary rounds. The casing was drawn thin,
 
 112
-00:05:10,539 --> 00:05:13,049
-The Germans called it a mine shell.
+00:05:15,059 --> 00:05:17,489
+so it could hold far more explosive.
 
 113
-00:05:13,099 --> 00:05:16,009
-Against a four-engined bomber, that mattered.
+00:05:17,539 --> 00:05:20,049
+The Germans called it a mine shell.
 
 114
-00:05:16,059 --> 00:05:18,729
-German estimates suggested that a handful of hits
+00:05:20,099 --> 00:05:23,009
+Against a four-engined bomber, that mattered.
 
 115
-00:05:18,779 --> 00:05:21,129
-from these shells could do what took many
+00:05:23,059 --> 00:05:25,729
+German estimates suggested that a handful of hits
 
 116
-00:05:21,179 --> 00:05:23,529
-times more hits from smaller guns.
+00:05:25,779 --> 00:05:28,129
+from these shells could do what took many
 
 117
-00:05:25,379 --> 00:05:27,409
-But the cannon had a catch.
+00:05:28,179 --> 00:05:30,529
+times more hits from smaller guns.
 
 118
-00:05:27,459 --> 00:05:30,409
-Its shells left the barrel slowly, and their
+00:05:32,379 --> 00:05:34,409
+But the cannon had a catch.
 
 119
-00:05:30,459 --> 00:05:32,050
-path dropped quickly.
+00:05:34,459 --> 00:05:37,409
+Its shells left the barrel slowly, and their
 
 120
-00:05:32,100 --> 00:05:34,449
-To hit anything, the pilot had to get
+00:05:37,459 --> 00:05:39,050
+path dropped quickly.
 
 121
-00:05:34,500 --> 00:05:37,089
-close. Now picture the problem.
+00:05:39,100 --> 00:05:41,449
+To hit anything, the pilot had to get
 
 122
-00:05:37,139 --> 00:05:39,769
-A jet closing on a bomber from behind,
+00:05:41,500 --> 00:05:44,089
+close. Now picture the problem.
 
 123
-00:05:39,819 --> 00:05:42,289
-hundreds of kilometres an hour faster than its
+00:05:44,139 --> 00:05:46,769
+A jet closing on a bomber from behind,
 
 124
-00:05:42,339 --> 00:05:45,409
-target. The distance shrinks in seconds.
+00:05:46,819 --> 00:05:49,289
+hundreds of kilometres an hour faster than its
 
 125
-00:05:45,459 --> 00:05:48,129
-The pilot has a heartbeat to aim, fire,
+00:05:49,339 --> 00:05:52,409
+target. The distance shrinks in seconds.
 
 126
-00:05:48,180 --> 00:05:50,969
-and break away before he rams the very
+00:05:52,459 --> 00:05:55,129
+The pilot has a heartbeat to aim, fire,
 
 127
-00:05:51,019 --> 00:05:52,849
-aircraft he is shooting at.
+00:05:55,180 --> 00:05:57,969
+and break away before he rams the very
 
 128
-00:05:52,899 --> 00:05:56,129
-The Me 262's greatest advantage, its
+00:05:58,019 --> 00:05:59,849
+aircraft he is shooting at.
 
 129
-00:05:56,180 --> 00:05:59,009
-speed, made its own guns harder to use.
+00:05:59,899 --> 00:06:03,129
+The Me 262's greatest advantage, its
 
 130
-00:06:00,860 --> 00:06:04,009
-Still, in May 1943, a fighter
+00:06:03,180 --> 00:06:06,009
+speed, made its own guns harder to use.
 
 131
-00:06:04,060 --> 00:06:07,689
-general named Adolf Galland flew an early prototype
+00:06:07,860 --> 00:06:11,009
+Still, in May 1943, a fighter
 
 132
-00:06:07,740 --> 00:06:09,769
-and came back amazed.
+00:06:11,060 --> 00:06:14,689
+general named Adolf Galland flew an early prototype
 
 133
-00:06:09,819 --> 00:06:12,810
-He later described the feeling as if angels
+00:06:14,740 --> 00:06:16,769
+and came back amazed.
 
 134
-00:06:12,860 --> 00:06:16,089
-were pushing. His recommendation was blunt:
+00:06:16,819 --> 00:06:19,810
+He later described the feeling as if angels
 
 135
-00:06:16,139 --> 00:06:18,889
-build it, and build it as a fighter.
+00:06:19,860 --> 00:06:23,089
+were pushing. His recommendation was blunt:
 
 136
-00:06:18,939 --> 00:06:21,449
-What happened next has been argued about ever
+00:06:23,139 --> 00:06:25,889
+build it, and build it as a fighter.
 
 137
-00:06:21,500 --> 00:06:22,089
-since.
+00:06:25,939 --> 00:06:28,449
+What happened next has been argued about ever
 
 138
-00:06:23,939 --> 00:06:27,089
-In May 1944, Hitler learned that the
+00:06:28,500 --> 00:06:29,089
+since.
 
 139
-00:06:27,139 --> 00:06:30,050
-Me 262 could carry bombs.
+00:06:30,939 --> 00:06:34,089
+In May 1944, Hitler learned that the
 
 140
-00:06:30,100 --> 00:06:32,289
-He became fixed on the idea of a
+00:06:34,139 --> 00:06:37,050
+Me 262 could carry bombs.
 
 141
-00:06:32,339 --> 00:06:35,409
-"Blitzbomber", a lightning bomber that could hit the
+00:06:37,100 --> 00:06:39,289
+He became fixed on the idea of a
 
 142
-00:06:35,459 --> 00:06:38,289
-Allied landings on the beaches before anyone could
+00:06:39,339 --> 00:06:42,409
+"Blitzbomber", a lightning bomber that could hit the
 
 143
-00:06:38,339 --> 00:06:41,009
-stop it. Production for the fighter role was
+00:06:42,459 --> 00:06:45,289
+Allied landings on the beaches before anyone could
 
 144
-00:06:41,060 --> 00:06:44,529
-pushed aside. For decades, this was the headline
+00:06:45,339 --> 00:06:48,009
+stop it. Production for the fighter role was
 
 145
-00:06:44,579 --> 00:06:47,569
-reason Germany lost its jet advantage.
+00:06:48,060 --> 00:06:51,529
+pushed aside. For decades, this was the headline
 
 146
-00:06:47,620 --> 00:06:50,849
-Later research tells a more uncomfortable story.
+00:06:51,579 --> 00:06:54,569
+reason Germany lost its jet advantage.
 
 147
-00:06:50,899 --> 00:06:53,849
-Historians such as Alfred Price have argued that
+00:06:54,620 --> 00:06:57,849
+Later research tells a more uncomfortable story.
 
 148
-00:06:53,899 --> 00:06:56,289
-the order cost the fighter version only a
+00:06:57,899 --> 00:07:00,849
+Historians such as Alfred Price have argued that
 
 149
-00:06:56,339 --> 00:06:58,849
-few weeks, because in the spring of 1944
+00:07:00,899 --> 00:07:03,289
+the order cost the fighter version only a
 
 150
-00:06:58,899 --> 00:07:02,129
-the Me 262 was simply not
+00:07:03,339 --> 00:07:05,849
+few weeks, because in the spring of 1944
 
 151
-00:07:02,180 --> 00:07:04,209
-ready to fight in any role.
+00:07:05,899 --> 00:07:09,129
+the Me 262 was simply not
 
 152
-00:07:04,259 --> 00:07:06,209
-Hitler's meddling was real.
+00:07:09,180 --> 00:07:11,209
+ready to fight in any role.
 
 153
-00:07:06,259 --> 00:07:08,849
-But the jet's deeper problems were hiding where
+00:07:11,259 --> 00:07:13,209
+Hitler's meddling was real.
 
 154
-00:07:08,899 --> 00:07:10,449
-no order could reach them.
+00:07:13,259 --> 00:07:15,849
+But the jet's deeper problems were hiding where
 
 155
-00:07:12,300 --> 00:07:14,850
-By then, the jet had already met the
+00:07:15,899 --> 00:07:17,449
+no order could reach them.
 
 156
-00:07:14,900 --> 00:07:18,410
-enemy. In late July 1944, an Me
+00:07:19,300 --> 00:07:21,850
+By then, the jet had already met the
 
 157
-00:07:18,460 --> 00:07:22,250
-262 caught an unarmed RAF Mosquito,
+00:07:21,900 --> 00:07:25,410
+enemy. In late July 1944, an Me
 
 158
-00:07:22,300 --> 00:07:25,610
-a fast reconnaissance aircraft, high over Munich.
+00:07:25,460 --> 00:07:29,250
+262 caught an unarmed RAF Mosquito,
 
 159
-00:07:25,660 --> 00:07:27,850
-The Mosquito crew had been flying one of
+00:07:29,300 --> 00:07:32,610
+a fast reconnaissance aircraft, high over Munich.
 
 160
-00:07:27,900 --> 00:07:30,889
-the quickest aircraft in the Allied inventory.
+00:07:32,660 --> 00:07:34,850
+The Mosquito crew had been flying one of
 
 161
-00:07:30,939 --> 00:07:33,290
-Suddenly they were being chased by something that
+00:07:34,900 --> 00:07:37,889
+the quickest aircraft in the Allied inventory.
 
 162
-00:07:33,340 --> 00:07:35,209
-closed on them with ease.
+00:07:37,939 --> 00:07:40,290
+Suddenly they were being chased by something that
 
 163
-00:07:35,259 --> 00:07:38,009
-They escaped. But the report they brought home
+00:07:40,340 --> 00:07:42,209
+closed on them with ease.
 
 164
-00:07:38,060 --> 00:07:40,850
-made one thing clear: the German jet was
+00:07:42,259 --> 00:07:45,009
+They escaped. But the report they brought home
 
 165
-00:07:40,900 --> 00:07:42,089
-no longer a rumour.
+00:07:45,060 --> 00:07:47,850
+made one thing clear: the German jet was
 
 166
-00:07:43,939 --> 00:07:46,649
-Start with the hottest place in the aircraft:
+00:07:47,900 --> 00:07:49,089
+no longer a rumour.
 
 167
-00:07:46,699 --> 00:07:49,889
-the turbine. Its blades spin thousands of
+00:07:50,939 --> 00:07:53,649
+Start with the hottest place in the aircraft:
 
 168
-00:07:49,939 --> 00:07:52,050
-times a minute in a stream of burning
+00:07:53,699 --> 00:07:56,889
+the turbine. Its blades spin thousands of
 
 169
-00:07:52,100 --> 00:07:55,129
-gas. To survive, they need metals that can
+00:07:56,939 --> 00:07:59,050
+times a minute in a stream of burning
 
 170
-00:07:55,180 --> 00:07:57,569
-stay strong while glowing hot.
+00:07:59,100 --> 00:08:02,129
+gas. To survive, they need metals that can
 
 171
-00:07:57,620 --> 00:08:00,209
-Metals like nickel and chromium.
+00:08:02,180 --> 00:08:04,569
+stay strong while glowing hot.
 
 172
-00:08:00,259 --> 00:08:03,089
-Germany had almost no nickel of its own.
+00:08:04,620 --> 00:08:07,209
+Metals like nickel and chromium.
 
 173
-00:08:03,139 --> 00:08:06,609
-By 1944, almost every kilogram was being
+00:08:07,259 --> 00:08:10,089
+Germany had almost no nickel of its own.
 
 174
-00:08:06,659 --> 00:08:09,649
-fought over. So the engineers did what they
+00:08:10,139 --> 00:08:13,609
+By 1944, almost every kilogram was being
 
 175
-00:08:09,699 --> 00:08:12,529
-could. They made the blades from hollow, folded
+00:08:13,659 --> 00:08:16,649
+fought over. So the engineers did what they
 
 176
-00:08:12,579 --> 00:08:15,969
-sheet, cooled by air, and from steel alloys
+00:08:16,699 --> 00:08:19,529
+could. They made the blades from hollow, folded
 
 177
-00:08:16,019 --> 00:08:18,769
-that used as little scarce metal as possible.
+00:08:19,579 --> 00:08:22,969
+sheet, cooled by air, and from steel alloys
 
 178
-00:08:20,620 --> 00:08:22,250
-The engine ran.
+00:08:23,019 --> 00:08:25,769
+that used as little scarce metal as possible.
 
 179
-00:08:22,300 --> 00:08:25,050
-But it wore out at a terrifying rate.
+00:08:27,620 --> 00:08:29,250
+The engine ran.
 
 180
-00:08:25,100 --> 00:08:28,250
-A Jumo 004 was expected to last somewhere
+00:08:29,300 --> 00:08:32,050
+But it wore out at a terrifying rate.
 
 181
-00:08:28,300 --> 00:08:31,209
-between ten and twenty-five hours before it had
+00:08:32,100 --> 00:08:35,250
+A Jumo 004 was expected to last somewhere
 
 182
-00:08:31,259 --> 00:08:33,610
-to be overhauled or thrown away.
+00:08:35,300 --> 00:08:38,209
+between ten and twenty-five hours before it had
 
 183
-00:08:33,659 --> 00:08:36,090
-A careful pilot might get more.
+00:08:38,259 --> 00:08:40,610
+to be overhauled or thrown away.
 
 184
-00:08:36,139 --> 00:08:38,410
-A careless one, far less.
+00:08:40,659 --> 00:08:43,090
+A careful pilot might get more.
 
 185
-00:08:38,460 --> 00:08:41,210
-For comparison, a front-line piston engine of the
+00:08:43,139 --> 00:08:45,410
+A careless one, far less.
 
 186
-00:08:41,259 --> 00:08:43,690
-time could usually run for a hundred hours
+00:08:45,460 --> 00:08:48,210
+For comparison, a front-line piston engine of the
 
 187
-00:08:43,740 --> 00:08:45,530
-or more between overhauls.
+00:08:48,259 --> 00:08:50,690
+time could usually run for a hundred hours
 
 188
-00:08:45,580 --> 00:08:48,650
-The Me 262 was a fighter whose heart
+00:08:50,740 --> 00:08:52,530
+or more between overhauls.
 
 189
-00:08:48,700 --> 00:08:51,610
-was burning itself out every time it flew.
+00:08:52,580 --> 00:08:55,650
+The Me 262 was a fighter whose heart
 
 190
-00:08:53,460 --> 00:08:54,930
-Then there was the throttle.
+00:08:55,700 --> 00:08:58,610
+was burning itself out every time it flew.
 
 191
-00:08:54,980 --> 00:08:57,810
-On a piston fighter, a pilot in trouble
+00:09:00,460 --> 00:09:01,930
+Then there was the throttle.
 
 192
-00:08:57,860 --> 00:09:01,090
-slams the throttle forward and the engine answers.
+00:09:01,980 --> 00:09:04,810
+On a piston fighter, a pilot in trouble
 
 193
-00:09:01,139 --> 00:09:04,050
-On a Jumo 004, that could kill him.
+00:09:04,860 --> 00:09:08,090
+slams the throttle forward and the engine answers.
 
 194
-00:09:04,100 --> 00:09:06,370
-Push the lever too fast, and too much
+00:09:08,139 --> 00:09:11,050
+On a Jumo 004, that could kill him.
 
 195
-00:09:06,420 --> 00:09:09,250
-fuel flooded in before the compressor could supply
+00:09:11,100 --> 00:09:13,370
+Push the lever too fast, and too much
 
 196
-00:09:09,300 --> 00:09:10,610
-the air to burn it.
+00:09:13,420 --> 00:09:16,250
+fuel flooded in before the compressor could supply
 
 197
-00:09:10,660 --> 00:09:13,450
-The engine overheated, the flame could go out,
+00:09:16,300 --> 00:09:17,610
+the air to burn it.
 
 198
-00:09:13,500 --> 00:09:15,650
-or the turbine could catch fire.
+00:09:17,660 --> 00:09:20,450
+The engine overheated, the flame could go out,
 
 199
-00:09:15,700 --> 00:09:18,610
-Pilots were taught to move the throttle gently,
+00:09:20,500 --> 00:09:22,650
+or the turbine could catch fire.
 
 200
-00:09:18,660 --> 00:09:21,050
-slowly, almost delicately.
+00:09:22,700 --> 00:09:25,610
+Pilots were taught to move the throttle gently,
 
 201
-00:09:21,100 --> 00:09:23,490
-In a dogfight, that is a terrible thing
+00:09:25,660 --> 00:09:28,050
+slowly, almost delicately.
 
 202
-00:09:23,540 --> 00:09:24,770
-to ask of anyone.
+00:09:28,100 --> 00:09:30,490
+In a dogfight, that is a terrible thing
 
 203
-00:09:26,620 --> 00:09:29,290
-And the engines were weakest exactly when the
+00:09:30,540 --> 00:09:31,770
+to ask of anyone.
 
 204
-00:09:29,340 --> 00:09:31,530
-pilot was most exposed.
+00:09:33,620 --> 00:09:36,290
+And the engines were weakest exactly when the
 
 205
-00:09:31,580 --> 00:09:34,330
-Jets of that era spooled up slowly.
+00:09:36,340 --> 00:09:38,530
+pilot was most exposed.
 
 206
-00:09:34,379 --> 00:09:36,570
-At low speed, on take-off and on the
+00:09:38,580 --> 00:09:41,330
+Jets of that era spooled up slowly.
 
 207
-00:09:36,620 --> 00:09:39,930
-long, flat approach to landing, the Me 262
+00:09:41,379 --> 00:09:43,570
+At low speed, on take-off and on the
 
 208
-00:09:39,980 --> 00:09:42,890
-could not simply accelerate out of trouble.
+00:09:43,620 --> 00:09:46,930
+long, flat approach to landing, the Me 262
 
 209
-00:09:42,940 --> 00:09:45,810
-Above twenty thousand feet it was a hunter.
+00:09:46,980 --> 00:09:49,890
+could not simply accelerate out of trouble.
 
 210
-00:09:45,860 --> 00:09:48,090
-Ten metres above the runway, with its wheels
+00:09:49,940 --> 00:09:52,810
+Above twenty thousand feet it was a hunter.
 
 211
-00:09:48,139 --> 00:09:51,129
-down, it was just a heavy, slow aircraft
+00:09:52,860 --> 00:09:55,090
+Ten metres above the runway, with its wheels
 
 212
-00:09:51,179 --> 00:09:52,650
-that could not run.
+00:09:55,139 --> 00:09:58,129
+down, it was just a heavy, slow aircraft
 
 213
-00:09:52,700 --> 00:09:55,610
-The Allies would learn that lesson very quickly.
+00:09:58,179 --> 00:09:59,650
+that could not run.
 
 214
-00:09:57,460 --> 00:10:00,850
-So jet pilots learned a simple rule: never
+00:09:59,700 --> 00:10:02,610
+The Allies would learn that lesson very quickly.
 
 215
-00:10:00,900 --> 00:10:03,170
-get drawn into a turning fight.
+00:10:04,460 --> 00:10:07,850
+So jet pilots learned a simple rule: never
 
 216
-00:10:03,220 --> 00:10:06,170
-A propeller fighter could turn more tightly, and
+00:10:07,900 --> 00:10:10,170
+get drawn into a turning fight.
 
 217
-00:10:06,220 --> 00:10:08,930
-every tight turn bled away the jet's precious
+00:10:10,220 --> 00:10:13,170
+A propeller fighter could turn more tightly, and
 
 218
-00:10:08,980 --> 00:10:12,210
-speed. The Me 262 had to fight like
+00:10:13,220 --> 00:10:15,930
+every tight turn bled away the jet's precious
 
 219
-00:10:12,259 --> 00:10:15,450
-a falcon: dive, strike, and keep going
+00:10:15,980 --> 00:10:19,210
+speed. The Me 262 had to fight like
 
 220
-00:10:15,500 --> 00:10:16,690
-in a straight line.
+00:10:19,259 --> 00:10:22,450
+a falcon: dive, strike, and keep going
 
 221
-00:10:16,740 --> 00:10:19,050
-The moment it slowed down to manoeuvre, it
+00:10:22,500 --> 00:10:23,690
+in a straight line.
 
 222
-00:10:19,100 --> 00:10:21,570
-gave away the only advantage it had.
+00:10:23,740 --> 00:10:26,050
+The moment it slowed down to manoeuvre, it
 
 223
-00:10:23,420 --> 00:10:25,210
-But before the jets could fail in the
+00:10:26,100 --> 00:10:28,570
+gave away the only advantage it had.
 
 224
-00:10:25,260 --> 00:10:27,050
-air, they had to be built on the
+00:10:30,420 --> 00:10:32,210
+But before the jets could fail in the
 
 225
-00:10:27,100 --> 00:10:30,610
-ground. And here the story turns darker.
+00:10:32,260 --> 00:10:34,050
+air, they had to be built on the
 
 226
-00:10:30,660 --> 00:10:34,050
-As Allied bombers wrecked German factories, production
+00:10:34,100 --> 00:10:37,610
+ground. And here the story turns darker.
 
 227
-00:10:34,100 --> 00:10:37,130
-was pushed underground and into forests.
+00:10:37,660 --> 00:10:41,050
+As Allied bombers wrecked German factories, production
 
 228
-00:10:37,180 --> 00:10:41,290
-One of the largest projects was REIMAHG,
+00:10:41,100 --> 00:10:44,130
+was pushed underground and into forests.
 
 229
-00:10:41,340 --> 00:10:43,900
-near the town of Kahla in Thuringia, where
+00:10:44,180 --> 00:10:48,290
+One of the largest projects was REIMAHG,
 
 230
-00:10:43,950 --> 00:10:46,010
-tunnels were dug into a hill called the
+00:10:48,340 --> 00:10:50,900
+near the town of Kahla in Thuringia, where
 
 231
-00:10:46,060 --> 00:10:47,050
-Walpersberg.
+00:10:50,950 --> 00:10:53,010
+tunnels were dug into a hill called the
 
 232
-00:10:48,900 --> 00:10:51,770
-Between the spring of 1944 and the spring
+00:10:53,060 --> 00:10:54,050
+Walpersberg.
 
 233
-00:10:51,820 --> 00:10:55,210
-of 1945, somewhere between twelve and
+00:10:55,900 --> 00:10:58,770
+Between the spring of 1944 and the spring
 
 234
-00:10:55,260 --> 00:10:58,130
-fourteen thousand people were brought there.
+00:10:58,820 --> 00:11:02,210
+of 1945, somewhere between twelve and
 
 235
-00:10:58,180 --> 00:11:01,090
-Most were forced labourers from Italy and Eastern
+00:11:02,260 --> 00:11:05,130
+fourteen thousand people were brought there.
 
 236
-00:11:01,140 --> 00:11:04,930
-Europe. They dug, poured concrete and assembled aircraft
+00:11:05,180 --> 00:11:08,090
+Most were forced labourers from Italy and Eastern
 
 237
-00:11:04,980 --> 00:11:07,010
-under brutal conditions.
+00:11:08,140 --> 00:11:11,930
+Europe. They dug, poured concrete and assembled aircraft
 
 238
-00:11:07,060 --> 00:11:09,970
-The local memorial association can name around a
+00:11:11,980 --> 00:11:14,010
+under brutal conditions.
 
 239
-00:11:10,020 --> 00:11:11,490
-thousand who died.
+00:11:14,060 --> 00:11:16,970
+The local memorial association can name around a
 
 240
-00:11:11,540 --> 00:11:14,210
-The true number is unknown and is commemorated
+00:11:17,020 --> 00:11:18,490
+thousand who died.
 
 241
-00:11:14,260 --> 00:11:16,530
-as higher. And the output?
+00:11:18,540 --> 00:11:21,210
+The true number is unknown and is commemorated
 
 242
-00:11:16,580 --> 00:11:19,890
-By that association's count, only around twenty to
+00:11:21,260 --> 00:11:23,530
+as higher. And the output?
 
 243
-00:11:19,940 --> 00:11:23,250
-twenty-six aircraft were ever assembled there.
+00:11:23,580 --> 00:11:26,890
+By that association's count, only around twenty to
 
 244
-00:11:23,300 --> 00:11:26,610
-Whatever the Me 262 was as a machine,
+00:11:26,940 --> 00:11:30,250
+twenty-six aircraft were ever assembled there.
 
 245
-00:11:26,660 --> 00:11:28,210
-it was also this.
+00:11:30,300 --> 00:11:33,610
+Whatever the Me 262 was as a machine,
 
 246
-00:11:30,060 --> 00:11:32,250
-Then came the men who flew it.
+00:11:33,660 --> 00:11:35,210
+it was also this.
 
 247
-00:11:32,300 --> 00:11:35,690
-Converting to a jet demanded a careful, experienced
+00:11:37,060 --> 00:11:39,250
+Then came the men who flew it.
 
 248
-00:11:35,740 --> 00:11:39,330
-pilot. It needed time, fuel and patient
+00:11:39,300 --> 00:11:42,690
+Converting to a jet demanded a careful, experienced
 
 249
-00:11:39,380 --> 00:11:42,730
-instruction. By late 1944, Germany had
+00:11:42,740 --> 00:11:46,330
+pilot. It needed time, fuel and patient
 
 250
-00:11:42,780 --> 00:11:44,370
-none of those to spare.
+00:11:46,380 --> 00:11:49,730
+instruction. By late 1944, Germany had
 
 251
-00:11:44,420 --> 00:11:47,570
-Its veteran pilots had been dying for years.
+00:11:49,780 --> 00:11:51,370
+none of those to spare.
 
 252
-00:11:47,620 --> 00:11:50,410
-Training hours were being cut because aviation fuel
+00:11:51,420 --> 00:11:54,570
+Its veteran pilots had been dying for years.
 
 253
-00:11:50,460 --> 00:11:53,130
-was so scarce that even practice flights had
+00:11:54,620 --> 00:11:57,410
+Training hours were being cut because aviation fuel
 
 254
-00:11:53,180 --> 00:11:54,370
-to be rationed.
+00:11:57,460 --> 00:12:00,130
+was so scarce that even practice flights had
 
 255
-00:11:54,420 --> 00:11:56,570
-Many of the young pilots who climbed into
+00:12:00,180 --> 00:12:01,370
+to be rationed.
 
 256
-00:11:56,620 --> 00:11:59,730
-an Me 262 had very few hours on
+00:12:01,420 --> 00:12:03,570
+Many of the young pilots who climbed into
 
 257
-00:11:59,780 --> 00:12:02,290
-any aircraft at all, let alone one that
+00:12:03,620 --> 00:12:06,730
+an Me 262 had very few hours on
 
 258
-00:12:02,340 --> 00:12:04,330
-could burn out its engines if they moved
+00:12:06,780 --> 00:12:09,290
+any aircraft at all, let alone one that
 
 259
-00:12:04,380 --> 00:12:05,610
-a lever too quickly.
+00:12:09,340 --> 00:12:11,330
+could burn out its engines if they moved
 
 260
-00:12:07,460 --> 00:12:09,410
-Which brings us to fuel.
+00:12:11,380 --> 00:12:12,610
+a lever too quickly.
 
 261
-00:12:09,460 --> 00:12:12,570
-The Me 262's engines ran on a heavy,
+00:12:14,460 --> 00:12:16,410
+Which brings us to fuel.
 
 262
-00:12:12,620 --> 00:12:16,050
-kerosene-like fuel called J2, which was actually
+00:12:16,460 --> 00:12:19,570
+The Me 262's engines ran on a heavy,
 
 263
-00:12:16,100 --> 00:12:19,050
-easier to produce than high-octane petrol.
+00:12:19,620 --> 00:12:23,050
+kerosene-like fuel called J2, which was actually
 
 264
-00:12:19,100 --> 00:12:21,730
-The jets themselves were not the problem.
+00:12:23,100 --> 00:12:26,050
+easier to produce than high-octane petrol.
 
 265
-00:12:21,780 --> 00:12:24,290
-The problem was everything around them.
+00:12:26,100 --> 00:12:28,730
+The jets themselves were not the problem.
 
 266
-00:12:24,340 --> 00:12:27,490
-From the spring of 1944, the Allies went
+00:12:28,780 --> 00:12:31,290
+The problem was everything around them.
 
 267
-00:12:27,540 --> 00:12:30,570
-after Germany's synthetic oil plants.
+00:12:31,340 --> 00:12:34,490
+From the spring of 1944, the Allies went
 
 268
-00:12:30,620 --> 00:12:33,890
-Production of aviation petrol collapsed, falling from
+00:12:34,540 --> 00:12:37,570
+after Germany's synthetic oil plants.
 
 269
-00:12:33,940 --> 00:12:36,370
-about a hundred and seventy-five thousand tonnes in
+00:12:37,620 --> 00:12:40,890
+Production of aviation petrol collapsed, falling from
 
 270
-00:12:36,420 --> 00:12:39,730
-April to around five thousand in September.
+00:12:40,940 --> 00:12:43,370
+about a hundred and seventy-five thousand tonnes in
 
 271
-00:12:39,780 --> 00:12:43,090
-Trains were bombed, roads were strafed, and fuel
+00:12:43,420 --> 00:12:46,730
+April to around five thousand in September.
 
 272
-00:12:43,139 --> 00:12:45,610
-that did exist often could not reach the
+00:12:46,780 --> 00:12:50,090
+Trains were bombed, roads were strafed, and fuel
 
 273
-00:12:45,660 --> 00:12:49,010
-airfields. A jet that cannot be fuelled, flown
+00:12:50,139 --> 00:12:52,610
+that did exist often could not reach the
 
 274
-00:12:49,060 --> 00:12:51,170
-by a pilot who could not be trained,
+00:12:52,660 --> 00:12:56,010
+airfields. A jet that cannot be fuelled, flown
 
 275
-00:12:51,220 --> 00:12:53,170
-is a jet that cannot fight.
+00:12:56,060 --> 00:12:58,170
+by a pilot who could not be trained,
 
 276
-00:12:55,019 --> 00:12:58,330
-Despite all of this, the jets did fly.
+00:12:58,220 --> 00:13:00,170
+is a jet that cannot fight.
 
 277
-00:12:58,379 --> 00:13:01,850
-In late September 1944, a special unit
+00:13:02,019 --> 00:13:05,330
+Despite all of this, the jets did fly.
 
 278
-00:13:01,899 --> 00:13:05,290
-was formed at two airfields near Osnabrück, Achmer
+00:13:05,379 --> 00:13:08,850
+In late September 1944, a special unit
 
 279
-00:13:05,340 --> 00:13:08,610
-and Hesepe. It was named after its commander,
+00:13:08,899 --> 00:13:12,290
+was formed at two airfields near Osnabrück, Achmer
 
 280
-00:13:08,659 --> 00:13:11,050
-the fighter ace Walter Nowotny.
+00:13:12,340 --> 00:13:15,610
+and Hesepe. It was named after its commander,
 
 281
-00:13:11,100 --> 00:13:13,690
-Kommando Nowotny was meant to prove that the
+00:13:15,659 --> 00:13:18,050
+the fighter ace Walter Nowotny.
 
 282
-00:13:13,740 --> 00:13:16,810
-Me 262 could take on the Allied bomber
+00:13:18,100 --> 00:13:20,690
+Kommando Nowotny was meant to prove that the
 
 283
-00:13:16,860 --> 00:13:20,330
-streams. What it proved, instead, was how fragile
+00:13:20,740 --> 00:13:23,810
+Me 262 could take on the Allied bomber
 
 284
-00:13:20,379 --> 00:13:21,850
-the jet still was.
+00:13:23,860 --> 00:13:27,330
+streams. What it proved, instead, was how fragile
 
 285
-00:13:23,699 --> 00:13:25,569
-Accidents piled up.
+00:13:27,379 --> 00:13:28,850
+the jet still was.
 
 286
-00:13:25,619 --> 00:13:28,649
-Engines failed on take-off and on approach.
+00:13:30,699 --> 00:13:32,569
+Accidents piled up.
 
 287
-00:13:28,699 --> 00:13:31,889
-Aircraft were lost without an enemy in sight.
+00:13:32,619 --> 00:13:35,649
+Engines failed on take-off and on approach.
 
 288
-00:13:31,939 --> 00:13:35,169
-On the eighth of November 1944, Nowotny
+00:13:35,699 --> 00:13:38,889
+Aircraft were lost without an enemy in sight.
 
 289
-00:13:35,219 --> 00:13:38,409
-himself was killed near Hesepe after combat with
+00:13:38,939 --> 00:13:42,169
+On the eighth of November 1944, Nowotny
 
 290
-00:13:38,459 --> 00:13:41,329
-American fighters. Whether his engine failed or he
+00:13:42,219 --> 00:13:45,409
+himself was killed near Hesepe after combat with
 
 291
-00:13:41,379 --> 00:13:44,049
-was shot down is still not settled.
+00:13:45,459 --> 00:13:48,329
+American fighters. Whether his engine failed or he
 
 292
-00:13:44,099 --> 00:13:46,970
-Within days, his unit was withdrawn and folded
+00:13:48,379 --> 00:13:51,049
+was shot down is still not settled.
 
 293
-00:13:47,019 --> 00:13:49,809
-into a new wing, Jagdgeschwader 7.
+00:13:51,099 --> 00:13:53,970
+Within days, his unit was withdrawn and folded
 
 294
-00:13:51,659 --> 00:13:54,250
-The pilots who survived worked out how to
+00:13:54,019 --> 00:13:56,809
+into a new wing, Jagdgeschwader 7.
 
 295
-00:13:54,299 --> 00:13:55,370
-use the jet.
+00:13:58,659 --> 00:14:01,250
+The pilots who survived worked out how to
 
 296
-00:13:55,419 --> 00:13:58,570
-Against bombers, the best approach was from behind,
+00:14:01,299 --> 00:14:02,370
+use the jet.
 
 297
-00:13:58,620 --> 00:14:01,450
-at high speed, often diving from above the
+00:14:02,419 --> 00:14:05,570
+Against bombers, the best approach was from behind,
 
 298
-00:14:01,500 --> 00:14:03,769
-formation and then levelling out.
+00:14:05,620 --> 00:14:08,450
+at high speed, often diving from above the
 
 299
-00:14:03,819 --> 00:14:06,250
-They would close fast, fire in a short
+00:14:08,500 --> 00:14:10,769
+formation and then levelling out.
 
 300
-00:14:06,299 --> 00:14:09,050
-burst, and use their speed to escape before
+00:14:10,819 --> 00:14:13,250
+They would close fast, fire in a short
 
 301
-00:14:09,100 --> 00:14:10,730
-the escorts could react.
+00:14:13,299 --> 00:14:16,050
+burst, and use their speed to escape before
 
 302
-00:14:10,779 --> 00:14:13,409
-The bombers' gunners had only seconds to track
+00:14:16,100 --> 00:14:17,730
+the escorts could react.
 
 303
-00:14:13,459 --> 00:14:16,090
-a target moving faster than anything they had
+00:14:17,779 --> 00:14:20,409
+The bombers' gunners had only seconds to track
 
 304
-00:14:16,139 --> 00:14:16,889
-trained for.
+00:14:20,459 --> 00:14:23,090
+a target moving faster than anything they had
 
 305
-00:14:18,740 --> 00:14:21,810
-In early 1945, the jets were given a
+00:14:23,139 --> 00:14:23,889
+trained for.
 
 306
-00:14:21,860 --> 00:14:25,170
-new weapon: the R4M, a small
+00:14:25,740 --> 00:14:28,810
+In early 1945, the jets were given a
 
 307
-00:14:25,220 --> 00:14:28,450
-fifty-five-millimetre rocket fired in salvos from
+00:14:28,860 --> 00:14:32,170
+new weapon: the R4M, a small
 
 308
-00:14:28,500 --> 00:14:30,050
-racks under the wings.
+00:14:32,220 --> 00:14:35,450
+fifty-five-millimetre rocket fired in salvos from
 
 309
-00:14:30,100 --> 00:14:32,610
-Each aircraft could carry twenty-four.
+00:14:35,500 --> 00:14:37,050
+racks under the wings.
 
 310
-00:14:32,659 --> 00:14:35,610
-Fired into a tight bomber formation from outside
+00:14:37,100 --> 00:14:39,610
+Each aircraft could carry twenty-four.
 
 311
-00:14:35,659 --> 00:14:37,970
-the range of the bombers' guns, the spreading
+00:14:39,659 --> 00:14:42,610
+Fired into a tight bomber formation from outside
 
 312
-00:14:38,019 --> 00:14:40,450
-salvo did not have to be precise.
+00:14:42,659 --> 00:14:44,970
+the range of the bombers' guns, the spreading
 
 313
-00:14:40,500 --> 00:14:42,210
-It only had to arrive.
+00:14:45,019 --> 00:14:47,450
+salvo did not have to be precise.
 
 314
-00:14:44,060 --> 00:14:47,930
-On the eighteenth of March 1945, the R4M
+00:14:47,500 --> 00:14:49,210
+It only had to arrive.
 
 315
-00:14:47,980 --> 00:14:50,650
-was used in combat for the first time.
+00:14:51,060 --> 00:14:54,930
+On the eighteenth of March 1945, the R4M
 
 316
-00:14:50,700 --> 00:14:53,850
-Jets of Jagdgeschwader 7 attacked an enormous
+00:14:54,980 --> 00:14:57,650
+was used in combat for the first time.
 
 317
-00:14:53,900 --> 00:14:56,170
-American raid heading for Berlin.
+00:14:57,700 --> 00:15:00,850
+Jets of Jagdgeschwader 7 attacked an enormous
 
 318
-00:14:56,220 --> 00:14:58,890
-The German pilots claimed twelve bombers and a
+00:15:00,900 --> 00:15:03,170
+American raid heading for Berlin.
 
 319
-00:14:58,940 --> 00:15:01,290
-fighter for the loss of three jets.
+00:15:03,220 --> 00:15:05,890
+The German pilots claimed twelve bombers and a
 
 320
-00:15:01,340 --> 00:15:04,250
-American records list fewer bombers lost.
+00:15:05,940 --> 00:15:08,290
+fighter for the loss of three jets.
 
 321
-00:15:04,300 --> 00:15:07,210
-Either way, it was a striking result.
+00:15:08,340 --> 00:15:11,250
+American records list fewer bombers lost.
 
 322
-00:15:07,260 --> 00:15:09,450
-And it changed nothing.
+00:15:11,300 --> 00:15:14,210
+Either way, it was a striking result.
 
 323
-00:15:09,500 --> 00:15:12,650
-That raid involved more than a thousand bombers.
+00:15:14,260 --> 00:15:16,450
+And it changed nothing.
 
 324
-00:15:12,700 --> 00:15:14,810
-The jets that attacked it numbered in the
+00:15:16,500 --> 00:15:19,650
+That raid involved more than a thousand bombers.
 
 325
-00:15:14,860 --> 00:15:15,610
-dozens.
+00:15:19,700 --> 00:15:21,810
+The jets that attacked it numbered in the
 
 326
-00:15:17,460 --> 00:15:19,730
-The Allies did not need to beat the
+00:15:21,860 --> 00:15:22,610
+dozens.
 
 327
-00:15:19,780 --> 00:15:21,890
-Me 262 in the air.
+00:15:24,460 --> 00:15:26,730
+The Allies did not need to beat the
 
 328
-00:15:21,940 --> 00:15:23,890
-They only needed to catch it where it
+00:15:26,780 --> 00:15:28,890
+Me 262 in the air.
 
 329
-00:15:23,940 --> 00:15:27,650
-was slow. American fighter pilots learned to loiter
+00:15:28,940 --> 00:15:30,890
+They only needed to catch it where it
 
 330
-00:15:27,700 --> 00:15:30,050
-near the jet bases and wait.
+00:15:30,940 --> 00:15:34,650
+was slow. American fighter pilots learned to loiter
 
 331
-00:15:30,100 --> 00:15:32,210
-A jet returning from a mission was low
+00:15:34,700 --> 00:15:37,050
+near the jet bases and wait.
 
 332
-00:15:32,259 --> 00:15:35,410
-on fuel, slowing down, wheels coming down for
+00:15:37,100 --> 00:15:39,210
+A jet returning from a mission was low
 
 333
-00:15:35,460 --> 00:15:38,290
-landing. That was the moment to strike.
+00:15:39,259 --> 00:15:42,410
+on fuel, slowing down, wheels coming down for
 
 334
-00:15:40,139 --> 00:15:42,250
-The Royal Air Force turned this into a
+00:15:42,460 --> 00:15:45,290
+landing. That was the moment to strike.
 
 335
-00:15:42,299 --> 00:15:45,450
-drill. Tempest pilots in Holland were held on
+00:15:47,139 --> 00:15:49,250
+The Royal Air Force turned this into a
 
 336
-00:15:45,500 --> 00:15:48,170
-alert. When a jet was reported airborne, a
+00:15:49,299 --> 00:15:52,450
+drill. Tempest pilots in Holland were held on
 
 337
-00:15:48,220 --> 00:15:50,649
-pair of Tempests would take off and race
+00:15:52,500 --> 00:15:55,170
+alert. When a jet was reported airborne, a
 
 338
-00:15:50,699 --> 00:15:53,370
-for its home base at Rheine-Hopsten, timing their
+00:15:55,220 --> 00:15:57,649
+pair of Tempests would take off and race
 
 339
-00:15:53,419 --> 00:15:55,450
-arrival for when the jet came back to
+00:15:57,699 --> 00:16:00,370
+for its home base at Rheine-Hopsten, timing their
 
 340
-00:15:55,500 --> 00:15:58,490
-land. It was called the Rat Scramble.
+00:16:00,419 --> 00:16:02,450
+arrival for when the jet came back to
 
 341
-00:15:58,539 --> 00:16:01,129
-The Germans answered with what pilots called a
+00:16:02,500 --> 00:16:05,490
+land. It was called the Rat Scramble.
 
 342
-00:16:01,179 --> 00:16:03,850
-flak lane: well over a hundred and fifty
+00:16:05,539 --> 00:16:08,129
+The Germans answered with what pilots called a
 
 343
-00:16:03,899 --> 00:16:07,170
-quadruple twenty-millimetre guns lining the approach to
+00:16:08,179 --> 00:16:10,850
+flak lane: well over a hundred and fifty
 
 344
-00:16:07,220 --> 00:16:10,090
-the runway. After seven Tempests were lost to
+00:16:10,899 --> 00:16:14,170
+quadruple twenty-millimetre guns lining the approach to
 
 345
-00:16:10,139 --> 00:16:12,170
-that flak in a single week, the Rat
+00:16:14,220 --> 00:16:17,090
+the runway. After seven Tempests were lost to
 
 346
-00:16:12,220 --> 00:16:13,850
-Scramble was called off.
+00:16:17,139 --> 00:16:19,170
+that flak in a single week, the Rat
 
 347
-00:16:13,899 --> 00:16:16,009
-Even the counter-move had a price.
+00:16:19,220 --> 00:16:20,850
+Scramble was called off.
 
 348
-00:16:17,860 --> 00:16:21,570
-The other answer was simpler: bomb the runways.
+00:16:20,899 --> 00:16:23,009
+Even the counter-move had a price.
 
 349
-00:16:21,620 --> 00:16:24,290
-Jet airfields were hammered so often that some
+00:16:24,860 --> 00:16:28,570
+The other answer was simpler: bomb the runways.
 
 350
-00:16:24,340 --> 00:16:27,090
-units moved to hidden strips beside the woods,
+00:16:28,620 --> 00:16:31,290
+Jet airfields were hammered so often that some
 
 351
-00:16:27,139 --> 00:16:29,850
-and even took off from stretches of motorway.
+00:16:31,340 --> 00:16:34,090
+units moved to hidden strips beside the woods,
 
 352
-00:16:29,899 --> 00:16:33,330
-An aircraft that needed long, smooth concrete, careful
+00:16:34,139 --> 00:16:36,850
+and even took off from stretches of motorway.
 
 353
-00:16:33,379 --> 00:16:36,210
-ground crews and fresh engines every few days
+00:16:36,899 --> 00:16:40,330
+An aircraft that needed long, smooth concrete, careful
 
 354
-00:16:36,259 --> 00:16:38,290
-was now living like a fugitive.
+00:16:40,379 --> 00:16:43,210
+ground crews and fresh engines every few days
 
 355
-00:16:40,139 --> 00:16:42,250
-And the Blitzbomber Hitler wanted?
+00:16:43,259 --> 00:16:45,290
+was now living like a fugitive.
 
 356
-00:16:42,299 --> 00:16:43,610
-It did fly.
+00:16:47,139 --> 00:16:49,250
+And the Blitzbomber Hitler wanted?
 
 357
-00:16:43,659 --> 00:16:46,769
-From the autumn of 1944, a bomber wing,
+00:16:49,299 --> 00:16:50,610
+It did fly.
 
 358
-00:16:46,819 --> 00:16:50,769
-Kampfgeschwader 51, operated Me 262s
+00:16:50,659 --> 00:16:53,769
+From the autumn of 1944, a bomber wing,
 
 359
-00:16:50,819 --> 00:16:54,290
-from Rheine-Hopsten against Allied troops and bridges.
+00:16:53,819 --> 00:16:57,769
+Kampfgeschwader 51, operated Me 262s
 
 360
-00:16:54,340 --> 00:16:56,889
-But a fighter carrying a couple of bombs,
+00:16:57,819 --> 00:17:01,290
+from Rheine-Hopsten against Allied troops and bridges.
 
 361
-00:16:56,939 --> 00:16:59,250
-released in a shallow dive at high speed,
+00:17:01,340 --> 00:17:03,889
+But a fighter carrying a couple of bombs,
 
 362
-00:16:59,299 --> 00:17:01,450
-was never going to stop armies.
+00:17:03,939 --> 00:17:06,250
+released in a shallow dive at high speed,
 
 363
-00:17:01,500 --> 00:17:03,290
-The jet that was supposed to throw the
+00:17:06,299 --> 00:17:08,450
+was never going to stop armies.
 
 364
-00:17:03,340 --> 00:17:06,410
-invaders back into the sea arrived months after
+00:17:08,500 --> 00:17:10,290
+The jet that was supposed to throw the
 
 365
-00:17:06,460 --> 00:17:07,930
-they had already landed.
+00:17:10,340 --> 00:17:13,410
+invaders back into the sea arrived months after
 
 366
-00:17:09,779 --> 00:17:10,569
-Add it up.
+00:17:13,460 --> 00:17:14,930
+they had already landed.
 
 367
-00:17:10,619 --> 00:17:14,210
-Around fourteen hundred and thirty Me 262s
+00:17:16,779 --> 00:17:17,569
+Add it up.
 
 368
-00:17:14,259 --> 00:17:17,250
-were built. Estimates suggest that fewer than three
+00:17:17,619 --> 00:17:21,210
+Around fourteen hundred and thirty Me 262s
 
 369
-00:17:17,299 --> 00:17:19,930
-hundred ever saw combat, and the number ready
+00:17:21,259 --> 00:17:24,250
+were built. Estimates suggest that fewer than three
 
 370
-00:17:19,980 --> 00:17:22,289
-to fly at any one moment seems never
+00:17:24,299 --> 00:17:26,930
+hundred ever saw combat, and the number ready
 
 371
-00:17:22,339 --> 00:17:24,529
-to have passed about two hundred.
+00:17:26,980 --> 00:17:29,289
+to fly at any one moment seems never
 
 372
-00:17:24,579 --> 00:17:26,690
-On the other side, the Allies could put
+00:17:29,339 --> 00:17:31,529
+to have passed about two hundred.
 
 373
-00:17:26,740 --> 00:17:29,170
-more than a thousand bombers and hundreds of
+00:17:31,579 --> 00:17:33,690
+On the other side, the Allies could put
 
 374
-00:17:29,220 --> 00:17:32,450
-escort fighters over Germany in a single day.
+00:17:33,740 --> 00:17:36,170
+more than a thousand bombers and hundreds of
 
 375
-00:17:32,500 --> 00:17:35,529
-No fighter in history, however fast, could have
+00:17:36,220 --> 00:17:39,450
+escort fighters over Germany in a single day.
 
 376
-00:17:35,579 --> 00:17:36,529
-closed that gap.
+00:17:39,500 --> 00:17:42,529
+No fighter in history, however fast, could have
 
 377
-00:17:38,379 --> 00:17:41,529
-So why did the Me 262 fail to
+00:17:42,579 --> 00:17:43,529
+closed that gap.
 
 378
-00:17:41,579 --> 00:17:44,730
-save Germany? Hitler's Blitzbomber order is
+00:17:45,379 --> 00:17:48,529
+So why did the Me 262 fail to
 
 379
-00:17:44,779 --> 00:17:47,049
-part of the answer, but only a small
+00:17:48,579 --> 00:17:51,730
+save Germany? Hitler's Blitzbomber order is
 
 380
-00:17:47,099 --> 00:17:50,210
-part. If he had never interfered, the jet
+00:17:51,779 --> 00:17:54,049
+part of the answer, but only a small
 
 381
-00:17:50,259 --> 00:17:52,730
-would still have arrived with engines that lasted
+00:17:54,099 --> 00:17:57,210
+part. If he had never interfered, the jet
 
 382
-00:17:52,779 --> 00:17:55,369
-a few dozen hours at best, built from
+00:17:57,259 --> 00:17:59,730
+would still have arrived with engines that lasted
 
 383
-00:17:55,419 --> 00:17:58,569
-metal Germany did not have, flown by pilots
+00:17:59,779 --> 00:18:02,369
+a few dozen hours at best, built from
 
 384
-00:17:58,619 --> 00:18:01,609
-it could not train, fuelled from supply lines
+00:18:02,419 --> 00:18:05,569
+metal Germany did not have, flown by pilots
 
 385
-00:18:01,659 --> 00:18:03,529
-that were being cut every day.
+00:18:05,619 --> 00:18:08,609
+it could not train, fuelled from supply lines
 
 386
-00:18:05,379 --> 00:18:08,169
-Above all, it arrived after the air war
+00:18:08,659 --> 00:18:10,529
+that were being cut every day.
 
 387
-00:18:08,219 --> 00:18:09,970
-had already been lost.
+00:18:12,379 --> 00:18:15,169
+Above all, it arrived after the air war
 
 388
-00:18:10,019 --> 00:18:13,250
-By the spring of 1944, the Luftwaffe's day
+00:18:15,219 --> 00:18:16,970
+had already been lost.
 
 389
-00:18:13,299 --> 00:18:15,970
-fighter force had been shattered over Germany, and
+00:18:17,019 --> 00:18:20,250
+By the spring of 1944, the Luftwaffe's day
 
 390
-00:18:16,019 --> 00:18:19,169
-the Allies owned the skies over the battlefield.
+00:18:20,299 --> 00:18:22,970
+fighter force had been shattered over Germany, and
 
 391
-00:18:19,219 --> 00:18:22,609
-A wonder weapon needs time, factories, fuel and
+00:18:23,019 --> 00:18:26,169
+the Allies owned the skies over the battlefield.
 
 392
-00:18:22,659 --> 00:18:24,609
-trained crews to matter.
+00:18:26,219 --> 00:18:29,609
+A wonder weapon needs time, factories, fuel and
 
 393
-00:18:24,659 --> 00:18:27,889
-Germany in 1944 had none of them.
+00:18:29,659 --> 00:18:31,609
+trained crews to matter.
 
 394
-00:18:27,939 --> 00:18:30,929
-The Me 262 was not too early for
+00:18:31,659 --> 00:18:34,889
+Germany in 1944 had none of them.
 
 395
-00:18:30,979 --> 00:18:33,289
-its enemies. It was too late for its
+00:18:34,939 --> 00:18:37,929
+The Me 262 was not too early for
 
 396
-00:18:33,339 --> 00:18:35,490
-own side, and there were far too few
+00:18:37,979 --> 00:18:40,289
+its enemies. It was too late for its
 
 397
-00:18:35,539 --> 00:18:35,970
-of them.
+00:18:40,339 --> 00:18:42,490
+own side, and there were far too few
 
 398
-00:18:37,819 --> 00:18:40,730
-It is worth asking the question directly.
+00:18:42,539 --> 00:18:42,970
+of them.
 
 399
-00:18:40,779 --> 00:18:43,930
-What if Germany had somehow fielded a thousand
+00:18:44,819 --> 00:18:47,730
+It is worth asking the question directly.
 
 400
-00:18:43,980 --> 00:18:47,609
-Me 262s in the spring of 1944?
+00:18:47,779 --> 00:18:50,930
+What if Germany had somehow fielded a thousand
 
 401
-00:18:47,659 --> 00:18:49,970
-They would still have needed a constant flood
+00:18:50,980 --> 00:18:54,609
+Me 262s in the spring of 1944?
 
 402
-00:18:50,019 --> 00:18:53,210
-of replacement engines, because each one lasted only
+00:18:54,659 --> 00:18:56,970
+They would still have needed a constant flood
 
 403
-00:18:53,259 --> 00:18:54,889
-a few dozen hours.
+00:18:57,019 --> 00:19:00,210
+of replacement engines, because each one lasted only
 
 404
-00:18:54,939 --> 00:18:57,289
-They would have needed thousands of trained jet
+00:19:00,259 --> 00:19:01,889
+a few dozen hours.
 
 405
-00:18:57,339 --> 00:18:59,930
-pilots, when Germany could not train the ones
+00:19:01,939 --> 00:19:04,289
+They would have needed thousands of trained jet
 
 406
-00:18:59,980 --> 00:19:01,289
-it already had.
+00:19:04,339 --> 00:19:06,930
+pilots, when Germany could not train the ones
 
 407
-00:19:01,339 --> 00:19:03,769
-They would have needed fuel delivered to airfields
+00:19:06,980 --> 00:19:08,289
+it already had.
 
 408
-00:19:03,819 --> 00:19:06,170
-the Allies could see and bomb.
+00:19:08,339 --> 00:19:10,769
+They would have needed fuel delivered to airfields
 
 409
-00:19:06,220 --> 00:19:08,569
-The bottleneck was never the airframe.
+00:19:10,819 --> 00:19:13,170
+the Allies could see and bomb.
 
 410
-00:19:08,619 --> 00:19:11,049
-It was everything an air force needs behind
+00:19:13,220 --> 00:19:15,569
+The bottleneck was never the airframe.
 
 411
-00:19:11,099 --> 00:19:14,889
-the airframe, and by 1944 that was exactly
+00:19:15,619 --> 00:19:18,049
+It was everything an air force needs behind
 
 412
-00:19:14,939 --> 00:19:16,329
-what Germany had lost.
+00:19:18,099 --> 00:19:21,889
+the airframe, and by 1944 that was exactly
 
 413
-00:19:18,179 --> 00:19:20,609
-And yet, its story did not end in
+00:19:21,939 --> 00:19:23,329
+what Germany had lost.
 
 414
-00:19:20,659 --> 00:19:24,129
-1945. When the war ended, Allied
+00:19:25,179 --> 00:19:27,609
+And yet, its story did not end in
 
 415
-00:19:24,179 --> 00:19:27,369
-engineers swept through German research institutes,
+00:19:27,659 --> 00:19:31,129
+1945. When the war ended, Allied
 
 416
-00:19:27,419 --> 00:19:31,329
-carrying off reports, wind-tunnel data and engines.
+00:19:31,179 --> 00:19:34,369
+engineers swept through German research institutes,
 
 417
-00:19:31,379 --> 00:19:34,529
-At North American Aviation in California, a team
+00:19:34,419 --> 00:19:38,329
+carrying off reports, wind-tunnel data and engines.
 
 418
-00:19:34,579 --> 00:19:37,889
-studying captured German research on swept wings
+00:19:38,379 --> 00:19:41,529
+At North American Aviation in California, a team
 
 419
-00:19:37,939 --> 00:19:40,849
-decided to redesign their new fighter.
+00:19:41,579 --> 00:19:44,889
+studying captured German research on swept wings
 
 420
-00:19:40,899 --> 00:19:43,809
-It became the F-86 Sabre.
+00:19:44,939 --> 00:19:47,849
+decided to redesign their new fighter.
 
 421
-00:19:43,859 --> 00:19:47,169
-In the Soviet Union, the MiG-15 also flew
+00:19:47,899 --> 00:19:50,809
+It became the F-86 Sabre.
 
 422
-00:19:47,219 --> 00:19:49,809
-on a swept wing, powered by a Soviet
+00:19:50,859 --> 00:19:54,169
+In the Soviet Union, the MiG-15 also flew
 
 423
-00:19:49,859 --> 00:19:52,609
-copy of a British jet engine, the Rolls-Royce
+00:19:54,219 --> 00:19:56,809
+on a swept wing, powered by a Soviet
 
 424
-00:19:52,659 --> 00:19:53,249
-Nene.
+00:19:56,859 --> 00:19:59,609
+copy of a British jet engine, the Rolls-Royce
 
 425
-00:19:55,099 --> 00:19:58,250
-The Me 262 was not the blueprint for
+00:19:59,659 --> 00:20:00,249
+Nene.
 
 426
-00:19:58,299 --> 00:20:00,849
-those aircraft. It was the first proof that
+00:20:02,099 --> 00:20:05,250
+The Me 262 was not the blueprint for
 
 427
-00:20:00,899 --> 00:20:03,289
-a jet fighter could work in combat, and
+00:20:05,299 --> 00:20:07,849
+those aircraft. It was the first proof that
 
 428
-00:20:03,339 --> 00:20:05,690
-a warning of everything that could go wrong
+00:20:07,899 --> 00:20:10,289
+a jet fighter could work in combat, and
 
 429
-00:20:05,740 --> 00:20:07,769
-when the engine was not ready.
+00:20:10,339 --> 00:20:12,690
+a warning of everything that could go wrong
 
 430
-00:20:07,819 --> 00:20:10,930
-By the early 1950s, Sabres and MiGs were
+00:20:12,740 --> 00:20:14,769
+when the engine was not ready.
 
 431
-00:20:10,980 --> 00:20:13,529
-fighting each other over Korea, with engines that
+00:20:14,819 --> 00:20:17,930
+By the early 1950s, Sabres and MiGs were
 
 432
-00:20:13,579 --> 00:20:15,930
-lasted hundreds of hours instead of a couple
+00:20:17,980 --> 00:20:20,529
+fighting each other over Korea, with engines that
 
 433
-00:20:15,980 --> 00:20:18,809
-of dozen. The idea had survived.
+00:20:20,579 --> 00:20:22,930
+lasted hundreds of hours instead of a couple
 
 434
-00:20:18,859 --> 00:20:21,210
-The machine that introduced it had not.
+00:20:22,980 --> 00:20:25,809
+of dozen. The idea had survived.
 
 435
-00:20:23,059 --> 00:20:25,809
-It is tempting to remember the Me 262
+00:20:25,859 --> 00:20:28,210
+The machine that introduced it had not.
 
 436
-00:20:25,859 --> 00:20:28,930
-only as a beautiful, fast machine that might
+00:20:30,059 --> 00:20:32,809
+It is tempting to remember the Me 262
 
 437
-00:20:28,980 --> 00:20:30,529
-have changed history.
+00:20:32,859 --> 00:20:35,930
+only as a beautiful, fast machine that might
 
 438
-00:20:30,579 --> 00:20:32,809
-It is more honest to remember all of
+00:20:35,980 --> 00:20:37,529
+have changed history.
 
 439
-00:20:32,859 --> 00:20:35,329
-it. The brilliance of its design.
+00:20:37,579 --> 00:20:39,809
+It is more honest to remember all of
 
 440
-00:20:35,379 --> 00:20:37,890
-The engines that burned themselves out.
+00:20:39,859 --> 00:20:42,329
+it. The brilliance of its design.
 
 441
-00:20:37,940 --> 00:20:40,609
-The pilots sent up with too little training.
+00:20:42,379 --> 00:20:44,890
+The engines that burned themselves out.
 
 442
-00:20:40,659 --> 00:20:42,569
-And the people forced to build it in
+00:20:44,940 --> 00:20:47,609
+The pilots sent up with too little training.
 
 443
-00:20:42,619 --> 00:20:45,250
-the dark, under a hill in Thuringia, for
+00:20:47,659 --> 00:20:49,569
+And the people forced to build it in
 
 444
-00:20:45,299 --> 00:20:47,410
-a war that was already lost.
+00:20:49,619 --> 00:20:52,250
+the dark, under a hill in Thuringia, for
 
 445
-00:20:49,259 --> 00:20:52,054
-The crews in that bomber formation could not
+00:20:52,299 --> 00:20:54,410
+a war that was already lost.
 
 446
-00:20:52,104 --> 00:20:53,832
-have known any of this.
+00:20:56,259 --> 00:20:59,054
+The crews in that bomber formation could not
 
 447
-00:20:53,882 --> 00:20:55,876
-To them, it was a shape with no
+00:20:59,104 --> 00:21:00,832
+have known any of this.
 
 448
-00:20:55,926 --> 00:20:59,520
-propellers, gone before they could turn their guns.
+00:21:00,882 --> 00:21:02,876
+To them, it was a shape with no
 
 449
-00:20:59,570 --> 00:21:01,921
-They were seeing the beginning of the jet
+00:21:02,926 --> 00:21:06,520
+propellers, gone before they could turn their guns.
 
 450
-00:21:01,971 --> 00:21:04,677
-age. They were also seeing the end of
+00:21:06,570 --> 00:21:08,921
+They were seeing the beginning of the jet
 
 451
-00:21:04,727 --> 00:21:06,988
-a war machine that had run out of
+00:21:08,971 --> 00:21:11,677
+age. They were also seeing the end of
 
 452
-00:21:07,038 --> 00:21:08,880
-everything it needed to fight.
+00:21:11,727 --> 00:21:13,988
+a war machine that had run out of
 
+453
+00:21:14,038 --> 00:21:15,880
+everything it needed to fight.

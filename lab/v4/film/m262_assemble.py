@@ -10,7 +10,7 @@ R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + "/../../..")
 os.chdir(R)
 T = json.load(open("longform/me262/vo/timing.json"))
 ORDER = sorted(T, key=lambda b: T[b]["n"])
-LEAD, TAIL, COLD = 0.5, 1.3, 16.0
+LEAD, TAIL, COLD = 0.5, 1.3, 23.0   # v3: cold open 'jolt' (pov.tsx COLD_LEN), dulu 16.0
 OUT = "lab/v4/out/film_m262"; os.makedirs(OUT, exist_ok=True)
 BEATS = "lab/v4/out/m262/beats"
 FPS, SR = 30, 48000
@@ -43,13 +43,7 @@ def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-sh
 
 # ---------------- VIDEO ----------------
 def video():
-    cold = OUT + "/cold.mp4"
-    open(OUT + "/sub.txt", "w").write(DIALOG["sub"]); open(OUT + "/lab.txt", "w").write(DIALOG["lab"])
-    d = dur(DIALOG["file"]); en = f"between(t,{DIALOG['t']:.2f},{DIALOG['t'] + d + 0.5:.2f})"
-    vf = [f"trim=end={COLD}", "setpts=PTS-STARTPTS", f"fps={FPS}",
-          f"drawtext=fontfile={FONTB}:textfile={OUT}/sub.txt:fontsize=28:fontcolor=white:line_spacing=8:x=(w-text_w)/2:y=h-120-text_h:box=1:boxcolor=black@0.55:boxborderw=12:enable='{en}'",
-          f"drawtext=fontfile={FONT}:textfile={OUT}/lab.txt:fontsize=17:fontcolor=white@0.85:x=w-text_w-28:y=96:box=1:boxcolor=black@0.45:boxborderw=6:enable='{en}'"]
-    run(["ffmpeg", "-v", "error", "-y", "-i", "lab/v4/out/scenes/cold_me262/cold_me262_silent.mp4", "-vf", ",".join(vf), "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", str(FPS), cold])
+    cold = f"{BEATS}/COLD.mp4"   # v3: subtitle + label DRAMATISATION sudah digambar di SVG (pov.tsx)
     files = [cold] + [f"{BEATS}/{b}.mp4" for b in ORDER]
     miss = [f for f in files if not os.path.exists(f)]
     if miss: raise SystemExit("HILANG: " + " ".join(miss))
@@ -87,10 +81,15 @@ def audio():
     s, tot = starts(); N = int((tot + 1) * SR)
     vo, dlg, bed, sfx, mus = (np.zeros((N, 2), np.float32) for _ in range(5))
     # cold open: dengung formasi + radio + lintasan jet
-    place(bed, load(AM + "B17_DRONE.mp3", lufs=-24), 0, 1.0, fi=1.5, fo=1.0, d=COLD, loop=True)
-    place(bed, load(AM + "WIND_HI.mp3", lufs=-30), 0, 1.0, fi=1.0, fo=1.0, d=COLD, loop=True)
-    place(dlg, load(DIALOG["file"], lufs=-18), DIALOG["t"], 1.0)
-    place(sfx, load(AM + "JET_PASS.mp3", peak=-3), 7.6, db(-4))
+    place(bed, load(AM + "B17_DRONE.mp3", lufs=-24), 0, 1.0, fi=0.8, fo=0.05, d=3.85, loop=True)
+    place(bed, load(AM + "WIND_HI.mp3", lufs=-30), 3.85, 1.0, fo=0.4, d=18.1 - 3.85, loop=True)
+    # v3 jolt: radio A di layar hitam (0-3,85), radio B di POV tail-gunner. Potong dari RADIO_B17 (kata: 'that?' selesai 3,68; 'No props' mulai 4,12)
+    rad = load(DIALOG["file"], lufs=-18)
+    place(dlg, rad[:int(3.75 * SR)], 0.12, 1.0, fo=0.08)
+    place(dlg, rad[int(4.05 * SR):], 9.55, 1.0, fi=0.03)
+    cf = lambda name, t, g=-6, d=None, fi=0.0, fo=0.1: place(sfx, load(AM + name + ".mp3", peak=-3), t, db(g), fi=fi, fo=fo, d=d)
+    cf("SMASH_HIT", 3.85, -2); cf("COCKPIT_INT", 4.9, -10, d=2.7, fo=0.05); cf("MK108", 6.5, -5); cf("MK108", 7.62, -4)
+    cf("MG50_TAIL", 9.42, -6, d=3.2, fo=0.1); cf("WING_HIT", 12.62, -3); cf("COCKPIT_INT", 15.0, -9, d=2.4, fo=0.05); cf("SMASH_HIT", 17.4, -5)
     for b in ORDER:
         t0, L, m = s[b], blen(b), mode(b)
         f = VO + f"vo_{T[b]['n']:02d}_{b}" + ("_slow090.mp3" if b == "B36" else ".mp3")
@@ -113,11 +112,19 @@ def audio():
         if b == "B27": fx("JET_PASS", t0 + 0.8, -16); fx("SFX-34", A("moment") - 0.4, -10, A7)
         if b == "B28": fx("SFX-34", A("Tempest"), -14, A7); fx("FLAK", A("flak lane"), -10); fx("FLAK", A("flak lane") + 7, -14)
         if b == "B29": [fx("SFX-15", A("hammered") + k * 0.45, -12 - k, A7) for k in range(5)]
-        if b == "B36": fx("JET_PASS", A("shape") - 1.5, -10)
+        if b == "B36": fx("JET_PASS", A("shape") - 1.5, -10); fx("MG50_TAIL", A("shape") + 0.3, -12)
+        # v3: suara untuk sisipan POV/instrumen (kata sama dengan OVR di me262film.tsx)
+        if b == "B11": fx("COCKPIT_INT", A("closing"), -14); fx("MK108", A("heartbeat") + 0.25, -8)
+        if b in ("B12", "B13b", "B20"): fx("COCKPIT_INT", A({"B12": "angels", "B13b": "chased", "B20": "climbed"}[b]), -16)
+        if b == "B24": fx("COCKPIT_INT", A("close"), -14); fx("MG50_TAIL", A("gunners") + 0.5, -10)
+        if b == "B15": fx("JET_SPOOL", A("terrifying"), -16)
+        if b == "B09": fx("JET_SPOOL", A("spinning", 2), -18)
+        if b == "B14": fx("JET_SPOOL", A("glowing"), -18)
+        if b == "B26": fx("COCKPIT_INT", A("attacked"), -16)
     # musik: satu trek dilingkarkan; diam di cold open, terowongan (B19) dan kartu akhir dibiarkan memudar
     mp = AM + "MUSIC_UNDERSCORE.mp3"
     if os.path.exists(mp):
-        m0 = s["B02"] + 1.0
+        m0 = 18.1   # v3: musik masuk di kartu judul cold open
         place(mus, load(mp, lufs=-30), m0, 1.0, fi=4.0, fo=6.0, d=tot - m0 - 1.0, loop=True)
         a, z = int((s["B19"] - 0.5) * SR), int((s["B19"] + blen("B19") + 0.5) * SR)
         r = np.ones(N); k = int(1.5 * SR); r[a:z] = 0.15; r[a - k:a] = np.linspace(1, 0.15, k); r[z:z + k] = np.linspace(0.15, 1, k); mus *= r[:, None]
