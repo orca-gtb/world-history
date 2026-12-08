@@ -1,7 +1,7 @@
 # Villers-Bocage short · paket upload (draf, 8 Des 2026)
 
 Status: menunggu QG5 Nanda. Tidak ada publish otomatis.
-File lab: `lab/v4/out/vb/vb_short_vN.mp4` (1080×1920, 30 fps, 2:31,5, −14 LUFS). Media tidak di-commit.
+File lab: `lab/v4/out/vb/vb_short_vN.mp4` (1080×1920, 30 fps, 2:36,9 sejak v3, −14 LUFS). Media tidak di-commit.
 
 ## Judul (pilih satu, sisanya untuk A/B di Studio)
 
@@ -26,7 +26,7 @@ Notes on what historians still argue about:
 - Where his Tiger was disabled (near the Tilly road junction or in the town centre) differs between accounts; all agree it was an anti-tank gun, and that the crew escaped on foot.
 - How much the battle delayed the capture of Caen is debated (Dempsey vs D'Este). The video only states that the attempt to outflank Caen failed.
 
-Dramatisation: Sgt O'Connor's radio warning uses his recorded words, voiced for this video. The German intercom line is invented dramatisation. Narration is an AI voice. All visuals are 2D animation, not archive footage.
+Dramatisation: Sgt O'Connor's radio warning uses his recorded words, voiced for this video. The British squadron radio exchange and the German intercom lines are invented dramatisation. Narration is an AI voice. All visuals are 2D animation, not archive footage.
 
 Sources:
 - Daniel Taylor, Villers-Bocage Through the Lens of the German War Photographer (After the Battle, 1999)

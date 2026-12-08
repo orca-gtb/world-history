@@ -1,10 +1,11 @@
 {
-"total": 151.5,
+"total": 156.92,
 "clips": [
 {
 "name": "vo_01",
 "at": 0.7,
 "dur": 10.606,
+"file": "vo_01.mp3",
 "w": [
 [
 "One",
@@ -117,6 +118,7 @@
 "name": "vo_02",
 "at": 12.9,
 "dur": 20.036,
+"file": "vo_02.mp3",
 "w": [
 [
 "The",
@@ -364,6 +366,7 @@
 "name": "vo_03",
 "at": 33.4,
 "dur": 15.073,
+"file": "vo_03.mp3",
 "w": [
 [
 "The",
@@ -556,6 +559,7 @@
 "name": "vo_04",
 "at": 48.9,
 "dur": 10.188,
+"file": "vo_04.mp3",
 "w": [
 [
 "Behind",
@@ -690,15 +694,31 @@
 ]
 },
 {
+"name": "NET_A1",
+"at": 59.35,
+"dur": 3.396,
+"file": "NET_A1_giles.mp3",
+"text": "Hello all stations Able. Halt where you are. Over."
+},
+{
+"name": "NET_A2",
+"at": 62.85,
+"dur": 2.194,
+"file": "NET_A2_matt.mp3",
+"text": "Able Two. Halted. Over."
+},
+{
 "name": "R1_oconnor",
-"at": 61.0,
+"at": 65.3,
 "dur": 5.642,
+"file": "R1_oconnor.mp3",
 "text": "For Christ's sake get a move on! There's a Tiger running alongside us fifty yards away!"
 },
 {
 "name": "vo_06",
-"at": 66.9,
+"at": 71.2,
 "dur": 3.318,
+"file": "vo_06.mp3",
 "w": [
 [
 "That",
@@ -749,8 +769,9 @@
 },
 {
 "name": "vo_07",
-"at": 70.5,
+"at": 74.8,
 "dur": 13.009,
+"file": "vo_07.mp3",
 "w": [
 [
 "The",
@@ -931,8 +952,9 @@
 },
 {
 "name": "vo_08",
-"at": 84.0,
+"at": 88.3,
 "dur": 14.106,
+"file": "vo_08.mp3",
 "w": [
 [
 "Then",
@@ -1133,14 +1155,16 @@
 },
 {
 "name": "R2_tiger",
-"at": 98.4,
-"dur": 2.769,
-"text": "Treffer! N\u00e4chstes Ziel\u2026 Feuer!"
+"at": 102.7,
+"dur": 3.89,
+"file": "R2_tiger_comp.wav",
+"text": "Treffer! N\u00e4chstes Ziel\u2026 Geladen! Feuer!"
 },
 {
 "name": "vo_10",
-"at": 101.6,
+"at": 107.02,
 "dur": 11.311,
+"file": "vo_10.mp3",
 "w": [
 [
 "But",
@@ -1296,8 +1320,9 @@
 },
 {
 "name": "vo_11",
-"at": 114.1,
+"at": 119.52,
 "dur": 22.674,
+"file": "vo_11.mp3",
 "w": [
 [
 "In",
@@ -1613,8 +1638,9 @@
 },
 {
 "name": "vo_12",
-"at": 137.3,
+"at": 142.72,
 "dur": 10.606,
+"file": "vo_12.mp3",
 "w": [
 [
 "Within",

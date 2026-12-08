@@ -26,7 +26,16 @@ Panjang: 329 kata narasi (≈2:12 pada ±150 kata/menit) + 2 baris radio + jeda 
 |---|---|---|---|
 | R1 radio Inggris | Jase · Rough Intense British `kTSNDDkx34wKsrujmdm1` | "For Christ's sake get a move on! There's a Tiger running alongside us fifty yards away!" (kutipan tercatat, Sgt O'Connor) | Bandpass 300–3400 Hz, kompresor, desis R/T, klik PTT |
 | R2 interkom Tiger | Ronny Ratze · Saxonian Soldier `2F0dLTNYUsy6nI0K85EJ` (de) | "Treffer! Nächstes Ziel… Feuer!" | Bandpass 400–3000 Hz, saturasi ringan (mik tenggorokan), mesin di latar |
+| NET_A1 radio skuadron Inggris (v3, kantong film A) | Giles · Aristocratic British `Qnp3tqhQHIbPOCt45v0T` | "Hello all stations Able. Halt where you are. Over." (dikarang, prosedur R/T umum) | Bandpass 300–3400, kompresor, desis, klik PTT + ekor squelch |
+| NET_A2 balasan | Matt · British Male `1vx2V7JQuYbvDqHJrbPk` | "Able Two. Halted. Over." (dikarang) | sama |
+| R2B loader Tiger (v3, kantong film B) | Roderich `BDqe1qZiwPi7xspRxTgh` (de) | "Geladen!" (disisipkan di antara "Nächstes Ziel…" dan "Feuer!", file `R2_tiger_comp.wav`) | sama dengan R2 |
 | Narasi | Liam Dale `w2ZdKT3ghAOcMRbpjC3u` | teks di atas | 1 take, model sama dengan Me 262 |
 
 SFX untuk dibuat (sound effects v3, 1 take): Tiger idle + Maybach berat (8 dtk loop) · tembakan KwK 36 + hantaman (3 dtk) · rantai Tiger berderit di jalan (6 dtk) · Cromwell terbakar + amunisi meletup (4 dtk) · selongsong 88 jatuh di lantai baja (1,5 dtk) · tembakan 6-pdr (2 dtk) · ambiens desa Normandia pagi + burung (10 dtk loop). Musik: tidak wajib; dengung rendah saja.
 Perkiraan kredit (n/a sampai dihitung dari harga nyata): narasi ±330 kata + 2 baris + 7 SFX (±17/SFX dari sesi Me 262).
+
+## v3 (8 Des 2026): kantong film + SFX
+- Kantong A (+4,3 dtk, 59,35–65,3): radio skuadron Inggris masih santai saat Tiger keluar dari bocage, lalu panggilan panik O'Connor. Kontras tenang → panik.
+- Kantong B (+1,12 dtk, 102,7–106,6): "Treffer! Nächstes Ziel…" + dengung traverse turret + breech + loader "Geladen!" + "Feuer!".
+- SFX baru (1 take, 17 kredit tiap SFX): TRAVERSE, TRACKS (loop, volume ikut kecepatan unit di layar), BREECH, DEBRIS, TRACK_SNAP. Prosedural: desis R/T, siulan heterodyne, klik PTT, ekor squelch, dentum sub, ekor gema (bocage jauh / kota dekat).
+- Total kredit v3: 301 (3 baris suara 216 + 5 SFX 85).

@@ -70,6 +70,10 @@ export const RoadEmerge = (t: number, drop = 0) => {
         <LandFront off={0} k={k} yR={yR} drop={0} />
       </CamG>
       <Tag s={"≈ 09:00 · ROUTE NATIONALE 175"} y={170} o={seg(t, EM_A - 1, EM_A - 0.5)} />
+      {/* kantong film A: radio skuadron Inggris masih santai saat Tiger keluar dari bocage (dramatisasi) */}
+      <Tag s="BRITISH SQUADRON NET · DRAMATISATION" y={212} size={22} o={seg(t, START("NET_A1") - 0.2, START("NET_A1") + 0.2) * (1 - seg(t, R1 - 0.2, R1))} />
+      <Sub t={t} a={START("NET_A1")} b={END("NET_A1") + 0.15} who="RADIO" lines={["HELLO ALL STATIONS ABLE.", "HALT WHERE YOU ARE. OVER."]} y={1520} size={52} />
+      <Sub t={t} a={START("NET_A2") + 0.15} b={R1} who="RADIO" lines={["ABLE TWO. HALTED. OVER."]} y={1520} size={52} />
     </g>
   );
 };
@@ -342,7 +346,7 @@ const S9 = (t: number) => (
   <g>
     {Interior(t, FEUER, { crew: true })}
     <Tag s="INTERCOM · DRAMATISATION" y={170} />
-    <Sub t={t} a={R2} b={END("R2_tiger") + 0.4} who="TIGER INTERCOM" lines={["“TREFFER! NÄCHSTES ZIEL… FEUER!”", "HIT! NEXT TARGET… FIRE!"]} y={1430} size={46} />
+    <Sub t={t} a={R2} b={END("R2_tiger") + 0.4} who="TIGER INTERCOM" lines={["“TREFFER! NÄCHSTES ZIEL…", "GELADEN!  FEUER!”", "HIT! NEXT TARGET… LOADED! FIRE!"]} y={1400} size={46} />
   </g>
 );
 

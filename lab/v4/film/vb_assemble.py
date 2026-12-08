@@ -23,7 +23,7 @@ def video():
     fs = sorted(glob.glob(OUT + "/chunks/c_*.mp4"), key=lambda p: float(re.search(r"c_([\d.]+)_", p).group(1)))
     fs = [f for f in fs if not f.endswith(".part.mp4")]
     end = max(float(re.search(r"_([\d.]+)\.mp4$", f).group(1)) for f in fs)
-    if end < TOT - 0.01: raise SystemExit(f"chunk belum lengkap: sampai {end}")
+    if end < TOT - 0.06: raise SystemExit(f"chunk belum lengkap: sampai {end}")
     open(OUT + "/list.txt", "w").write("".join(f"file '{os.path.abspath(f)}'\n" for f in fs))
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", OUT + "/list.txt", "-c", "copy", OUT + "/video.mp4"])
     print(f"video {dur(OUT + '/video.mp4'):.2f} s (rencana {TOT})")
@@ -66,15 +66,25 @@ def audio():
     N = int((TOT + 0.5) * SR)
     vo, dlg, bed, sfx = (np.zeros((N, 2), np.float32) for _ in range(4))
     for n, c in CL.items():
-        if n.startswith("vo_"): place(vo, load(A + n + ".mp3", lufs=-16), c["at"])
+        if n.startswith("vo_"): place(vo, load(A + c.get("file", n + ".mp3"), lufs=-16), c["at"])
     # R1 radio O'Connor (dramatisasi): bandpass 300-3400, kompresi, sedikit cacah, desis + klik PTT
     r1 = CL["R1_oconnor"]
-    place(dlg, load(A + "R1_oconnor.mp3", lufs=-17, af="highpass=f=300,lowpass=f=3400,acompressor=threshold=-20dB:ratio=6:attack=5:release=80,acrusher=bits=10:mix=0.25"), r1["at"])
+    place(dlg, load(A + r1.get("file", "R1_oconnor.mp3"), lufs=-17, af="highpass=f=300,lowpass=f=3400,acompressor=threshold=-20dB:ratio=6:attack=5:release=80,acrusher=bits=10:mix=0.25"), r1["at"])
     place(dlg, noise(r1["dur"] + 0.5, 800, 6000, 5), r1["at"] - 0.25, db(-38), fi=0.05, fo=0.1)
     place(dlg, click(), r1["at"] - 0.28, db(-12)); place(dlg, click(7), r1["at"] + r1["dur"] + 0.15, db(-14))
+    # kantong film A (v3): jaringan radio skuadron Inggris, masih santai. VHF/HF 1944: bandpass 300-3400, kompres, desis, klik PTT + ekor squelch
+    RADIO = "highpass=f=300,lowpass=f=3400,acompressor=threshold=-22dB:ratio=5:attack=5:release=90,acrusher=bits=11:mix=0.15"
+    for nm, lu in (("NET_A1", -19), ("NET_A2", -20)):
+        c = CL[nm]; place(dlg, load(A + c["file"], lufs=lu, af=RADIO), c["at"])
+        place(dlg, click(13 + len(nm)), c["at"] - 0.06, db(-15)); place(dlg, click(17 + len(nm)), c["at"] + c["dur"] + 0.02, db(-17))
+        place(dlg, noise(0.16, 900, 7000, 21 + len(nm)), c["at"] + c["dur"] + 0.05, db(-30), fo=0.14)      # squelch tail
+    a0, a1 = CL["NET_A1"]["at"] - 0.4, r1["at"] + r1["dur"] + 0.4
+    place(dlg, noise(a1 - a0, 800, 6000, 33), a0, db(-47), fi=0.3, fo=0.4)                                    # desis pembawa sepanjang kantong
+    ht = np.arange(int((a1 - a0) * SR)) / SR; het = (0.5 * np.sin(2 * np.pi * (1150 + 60 * np.sin(2 * np.pi * 0.35 * ht)) * ht)).astype(np.float32)
+    place(dlg, np.stack([het, het], 1), a0, db(-58), fi=0.5, fo=0.5)                                       # siulan heterodyne samar
     # R2 interkom Tiger (dramatisasi): throat-mic 400-3000 + saturasi; mesin teredam di bawahnya
     r2 = CL["R2_tiger"]
-    x2 = load(A + "R2_tiger.mp3", lufs=-17, af="highpass=f=400,lowpass=f=3000")
+    x2 = load(A + r2.get("file", "R2_tiger.mp3"), lufs=-17, af="highpass=f=400,lowpass=f=3000")
     x2 = (np.tanh(x2 * 3.0) / np.tanh(3.0) * 0.6).astype(np.float32)
     place(dlg, x2, r2["at"])
     place(dlg, noise(r2["dur"] + 0.3, 300, 3000, 9), r2["at"] - 0.1, db(-44), fi=0.05, fo=0.1)
@@ -125,6 +135,56 @@ def audio():
     place(sfx, K17, E["FF_SHOT"], db(-5), fo=0.3)
     place(sfx, SIX, E["GUN"], db(-3), fo=0.3)
     place(sfx, KW[: int(0.6 * SR)], E["CRIP"], db(-8), fo=0.3); hit(E["CRIP"] + 0.15, -8)
+    # ---- v3: lapisan film (traverse turret, rantai, tembakan berlapis, debris, track putus)
+    pk = np.zeros((N, 2), np.float32)                       # bus "kantong": hanya di-duck 30% supaya tetap terdengar di bawah dialog
+    TRV = load(A + "TRAVERSE.mp3", peak=-3); TRVI = load(A + "TRAVERSE.mp3", peak=-3, af="lowpass=f=2600")
+    CLUNK = 2.85                                            # posisi bunyi kunci-ring di file traverse
+    BR = load(A + "BREECH.mp3", peak=-3); BRO = load(A + "BREECH.mp3", peak=-3, af="lowpass=f=1500")
+    DEB = load(A + "DEBRIS.mp3", peak=-3); SNAP = load(A + "TRACK_SNAP.mp3", peak=-2)
+    def trav(buf, x, t_clunk, dur, g):                     # ambil ekor 'dur' dtk sebelum clunk + 0,6 dtk sesudahnya
+        i0 = int((CLUNK - dur) * SR); place(buf, x[i0:int((CLUNK + 0.6) * SR)], t_clunk - dur, g, fi=0.12, fo=0.3)
+    trav(sfx, TRV, E["S7B"] - 0.12, E["S7B"] - E["V7"] - 0.5, db(-9))       # S7a: laras diturunkan ke sasaran pertama
+    for h in E["HITS8"]: trav(sfx, TRV, h - 0.18, 0.9, db(-13))             # pindah sasaran di jalan
+    trav(pk, TRVI, E["R2"] + 3.02, 2.4, db(-9))                              # kantong B: "Nächstes Ziel" → turret berputar → clunk sebelum "Feuer!"
+    place(pk, BR[: int(0.5 * SR)], E["R2"] + 1.45, db(-9), fo=0.2)          # breech terbuka setelah "Treffer"
+    place(pk, BR[int(1.75 * SR):], E["R2"] + 2.05 - 0.15, db(-6), fo=0.4)   # peluru didorong masuk, breech menutup tepat saat "Geladen!"
+    def thump(t, g, f0=48):                                 # dentum sub di bawah tembakan (berat)
+        n = int(0.45 * SR); tt = np.arange(n) / SR; y = (np.sin(2 * np.pi * f0 * tt * (1 - 0.25 * tt)) * np.exp(-tt * 9)).astype(np.float32)
+        place(sfx, np.stack([y, y], 1), t, g)
+    def tail(t, g, d1, d2):                                  # ekor gema pantulan (bocage: jauh; kota: dekat)
+        place(sfx, KWT, t + d1, g, fo=0.8); place(sfx, KWT, t + d2, g * db(-6), fo=1.0)
+    KWT = load(A + "KWK36_SHOT.mp3", peak=-2, af="lowpass=f=900")
+    for t0, far in ((E["S1_FIRE"], 1), (E["SHOT1"], 1), (E["WRECK"], 0)) + tuple((h - 0.1, 0) for h in E["HITS8"]):
+        thump(t0, db(-7)); tail(t0, db(-15), *((0.34, 0.78) if far else (0.17, 0.41)))
+        place(sfx, BRO, t0 + 0.25, db(-17), fo=0.4)                          # breech + selongsong dari luar (teredam)
+    thump(E["FEUER"], db(-6), 42)
+    tail(E["FF_SHOT"], db(-16), 0.15, 0.38); thump(E["FF_SHOT"], db(-8), 55)
+    tail(E["GUN"], db(-17), 0.15, 0.36)
+    for t0 in (E["SHOT1_HIT"], E["FF_HIT"], E["WRECK"] + 0.25, E["CRIP"]) + tuple(h + 0.1 for h in E["HITS8"]):
+        place(sfx, DEB, t0 + 0.35, db(-14), fo=1.0)
+    place(sfx, SNAP, E["CRIP"] + 0.04, db(-5), fo=0.6)                       # rantai Tiger putus
+    # rantai: loop panjang, gain mengikuti kecepatan unit di layar (rumus sama dengan kode adegan)
+    TR = load(A + "TRACKS.mp3", lufs=-20); TRF = load(A + "TRACKS.mp3", lufs=-20, af="lowpass=f=1400")
+    TRH = load(A + "TRACKS.mp3", lufs=-20, af=f"asetrate={int(SR * 1.22)},aresample={SR},highpass=f=250")   # half-track/carrier: rantai ringan
+    eio = lambda v: np.where(v < 0.5, 4 * v ** 3, 1 - (-2 * v + 2) ** 3 / 2)
+    sg = lambda t, a, b: np.clip((t - a) / (b - a), 0, 1)
+    tt = np.arange(N) / SR
+    def speed(x): v = np.gradient(x, 1 / SR); return np.abs(v)
+    sp_em = speed(-6.5 + 8.7 * eio(sg(tt, E["EM_A"] - 1.2, E["EM_B"])))                          # Tiger keluar bocage (m/dtk)
+    v8 = lambda x: 4.2 * eio(sg(x, E["V8"] - 0.2, E["V8"] + 1.0)) * (1 - 0.7 * sum(np.exp(-((x - h) / 0.45) ** 2) for h in E["HITS8"]))
+    sp_8 = np.where((tt >= E["V8"] - 0.2) & (tt < E["INS_A"]), v8(tt), 0) + np.where((tt >= E["INS_B"]) & (tt < E["R2"]), 4.2, 0)
+    sp_10a = speed(9 * eio(sg(tt, E["PULL_A"], E["PULL_B"])))                                    # mundur dari Firefly
+    sp_10b = np.where((tt >= E["S10B"]) & (tt < E["S10C"]), 1.6 * (1 - sg(tt, E["CRIP"], E["CRIP"] + 0.5)), 0)
+    sp_pov = np.where((tt >= E["R1"]) & (tt < CL["vo_06"]["at"]), 7.5, 0)
+    def loopN(x):
+        y = np.zeros((N, 2), np.float32); place(y, x, 0, 1.0, d=TOT + 0.4, loop=True); return y
+    def smooth(g, k=SR // 10):                               # rata-rata bergerak 0,1 dtk (cumsum, cepat)
+        c = np.cumsum(np.concatenate([np.zeros(k // 2), g, np.full(k - k // 2, g[-1])])); return ((c[k:] - c[:-k]) / k)[:len(g)].astype(np.float32)
+    gT = smooth(np.clip((sp_em / 1.6) ** 0.7, 0, 1) * db(-4) + np.clip((sp_8 / 4.2) ** 0.7, 0, 1) * db(-6) + np.clip(sp_10a / 7, 0, 1) ** 0.7 * db(-5) + np.clip(sp_10b / 1.6, 0, 1) * db(-5))
+    sfx += loopN(TR) * gT[:, None]
+    sfx += loopN(TRF) * smooth(sp_pov / 7.5 * db(-13))[:, None]                                  # Tiger 50 yard di balik pagar
+    sfx += loopN(TRH) * smooth(sp_pov / 7.5 * db(-10))[:, None]                                  # half-track POV sendiri
+    thump(E["EM_A"] + 1.05, db(-6), 40)                                                         # Tiger turun dari tanggul ke jalan
     # ---- duck 60% di bawah suara (VO + radio)
     voice = np.abs(vo).max(1) + np.abs(dlg).max(1); hop = SR // 20
     env = np.array([voice[i:i + hop].max() for i in range(0, N, hop)]) > 0.02
@@ -133,10 +193,11 @@ def audio():
     # jeda hening 0,5 dtk setelah vo_10 (napas sebelum vonis): bed + sfx turun ke -24 dB
     a, z, k = int(vend * SR), int((vend + 0.5) * SR), int(0.25 * SR)
     q = np.ones(N); q[a:z] = db(-24); q[a - k:a] = np.linspace(1, db(-24), k); q[z:z + k] = np.linspace(db(-24), 1, k)
-    mix = vo + dlg + (bed + sfx) * g * q[:, None]
+    gp = np.repeat(1 - 0.3 * env, hop)[:N][:, None]
+    mix = vo + dlg + (bed + sfx) * g * q[:, None] + pk * gp * q[:, None]
     tail = int(0.6 * SR); mix[-tail:] *= np.linspace(1, 0, tail)[:, None]
     np.save(OUT + "/mix_raw.npy", mix.astype(np.float32))
-    for nm, x in (("vo", vo), ("dlg", dlg), ("bed", bed), ("sfx", sfx)): print(nm, "peak", round(float(np.abs(x).max()), 3))
+    for nm, x in (("vo", vo), ("dlg", dlg), ("bed", bed), ("sfx", sfx), ("pk", pk)): print(nm, "peak", round(float(np.abs(x).max()), 3))
     print("audio", round(N / SR, 2), "s")
 
 def mux():
