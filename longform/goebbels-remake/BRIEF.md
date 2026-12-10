@@ -17,7 +17,7 @@ spanduk "perang terpendek" yang ternyata 2+ tahun, dan pengakuan Goebbels sendir
 | Aset | Sumber | Status lisensi | Keputusan |
 |---|---|---|---|
 | Audio pidato lengkap 108m50s | archive.org `JosephGoebbels-Sportpalastrede` / Commons `Joseph_Goebbels_Rede_im_Berliner_Sportpalast_1943.ogg` | Public domain (penulis wafat 1945, life+80). Commons belum mencantumkan tag PD-AS, jadi status di AS belum 100% jelas | PAKAI, maks ±10 dtk. Unduhan dari host archive.org diblokir jaringan sesi ini: Nanda unggah file-nya |
-| Video `a847055e-tareno-media.mp4` (185 dtk) | Rip YouTube channel "Blitz" (logo, subtitle, timecode terbakar) | Upload pihak ketiga, rawan Content ID, ada logo | **JANGAN dipakai di video.** Referensi saja |
+| Video `a847055e-tareno-media.mp4` (185 dtk) + MP3 `48f91908` (audio identik, korelasi 1,0) | Rip YouTube channel "Blitz" | Isi pidato PD; versi Blitz bisa terdaftar Content ID | Video: JANGAN (logo/subtitle). Audio: **DIPAKAI potongan ≤7 dtk** atas keputusan Nanda 10 Des 2026 (file asli tidak bisa diunduh). Potongan di `lab/v4/out/audio/goebbels/` + `SOURCES.tsv`. Kalau kena klaim: dispute dengan bukti PD archive.org |
 | Foto Sportpalast, spanduk "TOTALER KRIEG – KÜRZESTER KRIEG" | Bundesarchiv Bild 183-J05235 | CC BY-SA 3.0 DE (wajib atribusi) | PAKAI: crop ke spanduk + massa; swastika/elang dikeluarkan dari frame atau di-blur |
 | Foto jaket kulit, kepalan tangan | kemungkinan Bundesarchiv Bild 102-17049 "Joseph Goebbels spricht" | CC BY-SA 3.0 DE (cek ulang nomor) | PAKAI dengan atribusi |
 | Foto duduk menatap tajam (Jenewa 1933) | Alfred Eisenstaedt / LIFE | **Berhak cipta** (Eisenstaedt wafat 1995) | JANGAN dipakai |
