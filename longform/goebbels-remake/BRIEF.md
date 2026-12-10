@@ -1,0 +1,58 @@
+# Goebbels "Total War" — Remake Short (brief v1, 10 Des 2026)
+
+Status: draf naskah. QG0/QG5 di tangan Nanda. Video lama `ZInl-szWZTQ` TIDAK diubah/dihapus.
+
+## Sudut video (beda dari video lama)
+Video lama = "isi pidato". Remake = **panggung yang dipentaskan**: penonton pilihan, 10 pertanyaan yang jawabannya sudah pasti,
+spanduk "perang terpendek" yang ternyata 2+ tahun, dan pengakuan Goebbels sendiri ("an hour of idiocy").
+
+## Keputusan suara Goebbels
+- **Tidak** membuat ulang / meniru suara Goebbels (kloning, sound-alike, atau TTS berbahasa Jerman yang menirukan dia).
+  Alasan: aturan tetap tanpa kloning suara; konten sintetis realistis tokoh nyata wajib label "Altered content" di YouTube;
+  propaganda Nazi buatan AI = risiko kebijakan hate speech/misinformasi; dan tidak perlu karena rekaman asli sudah domain publik.
+- **Dipakai:** rekaman asli, potongan pendek (total ≤ ±10 dtk), di bawah narasi kritis + terjemahan EN di layar.
+- **Dibuat sendiri (boleh):** efek ruang (reverb aula, desis radio AM 1943), gemuruh massa sintetis SFX, ketukan mesin tik, narasi Liam Dale.
+
+## Ledger aset
+| Aset | Sumber | Status lisensi | Keputusan |
+|---|---|---|---|
+| Audio pidato lengkap 108m50s | archive.org `JosephGoebbels-Sportpalastrede` / Commons `Joseph_Goebbels_Rede_im_Berliner_Sportpalast_1943.ogg` | Public domain (penulis wafat 1945, life+80). Commons belum mencantumkan tag PD-AS, jadi status di AS belum 100% jelas | PAKAI, maks ±10 dtk. Unduhan dari host archive.org diblokir jaringan sesi ini: Nanda unggah file-nya |
+| Video `a847055e-tareno-media.mp4` (185 dtk) | Rip YouTube channel "Blitz" (logo, subtitle, timecode terbakar) | Upload pihak ketiga, rawan Content ID, ada logo | **JANGAN dipakai di video.** Referensi saja |
+| Foto Sportpalast, spanduk "TOTALER KRIEG – KÜRZESTER KRIEG" | Bundesarchiv Bild 183-J05235 | CC BY-SA 3.0 DE (wajib atribusi) | PAKAI: crop ke spanduk + massa; swastika/elang dikeluarkan dari frame atau di-blur |
+| Foto jaket kulit, kepalan tangan | kemungkinan Bundesarchiv Bild 102-17049 "Joseph Goebbels spricht" | CC BY-SA 3.0 DE (cek ulang nomor) | PAKAI dengan atribusi |
+| Foto duduk menatap tajam (Jenewa 1933) | Alfred Eisenstaedt / LIFE | **Berhak cipta** (Eisenstaedt wafat 1995) | JANGAN dipakai |
+| Foto menandatangani buku (cap NAC) | Narodowe Archiwum Cyfrowe | Belum jelas, ada watermark + ban lengan swastika | Tunda |
+| Frame podium kecil (240 px) | Potongan newsreel | Resolusi terlalu rendah, asal belum jelas | Referensi saja |
+
+## Fakta + sumber
+| # | Klaim | Sumber |
+|---|---|---|
+| F1 | Pidato 18 Feb 1943, Sportpalast Berlin | Wikipedia "Sportpalast speech" |
+| F2 | Pasukan ke-6 menyerah di Stalingrad 2 Feb 1943 (16 hari sebelumnya) | idem |
+| F3 | Spanduk: "Totaler Krieg – Kürzester Krieg" | idem + foto Bundesarchiv 183-J05235 |
+| F4 | Penonton dipilih dengan cermat; kepada Speer ia menyebutnya penonton "paling terlatih" di Jerman | idem (merujuk memoar Speer) |
+| F5 | Sorak dalam versi tertulis kadang tidak didukung rekaman | idem |
+| F6 | 10 pertanyaan; "Wollt ihr den totalen Krieg?" pertanyaan ke-4 | teks pidato (versi cetak NSDAP) |
+| F7 | Disiarkan radio ke jutaan pendengar; ia menyebut musuh ikut mendengar lewat radio | Wikipedia + teks pidato |
+| F8 | Setelahnya ia menyebutnya "an hour of idiocy"; kalau ia suruh lompat dari lantai empat, mereka akan lompat | Wikipedia "Reich Plenipotentiary for Total War"; Lehrer. VERIFIKASI sumber primer sebelum final |
+| F9 | Perang di Eropa berakhir 8 Mei 1945 (±2 tahun 3 bulan setelah pidato) | umum |
+| F10 | Lelucon bisik di Ruhr: "Lieber Tommy fliege weiter… da ham' se alle Ja geschrien" | Wikipedia "Sportpalast speech" [12] |
+| F11 | 1 Mei 1945: Goebbels dan istrinya bunuh diri setelah keenam anak mereka dibunuh | umum (cek ulang sumber) |
+
+## Naskah v1 (EN, narator Liam Dale, ±60 dtk)
+| Waktu | Visual | Audio |
+|---|---|---|
+| 0–4 | Arsip: massa berdiri (crop tanpa simbol) | **ASLI** "Wollt ihr den totalen Krieg?" + "JA!" (±4 dtk), sub EN |
+| 4–11 | Peta Stalingrad meredup → Berlin | VO: "Berlin, February 1943. Sixteen days after Stalingrad, Joseph Goebbels asked a nation one question." |
+| 11–20 | Crop spanduk Bundesarchiv | VO: "The banner above him promised: total war — shortest war. But this wasn't the nation." |
+| 20–30 | Kursi aula berwarna = blok kader (2D) | VO: "He had hand-picked the crowd. Later he called it the best-trained audience in Germany." |
+| 30–40 | 10 kartu pertanyaan menumpuk, semua dicap "YES" | VO: "Ten questions. One possible answer. And every 'yes' went out live on radio — to millions, and to the enemy." |
+| 40–48 | Mesin tik / naskah cetak vs gelombang rekaman | VO: "He wrote that night off as 'an hour of idiocy'. Tell them to jump from a fourth floor, he said, and they would." |
+| 48–60 | Spanduk retak; kalender 1943→1945; Ruhr | VO: "The shortest war lasted two more years. In the Ruhr, people whispered: 'Fly on to Berlin, Tommy. That's where they all screamed yes.'" |
+| 60–63 | Hitam | **ASLI** gemuruh massa memudar (±2 dtk) |
+
+Total audio asli: ±6–8 dtk. Caveat sumber (F8) masuk deskripsi, bukan di video.
+
+## Yang dibutuhkan dari Nanda
+1. File audio PD: unduh dari archive.org (`JosephGoebbels-Sportpalastrede`, file `..._64kb.mp3`) atau Commons, lalu unggah ke sesi ini.
+2. Konfirmasi nomor Bundesarchiv untuk foto jaket kulit (lihat caption di halaman tempat kamu mengambilnya).
