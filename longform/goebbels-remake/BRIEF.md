@@ -56,3 +56,14 @@ Total audio asli: ±6–8 dtk. Caveat sumber (F8) masuk deskripsi, bukan di vide
 ## Yang dibutuhkan dari Nanda
 1. File audio PD: unduh dari archive.org (`JosephGoebbels-Sportpalastrede`, file `..._64kb.mp3`) atau Commons, lalu unggah ke sesi ini.
 2. Konfirmasi nomor Bundesarchiv untuk foto jaket kulit (lihat caption di halaman tempat kamu mengambilnya).
+
+## ORDER Nanda (10 Des 2026) — mengikat untuk produksi Senin 14 Des 00.01
+- Format: **Short remake** video Goebbels 2024 (`ZInl-szWZTQ`). Topik sama, pembawaan + visual lebih baik. Durasi **90–120 dtk** (min 60, maks 180).
+- Audio arsip: **preview `ARC_Q4_totalkrieg_ja.wav` DISETUJUI Nanda ("perfect")**. Pakai apa adanya.
+- Tambahan Dio (disetujui Nanda):
+  1. Atmosfer 2D chiaroscuro: hitam arang, abu baja, merah tua pudar; film grain 16mm halus; vignette; sorot lampu panggung menembus debu. Bukan warna datar.
+  2. Klimaks audio: sampel ditaruh **setelah beat Stalingrad (±00:25–00:32)**, VO **berhenti total** selama sampel. Visual: siluet aula Sportpalast layar penuh, lampu berkedip ikut puncak audio, waveform radio bergetar keras saat "Ja!", siluet tangan massa terangkat (tanpa simbol, tanpa salam yang bisa dibaca sebagai glorifikasi: siluet kabur/dari belakang). Lalu sampel fade jadi gema ruangan, VO masuk pelan dan tajam: "That roar wasn't confidence. It was engineered desperation."
+  3. Tipografi kinetik ala dokumen 1943: "FEBRUARY 18, 1943", "TOTAL WAR" dll muncul dengan ketukan mesin tik / cap arsip, bukan fade-in.
+  4. Multiplane parallax: mikrofon/podium (depan) bergerak lebih cepat dari kerumunan (belakang). Easing, bukan linear.
+- Penyesuaian naskah v1: hook 0–4 dtk TIDAK lagi pakai sampel arsip (sampel pindah ke ±00:25). Hook baru = spanduk "TOTALER KRIEG – KÜRZESTER KRIEG" + VO. Gemuruh penutup tetap boleh pakai `ARC_Q4_crowd_ja.wav`. Panjangkan naskah ke 90–120 dtk dengan beat yang sudah bersumber (F4 penonton pilihan, F5 rekaman vs teks, F7 radio, F8 hour of idiocy, F10 lelucon Ruhr, F11 akhir 1 Mei 1945).
+- Foto arsip (Bundesarchiv, CC BY-SA) dipakai sebagai still ber-grade sama (bukan "100% 2D" murni), sesuai keinginan Nanda soal rasa video lama. Atribusi di deskripsi.
