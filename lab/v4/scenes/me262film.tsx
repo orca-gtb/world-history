@@ -21,6 +21,7 @@ const OVR: Record<string, Ins[]> = {
   B09: [["spinning", 2, 3.4, (t, u, d) => <V.Turbine t={t} u={u} d={d} />]],
   B11: [["closing", 1, 4.4, (t, u, d) => <V.Cockpit t={t} u={u} d={d} grow={[900, 90]} />], ["heartbeat", 1, 3.0, (t, u, d) => <V.NoseCannons t={t} u={u} d={d} />]],
   B12: [["angels", 1, 3.6, (t, u, d) => <V.Cockpit t={t} u={u} d={d} target="none" wob={0.5} bank={6} />]],
+  B13: [["carry", 1, 5.4, (t, u, d) => <A.BlitzIns t={t} u={u} d={d} />]],
   B13b: [["chased", 1, 3.6, (t, u, d) => <V.Cockpit t={t} u={u} d={d} target="mosquito" grow={[300, 38]} />]],
   B14: [["glowing", 1, 3.5, (t, u, d) => <V.Turbine t={t} u={u} d={d} heat={1.2} />]],
   B15: [["terrifying", 1, 3.2, (t, u, d) => <V.Gauge t={t} u={u} d={d} kind="rpm" from={8.2} to={8.7} shake={2.2} />], ["burning", 1, 2.6, (t, u, d) => <V.Turbine t={t} u={u} d={d} heat={1.5} />]],

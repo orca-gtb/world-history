@@ -7,7 +7,7 @@ const r = rng(11);
 const blob = (cx: number, cz: number, rx: number, rz: number, k: number): P[] => Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2, f = 0.65 + 0.55 * Math.abs(Math.sin(k * 7.3 + i * 2.1)); return [cx + Math.cos(a) * rx * f, cz + Math.sin(a) * rz * f] as P; });
 const BLOTCH = Array.from({ length: 22 }, () => ({ x: 0.6 + r() * 9.6, z: 0.2 + r() * 0.8, rx: 0.35 + r() * 0.55, rz: 0.14 + r() * 0.16, c: r() < 0.55 ? RLM81 : RLM82 }));
 const MOTTLE = Array.from({ length: 42 }, () => ({ x: 0.8 + r() * 9.2, z: -0.55 + r() * 0.85, r: 0.05 + r() * 0.09, c: r() < 0.5 ? RLM81 : RLM82, o: 0.35 + r() * 0.4 }));
-const NACM = Array.from({ length: 16 }, () => ({ x: 3.6 + r() * 3.2, z: -0.65 - r() * 0.3, r: 0.05 + r() * 0.07, c: r() < 0.5 ? RLM81 : RLM82, o: 0.3 + r() * 0.3 }));
+const NACM = Array.from({ length: 16 }, () => ({ x: 2.5 + r() * 3.3, z: -0.62 - r() * 0.5, r: 0.05 + r() * 0.07, c: r() < 0.5 ? RLM81 : RLM82, o: 0.3 + r() * 0.3 }));
 const RIVETS = Array.from({ length: 60 }, (_, i) => ({ x: 0.9 + (i % 30) * 0.3, z: i < 30 ? 0.28 : -0.22 }));
 
 export type BPState = {
@@ -24,7 +24,7 @@ export function Me262Side({ t, cx, cy, S, st }: { t: number; cx: number; cy: num
   const body = smooth(BODY.map(vb));
   const nose = vb([0, 0]), tailX = vb([10.6, 0])[0];
   const wipe = nose[0] - (nose[0] - tailX + 20) * eio(fill), wipeC = nose[0] - (nose[0] - tailX + 20) * eio(camo);
-  const exh = vn([7.55, -0.8]);
+  const exh = vn([6.1, -0.86]);
   const flick = 0.55 + 0.45 * (Math.sin(t * 113) * 0.5 + Math.sin(t * 71 + 1) * 0.5);
   const lw = Math.max(1.1, S / 50);
   return (
@@ -64,17 +64,17 @@ export function Me262Side({ t, cx, cy, S, st }: { t: number; cx: number; cy: num
         <g clipPath={`url(#${id}b)`}>{RIVETS.map((rv, i) => { const [x, y] = vb([rv.x, rv.z]); return <circle key={i} cx={F(x)} cy={F(y)} r={0.9 * S / 80} fill="#1c1a14" opacity={0.4} />; })}</g>
         <path d={smooth(CANOPY.map(vc))} fill="#8fa3a8" opacity={0.85} />
         {[[0.42, 0.24], [0.62, 0.06]].map(([x, z], i) => { const [a, b] = vb([x, z]); return <rect key={i} x={a - 3 * S / 80} y={b - 3.2 * S / 80} width={14 * S / 80} height={6.4 * S / 80} rx={3 * S / 80} fill="#141310" />; })}
-        {(() => { const [x, y] = vn([3.17, -0.75]); return <ellipse cx={x} cy={y} rx={4 * S / 80} ry={0.26 * S} fill="#1a1915" />; })()}
+        {(() => { const [x, y] = vn([2.12, -0.83]); return <ellipse cx={x} cy={y} rx={4 * S / 80} ry={0.26 * S} fill="#1a1915" />; })()}
         {(() => { const [cx2, cy2] = vb([6.6, 0.08]); const a = 0.42 * S, w = 0.12 * S; return <path d={`M${cx2 - a},${cy2 - w} H${cx2 - w} V${cy2 - a} H${cx2 + w} V${cy2 - w} H${cx2 + a} V${cy2 + w} H${cx2 + w} V${cy2 + a} H${cx2 - w} V${cy2 + w} H${cx2 - a} Z`} fill="#121212" stroke="#f2f2ee" strokeWidth={2.4 * S / 80} />; })()}
       </g>}
       {gear > 0 && <g stroke={INK} strokeWidth={lw} fill="none" opacity={lineO}>
-        {[[1.3, -0.5, 1.3, -1.55], [4.9, -0.58, 5.1, -1.72]].map(([a, b, c, d], i) => { const p = [vb([a, b]), vb([c, lerpZ(b, d, gear)])]; return <g key={i}><Draw d={`M${p[0][0]},${p[0][1]} L${p[1][0]},${p[1][1]}`} p={gear} w={lw} /><circle cx={p[1][0]} cy={p[1][1]} r={(i ? 0.42 : 0.3) * S * eout(gear)} /></g>; })}
+        {[[0.8, -0.42, 0.62, -1.5], [4.4, -0.62, 4.45, -1.72]].map(([a, b, c, d], i) => { const p = [vb([a, b]), vb([c, lerpZ(b, d, gear)])]; return <g key={i}><Draw d={`M${p[0][0]},${p[0][1]} L${p[1][0]},${p[1][1]}`} p={gear} w={lw} /><circle cx={p[1][0]} cy={p[1][1]} r={(i ? 0.42 : 0.3) * S * eout(gear)} /></g>; })}
       </g>}
       {prop > 0 && <g opacity={lineO}>
         <Draw d={`M${nose[0] + 6},${cy - 0.02 * S} L${nose[0] + 0.5 * S},${cy - 0.02 * S}`} p={prop} w={lw} c={AMBER} />
         <ellipse cx={nose[0] + 0.5 * S} cy={cy} rx={0.12 * S} ry={1.2 * S * eout(prop)} fill="none" stroke={AMBER} strokeWidth={lw} strokeDasharray="6 5" opacity={eout(prop)} />
       </g>}
-      {glowNac > 0 && <ellipse cx={vn([5.2, -0.8])[0]} cy={vn([5.2, -0.8])[1]} rx={2.6 * S} ry={0.7 * S} fill="url(#glow)" opacity={0.55 * glowNac} />}
+      {glowNac > 0 && <ellipse cx={vn([4.1, -0.83])[0]} cy={vn([4.1, -0.83])[1]} rx={2.6 * S} ry={0.7 * S} fill="url(#glow)" opacity={0.55 * glowNac} />}
       {glowNose > 0 && <ellipse cx={nose[0] - 0.6 * S} cy={cy - 0.1 * S} rx={1.1 * S} ry={0.7 * S} fill="url(#glow)" opacity={0.55 * glowNose} />}
       <g opacity={lineO}>
         <Draw d={body} p={eio(draw)} w={lw * 1.15} c={col} />
@@ -99,11 +99,11 @@ export { mixC };
 export function planform(kind: "me262" | "f86" | "mig15", sweep = 1): { body: P[]; wingL: P[]; wingR: P[]; tail: P[]; nacL?: P[]; nacR?: P[]; le: [P, P] } {
   if (kind === "me262") {
     const sw = Math.tan((18.5 * Math.PI / 180) * sweep);
-    const rootLE = 3.7, rootTE = 6.5, semi = 6.24, tipC = 1.35, tipLE = rootLE + (semi - 0.6) * sw, tipTE = tipLE + tipC;
+    const rootLE = 3.5, rootTE = 6.3, semi = 6.24, tipC = 1.35, tipLE = rootLE + (semi - 0.6) * sw, tipTE = tipLE + tipC;
     const wingR: P[] = [[0.6, rootLE], [2.0, rootLE + 1.4 * sw * 0.55], [semi, tipLE], [semi, tipTE], [2.0, rootTE - 0.1], [0.6, rootTE]];
     const body: P[] = [[0, 0], [0.3, 0.4], [0.55, 1.4], [0.62, 3.0], [0.6, 6.0], [0.45, 8.5], [0.25, 10.0], [0, 10.6], [-0.25, 10.0], [-0.45, 8.5], [-0.6, 6.0], [-0.62, 3.0], [-0.55, 1.4], [-0.3, 0.4]];
-    const tailR: P[] = [[0.3, 9.0], [2.55, 9.9], [2.55, 10.45], [0.3, 10.5]];
-    const nac = (s: number): P[] => [[s * 1.55, 2.9], [s * 2.0, 2.75], [s * 2.45, 2.9], [s * 2.45, 6.2], [s * 2.0, 6.9], [s * 1.55, 6.2]];
+    const tailR: P[] = [[0.3, 8.75], [2.55, 9.65], [2.55, 10.2], [0.3, 10.25]];
+    const nac = (s: number): P[] => [[s * 1.55, 2.25], [s * 2.0, 2.1], [s * 2.45, 2.25], [s * 2.45, 5.5], [s * 2.0, 6.1], [s * 1.55, 5.5]];
     return { body, wingR, wingL: wingR.map(([x, y]) => [-x, y] as P), tail: [...tailR, ...tailR.slice().reverse().map(([x, y]) => [-x, y] as P)], nacR: nac(1), nacL: nac(-1), le: [[0.6, rootLE], [semi, tipLE]] };
   }
   // F-86 / MiG-15: sapuan 35° (perempat chord). Skematis.

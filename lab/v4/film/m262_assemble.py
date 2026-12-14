@@ -10,7 +10,7 @@ R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + "/../../..")
 os.chdir(R)
 T = json.load(open("longform/me262/vo/timing.json"))
 ORDER = sorted(T, key=lambda b: T[b]["n"])
-LEAD, TAIL, COLD = 0.5, 1.3, 23.0   # v3: cold open 'jolt' (pov.tsx COLD_LEN), dulu 16.0
+LEAD, TAIL, COLD = 0.5, 1.3, 21.4   # v6: kartu judul dipendekkan 1,6 dtk   # v3: cold open 'jolt' (pov.tsx COLD_LEN), dulu 16.0
 OUT = "lab/v4/out/film_m262"; os.makedirs(OUT, exist_ok=True)
 BEATS = "lab/v4/out/m262/beats"
 FPS, SR = 30, 48000

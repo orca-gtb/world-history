@@ -32,3 +32,15 @@ Durasi terukur setelah VO: narasi 19:40,2 + cold open 16 dtk + jeda → **±21:0
 | Kesiapan produksi visual | 5 | 9 | 40 beat digambar sendiri (tanpa klip daur ulang), still QA 2 titik/beat + perbaikan (teks di atas awan diberi scrim, garis batas negara modern dihapus, label kepotong, judul grafik bertumpuk) |
 | Akurasi fakta | 24 | 24 | teks layar baru dicatat di FACTCHECK #39–42 |
 | **Total** | **89** | **≈ 95** | sisa −5: siluet pesawat belum dibandingkan 3-view (aturan repo), Rat Scramble pakai ikon Tempest skematis, B-17 kecil terlihat seperti siluet umum |
+
+## Update 14 Des 2026 (v6): siluet vs 3-view
+Overlay (siluet merah di atas 3-view, gambar tidak di-commit; alat di `lab/v4/tools/threeview/`).
+| Pesawat | Temuan di v5 | Tindakan v6 | Hasil overlay |
+|---|---|---|---|
+| Me 262 | kanopi ±1 m terlalu depan, nasel terlalu belakang (mulai 3,1 m, aslinya 2,1 m) dan tipis, hidung terlalu tebal | 5 komponen (badan, nasel, sayap, ekor, kanopi) difit titik demi titik dari 3-view; roda, knalpot, glow mesin, tanda di B05, planform B07/B33 ikut digeser | menempel |
+| B-17G | sirip terlalu belakang dan kotak, stabilizer terlalu tinggi ("siluet umum") | ditrace otomatis dari 3-view Kaboldy (98 titik) | menempel |
+| P-51D | sirip terlalu tinggi/belakang, kanopi terlalu depan | difit tangan dari 3-view NAA (50 titik; garis dimensi menghalangi trace otomatis) | menempel |
+| Mosquito | sirip pendek, nasel salah tempat | ditrace dari 3-view Mk IX | menempel |
+| Tempest V | ikon silang skematis di B28 | tampak atas dibangun dari dimensi (10,26 m, bentang 12,5 m, sayap semi-elips); profil samping = trace Typhoon + sumbat 0,53 m + sirip lebih besar. 3-view Tempest V gagal diunduh (Commons 429) → **turunan, bukan trace** | belum bisa dibandingkan langsung |
+Beat dirender ulang: 25 (semua yang frame SVG-nya berubah, dicek otomatis lama vs baru per 0,5 dtk). Skor sisa −5 dari update 8 Des tertutup kecuali Tempest (turunan).
+Tambahan v6: B13 (48 dtk) dipecah dengan sisipan 5,4 dtk "Blitzbomber" (bom digambar garis tersembunyi karena tertutup nasel), kartu judul cold open 4,9 → 3,3 dtk.

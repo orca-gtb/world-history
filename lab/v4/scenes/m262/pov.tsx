@@ -350,7 +350,7 @@ export function SmashJet({ t, u, d, dir = 1 }: { t: number; u: number; d: number
 }
 
 // ---------- COLD OPEN BARU (≈23 dtk): hitam + radio → JOLT → cut cepat → judul
-export const COLD_LEN = 23;
+export const COLD_LEN = 21.4;   // v6: kartu judul 4,9 → 3,3 dtk (jeda sepi dipangkas)
 export function ColdOpen(t: number) {
   const shot = (a: number, b: number) => t >= a && t < b;
   let v: JSX.Element;
@@ -363,7 +363,7 @@ export function ColdOpen(t: number) {
   else if (shot(15.0, 17.4)) v = <Gauge t={t} u={t - 15} d={2.4} from={620} to={870} shake={1.6} label="≈ 870 km/h" />;
   else if (shot(17.4, 18.1)) v = <SmashJet t={t} u={t - 17.4} d={0.7} dir={-1} />;
   else { const u = t - 18.1; v = <g><rect x={-20} y={-20} width={W + 40} height={H + 40} fill="#0c0b09" />
-    <g opacity={F(eout(seg(u, 0.1, 0.8)) * (1 - seg(u, 4.2, 4.9)))} transform={`translate(640 330) scale(${F(1.04 - 0.04 * eout(seg(u, 0, 4.9)))}) translate(-640 -330)`}>
+    <g opacity={F(eout(seg(u, 0.1, 0.6)) * (1 - seg(u, 2.75, 3.3)))} transform={`translate(640 330) scale(${F(1.04 - 0.04 * eout(seg(u, 0, 3.3)))}) translate(-640 -330)`}>
       <text x={640} y={320} textAnchor="middle" fill={INK} fontFamily={MONO} fontSize={64} fontWeight={700} letterSpacing={8}>THE Me 262</text>
       <line x1={420} y1={348} x2={860} y2={348} stroke={AMBER} strokeWidth={2} />
       <text x={640} y={392} textAnchor="middle" fill={DIM} fontFamily={MONO} fontSize={22} letterSpacing={3}>WHY THE FASTEST FIGHTER OF THE WAR FAILED</text></g></g>; }

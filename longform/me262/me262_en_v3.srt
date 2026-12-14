@@ -1,0 +1,1983 @@
+1
+00:00:00,150 --> 00:00:03,800
+[DRAMATISATION] Bandits, six o'clock
+high... wait. What is that?
+
+2
+00:00:09,550 --> 00:00:12,500
+[DRAMATISATION] No props!
+It's got no propellers!
+
+3
+00:00:21,900 --> 00:00:23,690
+It had no propellers.
+
+4
+00:00:23,740 --> 00:00:27,330
+It made a sound nobody in that
+formation had heard before,
+
+5
+00:00:27,380 --> 00:00:30,090
+a rising howl instead of a drone.
+
+6
+00:00:30,140 --> 00:00:33,930
+And it was moving at something close
+to eight hundred and seventy kilometres
+
+7
+00:00:33,980 --> 00:00:38,450
+an hour, well over a hundred faster
+than the best Allied piston fighters
+
+8
+00:00:38,500 --> 00:00:39,530
+of the day.
+
+9
+00:00:39,580 --> 00:00:41,050
+This was the Messerschmitt
+
+10
+00:00:41,100 --> 00:00:42,650
+Me 262.
+
+11
+00:00:42,700 --> 00:00:45,770
+The first jet fighter
+ever to fly in combat.
+
+12
+00:00:45,820 --> 00:00:47,690
+And here is the strange part.
+
+13
+00:00:47,740 --> 00:00:50,900
+It did not change the
+outcome of the war at all.
+
+14
+00:00:52,500 --> 00:00:54,610
+By the time it arrived in numbers,
+
+15
+00:00:54,660 --> 00:00:59,730
+Germany was being bombed by day and
+by night, its oil plants were burning,
+
+16
+00:00:59,780 --> 00:01:03,250
+and Allied armies were
+closing in from both sides.
+
+17
+00:01:03,300 --> 00:01:06,210
+Of roughly fourteen hundred Me 262s
+
+18
+00:01:06,260 --> 00:01:09,250
+built, only a fraction ever fought.
+
+19
+00:01:09,300 --> 00:01:12,050
+So the usual story goes like this.
+
+20
+00:01:12,100 --> 00:01:14,930
+A miracle weapon, ruined by Hitler.
+
+21
+00:01:14,980 --> 00:01:17,570
+If only he had listened to his generals,
+
+22
+00:01:17,620 --> 00:01:20,620
+the jets would have swept
+the bombers from the sky.
+
+23
+00:01:22,220 --> 00:01:24,170
+That story is tidy.
+
+24
+00:01:24,220 --> 00:01:26,410
+It is also mostly wrong.
+
+25
+00:01:26,460 --> 00:01:28,850
+The real reasons the Me 262
+
+26
+00:01:28,900 --> 00:01:32,090
+failed are hidden inside
+the aircraft itself:
+
+27
+00:01:32,140 --> 00:01:33,650
+inside its engines,
+
+28
+00:01:33,700 --> 00:01:34,850
+inside its metal,
+
+29
+00:01:34,900 --> 00:01:36,410
+inside its fuel tanks,
+
+30
+00:01:36,460 --> 00:01:40,010
+and inside the hands of the
+young men sent to fly it.
+
+31
+00:01:40,060 --> 00:01:43,090
+And part of the story
+is buried underground,
+
+32
+00:01:43,140 --> 00:01:44,730
+in a hill in Thuringia,
+
+33
+00:01:44,780 --> 00:01:48,250
+where thousands of forced
+labourers were made to build it.
+
+34
+00:01:48,300 --> 00:01:49,160
+To understand
+
+35
+00:01:49,180 --> 00:01:52,970
+why the fastest fighter of the
+war could not save Germany,
+
+36
+00:01:53,020 --> 00:01:54,820
+we have to take it apart.
+
+37
+00:01:56,420 --> 00:02:00,850
+So in the next twenty minutes, we
+are going to answer three questions.
+
+38
+00:02:00,900 --> 00:02:05,330
+What made this aircraft so far
+ahead of everything else in the sky?
+
+39
+00:02:05,380 --> 00:02:06,610
+What was quietly
+
+40
+00:02:06,660 --> 00:02:09,410
+wrong with it, from the very first flight?
+
+41
+00:02:09,460 --> 00:02:13,410
+And how did the Allies beat a fighter
+that none of their own aircraft could
+
+42
+00:02:13,460 --> 00:02:14,360
+catch?
+
+43
+00:02:15,900 --> 00:02:18,970
+The idea is older than most people think.
+
+44
+00:02:19,020 --> 00:02:20,250
+Work on a twin-engined
+
+45
+00:02:20,300 --> 00:02:23,690
+jet fighter began at
+Messerschmitt in 1938 and
+
+46
+00:02:23,740 --> 00:02:25,290
+1939,
+
+47
+00:02:25,340 --> 00:02:28,810
+years before any jet engine
+was ready to power it.
+
+48
+00:02:28,860 --> 00:02:32,330
+That was the first problem,
+and it never really went away.
+
+49
+00:02:32,380 --> 00:02:36,010
+The airframe was always
+waiting for its engines.
+
+50
+00:02:36,060 --> 00:02:37,890
+In March 1942,
+
+51
+00:02:37,940 --> 00:02:38,760
+the prototype
+
+52
+00:02:38,780 --> 00:02:41,290
+finally took off with two BMW
+
+53
+00:02:41,340 --> 00:02:43,290
+jet engines under its wings.
+
+54
+00:02:43,340 --> 00:02:46,050
+It also had a piston engine in its nose,
+
+55
+00:02:46,100 --> 00:02:47,210
+just in case.
+
+56
+00:02:47,260 --> 00:02:49,930
+Both jets failed shortly after take-off,
+
+57
+00:02:49,980 --> 00:02:54,580
+and the test pilot, Fritz Wendel, nursed
+the aircraft home on the propeller.
+
+58
+00:02:56,180 --> 00:02:59,090
+On the eighteenth of July 1942,
+
+59
+00:02:59,140 --> 00:03:01,410
+Wendel tried again at Leipheim,
+
+60
+00:03:01,460 --> 00:03:04,370
+this time with two Junkers Jumo 004
+
+61
+00:03:04,420 --> 00:03:06,930
+engines and no propeller at all.
+
+62
+00:03:06,980 --> 00:03:08,610
+The aircraft flew.
+
+63
+00:03:08,660 --> 00:03:11,090
+It was a genuine milestone.
+
+64
+00:03:11,140 --> 00:03:12,130
+But a milestone
+
+65
+00:03:12,180 --> 00:03:13,650
+is not a weapon.
+
+66
+00:03:13,700 --> 00:03:18,860
+Between that first flight and the first
+combat unit lay more than two years.
+
+67
+00:03:20,460 --> 00:03:21,610
+Look at the wing.
+
+68
+00:03:21,660 --> 00:03:23,850
+It sweeps back, gently,
+
+69
+00:03:23,900 --> 00:03:28,330
+and for decades that sweep has been
+held up as proof of German genius in
+
+70
+00:03:28,380 --> 00:03:30,250
+high-speed aerodynamics.
+
+71
+00:03:30,300 --> 00:03:32,570
+The truth is more down to earth.
+
+72
+00:03:32,620 --> 00:03:35,210
+The engines turned out
+heavier than planned.
+
+73
+00:03:35,260 --> 00:03:37,090
+Their weight pulled the aircraft's
+
+74
+00:03:37,140 --> 00:03:38,330
+balance forward.
+
+75
+00:03:38,380 --> 00:03:41,450
+Rather than redesign the
+whole wing, Messerschmitt's
+
+76
+00:03:41,500 --> 00:03:46,050
+team angled the outer panels back by
+about eighteen and a half degrees,
+
+77
+00:03:46,100 --> 00:03:49,050
+moving the centre of lift
+to where it needed to be.
+
+78
+00:03:49,100 --> 00:03:52,330
+It was a fix for weight,
+not a leap in theory.
+
+79
+00:03:52,380 --> 00:03:54,570
+It may have helped a little at high speed,
+
+80
+00:03:54,620 --> 00:03:56,740
+but that was a happy accident.
+
+81
+00:03:58,340 --> 00:04:00,050
+As the airframe matured,
+
+82
+00:04:00,100 --> 00:04:02,130
+it took on the late-war look:
+
+83
+00:04:02,180 --> 00:04:03,650
+pale blue underneath,
+
+84
+00:04:03,700 --> 00:04:05,570
+soft blotches of brown-violet
+
+85
+00:04:05,620 --> 00:04:10,850
+and green on top, sprayed by hand and
+different on almost every machine.
+
+86
+00:04:10,900 --> 00:04:14,930
+Underneath that paint was an
+aircraft that looked like the future.
+
+87
+00:04:14,980 --> 00:04:17,570
+A smooth, triangular fuselage.
+
+88
+00:04:17,620 --> 00:04:22,530
+Tricycle landing gear, so the pilot could
+actually see the runway on take-off.
+
+89
+00:04:22,580 --> 00:04:27,330
+And slung under each wing, an engine
+unlike anything most mechanics had
+
+90
+00:04:27,380 --> 00:04:28,280
+touched.
+
+91
+00:04:29,740 --> 00:04:31,210
+The Jumo 004
+
+92
+00:04:31,260 --> 00:04:33,690
+worked like every jet engine since.
+
+93
+00:04:33,740 --> 00:04:36,170
+Air is pulled in at the front and squeezed
+
+94
+00:04:36,220 --> 00:04:38,250
+by rows of spinning blades.
+
+95
+00:04:38,300 --> 00:04:40,650
+Fuel is sprayed in and burned.
+
+96
+00:04:40,700 --> 00:04:44,930
+The hot gas rushes out the back,
+spinning a turbine on the way that keeps
+
+97
+00:04:44,980 --> 00:04:46,650
+the front blades turning.
+
+98
+00:04:46,700 --> 00:04:49,970
+Each engine pushed with roughly
+eight point eight kilonewtons
+
+99
+00:04:50,020 --> 00:04:50,920
+of thrust.
+
+100
+00:04:50,940 --> 00:04:53,850
+Two of them could carry
+seven tonnes of aircraft
+
+101
+00:04:53,900 --> 00:04:56,250
+faster than anything with a propeller.
+
+102
+00:04:56,300 --> 00:04:58,090
+On paper, it was simple.
+
+103
+00:04:58,140 --> 00:04:59,000
+In metal,
+
+104
+00:04:59,020 --> 00:05:00,410
+it was a nightmare.
+
+105
+00:05:00,460 --> 00:05:02,020
+We will come back to that.
+
+106
+00:05:03,620 --> 00:05:06,210
+In the nose sat four thirty-millimetre
+
+107
+00:05:06,260 --> 00:05:08,290
+MK 108 cannon.
+
+108
+00:05:08,340 --> 00:05:11,570
+Their shells were built
+differently from ordinary rounds.
+
+109
+00:05:11,620 --> 00:05:15,890
+The casing was drawn thin, so it
+could hold far more explosive.
+
+110
+00:05:15,940 --> 00:05:18,450
+The Germans called it a mine shell.
+
+111
+00:05:18,500 --> 00:05:21,410
+Against a four-engined
+bomber, that mattered.
+
+112
+00:05:21,460 --> 00:05:25,450
+German estimates suggested that a
+handful of hits from these shells could
+
+113
+00:05:25,500 --> 00:05:29,180
+do what took many times
+more hits from smaller guns.
+
+114
+00:05:30,780 --> 00:05:32,810
+But the cannon had a catch.
+
+115
+00:05:32,860 --> 00:05:35,290
+Its shells left the barrel slowly,
+
+116
+00:05:35,340 --> 00:05:37,450
+and their path dropped quickly.
+
+117
+00:05:37,500 --> 00:05:38,570
+To hit anything,
+
+118
+00:05:38,620 --> 00:05:40,970
+the pilot had to get close.
+
+119
+00:05:41,020 --> 00:05:42,490
+Now picture the problem.
+
+120
+00:05:42,540 --> 00:05:45,170
+A jet closing on a bomber from behind,
+
+121
+00:05:45,220 --> 00:05:48,490
+hundreds of kilometres an
+hour faster than its target.
+
+122
+00:05:48,540 --> 00:05:50,810
+The distance shrinks in seconds.
+
+123
+00:05:50,860 --> 00:05:56,090
+The pilot has a heartbeat to aim,
+fire, and break away before he rams the
+
+124
+00:05:56,140 --> 00:05:58,250
+very aircraft he is shooting at.
+
+125
+00:05:58,300 --> 00:05:59,730
+The Me 262's
+
+126
+00:05:59,780 --> 00:06:01,170
+greatest advantage,
+
+127
+00:06:01,220 --> 00:06:04,660
+its speed, made its
+own guns harder to use.
+
+128
+00:06:06,260 --> 00:06:06,960
+Still,
+
+129
+00:06:06,980 --> 00:06:08,930
+in May 1943,
+
+130
+00:06:08,980 --> 00:06:13,090
+a fighter general named Adolf
+Galland flew an early prototype
+
+131
+00:06:13,140 --> 00:06:15,170
+and came back amazed.
+
+132
+00:06:15,220 --> 00:06:18,210
+He later described the
+feeling as if angels
+
+133
+00:06:18,260 --> 00:06:19,330
+were pushing.
+
+134
+00:06:19,380 --> 00:06:21,490
+His recommendation was blunt:
+
+135
+00:06:21,540 --> 00:06:24,290
+build it, and build it as a fighter.
+
+136
+00:06:24,340 --> 00:06:27,740
+What happened next has been
+argued about ever since.
+
+137
+00:06:29,340 --> 00:06:31,210
+In May 1944,
+
+138
+00:06:31,260 --> 00:06:34,090
+Hitler learned that the Me 262 could
+
+139
+00:06:34,140 --> 00:06:35,450
+carry bombs.
+
+140
+00:06:35,500 --> 00:06:38,810
+He became fixed on the
+idea of a "Blitzbomber",
+
+141
+00:06:38,860 --> 00:06:42,970
+a lightning bomber that could hit the
+Allied landings on the beaches before
+
+142
+00:06:43,020 --> 00:06:44,490
+anyone could stop it.
+
+143
+00:06:44,540 --> 00:06:47,770
+Production for the fighter
+role was pushed aside.
+
+144
+00:06:47,820 --> 00:06:52,970
+For decades, this was the headline
+reason Germany lost its jet advantage.
+
+145
+00:06:53,020 --> 00:06:55,450
+Later research tells a more uncomfortable
+
+146
+00:06:55,500 --> 00:06:56,280
+story.
+
+147
+00:06:56,300 --> 00:06:57,080
+Historians
+
+148
+00:06:57,100 --> 00:07:01,210
+such as Alfred Price have argued that
+the order cost the fighter version
+
+149
+00:07:01,260 --> 00:07:02,690
+only a few weeks,
+
+150
+00:07:02,740 --> 00:07:05,210
+because in the spring of 1944 the
+
+151
+00:07:05,260 --> 00:07:06,490
+Me 262
+
+152
+00:07:06,540 --> 00:07:09,610
+was simply not ready to fight in any role.
+
+153
+00:07:09,660 --> 00:07:11,610
+Hitler's meddling was real.
+
+154
+00:07:11,660 --> 00:07:16,100
+But the jet's deeper problems were
+hiding where no order could reach them.
+
+155
+00:07:17,700 --> 00:07:20,930
+By then, the jet had
+already met the enemy.
+
+156
+00:07:20,980 --> 00:07:23,250
+In late July 1944,
+
+157
+00:07:23,300 --> 00:07:25,250
+an Me 262 caught
+
+158
+00:07:25,300 --> 00:07:27,650
+an unarmed RAF Mosquito,
+
+159
+00:07:27,700 --> 00:07:29,490
+a fast reconnaissance aircraft,
+
+160
+00:07:29,540 --> 00:07:31,010
+high over Munich.
+
+161
+00:07:31,060 --> 00:07:35,410
+The Mosquito crew had been flying one
+of the quickest aircraft in the Allied
+
+162
+00:07:35,460 --> 00:07:36,320
+inventory.
+
+163
+00:07:36,340 --> 00:07:40,610
+Suddenly they were being chased by
+something that closed on them with ease.
+
+164
+00:07:40,660 --> 00:07:41,760
+They escaped.
+
+165
+00:07:41,810 --> 00:07:44,850
+But the report they brought
+home made one thing clear:
+
+166
+00:07:44,900 --> 00:07:47,740
+the German jet was no longer a rumour.
+
+167
+00:07:49,340 --> 00:07:52,050
+Start with the hottest
+place in the aircraft:
+
+168
+00:07:52,100 --> 00:07:53,290
+the turbine.
+
+169
+00:07:53,340 --> 00:07:58,250
+Its blades spin thousands of times
+a minute in a stream of burning gas.
+
+170
+00:07:58,300 --> 00:07:59,210
+To survive,
+
+171
+00:07:59,260 --> 00:08:02,970
+they need metals that can
+stay strong while glowing hot.
+
+172
+00:08:03,020 --> 00:08:05,610
+Metals like nickel and chromium.
+
+173
+00:08:05,660 --> 00:08:08,490
+Germany had almost no nickel of its own.
+
+174
+00:08:08,540 --> 00:08:10,010
+By 1944,
+
+175
+00:08:10,060 --> 00:08:13,130
+almost every kilogram
+was being fought over.
+
+176
+00:08:13,180 --> 00:08:15,610
+So the engineers did what they could.
+
+177
+00:08:15,660 --> 00:08:17,530
+They made the blades from hollow,
+
+178
+00:08:17,580 --> 00:08:22,970
+folded sheet, cooled by air, and from
+steel alloys that used as little scarce
+
+179
+00:08:23,020 --> 00:08:24,420
+metal as possible.
+
+180
+00:08:26,020 --> 00:08:27,650
+The engine ran.
+
+181
+00:08:27,700 --> 00:08:30,450
+But it wore out at a terrifying rate.
+
+182
+00:08:30,500 --> 00:08:35,970
+A Jumo 004 was expected to last somewhere
+between ten and twenty-five hours
+
+183
+00:08:36,020 --> 00:08:39,010
+before it had to be
+overhauled or thrown away.
+
+184
+00:08:39,060 --> 00:08:41,490
+A careful pilot might get more.
+
+185
+00:08:41,540 --> 00:08:43,810
+A careless one, far less.
+
+186
+00:08:43,860 --> 00:08:48,050
+For comparison, a front-line piston
+engine of the time could usually run
+
+187
+00:08:48,100 --> 00:08:50,930
+for a hundred hours or
+more between overhauls.
+
+188
+00:08:50,980 --> 00:08:52,610
+The Me 262
+
+189
+00:08:52,660 --> 00:08:57,260
+was a fighter whose heart was burning
+itself out every time it flew.
+
+190
+00:08:58,860 --> 00:09:00,330
+Then there was the throttle.
+
+191
+00:09:00,380 --> 00:09:05,050
+On a piston fighter, a pilot in trouble
+slams the throttle forward and the
+
+192
+00:09:05,100 --> 00:09:06,490
+engine answers.
+
+193
+00:09:06,540 --> 00:09:08,250
+On a Jumo 004,
+
+194
+00:09:08,300 --> 00:09:12,650
+that could kill him. Push the lever
+too fast, and too much fuel flooded
+
+195
+00:09:12,700 --> 00:09:16,010
+in before the compressor could
+supply the air to burn it.
+
+196
+00:09:16,060 --> 00:09:17,450
+The engine overheated,
+
+197
+00:09:17,500 --> 00:09:21,050
+the flame could go out, or
+the turbine could catch fire.
+
+198
+00:09:21,100 --> 00:09:24,010
+Pilots were taught to
+move the throttle gently,
+
+199
+00:09:24,060 --> 00:09:25,050
+slowly,
+
+200
+00:09:25,100 --> 00:09:26,450
+almost delicately.
+
+201
+00:09:26,500 --> 00:09:27,530
+In a dogfight,
+
+202
+00:09:27,580 --> 00:09:30,420
+that is a terrible thing to ask of anyone.
+
+203
+00:09:32,020 --> 00:09:36,930
+And the engines were weakest exactly
+when the pilot was most exposed.
+
+204
+00:09:36,980 --> 00:09:39,730
+Jets of that era spooled up slowly.
+
+205
+00:09:39,780 --> 00:09:43,970
+At low speed, on take-off and on
+the long, flat approach to landing,
+
+206
+00:09:44,020 --> 00:09:45,330
+the Me 262
+
+207
+00:09:45,380 --> 00:09:48,290
+could not simply
+accelerate out of trouble.
+
+208
+00:09:48,340 --> 00:09:51,210
+Above twenty thousand
+feet it was a hunter.
+
+209
+00:09:51,260 --> 00:09:54,090
+Ten metres above the runway,
+with its wheels down,
+
+210
+00:09:54,140 --> 00:09:58,050
+it was just a heavy, slow
+aircraft that could not run.
+
+211
+00:09:58,100 --> 00:10:01,260
+The Allies would learn
+that lesson very quickly.
+
+212
+00:10:02,860 --> 00:10:05,930
+So jet pilots learned a simple rule:
+
+213
+00:10:05,980 --> 00:10:08,570
+never get drawn into a turning fight.
+
+214
+00:10:08,620 --> 00:10:11,250
+A propeller fighter
+could turn more tightly,
+
+215
+00:10:11,300 --> 00:10:15,210
+and every tight turn bled
+away the jet's precious speed.
+
+216
+00:10:15,260 --> 00:10:16,730
+The Me 262
+
+217
+00:10:16,780 --> 00:10:18,650
+had to fight like a falcon:
+
+218
+00:10:18,700 --> 00:10:19,560
+dive,
+
+219
+00:10:19,580 --> 00:10:22,090
+strike, and keep going in a straight line.
+
+220
+00:10:22,140 --> 00:10:24,330
+The moment it slowed down to manoeuvre,
+
+221
+00:10:24,380 --> 00:10:27,220
+it gave away the only advantage it had.
+
+222
+00:10:28,820 --> 00:10:33,330
+But before the jets could fail in the
+air, they had to be built on the ground.
+
+223
+00:10:33,380 --> 00:10:36,010
+And here the story turns darker.
+
+224
+00:10:36,060 --> 00:10:39,050
+As Allied bombers
+wrecked German factories,
+
+225
+00:10:39,100 --> 00:10:40,810
+production was pushed underground
+
+226
+00:10:40,860 --> 00:10:42,530
+and into forests.
+
+227
+00:10:42,580 --> 00:10:43,690
+One of the largest
+
+228
+00:10:43,740 --> 00:10:46,690
+projects was REIMAHG,
+
+229
+00:10:46,740 --> 00:10:49,130
+near the town of Kahla in Thuringia,
+
+230
+00:10:49,180 --> 00:10:52,660
+where tunnels were dug into a
+hill called the Walpersberg.
+
+231
+00:10:54,300 --> 00:10:56,730
+Between the spring of 1944 and
+
+232
+00:10:56,780 --> 00:10:58,890
+the spring of 1945,
+
+233
+00:10:58,940 --> 00:11:03,530
+somewhere between twelve and fourteen
+thousand people were brought there.
+
+234
+00:11:03,580 --> 00:11:07,210
+Most were forced labourers
+from Italy and Eastern Europe.
+
+235
+00:11:07,260 --> 00:11:12,410
+They dug, poured concrete and assembled
+aircraft under brutal conditions.
+
+236
+00:11:12,460 --> 00:11:14,330
+The local memorial association
+
+237
+00:11:14,380 --> 00:11:16,890
+can name around a thousand who died.
+
+238
+00:11:16,940 --> 00:11:19,610
+The true number is unknown
+and is commemorated
+
+239
+00:11:19,660 --> 00:11:20,730
+as higher.
+
+240
+00:11:20,780 --> 00:11:21,930
+And the output?
+
+241
+00:11:21,980 --> 00:11:23,210
+By that association's
+
+242
+00:11:23,260 --> 00:11:23,960
+count,
+
+243
+00:11:23,980 --> 00:11:26,010
+only around twenty to twenty-six
+
+244
+00:11:26,060 --> 00:11:28,650
+aircraft were ever assembled there.
+
+245
+00:11:28,700 --> 00:11:30,570
+Whatever the Me 262
+
+246
+00:11:30,620 --> 00:11:32,010
+was as a machine,
+
+247
+00:11:32,060 --> 00:11:33,860
+it was also this.
+
+248
+00:11:35,460 --> 00:11:37,650
+Then came the men who flew it.
+
+249
+00:11:37,700 --> 00:11:41,090
+Converting to a jet demanded
+a careful, experienced
+
+250
+00:11:41,140 --> 00:11:41,920
+pilot.
+
+251
+00:11:41,940 --> 00:11:44,730
+It needed time, fuel and patient
+
+252
+00:11:44,780 --> 00:11:45,520
+instruction.
+
+253
+00:11:45,540 --> 00:11:47,330
+By late 1944,
+
+254
+00:11:47,380 --> 00:11:49,770
+Germany had none of those to spare.
+
+255
+00:11:49,820 --> 00:11:52,970
+Its veteran pilots had
+been dying for years.
+
+256
+00:11:53,020 --> 00:11:55,490
+Training hours were being
+cut because aviation
+
+257
+00:11:55,540 --> 00:11:59,770
+fuel was so scarce that even
+practice flights had to be rationed.
+
+258
+00:11:59,820 --> 00:12:03,570
+Many of the young pilots
+who climbed into an Me 262
+
+259
+00:12:03,620 --> 00:12:08,130
+had very few hours on any aircraft
+at all, let alone one that could burn
+
+260
+00:12:08,180 --> 00:12:11,260
+out its engines if they
+moved a lever too quickly.
+
+261
+00:12:12,860 --> 00:12:14,810
+Which brings us to fuel.
+
+262
+00:12:14,860 --> 00:12:16,250
+The Me 262's
+
+263
+00:12:16,300 --> 00:12:18,810
+engines ran on a heavy, kerosene-like
+
+264
+00:12:18,860 --> 00:12:20,650
+fuel called J2,
+
+265
+00:12:20,700 --> 00:12:24,450
+which was actually easier to
+produce than high-octane petrol.
+
+266
+00:12:24,500 --> 00:12:25,730
+The jets themselves
+
+267
+00:12:25,780 --> 00:12:27,130
+were not the problem.
+
+268
+00:12:27,180 --> 00:12:29,690
+The problem was everything around them.
+
+269
+00:12:29,740 --> 00:12:31,930
+From the spring of 1944,
+
+270
+00:12:31,980 --> 00:12:35,970
+the Allies went after
+Germany's synthetic oil plants.
+
+271
+00:12:36,020 --> 00:12:38,490
+Production of aviation petrol collapsed,
+
+272
+00:12:38,540 --> 00:12:40,810
+falling from about a
+hundred and seventy-five
+
+273
+00:12:40,860 --> 00:12:45,130
+thousand tonnes in April to
+around five thousand in September.
+
+274
+00:12:45,180 --> 00:12:46,650
+Trains were bombed,
+
+275
+00:12:46,700 --> 00:12:47,930
+roads were strafed,
+
+276
+00:12:47,980 --> 00:12:52,090
+and fuel that did exist often
+could not reach the airfields.
+
+277
+00:12:52,140 --> 00:12:56,570
+A jet that cannot be fuelled, flown
+by a pilot who could not be trained,
+
+278
+00:12:56,620 --> 00:12:58,820
+is a jet that cannot fight.
+
+279
+00:13:00,420 --> 00:13:03,730
+Despite all of this, the jets did fly.
+
+280
+00:13:03,780 --> 00:13:06,210
+In late September 1944,
+
+281
+00:13:06,260 --> 00:13:10,090
+a special unit was formed at
+two airfields near Osnabrück,
+
+282
+00:13:10,140 --> 00:13:11,890
+Achmer and Hesepe.
+
+283
+00:13:11,940 --> 00:13:14,010
+It was named after its commander,
+
+284
+00:13:14,060 --> 00:13:16,450
+the fighter ace Walter Nowotny.
+
+285
+00:13:16,500 --> 00:13:17,770
+Kommando Nowotny
+
+286
+00:13:17,820 --> 00:13:20,450
+was meant to prove that the Me 262
+
+287
+00:13:20,500 --> 00:13:23,170
+could take on the Allied bomber streams.
+
+288
+00:13:23,220 --> 00:13:24,610
+What it proved, instead,
+
+289
+00:13:24,660 --> 00:13:27,500
+was how fragile the jet still was.
+
+290
+00:13:29,100 --> 00:13:29,880
+Accidents
+
+291
+00:13:29,900 --> 00:13:34,050
+piled up. Engines failed on
+take-off and on approach.
+
+292
+00:13:34,100 --> 00:13:37,290
+Aircraft were lost
+without an enemy in sight.
+
+293
+00:13:37,340 --> 00:13:39,970
+On the eighth of November 1944,
+
+294
+00:13:40,020 --> 00:13:42,730
+Nowotny himself was killed near Hesepe
+
+295
+00:13:42,780 --> 00:13:45,170
+after combat with American fighters.
+
+296
+00:13:45,220 --> 00:13:49,450
+Whether his engine failed or he
+was shot down is still not settled.
+
+297
+00:13:49,500 --> 00:13:53,610
+Within days, his unit was withdrawn
+and folded into a new wing,
+
+298
+00:13:53,660 --> 00:13:54,650
+Jagdgeschwader
+
+299
+00:13:54,700 --> 00:13:55,600
+7.
+
+300
+00:13:57,060 --> 00:13:58,530
+The pilots who survived
+
+301
+00:13:58,580 --> 00:14:00,770
+worked out how to use the jet.
+
+302
+00:14:00,820 --> 00:14:03,970
+Against bombers, the best
+approach was from behind,
+
+303
+00:14:04,020 --> 00:14:05,370
+at high speed,
+
+304
+00:14:05,420 --> 00:14:07,570
+often diving from above the formation
+
+305
+00:14:07,620 --> 00:14:09,170
+and then levelling out.
+
+306
+00:14:09,220 --> 00:14:13,970
+They would close fast, fire in a short
+burst, and use their speed to escape
+
+307
+00:14:14,020 --> 00:14:16,130
+before the escorts could react.
+
+308
+00:14:16,180 --> 00:14:20,850
+The bombers' gunners had only seconds
+to track a target moving faster than
+
+309
+00:14:20,900 --> 00:14:22,540
+anything they had trained for.
+
+310
+00:14:24,140 --> 00:14:26,090
+In early 1945,
+
+311
+00:14:26,140 --> 00:14:28,290
+the jets were given a new weapon:
+
+312
+00:14:28,340 --> 00:14:29,930
+the R4M,
+
+313
+00:14:29,980 --> 00:14:31,770
+a small fifty-five-millimetre
+
+314
+00:14:31,820 --> 00:14:35,450
+rocket fired in salvos
+from racks under the wings.
+
+315
+00:14:35,500 --> 00:14:38,010
+Each aircraft could carry twenty-four.
+
+316
+00:14:38,060 --> 00:14:42,170
+Fired into a tight bomber formation
+from outside the range of the bombers'
+
+317
+00:14:42,220 --> 00:14:45,850
+guns, the spreading salvo
+did not have to be precise.
+
+318
+00:14:45,900 --> 00:14:47,860
+It only had to arrive.
+
+319
+00:14:49,460 --> 00:14:52,290
+On the eighteenth of March 1945,
+
+320
+00:14:52,340 --> 00:14:53,330
+the R4M
+
+321
+00:14:53,380 --> 00:14:56,050
+was used in combat for the first time.
+
+322
+00:14:56,100 --> 00:14:57,570
+Jets of Jagdgeschwader
+
+323
+00:14:57,620 --> 00:15:01,570
+7 attacked an enormous American
+raid heading for Berlin.
+
+324
+00:15:01,620 --> 00:15:05,970
+The German pilots claimed twelve bombers
+and a fighter for the loss of three
+
+325
+00:15:06,020 --> 00:15:06,720
+jets.
+
+326
+00:15:06,740 --> 00:15:09,650
+American records list fewer bombers lost.
+
+327
+00:15:09,700 --> 00:15:12,610
+Either way, it was a striking result.
+
+328
+00:15:12,660 --> 00:15:14,850
+And it changed nothing.
+
+329
+00:15:14,900 --> 00:15:18,050
+That raid involved more
+than a thousand bombers.
+
+330
+00:15:18,100 --> 00:15:21,260
+The jets that attacked it
+numbered in the dozens.
+
+331
+00:15:22,860 --> 00:15:26,250
+The Allies did not need to beat the Me 262
+
+332
+00:15:26,300 --> 00:15:27,290
+in the air.
+
+333
+00:15:27,340 --> 00:15:30,410
+They only needed to catch
+it where it was slow.
+
+334
+00:15:30,460 --> 00:15:35,450
+American fighter pilots learned to
+loiter near the jet bases and wait.
+
+335
+00:15:35,500 --> 00:15:38,490
+A jet returning from a
+mission was low on fuel,
+
+336
+00:15:38,540 --> 00:15:41,690
+slowing down, wheels
+coming down for landing.
+
+337
+00:15:41,740 --> 00:15:43,940
+That was the moment to strike.
+
+338
+00:15:45,540 --> 00:15:48,450
+The Royal Air Force
+turned this into a drill.
+
+339
+00:15:48,500 --> 00:15:51,410
+Tempest pilots in Holland
+were held on alert.
+
+340
+00:15:51,460 --> 00:15:55,650
+When a jet was reported airborne, a
+pair of Tempests would take off and
+
+341
+00:15:55,700 --> 00:15:58,330
+race for its home base at Rheine-Hopsten,
+
+342
+00:15:58,380 --> 00:16:01,490
+timing their arrival for when
+the jet came back to land.
+
+343
+00:16:01,540 --> 00:16:03,890
+It was called the Rat Scramble.
+
+344
+00:16:03,940 --> 00:16:07,570
+The Germans answered with what
+pilots called a flak lane:
+
+345
+00:16:07,620 --> 00:16:09,970
+well over a hundred and fifty quadruple
+
+346
+00:16:10,020 --> 00:16:10,930
+twenty-millimetre
+
+347
+00:16:10,980 --> 00:16:13,490
+guns lining the approach to the runway.
+
+348
+00:16:13,540 --> 00:16:17,210
+After seven Tempests were lost
+to that flak in a single week,
+
+349
+00:16:17,260 --> 00:16:19,250
+the Rat Scramble was called off.
+
+350
+00:16:19,300 --> 00:16:20,530
+Even the counter-move
+
+351
+00:16:20,580 --> 00:16:21,660
+had a price.
+
+352
+00:16:23,260 --> 00:16:25,290
+The other answer was simpler:
+
+353
+00:16:25,340 --> 00:16:26,970
+bomb the runways.
+
+354
+00:16:27,020 --> 00:16:31,410
+Jet airfields were hammered so often
+that some units moved to hidden strips
+
+355
+00:16:31,460 --> 00:16:35,250
+beside the woods, and even took
+off from stretches of motorway.
+
+356
+00:16:35,300 --> 00:16:37,210
+An aircraft that needed long,
+
+357
+00:16:37,260 --> 00:16:38,370
+smooth concrete,
+
+358
+00:16:38,420 --> 00:16:42,730
+careful ground crews and fresh engines
+every few days was now living like
+
+359
+00:16:42,780 --> 00:16:43,940
+a fugitive.
+
+360
+00:16:45,540 --> 00:16:47,650
+And the Blitzbomber Hitler wanted?
+
+361
+00:16:47,700 --> 00:16:49,010
+It did fly.
+
+362
+00:16:49,060 --> 00:16:51,210
+From the autumn of 1944,
+
+363
+00:16:51,260 --> 00:16:53,090
+a bomber wing, Kampfgeschwader
+
+364
+00:16:53,140 --> 00:16:54,090
+51,
+
+365
+00:16:54,140 --> 00:16:56,170
+operated Me 262s
+
+366
+00:16:56,220 --> 00:16:57,330
+from Rheine-Hopsten
+
+367
+00:16:57,380 --> 00:16:59,690
+against Allied troops and bridges.
+
+368
+00:16:59,740 --> 00:17:02,290
+But a fighter carrying a couple of bombs,
+
+369
+00:17:02,340 --> 00:17:06,850
+released in a shallow dive at high
+speed, was never going to stop armies.
+
+370
+00:17:06,900 --> 00:17:09,450
+The jet that was supposed
+to throw the invaders
+
+371
+00:17:09,500 --> 00:17:13,580
+back into the sea arrived months
+after they had already landed.
+
+372
+00:17:15,180 --> 00:17:19,610
+Add it up. Around fourteen
+hundred and thirty Me 262s
+
+373
+00:17:19,660 --> 00:17:21,210
+were built. Estimates
+
+374
+00:17:21,260 --> 00:17:24,490
+suggest that fewer than three
+hundred ever saw combat,
+
+375
+00:17:24,540 --> 00:17:28,490
+and the number ready to fly at any
+one moment seems never to have passed
+
+376
+00:17:28,540 --> 00:17:29,930
+about two hundred.
+
+377
+00:17:29,980 --> 00:17:33,930
+On the other side, the Allies could
+put more than a thousand bombers and
+
+378
+00:17:33,980 --> 00:17:37,850
+hundreds of escort fighters
+over Germany in a single day.
+
+379
+00:17:37,900 --> 00:17:39,570
+No fighter in history,
+
+380
+00:17:39,620 --> 00:17:42,180
+however fast, could have closed that gap.
+
+381
+00:17:43,780 --> 00:17:46,370
+So why did the Me 262
+
+382
+00:17:46,420 --> 00:17:48,210
+fail to save Germany?
+
+383
+00:17:48,260 --> 00:17:51,410
+Hitler's Blitzbomber order
+is part of the answer,
+
+384
+00:17:51,460 --> 00:17:53,250
+but only a small part.
+
+385
+00:17:53,300 --> 00:17:55,090
+If he had never interfered,
+
+386
+00:17:55,140 --> 00:17:59,330
+the jet would still have arrived with
+engines that lasted a few dozen hours
+
+387
+00:17:59,380 --> 00:18:00,240
+at best,
+
+388
+00:18:00,260 --> 00:18:02,850
+built from metal Germany did not have,
+
+389
+00:18:02,900 --> 00:18:07,370
+flown by pilots it could not train,
+fuelled from supply lines that were
+
+390
+00:18:07,420 --> 00:18:09,180
+being cut every day.
+
+391
+00:18:10,780 --> 00:18:15,370
+Above all, it arrived after the
+air war had already been lost.
+
+392
+00:18:15,420 --> 00:18:17,570
+By the spring of 1944,
+
+393
+00:18:17,620 --> 00:18:18,520
+the Luftwaffe's
+
+394
+00:18:18,540 --> 00:18:21,250
+day fighter force had been
+shattered over Germany,
+
+395
+00:18:21,300 --> 00:18:24,570
+and the Allies owned the
+skies over the battlefield.
+
+396
+00:18:24,620 --> 00:18:26,650
+A wonder weapon needs time,
+
+397
+00:18:26,700 --> 00:18:27,520
+factories,
+
+398
+00:18:27,540 --> 00:18:30,010
+fuel and trained crews to matter.
+
+399
+00:18:30,060 --> 00:18:32,330
+Germany in 1944 had
+
+400
+00:18:32,380 --> 00:18:34,810
+none of them. The Me 262
+
+401
+00:18:34,860 --> 00:18:37,370
+was not too early for its enemies.
+
+402
+00:18:37,420 --> 00:18:41,620
+It was too late for its own side,
+and there were far too few of them.
+
+403
+00:18:43,220 --> 00:18:46,130
+It is worth asking the question directly.
+
+404
+00:18:46,180 --> 00:18:50,610
+What if Germany had somehow
+fielded a thousand Me 262s
+
+405
+00:18:50,660 --> 00:18:53,010
+in the spring of 1944?
+
+406
+00:18:53,060 --> 00:18:56,930
+They would still have needed a
+constant flood of replacement engines,
+
+407
+00:18:56,980 --> 00:19:00,290
+because each one lasted
+only a few dozen hours.
+
+408
+00:19:00,340 --> 00:19:03,410
+They would have needed
+thousands of trained jet pilots,
+
+409
+00:19:03,460 --> 00:19:06,690
+when Germany could not train
+the ones it already had.
+
+410
+00:19:06,740 --> 00:19:10,490
+They would have needed fuel delivered
+to airfields the Allies could see
+
+411
+00:19:10,540 --> 00:19:11,570
+and bomb.
+
+412
+00:19:11,620 --> 00:19:13,970
+The bottleneck was never the airframe.
+
+413
+00:19:14,020 --> 00:19:17,410
+It was everything an air force
+needs behind the airframe,
+
+414
+00:19:17,460 --> 00:19:19,090
+and by 1944
+
+415
+00:19:19,140 --> 00:19:20,290
+that was exactly
+
+416
+00:19:20,340 --> 00:19:21,980
+what Germany had lost.
+
+417
+00:19:23,580 --> 00:19:27,770
+And yet, its story did not end in 1945.
+
+418
+00:19:27,820 --> 00:19:29,050
+When the war ended,
+
+419
+00:19:29,100 --> 00:19:32,770
+Allied engineers swept through
+German research institutes,
+
+420
+00:19:32,820 --> 00:19:36,730
+carrying off reports,
+wind-tunnel data and engines.
+
+421
+00:19:36,780 --> 00:19:41,530
+At North American Aviation in California,
+a team studying captured German
+
+422
+00:19:41,580 --> 00:19:46,250
+research on swept wings decided
+to redesign their new fighter.
+
+423
+00:19:46,300 --> 00:19:48,330
+It became the F-86
+
+424
+00:19:48,380 --> 00:19:49,240
+Sabre.
+
+425
+00:19:49,260 --> 00:19:51,690
+In the Soviet Union, the MiG-15
+
+426
+00:19:51,740 --> 00:19:53,970
+also flew on a swept wing,
+
+427
+00:19:54,020 --> 00:19:57,050
+powered by a Soviet copy
+of a British jet engine,
+
+428
+00:19:57,100 --> 00:19:58,010
+the Rolls-Royce
+
+429
+00:19:58,060 --> 00:19:58,960
+Nene.
+
+430
+00:20:00,500 --> 00:20:02,530
+The Me 262 was
+
+431
+00:20:02,580 --> 00:20:04,850
+not the blueprint for those aircraft.
+
+432
+00:20:04,900 --> 00:20:08,570
+It was the first proof that a
+jet fighter could work in combat,
+
+433
+00:20:08,620 --> 00:20:12,290
+and a warning of everything that
+could go wrong when the engine was not
+
+434
+00:20:12,340 --> 00:20:13,200
+ready.
+
+435
+00:20:13,220 --> 00:20:15,010
+By the early 1950s,
+
+436
+00:20:15,060 --> 00:20:18,130
+Sabres and MiGs were fighting
+each other over Korea,
+
+437
+00:20:18,180 --> 00:20:22,290
+with engines that lasted hundreds of
+hours instead of a couple of dozen.
+
+438
+00:20:22,340 --> 00:20:24,210
+The idea had survived.
+
+439
+00:20:24,260 --> 00:20:26,860
+The machine that introduced it had not.
+
+440
+00:20:28,460 --> 00:20:31,210
+It is tempting to remember the Me 262
+
+441
+00:20:31,260 --> 00:20:35,930
+only as a beautiful, fast machine
+that might have changed history.
+
+442
+00:20:35,980 --> 00:20:38,810
+It is more honest to remember all of it.
+
+443
+00:20:38,860 --> 00:20:40,730
+The brilliance of its design.
+
+444
+00:20:40,780 --> 00:20:43,290
+The engines that burned themselves out.
+
+445
+00:20:43,340 --> 00:20:46,010
+The pilots sent up with
+too little training.
+
+446
+00:20:46,060 --> 00:20:48,810
+And the people forced
+to build it in the dark,
+
+447
+00:20:48,860 --> 00:20:50,490
+under a hill in Thuringia,
+
+448
+00:20:50,540 --> 00:20:53,060
+for a war that was already lost.
+
+449
+00:20:54,660 --> 00:20:59,232
+The crews in that bomber formation
+could not have known any of this.
+
+450
+00:20:59,282 --> 00:21:02,388
+To them, it was a shape
+with no propellers,
+
+451
+00:21:02,438 --> 00:21:04,921
+gone before they could turn their guns.
+
+452
+00:21:04,971 --> 00:21:08,121
+They were seeing the
+beginning of the jet age.
+
+453
+00:21:08,171 --> 00:21:12,921
+They were also seeing the end of a war
+machine that had run out of everything
+
+454
+00:21:12,971 --> 00:21:14,530
+it needed to fight.

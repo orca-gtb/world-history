@@ -10,7 +10,7 @@ const PRU = "#7f97ab";
 
 /** asap tipis + getaran panas di belakang nacelle Jumo (x,y = hidung) */
 export function JetWake({ x, y, k, t, o = 1, len = 260, flip = false }: { x: number; y: number; k: number; t: number; o?: number; len?: number; flip?: boolean }) {
-  const fx = flip ? -1 : 1, ex = x - fx * 6.9 * k, ey = y + 0.45 * k;
+  const fx = flip ? -1 : 1, ex = x - fx * 6.1 * k, ey = y + 0.86 * k;
   return <g opacity={F(o)}>
     <path d={`M${F(ex)},${F(ey - 0.15 * k)} L${F(ex - fx * len)},${F(ey - 0.5 * k + nz(t, 1) * 3)} L${F(ex - fx * len)},${F(ey + 0.6 * k + nz(t, 2) * 3)} L${F(ex)},${F(ey + 0.15 * k)} Z`} fill="#8b8f92" opacity={0.18} filter="url(#blur6)" />
     <ellipse cx={F(ex - fx * 0.6 * k)} cy={F(ey)} rx={F(0.9 * k)} ry={F(0.22 * k)} fill="#fff" opacity={0.08} filter="url(#haze)" />

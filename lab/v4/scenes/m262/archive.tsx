@@ -36,7 +36,7 @@ export const B04b: Scene = (t, at) => {
 
 export const B05: Scene = (t, at) => {
   const fail = at("Both");
-  const X = (s: number) => <g>{[3.2, 6.6].map((x, i) => { const cx = 640 + 5.3 * 64 - x * 64, cy = 390 + 0.8 * 64; return <g key={i}><Draw d={`M${cx - 26},${cy - 22} L${cx + 26},${cy + 22}`} p={s} w={3} c={RED} /><Draw d={`M${cx + 26},${cy - 22} L${cx - 26},${cy + 22}`} p={s} w={3} c={RED} /></g>; })}</g>;
+  const X = (s: number) => <g>{[2.7, 5.5].map((x, i) => { const cx = 640 + 5.3 * 64 - x * 64, cy = 390 + 0.83 * 64; return <g key={i}><Draw d={`M${cx - 26},${cy - 22} L${cx + 26},${cy + 22}`} p={s} w={3} c={RED} /><Draw d={`M${cx + 26},${cy - 22} L${cx - 26},${cy + 22}`} p={s} w={3} c={RED} /></g>; })}</g>;
   return <g>
     <Paper t={t} />
     <Typed x={LX} y={row(0)} s="1938–39   DESIGN WORK BEGINS AT MESSERSCHMITT" t={t} t0={at("1938")} size={18} />
@@ -419,5 +419,26 @@ export const B35: Scene = (t, at) => {
       <Typed x={LX} y={470} s="REIMAHG, KAHLA · ≈ 12,000–14,000 PEOPLE BROUGHT THERE" t={t} t0={at("dark")} size={18} />
       <Typed x={LX} y={502} s="≈ 1,000 DEAD CAN BE NAMED · THE TRUE NUMBER IS HIGHER" t={t} t0={at("hill")} size={18} />
     </g>
+  </g>;
+};
+
+// ---------- sisipan B13 (v6): memecah peta 48 dtk. Me 262 dengan dua bom di bawah badan depan (konsep 'Blitzbomber').
+export const BlitzIns = ({ t, u, d }: { t: number; u: number; d: number }) => {
+  const S = 74, cx = 640, cy = 360, NX = cx + 5.3 * S, X = (a: number) => NX - a * S, Y = (z: number) => cy - z * S;
+  // dua bom di bawah badan depan, tertutup nasel dekat → digambar sebagai garis tersembunyi (putus-putus) gaya gambar teknik
+  const bomb = (a: number, z: number, p: number) => { const L = 1.64 * S, r = 0.19 * S, x = X(a), y = Y(z);
+    const d = `M${F(x + L / 2)},${F(y)} q0,${F(-r)} ${F(-r * 1.6)},${F(-r)} h${F(-(L - r * 3.2))} q${F(-r * 1.2)},0 ${F(-r * 1.6)},${F(r * 0.55)} v${F(r * 0.9)} q${F(r * 0.4)},${F(r * 0.55)} ${F(r * 1.6)},${F(r * 0.55)} h${F(L - r * 3.2)} q${F(r * 1.6)},0 ${F(r * 1.6)},${F(-r)} Z`;
+    return <g opacity={F(p)}><path d={d} fill="none" stroke={AMBER} strokeWidth={2} strokeDasharray="7 5" />
+      <path d={`M${F(x - L / 2 + r * 0.2)},${F(y - r * 1.2)} l${F(-r * 0.8)},${F(-r * 0.25)} v${F(r * 2.9)} l${F(r * 0.8)},${F(-r * 0.25)}`} fill="none" stroke={AMBER} strokeWidth={1.6} strokeDasharray="5 4" /></g>; };
+  const p = eout(seg(u, 0.5, 1.2));
+  return <g>
+    <Paper t={t} />
+    <Me262Side t={t} cx={cx} cy={cy} S={S} st={{ draw: 1, fill: 1, camo: 1, det: 1, id: "b13i" }} />
+    {bomb(3.0, -0.88, p)}
+    <Draw d={`M${F(X(3.0))},${F(Y(-1.1))} L${F(X(3.0) - 40)},${F(Y(-2.3))} H${F(X(3.0) - 300)}`} p={seg(u, 1.0, 1.8)} w={1} c={AMBER} />
+    <Typed x={F(X(3.0) - 300)} y={F(Y(-2.3) + 22)} s="2 BOMBS UNDER THE FUSELAGE (HIDDEN LINE)" t={t} t0={t - u + 1.6} size={14} c={AMBER} />
+    <Typed x={LX} y={92} s="'BLITZBOMBER'" t={t} t0={t - u + 0.2} size={24} bold />
+    <Typed x={LX} y={126} s="A FIGHTER ASKED TO CARRY BOMBS" t={t} t0={t - u + 0.9} size={16} c={DIM} />
+    <Note s="SIDE ELEVATION · SCHEMATIC" t={t} t0={t - u + 0.4} />
   </g>;
 };

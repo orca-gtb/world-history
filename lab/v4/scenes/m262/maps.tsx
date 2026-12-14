@@ -214,6 +214,8 @@ export const B22: Scene = (t, at) => {
   </g>;
 };
 
+// Tempest V tampak atas (2,9 px/m): panjang 10,26 m, bentang 12,5 m, sayap semi-elips (luas 28,06 m² → chord akar ≈2,86 m), dibangun dari dimensi publikasi.
+const TEMPEST_PLAN = "M14.9,0.0 L14.2,-1.1 L11.0,-1.8 L4.3,-1.8 L-4.3,-1.4 L-12.8,-0.8 L-14.9,-0.3 L-14.9,0.3 L-12.8,0.8 L-4.3,1.4 L4.3,1.8 L11.0,1.8 L14.2,1.1 L14.9,0.0 Z M7.9,-0.0 L7.8,-3.1 L7.7,-6.2 L7.6,-9.1 L7.4,-11.7 L7.1,-13.9 L6.8,-15.7 L6.5,-17.0 L6.2,-17.8 L5.8,-18.1 L5.8,-18.1 L4.7,-17.8 L3.7,-17.0 L2.7,-15.7 L1.8,-13.9 L1.0,-11.7 L0.4,-9.1 L-0.0,-6.2 L-0.3,-3.1 L-0.4,-0.0 Z M7.9,0.0 L7.8,3.1 L7.7,6.2 L7.6,9.1 L7.4,11.7 L7.1,13.9 L6.8,15.7 L6.5,17.0 L6.2,17.8 L5.8,18.1 L5.8,18.1 L4.7,17.8 L3.7,17.0 L2.7,15.7 L1.8,13.9 L1.0,11.7 L0.4,9.1 L-0.0,6.2 L-0.3,3.1 L-0.4,0.0 Z M-10.8,-0.0 L-10.9,-1.8 L-11.0,-3.5 L-11.1,-4.9 L-11.4,-6.0 L-11.6,-6.7 L-11.9,-7.0 L-11.9,-7.0 L-12.7,-6.7 L-13.5,-6.0 L-14.1,-4.9 L-14.6,-3.5 L-14.9,-1.8 L-15.0,-0.0 Z M-10.8,0.0 L-10.9,1.8 L-11.0,3.5 L-11.1,4.9 L-11.4,6.0 L-11.6,6.7 L-11.9,7.0 L-11.9,7.0 L-12.7,6.7 L-13.5,6.0 L-14.1,4.9 L-14.6,3.5 L-14.9,1.8 L-15.0,0.0 Z";
 // ---------- B28 · Rheine-Hopsten: Rat Scramble & lorong flak (denah skematis)
 export const B28: Scene = (t, at) => {
   const rc = at("race"), fl = at("flak lane"), sv = at("seven"), co = at("called off");
@@ -223,7 +225,7 @@ export const B28: Scene = (t, at) => {
   const guns = Array.from({ length: 160 }, (_, i) => { const s = -820 + (i % 80) * 9.5 + rr() * 5, side = i < 80 ? -1 : 1; return along(s, side * (38 + rr() * 26)); });
   const tp = eio(seg(t, rc, rc + 4.5));
   const Tmp = ({ x, y, a, o = 1 }: { x: number; y: number; a: number; o?: number }) => <g transform={`translate(${F(x)} ${F(y)}) rotate(${F(a)})`} opacity={F(o)}>
-    <path d="M14,0 L-12,0 M2,-15 L2,15 M-10,-6 L-10,6" stroke="#cfe0ea" strokeWidth={3.2} strokeLinecap="round" /></g>;
+    <path d={TEMPEST_PLAN} fill="#cfe0ea" stroke="#cfe0ea" strokeWidth={0.6} strokeLinejoin="round" /></g>;
   const flak = (i: number) => { const g = guns[(i * 17) % guns.length], ph = (t * 1.7 + i * 0.37) % 1; return <circle key={i} cx={F(g[0] + 20 * Math.sin(i))} cy={F(g[1] - 30 - 40 * ph)} r={F(4 + 16 * ph)} fill="#bdb6a6" opacity={F(0.5 * (1 - ph))} />; };
   return <g>
     <Paper t={t} grid={0.5} />
