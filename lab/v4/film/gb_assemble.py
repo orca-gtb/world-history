@@ -100,7 +100,7 @@ def audio():
     TW = load(A + "SFX_TYPEWRITER.mp3", peak=-4)
     def typing(t, d, g=-12): place(sfx, TW[int(0.1 * SR): int((0.1 + min(d, 3.6)) * SR)], t, db(g), fo=0.15)
     typing(S("vo_02") - 0.05, 1.3); typing(T("vo_02", "Joseph"), 1.6, -15); typing(T("vo_04", "best-trained") - 0.1, 2.2, -14)
-    typing(T("vo_06", "Dear"), 3.4, -16); typing(T("vo_06", "first") - 0.2, 1.2, -13); typing(T("vo_05", "an hour") - 0.1, 1.0, -15)
+    typing(T("vo_06", "Dear"), 3.4, -16); typing(T("vo_06", "On the first") + 0.1, 1.2, -13)
     typing(T("vo_01", "how"), 1.2, -15); typing(T("vo_06", "real") - 0.1, 1.0, -14)
     place(sfx, TW[int(3.75 * SR):], T("vo_02", "1943") + 0.6, db(-16), fo=0.6)          # bel carriage return
     # ---- cap arsip

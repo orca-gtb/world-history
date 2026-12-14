@@ -126,7 +126,14 @@ const S2d = (t: number) => {
       <rect x={8} y={10} width={840} height={560} fill="#000" opacity={0.5} filter="url(#b8)" />
       <rect width={840} height={560} fill="url(#paperG)" />
       <rect width={840} height={560} filter="url(#paperTex)" />
-      <Photo n="jacket" x={34} y={34} w={330} h={492} />
+      {/* v2: foto jaket dibuang (bukan Bild 102-17049, sumber belum terverifikasi). Panel gambar podium, tanpa wajah. */}
+      <svg x={34} y={34} width={330} height={492} viewBox="0 0 330 492">
+        <rect width={330} height={492} fill="#141312" />
+        <path d={`M135,-10 L195,-10 L${F(300 + 8 * nz(t, 7))},492 L${F(30 - 8 * nz(t, 7))},492 Z`} fill="#e9dcb8" opacity={0.10} />
+        <ellipse cx={165} cy={170} rx={120} ry={90} fill="url(#lampG)" opacity={0.35} />
+        <Mics x={165} y={215} s={0.62} glow={0.5} />
+        <Podium x={165} y={330} s={0.6} glow={0.45} />
+      </svg>
       <rect x={34} y={34} width={330} height={492} fill="none" stroke="#2a251f" strokeWidth={3} />
       <Typed x={400} y={120} s="JOSEPH" t={t} t0={GOEB} size={52} c="#1c1915" bold cps={24} cursor={false} />
       <Typed x={400} y={185} s="GOEBBELS" t={t} t0={GOEB + 0.3} size={52} c="#1c1915" bold cps={24} cursor={false} />
@@ -134,7 +141,6 @@ const S2d = (t: number) => {
       <Typed x={400} y={310} s="Propaganda" t={t} t0={GOEB + 1.2} size={28} c="#3d362c" cps={36} cursor={false} />
       <line x1={400} x2={800} y1={350} y2={350} stroke="#3d362c" strokeWidth={2} />
       <Typed x={400} y={400} s="SPORTPALAST, BERLIN" t={t} t0={STEP} size={26} c={RED} bold cps={30} />
-      <text x={400} y={510} fontFamily={MONO} fontSize={16} fill="#5a5144">Photo: Bundesarchiv, CC BY-SA 3.0 DE</text>
     </g>}
   </g>;
 };
@@ -227,7 +233,7 @@ const S5c = (t: number) => <g>
 // hanya Q1, Q2, Q4 yang teksnya terverifikasi (Wikipedia "Sportpalast speech" + teks cetak); sisanya garis samar
 const QS = ["TOTAL VICTORY?", "WORK 10, 12, 14 HOURS?", "", "TOTAL WAR?", "", "", "", "", "", ""];
 const S5d = (t: number) => {
-  const q0 = T("vo_04", "ten"), w0 = T("vo_04", "Would"), d0 = T("vo_04", "Did");
+  const q0 = TQ + 0.12, w0 = T("vo_04", "Would"), d0 = T("vo_04", "Did");
   const big = t < d0 - 0.1 ? 1 : 3, zk = t < w0 - 0.1 ? 0 : eout(seg(t, t < d0 - 0.1 ? w0 - 0.1 : d0 - 0.1, (t < d0 - 0.1 ? w0 : d0) + 0.3));
   const yes = (i: number) => (i === 1 ? T("vo_04", "day") + 0.1 : i === 3 ? TE("vo_04", "war") : EVQ + 0.25 + [0, 0, 0.2, 0, 0.45, 0.7, 0.95, 1.2, 1.45, 1.7][i]);
   return <g>
@@ -235,7 +241,7 @@ const S5d = (t: number) => {
     <rect width={W} height={H} filter="url(#paperTex)" opacity={0.5} />
     <Tag s="THE TEN QUESTIONS" y={170} x={540} anchor="middle" col={PALE} />
     {QS.map((q, i) => {
-      const cx = 140 + (i % 2) * 520, cy = 520 + Math.floor(i / 2) * 182, on = seg(t, q0 + i * 0.09, q0 + i * 0.09 + 0.12);
+      const cx = 140 + (i % 2) * 520, cy = 520 + Math.floor(i / 2) * 182, on = seg(t, q0 + i * 0.12, q0 + i * 0.12 + 0.14);
       const isBig = i === big && zk > 0, sc = isBig ? lerp(1, 1.0, zk) : 1, dimmed = zk > 0 && !isBig ? 0.35 : 1;
       return <g key={i} opacity={F(on * dimmed)} transform={`translate(${cx} ${F(cy + 20 * (1 - eout(on)))}) scale(${sc})`}>
         <rect width={440} height={165} fill="url(#paperG)" />
@@ -265,7 +271,7 @@ const S5e = (t: number) => {
     {rings.map((k, i) => k > 0 && k < 1 ? <circle key={i} cx={300} cy={1000} r={F(40 + 900 * k)} fill="none" stroke={PALE} strokeWidth={4} opacity={F(0.6 * (1 - k))} /> : null)}
     <Mics x={300} y={1080} s={1} glow={0.4} />
     <Wave t={t} e={e} y={1640} h={50} o={0.6} />
-    <Typed x={980} y={720} s="LIVE ON RADIO" t={t} t0={T("vo_04", "live")} size={58} anchor="end" bold c={INK} cps={24} cursor={false} />
+    <Typed x={980} y={720} s="ON THE RADIO" t={t} t0={T("vo_04", "out on")} size={58} anchor="end" bold c={INK} cps={24} cursor={false} />
     <Typed x={980} y={880} s="→ MILLIONS OF" t={t} t0={T("vo_04", "millions")} size={50} anchor="end" c={DIM} cps={28} cursor={false} />
     <Typed x={980} y={945} s="LISTENERS" t={t} t0={T("vo_04", "listeners")} size={50} anchor="end" c={DIM} cps={28} cursor={false} />
     <Stamp t={t} t0={T("vo_04", "enemy")} x={760} y={1160} s="THE ENEMY" size={72} rot={-4} />
@@ -273,7 +279,7 @@ const S5e = (t: number) => {
 };
 
 // ======================================================= S6 REKAMAN vs CETAK (split-screen)
-const A6 = START("vo_05"), ID = T("vo_05", "Afterwards"), E6 = END("vo_05");
+const A6 = START("vo_05"), E6 = END("vo_05");
 const S6a = (t: number) => {
   const tape = T("vo_05", "On"), ext = T("vo_05", "extermination"), catchT = T("vo_05", "catches"), pr = T("vo_05", "print"), cheers = T("vo_05", "cheers");
   const R = rng(3);
@@ -318,23 +324,6 @@ const S6a = (t: number) => {
     </g>
   </g>;
 };
-const S6b = (t: number) => {
-  const jump = T("vo_05", "jump"), four = T("vo_05", "fourth"), win = seg(t, four, four + 0.2);
-  return <g>
-    <rect width={W} height={H} fill="#0d0d0d" />
-    <Tag s="AFTERWARDS, IN PRIVATE" y={260} x={540} anchor="middle" col={PALE} />
-    <Typed x={540} y={430} s="“An hour of idiocy.”" t={t} t0={T("vo_05", "an") - 0.1} size={74} anchor="middle" font={SERIF} c={INK} cps={22} cursor={false} />
-    {/* gedung 4 lantai */}
-    <g opacity={F(seg(t, T("vo_05", "Had") - 0.3, T("vo_05", "Had")))} transform={`translate(340 ${F(1600 - 40 * eout(seg(t, T("vo_05", "Had") - 0.3, T("vo_05", "Had") + 0.4)))})`}>
-      <rect x={0} y={-860} width={400} height={860} fill="#1b1a19" stroke="#3a3733" strokeWidth={3} />
-      {[0, 1, 2, 3].map((f) => <g key={f}>{[0, 1, 2].map((c) => <rect key={c} x={40 + c * 120} y={-200 - f * 210} width={80} height={120} fill={f === 3 && c === 1 ? `rgba(240,214,150,${F(0.15 + 0.75 * win)})` : "#0b0b0b"} />)}
-        <text x={-30} y={-130 - f * 210} textAnchor="end" fontFamily={MONO} fontSize={26} fill={f === 3 ? PALE : "#4f4c47"} opacity={f === 3 ? F(win) : 0.6}>{f + 1}</text></g>)}
-      <circle cx={200} cy={-560} r={F(150 * win)} fill="url(#lampG)" opacity={F(0.5 * win)} />
-    </g>
-    <Typed x={540} y={1720} s="“…they would have.”" t={t} t0={T("vo_05", "they")} size={56} anchor="middle" font={SERIF} c={INK} cps={22} cursor={false} />
-  </g>;
-};
-
 // ======================================================= S7 AKIBAT
 const A7 = START("vo_06"), RUHR = T("vo_06", "As"), BERL = T("vo_06", "That's"), MAY = T("vo_06", "On the first"), ROARS = T("vo_06", "A roar"), REAL = T("vo_06", "The war it"), E7 = END("vo_06");
 const S7a = (t: number) => {
@@ -385,8 +374,8 @@ const S7c = (t: number) => {
   const lines: [string, string, string][] = [["JOSEPH GOEBBELS", "Goebbels", "SUICIDE"], ["MAGDA GOEBBELS", "wife", "SUICIDE"], ["THEIR SIX CHILDREN", "six", "POISONED"]];
   return <g>
     <rect width={W} height={H} fill="#050505" />
-    <Typed x={540} y={560} s="1 MAY 1945" t={t} t0={T("vo_06", "first") - 0.2} size={96} anchor="middle" bold c={INK} cps={14} cursor={false} />
-    <Typed x={540} y={640} s="BERLIN" t={t} t0={T("vo_06", "1945")} size={36} anchor="middle" c={DIM} cps={14} cursor={false} />
+    <Typed x={540} y={560} s="1 MAY 1945" t={t} t0={MAY + 0.1} size={96} anchor="middle" bold c={INK} cps={14} cursor={false} />
+    <Typed x={540} y={640} s="BERLIN" t={t} t0={T("vo_06", "first")} size={36} anchor="middle" c={DIM} cps={14} cursor={false} />
     {lines.map(([n, w, v], i) => { const t0 = T("vo_06", w); return <g key={i}>
       <Typed x={140} y={900 + i * 130} s={n} t={t} t0={t0 - 0.1} size={44} c={INK} cps={28} cursor={false} />
       <Typed x={140} y={950 + i * 130} s={v} t={t} t0={i === 2 ? T("vo_06", "poisoned") : T("vo_06", "killed")} size={30} c={RED2} cps={28} cursor={false} />
@@ -435,8 +424,7 @@ export const SHOTS: Shot[] = [
   { a: SPE - 0.1, b: TQ, f: S5c },
   { a: TQ, b: RAD, f: S5d },
   { a: RAD, b: A6 - 0.1, f: S5e },
-  { a: A6 - 0.1, b: ID - 0.1, f: S6a },
-  { a: ID - 0.1, b: A7 - 0.1, f: S6b },
+  { a: A6 - 0.1, b: A7 - 0.1, f: S6a },
   { a: A7 - 0.1, b: RUHR - 0.1, f: S7a },
   { a: RUHR - 0.1, b: MAY - 0.05, f: S7b, black: (t) => seg(t, MAY - 0.3, MAY - 0.05) },
   { a: MAY - 0.05, b: ROARS - 0.1, f: S7c },
