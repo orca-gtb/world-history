@@ -138,18 +138,16 @@ def audio():
     print("audio", round(N / SR, 2), "s")
 
 def mux():
-    mix = np.load(OUT + "/mix_raw.npy"); raw = OUT + "/mix_raw.wav"
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", raw], stdin=subprocess.PIPE); p.communicate(mix.tobytes())
-    m = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-14:TP=-2:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    mix = np.load(OUT + "/mix_raw.npy", mmap_mode="r"); RAW = ["-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-"]   # v6: tanpa wav antara (disk sempit)
+    m = subprocess.run(["ffmpeg", "-hide_banner"] + RAW + ["-af", "loudnorm=I=-14:TP=-2:LRA=11:print_format=json", "-f", "null", "-"], input=np.ascontiguousarray(mix).tobytes(), capture_output=True).stderr.decode()
     j = json.loads(m[m.rindex("{"):])
     af = f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=0.708:attack=1:release=50:level=false,aresample={SR}"
     v = 1
     while os.path.exists(f"{OUT}/me262_film_v{v}.mp4"): v += 1
     out = f"{OUT}/me262_film_v{v}.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "/video.mp4", "-i", raw, "-af", af, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", out])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + "/video.mp4"] + RAW + ["-af", af, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", out], input=np.ascontiguousarray(mix).tobytes(), check=True)
     m2 = subprocess.run(["ffmpeg", "-hide_banner", "-i", out, "-map", "0:a", "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     j2 = json.loads(m2[m2.rindex("{"):]); print(out, round(dur(out), 2), "s · LUFS", j2["input_i"], "TP", j2["input_tp"])
-    os.remove(raw)
 
 if __name__ == "__main__":
     for a in sys.argv[1:]: {"video": video, "audio": audio, "mux": mux}[a]()

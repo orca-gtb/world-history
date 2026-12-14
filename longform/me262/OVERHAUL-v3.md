@@ -24,3 +24,9 @@ File: `lab/v4/out/film_m262/me262_film_v4.mp4` (21:23, −14,36 LUFS, TP −1,12
 
 ## Chapters v4
 0:00 Cold open · 1:57 Three questions · 2:17 Origins · 7:50 The engine problem · 10:29 Underground factories · 13:01 Into combat · 13:58 How jets attacked bombers · 15:46 The Rat Scramble · 17:44 Why it failed · 19:24 Legacy · 20:29 Conclusion
+
+## Chapters v6 (14 Des 2026, me262_film_v6.mp4, 21:21,5)
+Dicek dari durasi beat sebenarnya di file (selisih ke timeline audio ≤ 0,11 dtk).
+0:00 Cold open · 1:55 Three questions · 2:15 Origins · 7:48 The engine problem · 10:28 Underground factories · 12:59 Into combat · 13:56 How jets attacked bombers · 15:45 The Rat Scramble · 17:43 Why it failed · 19:23 Legacy · 20:27 Conclusion
+Detik persis awal beat: 115,93 · 135,40 · 468,77 · 628,23 · 779,83 · 836,47 · 944,93 · 1063,17 · 1162,97 · 1227,87.
+Perubahan vs v4: kartu judul −1,6 dtk menggeser semua chapter ±1–2 dtk lebih awal.

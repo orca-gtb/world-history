@@ -90,8 +90,8 @@ Me 262, Messerschmitt Me 262, first jet fighter, Me 262 Schwalbe, Luftwaffe jet,
 | B | "TOO LATE" | judul 2 | Paling terbaca di ukuran HP |
 Siluet: Me 262 dan B-17 dari geometri yang sudah dicek ke 3-view. Tanpa swastika, elang, SS maupun Balkenkreuz. Kalau Studio menyediakan Test & Compare, uji A vs B.
 
-## Angka file (diisi setelah rakit v6)
-Lihat bagian bawah file ini, ditulis otomatis oleh laporan rakit.
+## Angka file
+`me262_film_v6.mp4`: 1280×720, 30 fps, **1.281,53 dtk (21:21,5)**, **−14,34 LUFS, TP −2,42 dBTP**, AAC 256k. SRT v3 dibuat dari timeline yang sama (454 cue).
 
 ## Checklist QG5 (Nanda)
 | # | Cek | Status |
